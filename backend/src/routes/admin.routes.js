@@ -1,0 +1,45 @@
+// src/routes/admin.routes.js
+const express = require('express');
+const router = express.Router();
+const adminController = require('../controllers/admin.controller');
+const upload = require('../utils/fileUpload');
+
+// State Management
+router.post('/states', adminController.addState);
+router.get('/states', adminController.getStates);
+router.put('/states/:id', adminController.updateState);
+
+// Doctor Management
+router.post('/doctors', upload.single('doctorImage'), adminController.addDoctor);
+router.get('/doctors', adminController.getDoctors);
+router.put('/doctors/:id', upload.single('doctorImage'), adminController.updateDoctor);
+
+// Test Management
+router.post('/tests', adminController.addTest);
+router.get('/tests', adminController.getTests);
+router.put('/tests/:id', adminController.updateTest);
+
+// Package Management
+router.post('/packages', adminController.addPackage);
+router.get('/packages', adminController.getPackages);
+router.put('/packages/:id', adminController.updatePackage);
+
+// Prescription Management
+router.get('/prescriptions', adminController.getPrescriptions);
+router.put('/prescriptions/:id', adminController.updatePrescriptionStatus);
+
+// Order Management
+router.get('/orders', adminController.getOrders);
+router.put('/orders/:id', adminController.updateOrderStatus);
+
+// Time Slot Management
+router.post('/timeslots', adminController.addTimeSlot);
+router.get('/timeslots', adminController.getTimeSlots);
+
+// Dashboard
+router.get('/dashboard', adminController.getDashboardStats);
+
+// Report Upload
+router.post('/reports/upload', upload.single('report'), adminController.uploadReport);
+
+module.exports = router;
