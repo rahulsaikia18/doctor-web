@@ -29,7 +29,7 @@ function Navbar() {
     { name: 'Packages', path: '/packages' },
     { name: 'Tests', path: '/tests' },
   ];
-
+//upload-prescription
   return (
     <nav className={`${theme.bg} ${theme.text} font-sans shadow-lg sticky top-0 left-0 w-full z-50`}>
       <div className="container mx-auto px-4">
