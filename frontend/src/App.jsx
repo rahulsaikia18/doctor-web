@@ -12,6 +12,7 @@ import Members from "./UserPages/Members";
 import DownloadReports from "./UserPages/DownloadReports";
 import Addrss from "./UserPages/Addrss";
 import DashboardLayout from "./DashboardLayout";
+import Address from "./UserPages/Addrss";
 
 function App() {
   return (
@@ -27,7 +28,7 @@ function App() {
           <Route path="/profile" element={<Profile />} />
           <Route path="/orders" element={<Orders />} />
           <Route path="/members" element={<Members />} />
-          <Route path="/address" element={<Addrss />} />
+          <Route path="/address" element={<Address />} />
           <Route path="/reports" element={<DownloadReports />} />
         </Route>
         <Route path="*" element={<NotFound />} />
