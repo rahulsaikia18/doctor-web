@@ -1,0 +1,46 @@
+// src/routes/public.routes.js
+const express = require('express');
+const router = express.Router();
+const publicController = require('../controllers/public.controller');
+const upload = require('../utils/fileUpload');
+
+// States and Cities
+router.get('/states', publicController.getStates);
+router.get('/cities/:stateId', publicController.getCities);
+
+// Search
+router.get('/search', publicController.search);
+
+// Doctors
+router.get('/doctors', publicController.getDoctors);
+router.get('/doctors/:id', publicController.getDoctorById);
+
+// Tests
+router.get('/tests', publicController.getTests);
+router.get('/tests/:id', publicController.getTestById);
+
+// Packages
+router.get('/packages', publicController.getPackages);
+router.get('/packages/:id', publicController.getPackageById);
+
+// Testimonials
+router.get('/testimonials', publicController.getTestimonials);
+
+// About Page
+router.get('/about', publicController.getAboutContent);
+
+// Branches
+router.get('/branches', publicController.getBranches);
+
+// Upload Prescription
+router.post('/prescriptions', upload.single('prescription'), publicController.uploadPrescription);
+
+// Home Collection Request
+router.post('/home-collection', publicController.submitHomeCollection);
+
+// Legal Pages
+router.get('/privacy-policy', publicController.getPrivacyPolicy);
+router.get('/terms', publicController.getTerms);
+router.get('/disclaimer', publicController.getDisclaimer);
+
+module.exports = router;
