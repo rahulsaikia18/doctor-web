@@ -5,20 +5,35 @@ import Packs from "./pages/TestAndPackages/Packs";
 import Doctors from "./pages/Doctors/Doctors";
 import AboutUs from "./pages/AboutUs/AboutUs";
 import NotFound from "./pages/NotFound";
+import Dashboard from "./UserPages/Dashboard";
+import Profile from "./UserPages/Profile";
+import Orders from "./UserPages/Orders";
+import Members from "./UserPages/Members";
+import DownloadReports from "./UserPages/DownloadReports";
+import Addrss from "./UserPages/Addrss";
+import DashboardLayout from "./DashboardLayout";
 
 function App() {
   return (
-     <BrowserRouter>
+    <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/tests" element={<Test />} />
         <Route path="/packages" element={<Packs />} />
-        <Route path="/doctors" element={<Doctors/>} />
-        <Route path="/about-us" element={<AboutUs/>} />
-        <Route path="*" element={<NotFound/>}/>
+        <Route path="/doctors" element={<Doctors />} />
+        <Route path="/about-us" element={<AboutUs />} />
+        <Route element={<DashboardLayout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/orders" element={<Orders />} />
+          <Route path="/members" element={<Members />} />
+          <Route path="/address" element={<Addrss />} />
+          <Route path="/reports" element={<DownloadReports />} />
+        </Route>
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
-  )
+  );
 }
 
-export default App
+export default App;
