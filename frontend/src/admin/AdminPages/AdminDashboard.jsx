@@ -7,12 +7,15 @@ import {
   ShoppingCartIcon, 
   CurrencyRupeeIcon, 
   DocumentTextIcon,
+  DocumentChartBarIcon,
+  CalendarDaysIcon,
   UserIcon,
   BeakerIcon,
   CubeIcon,
   ArrowUpIcon,
   ArrowDownIcon
-} from '@heroicons/react/outline';
+} from '@heroicons/react/24/outline';
+
 import { Line, Pie, Bar } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -266,8 +269,8 @@ const AdminDashboard = () => {
                   {activity.type === 'order' && <ShoppingCartIcon className="h-5 w-5" />}
                   {activity.type === 'prescription' && <DocumentTextIcon className="h-5 w-5" />}
                   {activity.type === 'user' && <UserIcon className="h-5 w-5" />}
-                  {activity.type === 'report' && <DocumentReportIcon className="h-5 w-5" />}
-                  {activity.type === 'appointment' && <CalendarIcon className="h-5 w-5" />}
+                  {activity.type === 'report' && <DocumentChartBarIcon className="h-5 w-5" />}
+                  {activity.type === 'appointment' && <CalendarDaysIcon className="h-5 w-5" />}
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-medium text-gray-900 dark:text-white">

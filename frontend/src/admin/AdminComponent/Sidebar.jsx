@@ -10,16 +10,17 @@ import {
   CubeIcon,
   DocumentTextIcon,
   ShoppingCartIcon,
-  DocumentReportIcon,
+  DocumentChartBarIcon,
   ClockIcon,
   BuildingOfficeIcon,
-  CogIcon,
+  Cog6ToothIcon,
   ChartBarIcon,
-  CalendarIcon,
-  AdjustmentsIcon,
+  CalendarDaysIcon,
+  AdjustmentsHorizontalIcon,
   BookOpenIcon,
   BellIcon
-} from '@heroicons/react/outline';
+} from '@heroicons/react/24/outline';
+
 
 const Sidebar = () => {
   const { sidebarOpen } = useSelector((state) => state.ui);
@@ -63,7 +64,7 @@ const Sidebar = () => {
     },
     {
       title: 'Reports',
-      icon: <DocumentReportIcon className="h-5 w-5" />,
+      icon: <DocumentChartBarIcon className="h-5 w-5" />,
       path: '/admin/reports'
     },
     {
@@ -78,7 +79,7 @@ const Sidebar = () => {
     },
     {
       title: 'State & Cities',
-      icon: <AdjustmentsIcon className="h-5 w-5" />,
+      icon: <AdjustmentsHorizontalIcon className="h-5 w-5" />,
       path: '/admin/states'
     },
     {
@@ -103,7 +104,7 @@ const Sidebar = () => {
     },
     {
       title: 'Settings',
-      icon: <CogIcon className="h-5 w-5" />,
+      icon:<Cog6ToothIcon className="h-5 w-5" />,
       path: '/admin/settings'
     }
   ];
