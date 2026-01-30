@@ -15,6 +15,21 @@ import DashboardLayout from "./DashboardLayout";
 import Address from "./UserPages/Addrss";
 import Prescription from "./pages/UploadPrescription/Prescription";
 import Login from "./pages/Login";
+import Layout from "./admin/AdminComponent/Layout";
+import AdminDashboard from "./admin/AdminPages/AdminDashboard";
+import UserManagement from "./admin/AdminPages/UserManagement";
+import DoctorManagement from "./admin/AdminPages/DoctorManagement";
+import TestManagement from "./admin/AdminPages/TestManagement";
+import PackageManagement from "./admin/AdminPages/PackageManagement";
+import OrderManagement from "./admin/AdminPages/OrderManagement";
+import PrescriptionManagement from "./admin/AdminPages/PrescriptionManagement";
+import ReportManegement from "./admin/AdminPages/ReportManegement";
+import StateAndCity from "./admin/AdminPages/StateAndCity";
+import TimeManagement from "./admin/AdminPages/TimeManagement";
+import BranchManagement from "./admin/AdminPages/BranchManagement";
+import Notification from "./admin/AdminPages/Notification";
+import AdminContentAbout from "./admin/AdminPages/AdminContentAbout";
+import AdminContentTestimonials from "./admin/AdminPages/AdminContentTestimonials";
 
 function App() {
   return (
@@ -35,6 +50,29 @@ function App() {
           <Route path="/members" element={<Members />} />
           <Route path="/address" element={<Address />} />
           <Route path="/reports" element={<DownloadReports />} />
+        </Route>
+         {/* Admin Dashboard Routes */}
+        <Route element={<Layout />}>
+          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/users" element={<UserManagement />} />
+          <Route path="/admin/doctors" element={<DoctorManagement />} />
+          <Route path="/admin/tests" element={<TestManagement />} />
+          <Route path="/admin/packages" element={<PackageManagement />} />
+          <Route path="/admin/orders" element={<OrderManagement />} />
+          <Route path="/admin/prescriptions" element={<PrescriptionManagement />} />
+          <Route path="/admin/reports" element={<ReportManegement />} />
+          <Route path="/admin/states" element={<StateAndCity />} />
+          <Route path="/admin/timeslots" element={<TimeManagement />} />
+          <Route path="/admin/branches" element={<BranchManagement />} />
+          {/* <Route path="/admin/analytics" element={<AdminAnalytics />} /> */}
+          <Route path="/admin/notifications" element={<Notification />} />
+          {/* <Route path="/admin/settings" element={<AdminSettings />} /> */}
+
+          {/* Content Management Sub-routes */}
+          <Route path="/admin/content/about" element={<AdminContentAbout />} />
+          <Route path="/admin/content/testimonials" element={<AdminContentTestimonials />} />
+          {/* <Route path="/admin/content/legal" element={<AdminContentLegal />} />
+          <Route path="/admin/content/home" element={<AdminContentHome />} /> */}
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
