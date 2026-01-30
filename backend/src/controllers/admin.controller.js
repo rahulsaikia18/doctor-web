@@ -10,6 +10,355 @@ const TimeSlot = require('../models/timeslot.model');
 const path = require('path');
 const fs = require('fs');
 
+
+// ==================== USER MANAGEMENT ====================
+exports.getUsers = async (req, res) => {
+  try {
+    const { page = 1, limit = 20, role, search, status } = req.query;
+    const skip = (page - 1) * limit;
+    
+    const filter = {};
+    
+    // Filter by role
+    if (role && ['user', 'admin'].includes(role)) {
+      filter.role = role;
+    }
+    
+    // Filter by status
+    if (status !== undefined) {
+      filter.isActive = status === 'true';
+    }
+    
+    // Search functionality
+    if (search) {
+      filter.$or = [
+        { phoneNumber: { $regex: search, $options: 'i' } },
+        { email: { $regex: search, $options: 'i' } },
+        { fullName: { $regex: search, $options: 'i' } }
+      ];
+    }
+    
+    const users = await User.find(filter)
+      .select('-password -firebaseUID -__v')
+      .populate('addresses')
+      .populate('members')
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(parseInt(limit));
+    
+    // Get user stats
+    const totalUsers = await User.countDocuments(filter);
+    const totalAdmins = await User.countDocuments({ ...filter, role: 'admin' });
+    const totalActive = await User.countDocuments({ ...filter, isActive: true });
+    const totalInactive = await User.countDocuments({ ...filter, isActive: false });
+    
+    // Get user registration trends (last 7 days)
+    const sevenDaysAgo = new Date();
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+    
+    const registrationTrends = await User.aggregate([
+      {
+        $match: {
+          createdAt: { $gte: sevenDaysAgo }
+        }
+      },
+      {
+        $group: {
+          _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } },
+          count: { $sum: 1 }
+        }
+      },
+      { $sort: { _id: 1 } }
+    ]);
+    
+    res.status(200).json({
+      success: true,
+      count: users.length,
+      total: totalUsers,
+      totalPages: Math.ceil(totalUsers / limit),
+      currentPage: parseInt(page),
+      stats: {
+        totalUsers,
+        totalAdmins,
+        totalActive,
+        totalInactive,
+        registrationTrends
+      },
+      users
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error fetching users',
+      error: error.message
+    });
+  }
+};
+
+exports.getUserById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    
+    const user = await User.findById(id)
+      .select('-password -firebaseUID -__v')
+      .populate('addresses')
+      .populate('members');
+    
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'User not found'
+      });
+    }
+    
+    // Get user's orders
+    const userOrders = await Order.find({ user: id })
+      .sort({ createdAt: -1 })
+      .limit(10);
+    
+    // Get user's prescriptions
+    const userPrescriptions = await Prescription.find({ user: id })
+      .sort({ createdAt: -1 })
+      .limit(10);
+    
+    res.status(200).json({
+      success: true,
+      user: {
+        ...user.toObject(),
+        orders: userOrders,
+        prescriptions: userPrescriptions
+      }
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error fetching user details',
+      error: error.message
+    });
+  }
+};
+
+exports.updateUser = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const updateData = req.body;
+    
+    // Prevent role changes for non-super admins
+    if (updateData.role && req.user.role !== 'admin' ) {
+      return res.status(403).json({
+        success: false,
+        message: 'Only super admins can change user roles'
+      });
+    }
+    
+    // Validate email if provided
+    if (updateData.email) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(updateData.email)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid email format'
+        });
+      }
+      
+      // Check if email already exists for another user
+      const existingUser = await User.findOne({ 
+        email: updateData.email,
+        _id: { $ne: id }
+      });
+      
+      if (existingUser) {
+        return res.status(400).json({
+          success: false,
+          message: 'Email already exists'
+        });
+      }
+    }
+    
+    const user = await User.findByIdAndUpdate(
+      id,
+      updateData,
+      { new: true, runValidators: true }
+    ).select('-password -firebaseUID -__v');
+    
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'User not found'
+      });
+    }
+    
+    res.status(200).json({
+      success: true,
+      message: 'User updated successfully',
+      user
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error updating user',
+      error: error.message
+    });
+  }
+};
+
+exports.deleteUser = async (req, res) => {
+  try {
+    const { id } = req.params;
+    
+    // Check if user exists
+    const user = await User.findById(id);
+    
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'User not found'
+      });
+    }
+    
+    // Prevent deleting own account
+    if (user._id.toString() === req.user.id.toString()) {
+      return res.status(400).json({
+        success: false,
+        message: 'Cannot delete your own account'
+      });
+    }
+    
+    // Check if user has active orders
+    const activeOrders = await Order.countDocuments({
+      user: id,
+      status: { $in: ['pending', 'confirmed', 'processing'] }
+    });
+    
+    if (activeOrders > 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Cannot delete user with active orders'
+      });
+    }
+    
+    // Soft delete - mark as inactive
+    user.isActive = false;
+    user.deactivatedAt = new Date();
+    user.deactivatedBy = req.user.id;
+    await user.save();
+    
+    res.status(200).json({
+      success: true,
+      message: 'User deactivated successfully'
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error deleting user',
+      error: error.message
+    });
+  }
+};
+
+exports.activateUser = async (req, res) => {
+  try {
+    const { id } = req.params;
+    
+    const user = await User.findById(id);
+    
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'User not found'
+      });
+    }
+    
+    user.isActive = true;
+    user.deactivatedAt = undefined;
+    user.deactivatedBy = undefined;
+    await user.save();
+    
+    res.status(200).json({
+      success: true,
+      message: 'User activated successfully',
+      user
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error activating user',
+      error: error.message
+    });
+  }
+};
+
+// ==================== USER STATISTICS ====================
+exports.getUserStatistics = async (req, res) => {
+  try {
+    // Total users by month (last 6 months)
+    const sixMonthsAgo = new Date();
+    sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
+    
+    const monthlyStats = await User.aggregate([
+      {
+        $match: {
+          createdAt: { $gte: sixMonthsAgo }
+        }
+      },
+      {
+        $group: {
+          _id: {
+            year: { $year: "$createdAt" },
+            month: { $month: "$createdAt" }
+          },
+          count: { $sum: 1 },
+          admins: {
+            $sum: { $cond: [{ $eq: ["$role", "admin"] }, 1, 0] }
+          }
+        }
+      },
+      { $sort: { "_id.year": 1, "_id.month": 1 } }
+    ]);
+    
+    // Users by city (top 10)
+    const cityStats = await User.aggregate([
+      { $unwind: "$addresses" },
+      {
+        $group: {
+          _id: "$addresses.city",
+          count: { $sum: 1 }
+        }
+      },
+      { $sort: { count: -1 } },
+      { $limit: 10 }
+    ]);
+    
+    // User activity (last login in last 30 days)
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+    
+    const activeUsers = await User.countDocuments({
+      lastLogin: { $gte: thirtyDaysAgo }
+    });
+    
+    const inactiveUsers = await User.countDocuments({
+      lastLogin: { $lt: thirtyDaysAgo }
+    });
+    
+    res.status(200).json({
+      success: true,
+      statistics: {
+        monthlyStats,
+        cityStats,
+        activeUsers,
+        inactiveUsers
+      }
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error fetching user statistics',
+      error: error.message
+    });
+  }
+};
+
 // ==================== STATE MANAGEMENT ====================
 exports.addState = async (req, res) => {
   try {

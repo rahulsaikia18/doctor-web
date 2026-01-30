@@ -4,6 +4,14 @@ const router = express.Router();
 const adminController = require('../controllers/admin.controller');
 const upload = require('../utils/fileUpload');
 
+// User Management
+router.get('/users', adminController.getUsers);
+router.get('/users/statistics', adminController.getUserStatistics);
+router.get('/users/:id', adminController.getUserById);
+router.put('/users/:id', adminController.updateUser);
+router.delete('/users/:id', adminController.deleteUser);
+router.put('/users/:id/activate', adminController.activateUser);
+
 // State Management
 router.post('/states', adminController.addState);
 router.get('/states', adminController.getStates);
