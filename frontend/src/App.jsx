@@ -14,6 +14,7 @@ import Addrss from "./UserPages/Addrss";
 import DashboardLayout from "./DashboardLayout";
 import Address from "./UserPages/Addrss";
 import Prescription from "./pages/UploadPrescription/Prescription";
+import Login from "./pages/Login";
 
 function App() {
   return (
@@ -25,6 +26,8 @@ function App() {
         <Route path="/doctors" element={<Doctors />} />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/upload-prescription" element={<Prescription />} />
+        <Route path="/login" element={<Login />} />
+        
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/profile" element={<Profile />} />
