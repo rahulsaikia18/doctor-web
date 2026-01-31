@@ -1,9 +1,8 @@
-// src/pages/Login.jsx
 import React, { useState, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { login } from '../redux/slices/authSlice';
 import { useNavigate } from 'react-router-dom';
-import { sendOTP, verifyOTP } from '../firebase/firebaseConfig';
+import { sendOTP, verifyOTP, resetRecaptcha } from '../firebase/firebaseConfig';
 import toast from 'react-hot-toast';
 import { 
   PhoneIcon, 
@@ -21,12 +20,32 @@ const Login = () => {
   const [confirmationResult, setConfirmationResult] = useState(null);
   const [sendingOTP, setSendingOTP] = useState(false);
   const [verifyingOTP, setVerifyingOTP] = useState(false);
+  const [isFirstLoad, setIsFirstLoad] = useState(true);
   
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { loading, error } = useSelector((state) => state.auth);
   
   const recaptchaContainerRef = useRef(null);
+
+  // Initialize on first load
+  useEffect(() => {
+    if (isFirstLoad) {
+      // Ensure recaptcha container exists
+      if (!document.getElementById("recaptcha-container")) {
+        const container = document.createElement("div");
+        container.id = "recaptcha-container";
+        container.style.display = "none";
+        document.body.appendChild(container);
+      }
+      setIsFirstLoad(false);
+    }
+    
+    return () => {
+      // Cleanup on unmount
+      resetRecaptcha();
+    };
+  }, [isFirstLoad]);
 
   // Countdown timer
   useEffect(() => {
@@ -43,22 +62,41 @@ const Login = () => {
       return;
     }
 
+    if (sendingOTP) return;
+    
     setSendingOTP(true);
     
     try {
+      // Clear any previous state
+      resetRecaptcha();
+      
       const result = await sendOTP(phoneNumber);
       
       if (result.success) {
         setConfirmationResult(result.confirmationResult);
         setShowOtp(true);
-        setCountdown(60); // 60 seconds countdown
-        toast.success('OTP sent successfully!');
+        setCountdown(60);
+        setOtp(''); // Clear any previous OTP
+        
+        toast.success('OTP sent successfully! Please check your messages.');
+        
+        // Auto-focus OTP input
+        setTimeout(() => {
+          document.getElementById('otp')?.focus();
+        }, 100);
+        
       } else {
-        toast.error(`Failed to send OTP: ${result.error}`);
+        toast.error(result.error || 'Failed to send OTP');
+        
+        // Set longer cooldown for specific errors
+        if (result.code === 'auth/too-many-requests' || 
+            result.code === 'auth/quota-exceeded') {
+          setCountdown(120); // 2 minutes for rate limits
+        }
       }
     } catch (error) {
-      toast.error('Failed to send OTP. Please try again.');
-      console.error('Error sending OTP:', error);
+      console.error('Unexpected error in handleSendOTP:', error);
+      toast.error('An unexpected error occurred. Please try again.');
     } finally {
       setSendingOTP(false);
     }
@@ -74,6 +112,7 @@ const Login = () => {
 
     if (!confirmationResult) {
       toast.error('OTP session expired. Please request a new OTP.');
+      setShowOtp(false);
       return;
     }
 
@@ -85,7 +124,8 @@ const Login = () => {
       if (verificationResult.success) {
         // Send the Firebase ID token to your backend
         const result = await dispatch(login({ 
-          idToken: verificationResult.idToken 
+          idToken: verificationResult.idToken,
+          phoneNumber: verificationResult.userData?.phoneNumber || `+91${phoneNumber}`
         }));
         
         if (result.payload?.user?.role === 'admin') {
@@ -100,11 +140,15 @@ const Login = () => {
           toast.error(result.error);
         }
       } else {
-        toast.error(`OTP verification failed: ${verificationResult.error}`);
+        toast.error(verificationResult.error || 'OTP verification failed');
+        
+        // Clear OTP on verification failure
+        setOtp('');
+        document.getElementById('otp')?.focus();
       }
     } catch (error) {
-      toast.error('OTP verification failed. Please try again.');
-      console.error('Error verifying OTP:', error);
+      console.error('Unexpected error in handleVerifyOTP:', error);
+      toast.error('An unexpected error occurred. Please try again.');
     } finally {
       setVerifyingOTP(false);
     }
@@ -116,21 +160,38 @@ const Login = () => {
       return;
     }
     
+    if (sendingOTP) return;
+    
     setSendingOTP(true);
     
     try {
+      // Reset recaptcha before resending
+      resetRecaptcha();
+      
       const result = await sendOTP(phoneNumber);
       
       if (result.success) {
         setConfirmationResult(result.confirmationResult);
         setCountdown(60);
+        setOtp(''); // Clear previous OTP
         toast.success('OTP resent successfully!');
+        
+        // Auto-focus OTP input
+        setTimeout(() => {
+          document.getElementById('otp')?.focus();
+        }, 100);
       } else {
-        toast.error(`Failed to resend OTP: ${result.error}`);
+        toast.error(result.error || 'Failed to resend OTP');
+        
+        // Set longer cooldown for specific errors
+        if (result.code === 'auth/too-many-requests' || 
+            result.code === 'auth/quota-exceeded') {
+          setCountdown(120);
+        }
       }
     } catch (error) {
-      toast.error('Failed to resend OTP. Please try again.');
-      console.error('Error resending OTP:', error);
+      console.error('Unexpected error in handleResendOTP:', error);
+      toast.error('An unexpected error occurred. Please try again.');
     } finally {
       setSendingOTP(false);
     }
@@ -146,11 +207,15 @@ const Login = () => {
   const formatPhoneNumber = (value) => {
     // Remove all non-digits
     const cleaned = value.replace(/\D/g, '');
-    
     // Limit to 10 digits
-    const limited = cleaned.slice(0, 10);
-    
-    return limited;
+    return cleaned.slice(0, 10);
+  };
+
+  const handleBack = () => {
+    setShowOtp(false);
+    setOtp('');
+    setConfirmationResult(null);
+    resetRecaptcha();
   };
 
   return (
@@ -185,8 +250,8 @@ const Login = () => {
           </div>
         )}
 
-        {/* reCAPTCHA Container (invisible) */}
-        <div id="recaptcha-container" ref={recaptchaContainerRef}></div>
+        {/* Hidden reCAPTCHA container */}
+        <div id="recaptcha-container" style={{ display: 'none' }}></div>
 
         {/* Phone Number Input */}
         {!showOtp ? (
@@ -214,6 +279,7 @@ const Login = () => {
                   placeholder="9876543210"
                   disabled={sendingOTP}
                   maxLength={10}
+                  autoComplete="tel"
                 />
               </div>
               <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
@@ -242,14 +308,6 @@ const Login = () => {
                 </>
               )}
             </button>
-
-            {/* Demo Note */}
-            <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-              <p className="text-sm text-blue-800 dark:text-blue-300">
-                <strong>Demo Note:</strong> For testing without Firebase, use phone number as both phone and OTP.
-                The backend will simulate OTP verification.
-              </p>
-            </div>
           </div>
         ) : (
           /* OTP Input Section */
@@ -270,7 +328,7 @@ const Login = () => {
                     disabled={sendingOTP}
                     className="text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 font-medium flex items-center"
                   >
-                    <ArrowPathIcon  className="h-4 w-4 mr-1" />
+                    <ArrowPathIcon className="h-4 w-4 mr-1" />
                     Resend OTP
                   </button>
                 )}
@@ -291,6 +349,8 @@ const Login = () => {
                   placeholder="000000"
                   maxLength={6}
                   disabled={verifyingOTP}
+                  autoComplete="one-time-code"
+                  autoFocus
                 />
               </div>
               <div className="mt-4 flex justify-between text-sm">
@@ -299,11 +359,7 @@ const Login = () => {
                 </span>
                 <button
                   type="button"
-                  onClick={() => {
-                    setShowOtp(false);
-                    setOtp('');
-                    setConfirmationResult(null);
-                  }}
+                  onClick={handleBack}
                   className="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300"
                 >
                   Change number
@@ -314,11 +370,7 @@ const Login = () => {
             <div className="grid grid-cols-2 gap-4">
               <button
                 type="button"
-                onClick={() => {
-                  setShowOtp(false);
-                  setOtp('');
-                  setConfirmationResult(null);
-                }}
+                onClick={handleBack}
                 disabled={verifyingOTP}
                 className="py-3 px-4 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 disabled:opacity-50 transition duration-150 ease-in-out"
               >
@@ -371,18 +423,6 @@ const Login = () => {
             </p>
           </div>
         </div>
-      </div>
-
-      {/* Background Pattern */}
-      <div className="absolute inset-0 -z-10 overflow-hidden">
-        <svg className="absolute left-[max(50%,25rem)] top-0 h-[64rem] w-[128rem] -translate-x-1/2 stroke-gray-200 dark:stroke-gray-800 [mask-image:radial-gradient(64rem_64rem_at_top,white,transparent)]">
-          <defs>
-            <pattern id="e813992c-7d03-4cc4-a2bd-151760b470a0" width="200" height="200" x="50%" y="-1" patternUnits="userSpaceOnUse">
-              <path d="M100 200V.5M.5 .5H200" fill="none" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" strokeWidth="0" fill="url(#e813992c-7d03-4cc4-a2bd-151760b470a0)" />
-        </svg>
       </div>
     </div>
   );
