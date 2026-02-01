@@ -8,14 +8,25 @@ import {
   Globe,
   Download,
   Upload,
+  ChevronDown,
+  LogOut,
+  LayoutDashboard,
 } from "lucide-react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { logout } from "../../redux/slices/authSlice";
+import toast from "react-hot-toast";
 
 function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState("Assam");
   const [language, setLanguage] = useState("English");
   const location = useLocation();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const { isAuthenticated, user } = useSelector((state) => state.auth);
 
   const theme = {
     bg: "bg-gray-50",
@@ -33,6 +44,19 @@ function Navbar() {
     setLanguage(language === "English" ? "বাংলা" : "English");
   };
 
+  const handleLogout = () => {
+    dispatch(logout());
+    setIsProfileDropdownOpen(false);
+    setIsMobileMenuOpen(false);
+    toast.success("Logged out successfully!");
+    navigate("/");
+  };
+
+  const handleSignIn = () => {
+    navigate("/login");
+    setIsMobileMenuOpen(false);
+  };
+
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "About Us", path: "/about-us" },
@@ -41,7 +65,7 @@ function Navbar() {
     { name: "Packages", path: "/packages" },
     { name: "Tests", path: "/tests" },
   ];
-  //upload-prescription
+
   return (
     <nav
       className={`${theme.bg} ${theme.text} font-sans shadow-lg sticky top-0 left-0 w-full z-50`}
@@ -68,11 +92,51 @@ function Navbar() {
             >
               <Search className="h-5 w-5" />
             </button>
-            <button
-              className={`flex items-center p-2 rounded-lg ${theme.hover}`}
-            >
-              <User className="h-5 w-5" />
-            </button>
+            {isAuthenticated ? (
+              <div className="relative">
+                <button
+                  onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
+                  className="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-100"
+                >
+                  <User className="h-5 w-5" />
+                  <ChevronDown className="h-4 w-4" />
+                </button>
+                {isProfileDropdownOpen && (
+                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-50 border border-gray-200">
+                    <div className="px-4 py-2 border-b border-gray-100">
+                      <p className="text-sm font-medium text-gray-900">
+                        {user?.phoneNumber || "User"}
+                      </p>
+                      <p className="text-xs text-gray-500 capitalize">
+                        {user?.role || "User"}
+                      </p>
+                    </div>
+                    <Link
+                      to="/dashboard"
+                      className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                      onClick={() => setIsProfileDropdownOpen(false)}
+                    >
+                      <LayoutDashboard className="h-4 w-4 mr-2" />
+                      Dashboard
+                    </Link>
+                    <button
+                      onClick={handleLogout}
+                      className="flex items-center w-full px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
+                    >
+                      <LogOut className="h-4 w-4 mr-2" />
+                      Logout
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <button
+                onClick={handleSignIn}
+                className={`flex items-center p-2 rounded-lg ${theme.hover}`}
+              >
+                <User className="h-5 w-5" />
+              </button>
+            )}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="p-2 rounded-lg hover:bg-gray-100"
@@ -139,14 +203,62 @@ function Navbar() {
               </div>
             </button>
 
-            <button
-              className={`flex items-center space-x-3 px-4 py-2 rounded-xl ${theme.hover} transition-all duration-200`}
-            >
-              <User className="h-4.5 w-4.5" />
-              <span className="text-sm font-bold ${theme.darkBlue}">
-                Sign In
-              </span>
-            </button>
+            {isAuthenticated ? (
+              <div className="relative">
+                <button
+                  onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
+                  className={`flex items-center space-x-3 px-4 py-2 rounded-xl ${theme.hover} transition-all duration-200`}
+                >
+                  <User className="h-4.5 w-4.5" />
+                  <div className="text-left">
+                    <div className="text-sm font-semibold text-gray-900">
+                       {user?.phoneNumber?.slice(0, 5)}...
+                    </div>
+                    <div className="text-xs text-gray-600 capitalize">
+                      {user?.role || "User"}
+                    </div>
+                  </div>
+                  <ChevronDown className="h-4 w-4" />
+                </button>
+                {isProfileDropdownOpen && (
+                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-50 border border-gray-200">
+                    <div className="px-4 py-2 border-b border-gray-100">
+                      <p className="text-sm font-medium text-gray-900">
+                        +91 {user?.phoneNumber}
+                      </p>
+                      <p className="text-xs text-gray-500 capitalize">
+                        {user?.role || "User"}
+                      </p>
+                    </div>
+                    <Link
+                      to={user?.role === 'admin' ? '/admin/dashboard' : '/dashboard'}
+                      className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                      onClick={() => setIsProfileDropdownOpen(false)}
+                    >
+                      <LayoutDashboard className="h-4 w-4 mr-2" />
+                      Dashboard
+                    </Link>
+                    <button
+                      onClick={handleLogout}
+                      className="flex items-center w-full px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
+                    >
+                      <LogOut className="h-4 w-4 mr-2" />
+                      Logout
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <button
+                onClick={handleSignIn}
+                className={`flex items-center space-x-3 px-4 py-2 rounded-xl ${theme.hover} transition-all duration-200`}
+              >
+                <User className="h-4.5 w-4.5" />
+                <span className="text-sm font-bold ${theme.darkBlue}">
+                  Sign In
+                </span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -154,8 +266,6 @@ function Navbar() {
         <div className="hidden md:flex items-center justify-between py-2">
           {/* Navigation Links */}
           <div className="flex items-center space-x-1">
-            {" "}
-            {/* Changed from space-x-8 to space-x-1 */}
             {navLinks.map((link, index) => (
               <NavLink
                 key={index}
@@ -168,7 +278,7 @@ function Navbar() {
             : "text-gray-900 hover:bg-gray-100 hover:text-blue-700"
         }
       `}
-                end={link.path === "/"} // This ensures home link is only active when exactly on "/"
+                end={link.path === "/"}
               >
                 {link.name}
               </NavLink>
@@ -290,14 +400,43 @@ function Navbar() {
             </button>
           </div>
 
-          {/* Mobile Sign In */}
+          {/* Mobile Sign In / Profile */}
           <div>
-            <button
-              className={`flex items-center justify-center space-x-3 w-full py-3 rounded-xl ${theme.hover} font-bold ${theme.darkBlue}`}
-            >
-              <User className="h-5 w-5" />
-              <span>Sign In to Account</span>
-            </button>
+            {isAuthenticated ? (
+              <div className="space-y-2">
+                <div className="px-4 py-3 bg-gray-50 rounded-xl">
+                  <p className="font-medium text-gray-900">
+                    +91 {user?.phoneNumber}
+                  </p>
+                  <p className="text-sm text-gray-600 capitalize">
+                    {user?.role || "User"}
+                  </p>
+                </div>
+                <Link
+                  to={user?.role === 'admin' ? '/admin/dashboard' : '/dashboard'}
+                  className="flex items-center justify-center space-x-3 w-full py-3 rounded-xl hover:bg-gray-100 font-bold text-blue-900"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <LayoutDashboard className="h-5 w-5" />
+                  <span>Dashboard</span>
+                </Link>
+                <button
+                  onClick={handleLogout}
+                  className="flex items-center justify-center space-x-3 w-full py-3 rounded-xl hover:bg-gray-100 font-bold text-red-600"
+                >
+                  <LogOut className="h-5 w-5" />
+                  <span>Logout</span>
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={handleSignIn}
+                className={`flex items-center justify-center space-x-3 w-full py-3 rounded-xl ${theme.hover} font-bold ${theme.darkBlue}`}
+              >
+                <User className="h-5 w-5" />
+                <span>Sign In to Account</span>
+              </button>
+            )}
           </div>
         </div>
       )}
