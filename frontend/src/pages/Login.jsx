@@ -85,6 +85,9 @@ const Login = () => {
         if (result.payload?.user?.role === 'admin') {
           toast.success('Login successful!');
           navigate('/admin/dashboard');
+        }else if (result.payload?.user?.role === 'user') {
+          toast.success('Login successful!');
+          navigate('/dashboard');
         } else if (result.payload?.user) {
           toast.error('Access denied. Admin privileges required.');
           // Clear any stored tokens
