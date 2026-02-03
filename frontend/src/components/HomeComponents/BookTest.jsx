@@ -14,7 +14,7 @@ function BookTest() {
       originalPrice: '₹4700',
       discountedPrice: '₹4700',
       discount: '0%',
-      link: 'https://www.pathkindlabs.com/diagnostic/cep-8-trisomy-8-by-fish',
+      link: '/diagnostic/cep-8-trisomy-8-by-fish',
       category: 'Genetic Testing'
     },
     {
@@ -24,7 +24,7 @@ function BookTest() {
       originalPrice: '₹550',
       discountedPrice: '₹550',
       discount: '0%',
-      link: 'https://www.pathkindlabs.com/diagnostic/thyroid-profile-total',
+      link: '/diagnostic/thyroid-profile-total',
       category: 'Hormone Test'
     },
     {
@@ -34,7 +34,7 @@ function BookTest() {
       originalPrice: '₹350',
       discountedPrice: '₹350',
       discount: '0%',
-      link: 'https://www.pathkindlabs.com/diagnostic/complete-blood-count-cbc',
+      link: '/diagnostic/complete-blood-count-cbc',
       category: 'Blood Test'
     },
     {
@@ -44,7 +44,7 @@ function BookTest() {
       originalPrice: '₹50',
       discountedPrice: '₹50',
       discount: '0%',
-      link: 'https://www.pathkindlabs.com/diagnostic/platelet-count',
+      link: '/diagnostic/platelet-count',
       category: 'Blood Test'
     },
     {
@@ -54,7 +54,7 @@ function BookTest() {
       originalPrice: '₹8000',
       discountedPrice: '₹8000',
       discount: '0%',
-      link: 'https://www.pathkindlabs.com/diagnostic/acute-lymphoblastic-leukemia-by-pcr',
+      link: '/diagnostic/acute-lymphoblastic-leukemia-by-pcr',
       category: 'Cancer Test'
     },
     {
@@ -64,7 +64,7 @@ function BookTest() {
       originalPrice: '₹4300',
       discountedPrice: '₹4300',
       discount: '0%',
-      link: 'https://www.pathkindlabs.com/diagnostic/clostridium-difficile-pcr',
+      link: '/diagnostic/clostridium-difficile-pcr',
       category: 'Microbiology'
     },
     {
@@ -74,7 +74,7 @@ function BookTest() {
       originalPrice: '₹675',
       discountedPrice: '₹675',
       discount: '0%',
-      link: 'https://www.pathkindlabs.com/diagnostic/adenosine-deaminase-ada',
+      link: '/diagnostic/adenosine-deaminase-ada',
       category: 'Biochemistry'
     },
     {
@@ -84,7 +84,7 @@ function BookTest() {
       originalPrice: '₹950',
       discountedPrice: '₹950',
       discount: '0%',
-      link: 'https://www.pathkindlabs.com/diagnostic/rapid-filaria-antigen-detection',
+      link: '/diagnostic/rapid-filaria-antigen-detection',
       category: 'Serology'
     },
     {
@@ -94,7 +94,7 @@ function BookTest() {
       originalPrice: '₹650',
       discountedPrice: '₹650',
       discount: '0%',
-      link: 'https://www.pathkindlabs.com/diagnostic/lipistar-panel',
+      link: '/diagnostic/lipistar-panel',
       category: 'Panel Test'
     }
   ];

@@ -19,7 +19,7 @@ function PopularPack() {
       originalPrice: "₹8525",
       discountedPrice: "₹2249",
       discount: "74%",
-      link: "https://www.pathkindlabs.com/package/healthkind-total-plus",
+      link: "/package/healthkind-total-plus",
     },
     {
       id: "PL101",
@@ -33,7 +33,7 @@ function PopularPack() {
       originalPrice: "₹11915",
       discountedPrice: "₹4999",
       discount: "58%",
-      link: "https://www.pathkindlabs.com/package/healthkind-advance",
+      link: "/package/healthkind-advance",
     },
     {
       id: "PL102",
@@ -47,7 +47,7 @@ function PopularPack() {
       originalPrice: "₹13855",
       discountedPrice: "₹5999",
       discount: "57%",
-      link: "https://www.pathkindlabs.com/package/healthkind-platinum",
+      link: "/package/healthkind-platinum",
     },
     {
       id: "PL20",
@@ -61,7 +61,7 @@ function PopularPack() {
       originalPrice: "₹10065",
       discountedPrice: "₹3299",
       discount: "67%",
-      link: "https://www.pathkindlabs.com/package/healthkind-complete",
+      link: "/package/healthkind-complete",
     },
     {
       id: "PL217",
@@ -75,7 +75,7 @@ function PopularPack() {
       originalPrice: "₹4735",
       discountedPrice: "₹1099",
       discount: "77%",
-      link: "https://www.pathkindlabs.com/package/healthkind-lite",
+      link: "/package/healthkind-lite",
     },
     {
       id: "PL218",
@@ -89,7 +89,7 @@ function PopularPack() {
       originalPrice: "₹5535",
       discountedPrice: "₹1449",
       discount: "74%",
-      link: "https://www.pathkindlabs.com/package/healthkind-active",
+      link: "/package/healthkind-active",
     },
     {
       id: "PL224",
@@ -103,7 +103,7 @@ function PopularPack() {
       originalPrice: "₹1075",
       discountedPrice: "₹499",
       discount: "54%",
-      link: "https://www.pathkindlabs.com/package/healthkind-mini",
+      link: "/package/healthkind-mini",
     },
     {
       id: "PL49",
@@ -117,7 +117,7 @@ function PopularPack() {
       originalPrice: "₹1905",
       discountedPrice: "₹899",
       discount: "53%",
-      link: "https://www.pathkindlabs.com/package/healthkind-screen",
+      link: "/package/healthkind-screen",
     },
     {
       id: "PL37",
@@ -131,7 +131,7 @@ function PopularPack() {
       originalPrice: "₹7365",
       discountedPrice: "₹1949",
       discount: "74%",
-      link: "https://www.pathkindlabs.com/package/healthkind-total",
+      link: "/package/healthkind-total",
     },
   ];
 
