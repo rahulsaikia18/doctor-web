@@ -21,6 +21,7 @@ function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState("Assam");
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const [language, setLanguage] = useState("English");
   const location = useLocation();
   const navigate = useNavigate();
@@ -54,9 +55,13 @@ function Navbar() {
 
   const handleSignIn = () => {
     navigate("/login");
-    setIsMobileMenuOpen(false);
+    setIsMobileSearchOpen(false);
   };
 
+  const toggleMobileSearch = () => {
+    setIsMobileSearchOpen((prev) => !prev);
+    setIsMobileMenuOpen(false);
+  };
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "About Us", path: "/about-us" },
@@ -82,6 +87,7 @@ function Navbar() {
           {/* Mobile Actions */}
           <div className="flex md:hidden items-center space-x-3">
             <button
+              onClick={toggleMobileSearch}
               className={`flex items-center p-2 rounded-lg ${theme.hover}`}
             >
               <Search className="h-5 w-5" />
@@ -134,7 +140,10 @@ function Navbar() {
               </button>
             )}
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              onClick={() => {
+                setIsMobileMenuOpen(!isMobileMenuOpen);
+                setIsMobileSearchOpen(false);
+              }}
               className="p-2 rounded-lg hover:bg-gray-100"
             >
               {isMobileMenuOpen ? (
@@ -308,26 +317,27 @@ function Navbar() {
           </div>
         </div>
       </div>
+      {/* Mobile Search */}
+      {isMobileSearchOpen && (
+        <div className="md:hidden bg-white border-t border-gray-200 py-4 px-4">
+          <div className="relative">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+              <Search className="h-4.5 w-4.5 text-gray-500" />
+            </div>
+            <input
+              type="text"
+              placeholder="Search doctors, medicines..."
+              className="w-full pl-11 pr-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+        </div>
+      )}
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div
           className={`md:hidden bg-white border-t ${theme.border} py-6 px-4`}
         >
-          {/* Mobile Search */}
-          <div className="mb-6">
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                <Search className="h-4.5 w-4.5 text-gray-500" />
-              </div>
-              <input
-                type="text"
-                placeholder="Search doctors, medicines..."
-                className="w-full pl-11 pr-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-          </div>
-
           {/* Mobile Navigation Links */}
           <div className="space-y-2 mb-6">
             {navLinks.map((link, index) => (
