@@ -86,7 +86,7 @@ function Footer() {
                 <Phone className="h-5 w-5 text-blue-400 mt-0.5" />
                 <div>
                   <div className="font-medium">Call Us</div>
-                  <div className="text-gray-400 text-sm">75000 75111</div>
+                  <div className="text-gray-400 text-sm">11111 11111</div>
                 </div>
               </div>
               
@@ -94,7 +94,7 @@ function Footer() {
                 <Mail className="h-5 w-5 text-blue-400 mt-0.5" />
                 <div>
                   <div className="font-medium">Mail Us</div>
-                  <div className="text-gray-400 text-sm">care@pathkindlabs.com</div>
+                  <div className="text-gray-400 text-sm">example@gmail.com</div>
                 </div>
               </div>
 
@@ -131,7 +131,7 @@ function Footer() {
               ))}
             </div>
 
-            <div>
+            {/* <div>
               <h5 className="font-medium mb-3">Stay Updated</h5>
               <div className="flex">
                 <input
@@ -143,7 +143,7 @@ function Footer() {
                   Subscribe
                 </button>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
@@ -154,7 +154,7 @@ function Footer() {
           <div className="flex flex-col md:flex-row md:items-center justify-between space-y-4 md:space-y-0">
             {/* Copyright */}
             <div className="text-gray-400 text-sm">
-              © {currentYear} Pathkind Diagnostics Pvt. Ltd. All Rights Reserved | 
+              © {currentYear} Dupleix Diagnostic Center. All Rights Reserved | 
               <a href="#" className="hover:text-white ml-1 transition-colors">Unsubscribe</a>
             </div>
 
