@@ -1,5 +1,5 @@
 // Packs.jsx
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Layout from "../../Layout/Layout";
 
 const Packs = () => {
@@ -14,7 +14,8 @@ const Packs = () => {
       parameters: 66,
       mrp: 5535,
       price: 1449,
-      discount: 74
+      discount: 74,
+      category: 'heart'
     },
     {
       id: 'PL37',
@@ -25,7 +26,8 @@ const Packs = () => {
       parameters: 85,
       mrp: 7365,
       price: 1949,
-      discount: 74
+      discount: 74,
+      category: 'liver'
     },
     {
       id: 'PL101',
@@ -36,7 +38,8 @@ const Packs = () => {
       parameters: 97,
       mrp: 11915,
       price: 4999,
-      discount: 58
+      discount: 58,
+      category: 'bone'
     },
     {
       id: 'PL20',
@@ -47,7 +50,8 @@ const Packs = () => {
       parameters: 92,
       mrp: 10065,
       price: 3299,
-      discount: 67
+      discount: 67,
+      category: 'thyroid'
     },
     {
       id: 'PL217',
@@ -58,7 +62,8 @@ const Packs = () => {
       parameters: 35,
       mrp: 4735,
       price: 1099,
-      discount: 77
+      discount: 77,
+      category: 'kidney'
     },
     {
       id: 'PL102',
@@ -69,271 +74,223 @@ const Packs = () => {
       parameters: 99,
       mrp: 13855,
       price: 5999,
-      discount: 57
+      discount: 57,
+      category: 'heart'
     }
   ];
-
-  const [packs, setPacks] = useState(packagesData);
-  const [filter, setFilter] = useState('all');
-  const [sortBy, setSortBy] = useState('popular');
-  const [compareList, setCompareList] = useState([]);
 
   const categories = [
-    { id: 'all', name: 'Clear Filter', icon: 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/All-icon.png' },
-    { id: 'bone', name: 'Bone', icon: 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/bone.png' },
-    { id: 'liver', name: 'Liver', icon: 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/Liver.png' },
-    { id: 'kidney', name: 'Kidney', icon: 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/Kidney.png' },
-    { id: 'thyroid', name: 'Thyroid', icon: 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/thyroid.png' },
-    { id: 'heart', name: 'Heart', icon: 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/heart.png' }
+    { id: 'all', name: 'All Packages', icon: 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/All-icon.png' },
+    { id: 'bone', name: 'Bone Health', icon: 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/bone.png' },
+    { id: 'liver', name: 'Liver Health', icon: 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/Liver.png' },
+    { id: 'kidney', name: 'Kidney Health', icon: 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/Kidney.png' },
+    { id: 'thyroid', name: 'Thyroid Health', icon: 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/thyroid.png' },
+    { id: 'heart', name: 'Heart Health', icon: 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/heart.png' }
   ];
 
-  useEffect(() => {
-    let filteredPacks = [...packagesData];
-    
-    // Apply filtering logic based on category
-    if (filter !== 'all') {
-      filteredPacks = filteredPacks.filter(pack => 
-        pack.name.toLowerCase().includes(filter.toLowerCase())
-      );
-    }
+  const [filter, setFilter] = useState('all');
+  const [searchTerm, setSearchTerm] = useState('');
 
-    // Apply sorting
-    switch(sortBy) {
-      case 'asc':
-        filteredPacks.sort((a, b) => a.name.localeCompare(b.name));
-        break;
-      case 'desc':
-        filteredPacks.sort((a, b) => b.name.localeCompare(a.name));
-        break;
-      case 'price-asc':
-        filteredPacks.sort((a, b) => a.price - b.price);
-        break;
-      case 'price-desc':
-        filteredPacks.sort((a, b) => b.price - a.price);
-        break;
-      default:
-        // Default sort
-        break;
-    }
+  // Filter packages based on selected category and search term
+  const filteredPacks = packagesData.filter(pack => {
+    const matchesCategory = filter === 'all' || pack.category === filter;
+    const matchesSearch = searchTerm === '' || 
+      pack.name.toLowerCase().includes(searchTerm.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
 
-    setPacks(filteredPacks);
-  }, [filter, sortBy]);
-
-  const handleAddToCompare = (packId) => {
-    setCompareList(prev => {
-      if (prev.includes(packId)) {
-        return prev.filter(id => id !== packId);
-      } else {
-        return [...prev, packId];
-      }
-    });
-  };
-
-  const handleAddToCart = (pack) => {
-    console.log('Added to cart:', pack);
-    // Implement cart functionality
-  };
-
-  const handleBookNow = (pack) => {
-    console.log('Book now:', pack);
-    // Implement booking functionality
+  const handleBuyNow = (pack) => {
+    alert(`Buy will be work after backend integration for package: ${pack.name}`);
+    console.log('Buying package:', pack);
+    // Implement buy now functionality
   };
 
   return (
     <Layout>
-      {/* Breadcrumb */}
-      <div className="mb-6">
-        <div className="flex items-center space-x-2 text-sm text-gray-600">
-          <span>Home</span>
-          <span className="fa fa-angle-right"></span>
-          <a href="#" className="text-blue-600 hover:underline">Tests and Packages</a>
-          <span className="fa fa-angle-right"></span>
-          <span className="font-medium text-blue-600">Packages</span>
-        </div>
-      </div>
-
-      {/* Toggle between Tests and Packages */}
-      <div className="mb-6 flex justify-end">
-        <div className="inline-flex rounded-lg border border-gray-200 bg-white p-1">
-          <button
-            className="px-4 py-2 text-sm font-medium text-blue-600 rounded-md bg-blue-50"
-          >
-            PACKAGES
-          </button>
-          <button
-            className="px-4 py-2 text-sm font-medium text-gray-600 rounded-md hover:text-gray-900"
-            onClick={() => window.location.href = '/tests'}
-          >
-            TESTS
-          </button>
-        </div>
-      </div>
-
-      {/* Search Section */}
-      <div className="mb-8">
-        <div className="bg-white rounded-lg shadow-md p-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Search City"
-                className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              />
-            </div>
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Search for a test, health package or Labs"
-                className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              />
-              <i className="fa fa-search absolute right-3 top-3 text-gray-400"></i>
-            </div>
+      {/* Main container with side padding */}
+      <div className="px-4 sm:px-6 lg:px-8 xl:px-12 max-w-7xl mx-auto">
+        
+        {/* Breadcrumb */}
+        <div className="mb-6 pt-4">
+          <div className="flex items-center space-x-2 text-sm text-gray-600">
+            <span className="hover:text-blue-600 cursor-pointer">Home</span>
+            <span className="fa fa-angle-right"></span>
+            <span className="text-gray-800 font-medium">Health Packages</span>
           </div>
         </div>
-      </div>
 
-      {/* Category Filter with Icons */}
-      <div className="mb-8">
-        <div className="bg-white rounded-lg shadow-md p-4 overflow-x-auto">
-          <div className="flex space-x-6 min-w-max pb-4">
+        {/* Header */}
+        <div className="mb-8">
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+            Comprehensive Health Packages
+          </h1>
+          <p className="text-gray-600 text-lg max-w-3xl">
+            Choose from our wide range of health checkup packages designed for your specific needs
+          </p>
+        </div>
+
+        {/* Search Bar */}
+        <div className="mb-8">
+          <div className="relative max-w-2xl">
+            <input
+              type="text"
+              placeholder="Search for health packages..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full p-4 pl-12 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-sm"
+            />
+            <i className="fa fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+          </div>
+        </div>
+
+        {/* Category Filter Section */}
+        <div className="mb-8">
+          <h2 className="text-lg font-semibold text-gray-800 mb-4">Filter by Health Category</h2>
+          <div className="flex flex-wrap gap-3">
             {categories.map((category) => (
               <button
                 key={category.id}
                 onClick={() => setFilter(category.id)}
-                className={`flex flex-col items-center space-y-2 px-4 py-3 rounded-lg transition-all duration-300 flex-shrink-0 ${
-                  filter === category.id 
-                  ? 'bg-blue-50 border-2 border-blue-500' 
-                  : 'border border-gray-200 hover:border-blue-300'
-                }`}
+                className={`
+                  flex items-center gap-3 px-5 py-3 rounded-xl transition-all duration-200
+                  ${filter === category.id 
+                    ? 'bg-blue-600 text-white shadow-lg transform scale-[1.02]' 
+                    : 'bg-white text-gray-700 border border-gray-200 hover:border-blue-300 hover:shadow-md'
+                  }
+                `}
               >
                 <img 
                   src={category.icon} 
                   alt={category.name}
-                  className="w-16 h-16 object-contain"
+                  className="w-6 h-6 object-contain"
                 />
-                <span className="text-sm font-medium text-gray-700 whitespace-nowrap">
+                <span className="font-medium whitespace-nowrap">
                   {category.name}
                 </span>
               </button>
             ))}
           </div>
         </div>
-      </div>
 
-      {/* Header with Results Count and Sort */}
-      <div className="mb-6">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-800">
-              Test Packages in <span className="text-blue-600">Gurugram</span>
-            </h1>
-            <p className="text-gray-600 mt-1">
-              (Showing <span className="font-medium">1</span>-<span className="font-medium">{packs.length}</span> of <span className="font-medium">{packs.length}</span> results)
-            </p>
-          </div>
-          
-          <div className="mt-4 md:mt-0">
-            <label htmlFor="sort" className="mr-2 text-gray-700">Sort by</label>
-            <select
-              id="sort"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            >
-              <option value="popular">Popular Tests & Packages</option>
-              <option value="asc">A - Z</option>
-              <option value="desc">Z - A</option>
-              <option value="price-asc">Price (Low - High)</option>
-              <option value="price-desc">Price (High - Low)</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      {/* Compare Indicator */}
-      {compareList.length > 0 && (
-        <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
-          <p className="text-yellow-800">
-            {compareList.length} package(s) selected for comparison
+        {/* Results Count */}
+        <div className="mb-6 px-2">
+          <p className="text-gray-600">
+            Showing <span className="font-semibold text-gray-800">{filteredPacks.length}</span> packages
+            {filter !== 'all' && (
+              <span> in <span className="font-semibold text-blue-600">
+                {categories.find(c => c.id === filter)?.name}
+              </span></span>
+            )}
           </p>
         </div>
-      )}
 
-      {/* Packages Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {packs.map((pack) => (
-          <div key={pack.id} className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
-            {/* Package Image */}
-            <div className="h-48 overflow-hidden">
-              <img 
-                src={pack.image} 
-                alt={pack.name}
-                className="w-full h-full object-cover"
-              />
-            </div>
-            
-            {/* Package Details */}
-            <div className="p-4">
-              <h3 className="text-lg font-bold text-gray-800 mb-2 line-clamp-1">
-                {pack.name}
-              </h3>
-              
-              <div className="mb-3">
-                <p className="text-sm text-gray-600">
-                  {pack.profiles} Profiles, {pack.tests} Tests and {pack.parameters} Parameters
-                </p>
+        {/* Packages Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-12">
+          {filteredPacks.map((pack) => (
+            <div 
+              key={pack.id} 
+              className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 border border-gray-100 group"
+            >
+              {/* Package Image with Badge */}
+              <div className="relative h-52 overflow-hidden">
+                <img 
+                  src={pack.image} 
+                  alt={pack.name}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute top-4 right-4">
+                  <span className="bg-red-500 text-white px-3 py-1.5 rounded-full text-sm font-bold shadow-lg">
+                    {pack.discount}% OFF
+                  </span>
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </div>
               
-              {/* Compare Checkbox */}
-              <div className="mb-4">
-                <label className="flex items-center space-x-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={compareList.includes(pack.id)}
-                    onChange={() => handleAddToCompare(pack.id)}
-                    className="rounded text-blue-600 focus:ring-blue-500"
-                  />
-                  <span className="text-sm text-gray-700">Compare</span>
-                </label>
-              </div>
-              
-              {/* Price Section */}
-              <div className="mb-4">
-                <div className="flex items-baseline space-x-2">
-                  <del className="text-gray-500 text-sm">₹{pack.mrp}</del>
-                  <div className="text-blue-600 text-xl font-bold">₹{pack.price}</div>
-                  <div className="text-green-600 text-sm font-medium bg-green-50 px-2 py-1 rounded">
-                    {pack.discount}% off
+              {/* Package Details */}
+              <div className="p-6">
+                {/* Package Name */}
+                <h3 className="text-xl font-bold text-gray-900 mb-4 line-clamp-1">
+                  {pack.name}
+                </h3>
+                
+                {/* Package Stats */}
+                <div className="mb-5">
+                  <div className="grid grid-cols-3 gap-4 mb-4">
+                    <div className="text-center p-3 bg-blue-50 rounded-lg">
+                      <div className="text-2xl font-bold text-blue-700">{pack.profiles}</div>
+                      <div className="text-xs text-gray-600 mt-1">Profiles</div>
+                    </div>
+                    <div className="text-center p-3 bg-green-50 rounded-lg">
+                      <div className="text-2xl font-bold text-green-700">{pack.tests}</div>
+                      <div className="text-xs text-gray-600 mt-1">Tests</div>
+                    </div>
+                    <div className="text-center p-3 bg-purple-50 rounded-lg">
+                      <div className="text-2xl font-bold text-purple-700">{pack.parameters}</div>
+                      <div className="text-xs text-gray-600 mt-1">Parameters</div>
+                    </div>
+                  </div>
+                  
+                  {/* Price Display */}
+                  <div className="flex items-baseline justify-between mb-6">
+                    <div>
+                      <div className="flex items-baseline gap-2">
+                        <del className="text-gray-400 text-sm">₹{pack.mrp.toLocaleString()}</del>
+                        <div className="text-2xl font-bold text-blue-600">
+                          ₹{pack.price.toLocaleString()}
+                        </div>
+                      </div>
+                      <div className="text-green-600 font-semibold text-sm mt-1">
+                        Save ₹{(pack.mrp - pack.price).toLocaleString()}
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-              
-              {/* Action Buttons */}
-              <div className="flex space-x-2">
+                
+                {/* Single Action Button */}
                 <button
-                  onClick={() => handleAddToCart(pack)}
-                  className="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors duration-300 flex items-center justify-center space-x-1"
+                  onClick={() => handleBuyNow(pack)}
+                  className="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-3.5 rounded-xl hover:from-blue-700 hover:to-blue-800 transition-all duration-300 font-semibold shadow-lg hover:shadow-xl active:scale-[0.98]"
                 >
-                  <span>Add</span>
-                  <i className="fa fa-plus-circle"></i>
-                </button>
-                <button
-                  onClick={() => handleBookNow(pack)}
-                  className="flex-1 bg-yellow-500 text-gray-800 py-2 rounded-lg hover:bg-yellow-600 transition-colors duration-300 font-medium"
-                >
-                  Book Now
+                  Buy Now
                 </button>
               </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
 
-      {/* Show More Button */}
-      <div className="text-center mt-8">
-        <button className="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-300 font-medium">
-          Show More
-        </button>
+        {/* Empty State */}
+        {filteredPacks.length === 0 && (
+          <div className="text-center py-16 px-4 my-8 bg-gray-50 rounded-2xl">
+            <div className="text-gray-400 text-6xl mb-6">
+              <i className="fa fa-search"></i>
+            </div>
+            <h3 className="text-2xl font-semibold text-gray-700 mb-3">
+              No packages found
+            </h3>
+            <p className="text-gray-500 text-lg max-w-md mx-auto mb-6">
+              Try adjusting your search or filter to find what you're looking for.
+            </p>
+            <button
+              onClick={() => {
+                setFilter('all');
+                setSearchTerm('');
+              }}
+              className="px-8 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors font-semibold shadow-md"
+            >
+              View All Packages
+            </button>
+          </div>
+        )}
+
+        {/* Footer Note */}
+        <div className="text-center mt-12 pt-8 border-t border-gray-200">
+          <div className="inline-flex items-center gap-2 text-gray-500">
+            <i className="fa fa-shield text-blue-500"></i>
+            <p className="text-sm">
+              All tests conducted in NABL accredited labs
+            </p>
+          </div>
+        </div>
       </div>
     </Layout>
   );
