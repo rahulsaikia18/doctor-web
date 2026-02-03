@@ -74,16 +74,10 @@ function Navbar() {
         {/* Top Line */}
         <div className="flex items-center justify-between py-3 border-b border-gray-200">
           {/* Logo */}
-          <div className="flex items-center">
-            <img
-              src="https://www.andacademy.com/resources/wp-content/uploads/2023/10/image4-653b766d5bf1a.webp"
-              alt="Logo"
-              className="h-10 w-10 md:h-12 md:w-12 lg:h-14 lg:w-14 object-contain"
-            />
-            <span className="ml-3 text-xl font-bold text-blue-900 hidden md:block">
-              Pathkind Labs
-            </span>
-          </div>
+
+          <span className="text-lg md:text-xl font-semibold tracking-tight text-blue-900 font-[Poppins]">
+            Dupleix Diagnostic Center
+          </span>
 
           {/* Mobile Actions */}
           <div className="flex md:hidden items-center space-x-3">
@@ -95,7 +89,9 @@ function Navbar() {
             {isAuthenticated ? (
               <div className="relative">
                 <button
-                  onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
+                  onClick={() =>
+                    setIsProfileDropdownOpen(!isProfileDropdownOpen)
+                  }
                   className="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-100"
                 >
                   <User className="h-5 w-5" />
@@ -206,13 +202,15 @@ function Navbar() {
             {isAuthenticated ? (
               <div className="relative">
                 <button
-                  onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
+                  onClick={() =>
+                    setIsProfileDropdownOpen(!isProfileDropdownOpen)
+                  }
                   className={`flex items-center space-x-3 px-4 py-2 rounded-xl ${theme.hover} transition-all duration-200`}
                 >
                   <User className="h-4.5 w-4.5" />
                   <div className="text-left">
                     <div className="text-sm font-semibold text-gray-900">
-                       {user?.phoneNumber?.slice(0, 5)}...
+                      {user?.phoneNumber?.slice(0, 5)}...
                     </div>
                     <div className="text-xs text-gray-600 capitalize">
                       {user?.role || "User"}
@@ -231,7 +229,11 @@ function Navbar() {
                       </p>
                     </div>
                     <Link
-                      to={user?.role === 'admin' ? '/admin/dashboard' : '/dashboard'}
+                      to={
+                        user?.role === "admin"
+                          ? "/admin/dashboard"
+                          : "/dashboard"
+                      }
                       className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                       onClick={() => setIsProfileDropdownOpen(false)}
                     >
@@ -413,7 +415,9 @@ function Navbar() {
                   </p>
                 </div>
                 <Link
-                  to={user?.role === 'admin' ? '/admin/dashboard' : '/dashboard'}
+                  to={
+                    user?.role === "admin" ? "/admin/dashboard" : "/dashboard"
+                  }
                   className="flex items-center justify-center space-x-3 w-full py-3 rounded-xl hover:bg-gray-100 font-bold text-blue-900"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
