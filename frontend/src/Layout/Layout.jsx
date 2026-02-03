@@ -6,7 +6,7 @@ import Navbar from "../components/Navbar/Navbar";
 function Layout({ children }) {
   const handleWhatsAppClick = () => {
     // Replace with your actual WhatsApp number
-    const phoneNumber = "+919876543210"; // Example Indian number
+    const phoneNumber = "+91000000000"; // Example Indian number
     const message =
       "Hello! I would like to know more about your diagnostic services.";
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
@@ -47,7 +47,7 @@ function Layout({ children }) {
       <div className="fixed bottom-24 left-6 z-50 flex flex-col space-y-3">
         {/* Call Button */}
         <button
-          onClick={() => window.open('tel:+1234567890')}
+          onClick={() => window.open('tel:+0000000000')}
           className="w-12 h-12 bg-blue-600 hover:bg-blue-700 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 group"
           aria-label="Call us"
         >
