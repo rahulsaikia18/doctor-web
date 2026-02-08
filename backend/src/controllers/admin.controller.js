@@ -596,17 +596,52 @@ exports.updateTest = async (req, res) => {
 // ==================== PACKAGE MANAGEMENT ====================
 exports.addPackage = async (req, res) => {
   try {
-    const packageData = req.body;
-    
-    const package = new Package(packageData);
-    await package.save();
-    
+    const packageData = { ...req.body };
+
+    // ================== PARSE JSON FIELDS ==================
+    if (packageData.tests) {
+      packageData.tests = JSON.parse(packageData.tests);
+    }
+
+    if (packageData.benefits) {
+      packageData.benefits = JSON.parse(packageData.benefits);
+    }
+
+    if (packageData.suitableFor) {
+      packageData.suitableFor = JSON.parse(packageData.suitableFor);
+    }
+
+    // ================== CAST TYPES ==================
+    packageData.price = Number(packageData.price);
+    packageData.originalPrice = Number(packageData.originalPrice || 0);
+    packageData.profiles = Number(packageData.profiles || 0);
+    packageData.testCount = Number(packageData.testCount || 0);
+    packageData.parameterCount = Number(packageData.parameterCount || 0);
+
+    packageData.isActive =
+      packageData.isActive === 'true' || packageData.isActive === true;
+
+    packageData.isPopular =
+      packageData.isPopular === 'true' || packageData.isPopular === true;
+
+    // ================== IMAGE ==================
+    if (req.file) {
+      packageData.image = `/uploads/packages/${req.file.filename}`;
+    } else {
+      delete packageData.image; // 🚀 prevents image: {}
+    }
+
+    const newPackage = new Package(packageData);
+    await newPackage.save();
+
     res.status(201).json({
       success: true,
       message: 'Package added successfully',
-      package
+      package: newPackage
     });
+
   } catch (error) {
+    console.error('Add package error:', error);
     res.status(500).json({
       success: false,
       message: 'Error adding package',
@@ -614,6 +649,7 @@ exports.addPackage = async (req, res) => {
     });
   }
 };
+
 
 exports.getPackages = async (req, res) => {
   try {
@@ -633,30 +669,100 @@ exports.getPackages = async (req, res) => {
   }
 };
 
+// exports.updatePackage = async (req, res) => {
+//   try {
+//     const { id } = req.params;
+//     const updateData = req.body;
+    
+//     const package = await Package.findByIdAndUpdate(
+//       id,
+//       updateData,
+//       { new: true, runValidators: true }
+//     );
+    
+//     if (!package) {
+//       return res.status(404).json({
+//         success: false,
+//         message: 'Package not found'
+//       });
+//     }
+    
+//     res.status(200).json({
+//       success: true,
+//       message: 'Package updated successfully',
+//       package
+//     });
+//   } catch (error) {
+//     res.status(500).json({
+//       success: false,
+//       message: 'Error updating package',
+//       error: error.message
+//     });
+//   }
+// };
 exports.updatePackage = async (req, res) => {
   try {
     const { id } = req.params;
-    const updateData = req.body;
-    
-    const package = await Package.findByIdAndUpdate(
+
+    const updateData = { ...req.body };
+
+    // ================== REMOVE BAD IMAGE ==================
+    if (!req.file) {
+      delete updateData.image; // 🚀 THIS FIXES THE ERROR
+    }
+
+    // ================== PARSE JSON ==================
+    if (updateData.tests) {
+      updateData.tests = JSON.parse(updateData.tests);
+    }
+
+    if (updateData.benefits) {
+      updateData.benefits = JSON.parse(updateData.benefits);
+    }
+
+    if (updateData.suitableFor) {
+      updateData.suitableFor = JSON.parse(updateData.suitableFor);
+    }
+
+    // ================== CAST TYPES ==================
+    updateData.price = Number(updateData.price);
+    updateData.originalPrice = Number(updateData.originalPrice || 0);
+    updateData.profiles = Number(updateData.profiles || 0);
+    updateData.testCount = Number(updateData.testCount || 0);
+    updateData.parameterCount = Number(updateData.parameterCount || 0);
+
+    updateData.isActive =
+      updateData.isActive === 'true' || updateData.isActive === true;
+
+    updateData.isPopular =
+      updateData.isPopular === 'true' || updateData.isPopular === true;
+
+    // ================== IMAGE (ONLY IF FILE EXISTS) ==================
+    if (req.file) {
+      updateData.image = `/uploads/packages/${req.file.filename}`;
+    }
+
+    const updatedPackage = await Package.findByIdAndUpdate(
       id,
       updateData,
       { new: true, runValidators: true }
     );
-    
-    if (!package) {
+
+    if (!updatedPackage) {
       return res.status(404).json({
         success: false,
         message: 'Package not found'
       });
     }
-    
+
     res.status(200).json({
       success: true,
       message: 'Package updated successfully',
-      package
+      package: updatedPackage
     });
+
   } catch (error) {
+    console.error('Update package error:', error);
     res.status(500).json({
       success: false,
       message: 'Error updating package',
@@ -664,6 +770,8 @@ exports.updatePackage = async (req, res) => {
     });
   }
 };
+
+
 
 // ==================== PRESCRIPTION MANAGEMENT ====================
 exports.getPrescriptions = async (req, res) => {

@@ -1,4 +1,4 @@
-// src/pages/admin/PackageManagement.jsx
+// src/pages/admin/PackageManagement.jsx (Updated)
 import React, { useState, useEffect, useMemo } from 'react';
 import { toast } from 'react-hot-toast';
 import {
@@ -10,7 +10,8 @@ import {
   ArrowPathIcon,
   CurrencyRupeeIcon,
   TagIcon,
-  ClockIcon,
+  StarIcon,
+  PhotoIcon,
   CheckCircleIcon,
   XCircleIcon,
   InformationCircleIcon,
@@ -20,7 +21,8 @@ import {
   ChevronRightIcon
 } from '@heroicons/react/24/outline';
 import {
-  CubeIcon as CubeIconSolid
+  CubeIcon as CubeIconSolid,
+  StarIcon as StarIconSolid
 } from '@heroicons/react/24/solid';
 import api from '../../services/api';
 import ConfirmModal from '../common/ConfirmModal';
@@ -42,6 +44,7 @@ const PackageManagement = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
+  const [popularFilter, setPopularFilter] = useState('all');
   
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
@@ -51,16 +54,16 @@ const PackageManagement = () => {
   
   // Sorting
   const [sortField, setSortField] = useState('name');
-  const [SortOrder, setSortOrder] = useState('asc');
+  const [sortOrder, setSortOrder] = useState('asc');
 
   useEffect(() => {
     fetchPackages();
     fetchTests();
-  }, [currentPage, sortField, SortOrder]);
+  }, [currentPage, sortField, sortOrder]);
 
   useEffect(() => {
     filterPackages();
-  }, [searchTerm, categoryFilter, statusFilter, packages]);
+  }, [searchTerm, categoryFilter, statusFilter, popularFilter, packages]);
 
   // ==================== API FUNCTIONS ====================
 
@@ -72,7 +75,7 @@ const PackageManagement = () => {
           page: currentPage,
           limit: itemsPerPage,
           sortBy: sortField,
-          order: SortOrder
+          order: sortOrder
         }
       });
       
@@ -150,6 +153,21 @@ const PackageManagement = () => {
     }
   };
 
+  const togglePopularStatus = async (pkg) => {
+    try {
+      const response = await api.put(`/admin/packages/${pkg._id}`, {
+        isPopular: !pkg.isPopular
+      });
+      if (response.data.success) {
+        toast.success(`Package ${!pkg.isPopular ? 'marked as popular' : 'removed from popular'}`);
+        fetchPackages();
+      }
+    } catch (error) {
+      console.error('Error toggling popular status:', error);
+      toast.error(error.response?.data?.message || 'Failed to update status');
+    }
+  };
+
   // ==================== UTILITY FUNCTIONS ====================
 
   const filterPackages = () => {
@@ -178,12 +196,19 @@ const PackageManagement = () => {
       );
     }
     
+    // Popular filter
+    if (popularFilter !== 'all') {
+      filtered = filtered.filter(pkg => 
+        popularFilter === 'popular' ? pkg.isPopular : !pkg.isPopular
+      );
+    }
+    
     setFilteredPackages(filtered);
   };
 
   const handleSort = (field) => {
     if (sortField === field) {
-      setSortOrder(SortOrder === 'asc' ? 'desc' : 'asc');
+      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
     } else {
       setSortField(field);
       setSortOrder('asc');
@@ -246,6 +271,13 @@ const PackageManagement = () => {
       description: 'Currently active'
     },
     {
+      title: 'Popular Packages',
+      value: packages.filter(p => p.isPopular).length,
+      icon: StarIconSolid,
+      color: 'bg-yellow-500',
+      description: 'Marked as popular'
+    },
+    {
       title: 'Avg. Price',
       value: packages.length > 0 
         ? formatCurrency(packages.reduce((sum, pkg) => sum + (pkg.price || 0), 0) / packages.length)
@@ -253,13 +285,6 @@ const PackageManagement = () => {
       icon: CurrencyRupeeIcon,
       color: 'bg-purple-500',
       description: 'Average package price'
-    },
-    {
-      title: 'Categories',
-      value: getCategories().length,
-      icon: TagIcon,
-      color: 'bg-yellow-500',
-      description: 'Unique categories'
     }
   ], [packages, totalPackages]);
 
@@ -274,12 +299,32 @@ const PackageManagement = () => {
       <tr key={pkg._id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
         <td className="px-6 py-4">
           <div className="flex items-center">
-            <div className={`p-3 ${pkg.isActive ? 'bg-blue-100 dark:bg-blue-900' : 'bg-gray-100 dark:bg-gray-700'} rounded-lg`}>
-              <CubeIcon className="h-6 w-6 text-blue-600 dark:text-blue-300" />
+            <div className="relative">
+              <div className={`p-3 ${pkg.isActive ? 'bg-blue-100 dark:bg-blue-900' : 'bg-gray-100 dark:bg-gray-700'} rounded-lg`}>
+                {pkg.image ? (
+                  <img 
+                    src={pkg.image} 
+                    alt={pkg.name}
+                    className="h-10 w-10 object-cover rounded"
+                  />
+                ) : (
+                  <CubeIcon className="h-6 w-6 text-blue-600 dark:text-blue-300" />
+                )}
+              </div>
+              {pkg.isPopular && (
+                <div className="absolute -top-1 -right-1">
+                  <StarIcon className="h-4 w-4 text-yellow-500 fill-yellow-500" />
+                </div>
+              )}
             </div>
             <div className="ml-4">
               <div className="text-sm font-medium text-gray-900 dark:text-white">
                 {pkg.name}
+                {pkg.isPopular && (
+                  <span className="ml-2 text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded-full">
+                    Popular
+                  </span>
+                )}
               </div>
               <div className="text-xs text-gray-500 dark:text-gray-400">
                 {pkg.category || 'Uncategorized'}
@@ -311,7 +356,7 @@ const PackageManagement = () => {
         </td>
         <td className="px-6 py-4">
           <div className="text-sm text-gray-900 dark:text-white">
-            {pkg.tests?.length || 0} tests
+            {pkg.testCount || pkg.tests?.length || 0} tests
           </div>
         </td>
         <td className="px-6 py-4 whitespace-nowrap">
@@ -321,6 +366,17 @@ const PackageManagement = () => {
         </td>
         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
           <div className="flex items-center space-x-2">
+            <button
+              onClick={() => togglePopularStatus(pkg)}
+              className={`p-1 rounded transition-colors ${
+                pkg.isPopular 
+                  ? 'text-yellow-600 hover:text-yellow-900 dark:text-yellow-400 dark:hover:text-yellow-300 hover:bg-yellow-50 dark:hover:bg-yellow-900/20'
+                  : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+              }`}
+              title={pkg.isPopular ? 'Remove from popular' : 'Mark as popular'}
+            >
+              <StarIcon className="h-5 w-5" />
+            </button>
             <button
               onClick={() => handleEditClick(pkg)}
               className="text-green-600 hover:text-green-900 dark:text-green-400 dark:hover:text-green-300 p-1 rounded hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors"
@@ -341,31 +397,59 @@ const PackageManagement = () => {
     );
   };
 
-  const renderEmptyState = () => (
-    <tr>
-      <td colSpan="6" className="px-6 py-8 text-center">
-        <div className="flex flex-col items-center justify-center">
-          <CubeIcon className="h-12 w-12 text-gray-400 mb-3" />
-          <p className="text-gray-500 dark:text-gray-400">No packages found</p>
-          {searchTerm && (
-            <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
-              Try a different search term
-            </p>
-          )}
+  // ==================== FILTERS COMPONENT ====================
+
+  const renderFilters = () => (
+    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        {/* Search */}
+        <div className="relative">
+          <MagnifyingGlassIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+          <input
+            type="text"
+            placeholder="Search packages..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="pl-10 w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+          />
         </div>
-      </td>
-    </tr>
-  );
 
-  // ==================== LOADING STATE ====================
+        {/* Category Filter */}
+        <select
+          value={categoryFilter}
+          onChange={(e) => setCategoryFilter(e.target.value)}
+          className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+        >
+          <option value="all">All Categories</option>
+          {categories.map(category => (
+            <option key={category} value={category}>{category}</option>
+          ))}
+        </select>
 
-  if (loading && !packages.length) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+        {/* Status Filter */}
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+          className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+        >
+          <option value="all">All Status</option>
+          <option value="active">Active Only</option>
+          <option value="inactive">Inactive Only</option>
+        </select>
+
+        {/* Popular Filter */}
+        <select
+          value={popularFilter}
+          onChange={(e) => setPopularFilter(e.target.value)}
+          className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+        >
+          <option value="all">All Packages</option>
+          <option value="popular">Popular Only</option>
+          <option value="not-popular">Not Popular</option>
+        </select>
       </div>
-    );
-  }
+    </div>
+  );
 
   // ==================== MAIN RENDER ====================
 
@@ -403,45 +487,8 @@ const PackageManagement = () => {
         ))}
       </div>
 
-      {/* Filters and Search */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Search */}
-          <div className="relative">
-            <MagnifyingGlassIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-            <input
-              type="text"
-              placeholder="Search packages..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-            />
-          </div>
-
-          {/* Category Filter */}
-          <select
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-          >
-            <option value="all">All Categories</option>
-            {categories.map(category => (
-              <option key={category} value={category}>{category}</option>
-            ))}
-          </select>
-
-          {/* Status Filter */}
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-          >
-            <option value="all">All Status</option>
-            <option value="active">Active Only</option>
-            <option value="inactive">Inactive Only</option>
-          </select>
-        </div>
-      </div>
+      {/* Filters */}
+      {renderFilters()}
 
       {/* Packages Table */}
       <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
@@ -456,7 +503,7 @@ const PackageManagement = () => {
                   >
                     <span>Package Name</span>
                     {sortField === 'name' && (
-                      SortOrder === 'asc' ? 
+                      sortOrder === 'asc' ? 
                       <ChevronUpIcon className="h-4 w-4" /> : 
                       <ChevronDownIcon className="h-4 w-4" />
                     )}
@@ -472,14 +519,14 @@ const PackageManagement = () => {
                   >
                     <span>Price</span>
                     {sortField === 'price' && (
-                      SortOrder === 'asc' ? 
+                      sortOrder === 'asc' ? 
                       <ChevronUpIcon className="h-4 w-4" /> : 
                       <ChevronDownIcon className="h-4 w-4" />
                     )}
                   </button>
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                  Tests Included
+                  Tests
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                   Status
@@ -499,7 +546,19 @@ const PackageManagement = () => {
                   </td>
                 </tr>
               ) : filteredPackages.length === 0 ? (
-                renderEmptyState()
+                <tr>
+                  <td colSpan="6" className="px-6 py-8 text-center">
+                    <div className="flex flex-col items-center justify-center">
+                      <CubeIcon className="h-12 w-12 text-gray-400 mb-3" />
+                      <p className="text-gray-500 dark:text-gray-400">No packages found</p>
+                      {searchTerm && (
+                        <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
+                          Try a different search term
+                        </p>
+                      )}
+                    </div>
+                  </td>
+                </tr>
               ) : (
                 filteredPackages.map(renderTableRow)
               )}

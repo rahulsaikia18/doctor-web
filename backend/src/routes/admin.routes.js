@@ -28,9 +28,21 @@ router.get('/tests', adminController.getTests);
 router.put('/tests/:id', adminController.updateTest);
 
 // Package Management
-router.post('/packages', adminController.addPackage);
+// add upload middleware
+router.post(
+  '/packages',
+  upload.single('image'),
+  adminController.addPackage
+);
+
+router.put(
+  '/packages/:id',
+  upload.single('image'),
+  adminController.updatePackage
+);
+
 router.get('/packages', adminController.getPackages);
-router.put('/packages/:id', adminController.updatePackage);
+
 
 // Prescription Management
 router.get('/prescriptions', adminController.getPrescriptions);

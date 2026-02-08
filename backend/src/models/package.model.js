@@ -6,6 +6,15 @@ const packageSchema = new mongoose.Schema({
     type: String,
     required: [true, 'Package name is required']
   },
+  isActive: {
+    type: Boolean,
+    default: true
+  },
+  isPopular: {
+    type: Boolean,
+    default: false
+  },
+  conditions: String,
   description: String,
   category: String,
   tests: [{
@@ -24,14 +33,39 @@ const packageSchema = new mongoose.Schema({
     required: true
   },
   discountedPrice: Number,
-  isPopular: {
-    type: Boolean,
-    default: false
-  },
+  originalPrice: Number,
   benefits: [String],
-  suitableFor: [String]
+  suitableFor: [String],
+  image: {
+    type: String,
+    default: ''
+  },
+  profiles: {
+    type: Number,
+    default: 0
+  },
+  testCount: {
+    type: Number,
+    default: 0
+  },
+  parameterCount: {
+    type: Number,
+    default: 0
+  },
+  discountPercentage: {
+    type: Number,
+    default: 0
+  }
 }, {
   timestamps: true
+});
+
+// Calculate discount percentage before saving
+packageSchema.pre('save', function(next) {
+  if (this.originalPrice && this.price) {
+    this.discountPercentage = Math.round(((this.originalPrice - this.price) / this.originalPrice) * 100);
+  }
+  next();
 });
 
 module.exports = mongoose.model('Package', packageSchema);
