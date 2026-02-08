@@ -1,0 +1,56 @@
+import axios from 'axios';
+
+const API_BASE_URL =  'http://localhost:5000/api';
+
+const packageApi = {
+  // Fetch popular packages
+  getPopularPackages: async (limit = 10) => {
+    try {
+      const response = await axios.get(`${API_BASE_URL}/packages/popular`, {
+        params: { limit }
+      });
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching popular packages:', error);
+      throw error;
+    }
+  },
+
+  // Fetch all packages with filters
+  getAllPackages: async (params = {}) => {
+    try {
+      const response = await axios.get(`${API_BASE_URL}/packages`, { params });
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching packages:', error);
+      throw error;
+    }
+  },
+
+  // Fetch package by ID
+  getPackageById: async (id) => {
+    try {
+      const response = await axios.get(`${API_BASE_URL}/packages/${id}`);
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching package:', error);
+      throw error;
+    }
+  },
+
+  // Fetch categories
+  getCategories: async () => {
+    try {
+      // This would need a separate endpoint or you can extract from packages
+      const response = await axios.get(`${API_BASE_URL}/packages`);
+      const packages = response.data.packages || [];
+      const categories = [...new Set(packages.map(p => p.category).filter(Boolean))];
+      return categories;
+    } catch (error) {
+      console.error('Error fetching categories:', error);
+      return [];
+    }
+  }
+};
+
+export default packageApi;

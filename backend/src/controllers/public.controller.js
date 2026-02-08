@@ -5,6 +5,158 @@ const Test = require('../models/test.model');
 const Package = require('../models/package.model');
 const Prescription = require('../models/prescription.model');
 
+// Get popular packages
+exports.getPopularPackages = async (req, res) => {
+  try {
+    const { limit = 10 } = req.query;
+    
+    const packages = await Package.find({ 
+      isActive: true,
+      isPopular: true 
+    })
+      .populate('tests.test')
+      .limit(parseInt(limit))
+      .sort({ createdAt: -1 });
+    
+    // Get base URL for absolute image paths
+    const baseUrl = `${req.protocol}://${req.get('host')}`;
+    
+    // Format packages for frontend
+    const formattedPackages = packages.map(pkg => {
+      // Create absolute image URL
+      let imageUrl = `${baseUrl}/images/default-package.jpg`; // Default as absolute URL
+      if (pkg.image) {
+        if (pkg.image.startsWith('http')) {
+          imageUrl = pkg.image; // Already absolute URL
+        } else if (pkg.image.startsWith('/uploads/')) {
+          imageUrl = `${baseUrl}${pkg.image}`; // Convert relative to absolute
+        } else if (pkg.image.startsWith('/')) {
+          imageUrl = `${baseUrl}${pkg.image}`; // Any other absolute path
+        } else {
+          imageUrl = `${baseUrl}/uploads/${pkg.image}`; // Filename only
+        }
+      }
+      
+      // Calculate discount percentage
+      let discountPercentage = '0%';
+      if (pkg.originalPrice && pkg.price && pkg.originalPrice > pkg.price) {
+        discountPercentage = `${Math.round(((pkg.originalPrice - pkg.price) / pkg.originalPrice) * 100)}%`;
+      }
+      
+      // Format Indian rupee
+      const formatIndianRupee = (amount) => {
+        if (!amount) return '₹0';
+        return '₹' + amount.toLocaleString('en-IN');
+      };
+      
+      return {
+        id: pkg._id.toString(),
+        title: pkg.name,
+        image: imageUrl,
+        profiles: pkg.profiles ? `${pkg.profiles} Profiles` : '0 Profiles',
+        tests: pkg.testCount ? `${pkg.testCount} Tests` : '0 Tests',
+        parameters: pkg.parameterCount ? `${pkg.parameterCount} Parameters` : '0 Parameters',
+        gender: pkg.suitableFor?.join(', ') || 'Male, Female',
+        originalPrice: formatIndianRupee(pkg.originalPrice),
+        discountedPrice: formatIndianRupee(pkg.price),
+        discount: discountPercentage,
+        link: `/package/${pkg._id}`
+      };
+    });
+    
+    res.status(200).json({
+      success: true,
+      count: formattedPackages.length,
+      packages: formattedPackages
+    });
+  } catch (error) {
+    console.error('Error fetching popular packages:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Error fetching popular packages',
+      error: error.message
+    });
+  }
+};
+
+// Get all packages
+exports.getPackages = async (req, res) => {
+  try {
+    const { category, page = 1, limit = 10 } = req.query;
+    const filter = { isActive: true };
+    
+    if (category && category !== 'all') {
+      filter.category = category;
+    }
+    
+    const skip = (page - 1) * limit;
+    
+    const packages = await Package.find(filter)
+      .populate('tests.test')
+      .skip(skip)
+      .limit(parseInt(limit))
+      .sort({ isPopular: -1, name: 1 });
+    
+    const total = await Package.countDocuments(filter);
+    
+    // Get base URL for absolute image paths
+    const baseUrl = `${req.protocol}://${req.get('host')}`;
+    
+    // Format packages for frontend
+    const formattedPackages = packages.map(pkg => {
+      // Create absolute image URL
+      let imageUrl = `${baseUrl}/images/default-package.jpg`; // Default as absolute URL
+      if (pkg.image) {
+        if (pkg.image.startsWith('http')) {
+          imageUrl = pkg.image; // Already absolute URL
+        } else if (pkg.image.startsWith('/uploads/')) {
+          imageUrl = `${baseUrl}${pkg.image}`; // Convert relative to absolute
+        } else if (pkg.image.startsWith('/')) {
+          imageUrl = `${baseUrl}${pkg.image}`; // Any other absolute path
+        } else {
+          imageUrl = `${baseUrl}/uploads/${pkg.image}`; // Filename only
+        }
+      }
+      
+      // Calculate discount percentage
+      let discount = 0;
+      if (pkg.originalPrice && pkg.price && pkg.originalPrice > pkg.price) {
+        discount = Math.round(((pkg.originalPrice - pkg.price) / pkg.originalPrice) * 100);
+      }
+      
+      return {
+        id: pkg._id.toString(),
+        name: pkg.name,
+        image: imageUrl,
+        profiles: pkg.profiles || 0,
+        tests: pkg.testCount || 0,
+        parameters: pkg.parameterCount || 0,
+        mrp: pkg.originalPrice || 0,
+        price: pkg.price || 0,
+        discount: discount,
+        category: pkg.category?.toLowerCase() || 'general',
+        description: pkg.description,
+        isPopular: pkg.isPopular
+      };
+    });
+    
+    res.status(200).json({
+      success: true,
+      count: packages.length,
+      total,
+      totalPages: Math.ceil(total / limit),
+      currentPage: parseInt(page),
+      packages: formattedPackages
+    });
+  } catch (error) {
+    console.error('Error fetching packages:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Error fetching packages',
+      error: error.message
+    });
+  }
+};
 // Get all active states
 exports.getStates = async (req, res) => {
   try {

@@ -1,143 +1,54 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Heart, ChevronLeft, ChevronRight } from "lucide-react";
+import packageApi from "../../services/packageApi";
 
 function PopularPack() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [packages, setPackages] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const scrollContainerRef = useRef(null);
+  const [failedImages, setFailedImages] = useState(new Set());
 
-  const packages = [
-    {
-      id: "PL37A",
-      title: "HEALTHKIND TOTAL PLUS",
-      image:
-        "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/packages/pl37a_3.jpg",
-      profiles: "12 Profiles",
-      tests: "15 Tests",
-      parameters: "87 Parameters",
-      gender: "Male, Female",
-      originalPrice: "₹8525",
-      discountedPrice: "₹2249",
-      discount: "74%",
-      link: "/package/healthkind-total-plus",
-    },
-    {
-      id: "PL101",
-      title: "HEALTHKIND ADVANCE",
-      image:
-        "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/packages/pl101_3.jpg",
-      profiles: "15 Profiles",
-      tests: "19 Tests",
-      parameters: "97 Parameters",
-      gender: "Male, Female",
-      originalPrice: "₹11915",
-      discountedPrice: "₹4999",
-      discount: "58%",
-      link: "/package/healthkind-advance",
-    },
-    {
-      id: "PL102",
-      title: "HEALTHKIND PLATINUM",
-      image:
-        "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/packages/pl102_3.jpg",
-      profiles: "16 Profiles",
-      tests: "21 Tests",
-      parameters: "99 Parameters",
-      gender: "Male, Female",
-      originalPrice: "₹13855",
-      discountedPrice: "₹5999",
-      discount: "57%",
-      link: "/package/healthkind-platinum",
-    },
-    {
-      id: "PL20",
-      title: "HEALTHKIND COMPLETE",
-      image:
-        "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/packages/pl20_3.jpg",
-      profiles: "13 Profiles",
-      tests: "17 Tests",
-      parameters: "92 Parameters",
-      gender: "Male, Female",
-      originalPrice: "₹10065",
-      discountedPrice: "₹3299",
-      discount: "67%",
-      link: "/package/healthkind-complete",
-    },
-    {
-      id: "PL217",
-      title: "HEALTHKIND LITE",
-      image:
-        "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/packages/pl217_3.jpg",
-      profiles: "6 Profiles",
-      tests: "9 Tests",
-      parameters: "35 Parameters",
-      gender: "Male, Female",
-      originalPrice: "₹4735",
-      discountedPrice: "₹1099",
-      discount: "77%",
-      link: "/package/healthkind-lite",
-    },
-    {
-      id: "PL218",
-      title: "HEALTHKIND ACTIVE",
-      image:
-        "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/packages/pl218_3.jpg",
-      profiles: "8 Profiles",
-      tests: "11 Tests",
-      parameters: "66 Parameters",
-      gender: "Male, Female",
-      originalPrice: "₹5535",
-      discountedPrice: "₹1449",
-      discount: "74%",
-      link: "/package/healthkind-active",
-    },
-    {
-      id: "PL224",
-      title: "HEALTHKIND MINI",
-      image:
-        "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/packages/pl224_3.jpg",
-      profiles: "5 Profiles",
-      tests: "8 Tests",
-      parameters: "8 Parameters",
-      gender: "Male, Female",
-      originalPrice: "₹1075",
-      discountedPrice: "₹499",
-      discount: "54%",
-      link: "/package/healthkind-mini",
-    },
-    {
-      id: "PL49",
-      title: "HEALTHKIND SCREEN",
-      image:
-        "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/packages/pl49_3.jpg",
-      profiles: "10 Profiles",
-      tests: "22 Tests",
-      parameters: "22 Parameters",
-      gender: "Male, Female",
-      originalPrice: "₹1905",
-      discountedPrice: "₹899",
-      discount: "53%",
-      link: "/package/healthkind-screen",
-    },
-    {
-      id: "PL37",
-      title: "HEALTHKIND TOTAL",
-      image:
-        "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/packages/pl371.jpg",
-      profiles: "10 Profiles",
-      tests: "13 Tests",
-      parameters: "85 Parameters",
-      gender: "Male, Female",
-      originalPrice: "₹7365",
-      discountedPrice: "₹1949",
-      discount: "74%",
-      link: "/package/healthkind-total",
-    },
-  ];
+  // Fetch popular packages on component mount
+  useEffect(() => {
+    fetchPopularPackages();
+  }, []);
+
+  const fetchPopularPackages = async () => {
+    try {
+      setLoading(true);
+      console.log('Fetching popular packages...');
+      const response = await packageApi.getPopularPackages(12);
+      console.log('API Response:', response);
+      
+      if (response.success) {
+        console.log('Packages received:', response.packages);
+        // Log image URLs for debugging
+        response.packages.forEach((pkg, index) => {
+          console.log(`Package ${index + 1}:`, {
+            title: pkg.title,
+            image: pkg.image
+          });
+        });
+        setPackages(response.packages || []);
+      } else {
+        console.error('API returned error:', response);
+        setError('Failed to load packages');
+      }
+    } catch (err) {
+      console.error('Error fetching packages:', err);
+      setError('Error loading packages. Please try again.');
+      setPackages([]);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   // Auto scroll effect
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || loading || packages.length === 0) return;
 
     const interval = setInterval(() => {
       if (window.innerWidth < 768) {
@@ -160,7 +71,7 @@ function PopularPack() {
     }, 3000); // Auto scroll every 3 seconds
 
     return () => clearInterval(interval);
-  }, [isPaused, packages.length]);
+  }, [isPaused, packages.length, loading]);
 
   const scrollLeft = () => {
     if (window.innerWidth < 768) {
@@ -185,8 +96,87 @@ function PopularPack() {
   };
 
   const handleBookNow = (link) => {
-    window.open(link, "_blank");
+    window.location.href = link;
   };
+
+  const handleImageError = (e, imageUrl) => {
+    console.log('Image failed to load:', imageUrl);
+    
+    // Prevent infinite loop - only set fallback once per image
+    if (failedImages.has(imageUrl)) {
+      return;
+    }
+    
+    setFailedImages(prev => new Set(prev).add(imageUrl));
+    
+    // Use a placeholder service or local fallback
+    const packageTitle = e.target.alt || 'Package';
+    const encodedTitle = encodeURIComponent(packageTitle.substring(0, 20));
+    e.target.src = `https://via.placeholder.com/400x300/3b82f6/ffffff?text=${encodedTitle}`;
+  };
+
+  // Loading state
+  if (loading) {
+    return (
+      <section className="py-10 bg-gray-50 mt-20">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">
+              Popular Health Packages
+            </h2>
+            <p className="text-gray-600">
+              Loading packages...
+            </p>
+          </div>
+          <div className="flex justify-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // Error state
+  if (error) {
+    return (
+      <section className="py-10 bg-gray-50 mt-20">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">
+              Popular Health Packages
+            </h2>
+            <p className="text-red-600">
+              {error}
+            </p>
+            <button
+              onClick={fetchPopularPackages}
+              className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+            >
+              Retry
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // No packages state
+  if (packages.length === 0) {
+    return (
+      <section className="py-10 bg-gray-50 mt-20">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">
+              Popular Health Packages
+            </h2>
+            <p className="text-gray-600">
+              No popular packages available at the moment.
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   // Mobile view - show one card at a time
   if (window.innerWidth < 768) {
@@ -215,6 +205,7 @@ function PopularPack() {
                   src={currentPackage.image}
                   alt={currentPackage.title}
                   className="w-full h-full object-cover"
+                  onError={(e) => handleImageError(e, currentPackage.image)}
                 />
                 {/* Discount Badge */}
                 <div className="absolute top-4 left-4">
@@ -383,6 +374,7 @@ function PopularPack() {
                     src={pkg.image}
                     alt={pkg.title}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                    onError={(e) => handleImageError(e, pkg.image)}
                   />
                   {/* Discount Badge */}
                   <div className="absolute top-3 left-3">

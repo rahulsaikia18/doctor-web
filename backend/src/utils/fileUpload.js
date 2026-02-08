@@ -15,6 +15,7 @@ const storage = multer.diskStorage({
     
     if (file.fieldname === 'doctorImage') folder = 'doctors';
     else if (file.fieldname === 'prescription') folder = 'prescriptions';
+     else if (file.fieldname === 'image') folder = 'packages';
     else if (file.fieldname === 'report') folder = 'reports';
     else if (file.fieldname === 'testimonialImage') folder = 'testimonials';
     

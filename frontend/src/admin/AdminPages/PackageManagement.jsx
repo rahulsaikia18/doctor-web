@@ -1,6 +1,6 @@
 // src/pages/admin/PackageManagement.jsx (Updated)
-import React, { useState, useEffect, useMemo } from 'react';
-import { toast } from 'react-hot-toast';
+import React, { useState, useEffect, useMemo } from "react";
+import { toast } from "react-hot-toast";
 import {
   CubeIcon,
   PlusIcon,
@@ -18,16 +18,16 @@ import {
   ChevronUpIcon,
   ChevronDownIcon,
   ChevronLeftIcon,
-  ChevronRightIcon
-} from '@heroicons/react/24/outline';
+  ChevronRightIcon,
+} from "@heroicons/react/24/outline";
 import {
   CubeIcon as CubeIconSolid,
-  StarIcon as StarIconSolid
-} from '@heroicons/react/24/solid';
-import api from '../../services/api';
-import ConfirmModal from '../common/ConfirmModal';
-import PackageFormModal from '../common/PackageFormModal';
-import StatCard from '../common/StatCard';
+  StarIcon as StarIconSolid,
+} from "@heroicons/react/24/solid";
+import api from "../../services/api";
+import ConfirmModal from "../common/ConfirmModal";
+import PackageFormModal from "../common/PackageFormModal";
+import StatCard from "../common/StatCard";
 
 const PackageManagement = () => {
   const [packages, setPackages] = useState([]);
@@ -39,22 +39,22 @@ const PackageManagement = () => {
   const [showEditModal, setShowEditModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [packageToDelete, setPackageToDelete] = useState(null);
-  
+
   // Filters
-  const [searchTerm, setSearchTerm] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState('all');
-  const [statusFilter, setStatusFilter] = useState('all');
-  const [popularFilter, setPopularFilter] = useState('all');
-  
+  const [searchTerm, setSearchTerm] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [popularFilter, setPopularFilter] = useState("all");
+
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalPackages, setTotalPackages] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(15);
-  
+
   // Sorting
-  const [sortField, setSortField] = useState('name');
-  const [sortOrder, setSortOrder] = useState('asc');
+  const [sortField, setSortField] = useState("name");
+  const [sortOrder, setSortOrder] = useState("asc");
 
   useEffect(() => {
     fetchPackages();
@@ -70,26 +70,26 @@ const PackageManagement = () => {
   const fetchPackages = async () => {
     try {
       setLoading(true);
-      const response = await api.get('/admin/packages', {
+      const response = await api.get("/admin/packages", {
         params: {
           page: currentPage,
           limit: itemsPerPage,
           sortBy: sortField,
-          order: sortOrder
-        }
+          order: sortOrder,
+        },
       });
-      
+
       if (response.data.success) {
         setPackages(response.data.packages || []);
         setFilteredPackages(response.data.packages || []);
         setTotalPackages(response.data.count || 0);
         setTotalPages(response.data.totalPages || 1);
       } else {
-        toast.error('Failed to fetch packages');
+        toast.error("Failed to fetch packages");
       }
     } catch (error) {
-      console.error('Error fetching packages:', error);
-      toast.error(error.response?.data?.message || 'Failed to load packages');
+      console.error("Error fetching packages:", error);
+      toast.error(error.response?.data?.message || "Failed to load packages");
     } finally {
       setLoading(false);
     }
@@ -97,74 +97,82 @@ const PackageManagement = () => {
 
   const fetchTests = async () => {
     try {
-      const response = await api.get('/admin/tests');
+      const response = await api.get("/admin/tests");
       if (response.data.success) {
         setTests(response.data.tests || []);
       }
     } catch (error) {
-      console.error('Error fetching tests:', error);
+      console.error("Error fetching tests:", error);
     }
   };
 
   const handleAddPackage = async (formData) => {
     try {
-      const response = await api.post('/admin/packages', formData);
+      const response = await api.post("/admin/packages", formData);
       if (response.data.success) {
-        toast.success('Package added successfully');
+        toast.success("Package added successfully");
         setShowAddModal(false);
         fetchPackages();
         return true;
       }
     } catch (error) {
-      console.error('Error adding package:', error);
-      toast.error(error.response?.data?.message || 'Failed to add package');
+      console.error("Error adding package:", error);
+      toast.error(error.response?.data?.message || "Failed to add package");
       throw error;
     }
   };
 
   const handleUpdatePackage = async (packageId, formData) => {
     try {
-      const response = await api.put(`/admin/packages/${packageId}`, formData);
+      const response = await api.put(`/admin/packages/${packageId}`, formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
       if (response.data.success) {
-        toast.success('Package updated successfully');
+        toast.success("Package updated successfully");
         setShowEditModal(false);
         fetchPackages();
         return true;
       }
     } catch (error) {
-      console.error('Error updating package:', error);
-      toast.error(error.response?.data?.message || 'Failed to update package');
+      console.error("Error updating package:", error);
+      toast.error(error.response?.data?.message || "Failed to update package");
       throw error;
     }
   };
 
   const handleDeletePackage = async () => {
     try {
-      const response = await api.delete(`/admin/packages/${packageToDelete._id}`);
+      const response = await api.delete(
+        `/admin/packages/${packageToDelete._id}`,
+      );
       if (response.data.success) {
-        toast.success('Package deleted successfully');
+        toast.success("Package deleted successfully");
         setShowDeleteModal(false);
         setPackageToDelete(null);
         fetchPackages();
       }
     } catch (error) {
-      console.error('Error deleting package:', error);
-      toast.error(error.response?.data?.message || 'Failed to delete package');
+      console.error("Error deleting package:", error);
+      toast.error(error.response?.data?.message || "Failed to delete package");
     }
   };
 
   const togglePopularStatus = async (pkg) => {
     try {
       const response = await api.put(`/admin/packages/${pkg._id}`, {
-        isPopular: !pkg.isPopular
+        isPopular: !pkg.isPopular,
       });
       if (response.data.success) {
-        toast.success(`Package ${!pkg.isPopular ? 'marked as popular' : 'removed from popular'}`);
+        toast.success(
+          `Package ${!pkg.isPopular ? "marked as popular" : "removed from popular"}`,
+        );
         fetchPackages();
       }
     } catch (error) {
-      console.error('Error toggling popular status:', error);
-      toast.error(error.response?.data?.message || 'Failed to update status');
+      console.error("Error toggling popular status:", error);
+      toast.error(error.response?.data?.message || "Failed to update status");
     }
   };
 
@@ -172,46 +180,45 @@ const PackageManagement = () => {
 
   const filterPackages = () => {
     let filtered = [...packages];
-    
+
     // Search filter
     if (searchTerm) {
-      filtered = filtered.filter(pkg =>
-        pkg.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        pkg.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        pkg.category?.toLowerCase().includes(searchTerm.toLowerCase())
+      filtered = filtered.filter(
+        (pkg) =>
+          pkg.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          pkg.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          pkg.category?.toLowerCase().includes(searchTerm.toLowerCase()),
       );
     }
-    
+
     // Category filter
-    if (categoryFilter !== 'all') {
-      filtered = filtered.filter(pkg => 
-        pkg.category === categoryFilter
-      );
+    if (categoryFilter !== "all") {
+      filtered = filtered.filter((pkg) => pkg.category === categoryFilter);
     }
-    
+
     // Status filter
-    if (statusFilter !== 'all') {
-      filtered = filtered.filter(pkg => 
-        statusFilter === 'active' ? pkg.isActive : !pkg.isActive
+    if (statusFilter !== "all") {
+      filtered = filtered.filter((pkg) =>
+        statusFilter === "active" ? pkg.isActive : !pkg.isActive,
       );
     }
-    
+
     // Popular filter
-    if (popularFilter !== 'all') {
-      filtered = filtered.filter(pkg => 
-        popularFilter === 'popular' ? pkg.isPopular : !pkg.isPopular
+    if (popularFilter !== "all") {
+      filtered = filtered.filter((pkg) =>
+        popularFilter === "popular" ? pkg.isPopular : !pkg.isPopular,
       );
     }
-    
+
     setFilteredPackages(filtered);
   };
 
   const handleSort = (field) => {
     if (sortField === field) {
-      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+      setSortOrder(sortOrder === "asc" ? "desc" : "asc");
     } else {
       setSortField(field);
-      setSortOrder('asc');
+      setSortOrder("asc");
     }
     setCurrentPage(1);
   };
@@ -227,27 +234,28 @@ const PackageManagement = () => {
   };
 
   const getCategories = () => {
-    const categories = new Set(packages.map(p => p.category).filter(Boolean));
+    const categories = new Set(packages.map((p) => p.category).filter(Boolean));
     return Array.from(categories);
   };
 
   const formatCurrency = (amount) => {
-    if (!amount) return '₹0';
-    return new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
-      minimumFractionDigits: 0
+    if (!amount) return "₹0";
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      minimumFractionDigits: 0,
     }).format(amount);
   };
 
   const getStatusColor = (isActive) => {
-    return isActive 
-      ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300' 
-      : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300';
+    return isActive
+      ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300"
+      : "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300";
   };
 
   const calculateSavings = (originalPrice, packagePrice) => {
-    if (!originalPrice || !packagePrice || originalPrice <= packagePrice) return 0;
+    if (!originalPrice || !packagePrice || originalPrice <= packagePrice)
+      return 0;
     const savings = originalPrice - packagePrice;
     const percentage = (savings / originalPrice) * 100;
     return { savings, percentage: Math.round(percentage) };
@@ -255,55 +263,69 @@ const PackageManagement = () => {
 
   // ==================== COMPUTED VALUES ====================
 
-  const statCards = useMemo(() => [
-    {
-      title: 'Total Packages',
-      value: totalPackages,
-      icon: CubeIconSolid,
-      color: 'bg-blue-500',
-      description: 'All available packages'
-    },
-    {
-      title: 'Active Packages',
-      value: packages.filter(p => p.isActive).length,
-      icon: CheckCircleIcon,
-      color: 'bg-green-500',
-      description: 'Currently active'
-    },
-    {
-      title: 'Popular Packages',
-      value: packages.filter(p => p.isPopular).length,
-      icon: StarIconSolid,
-      color: 'bg-yellow-500',
-      description: 'Marked as popular'
-    },
-    {
-      title: 'Avg. Price',
-      value: packages.length > 0 
-        ? formatCurrency(packages.reduce((sum, pkg) => sum + (pkg.price || 0), 0) / packages.length)
-        : '₹0',
-      icon: CurrencyRupeeIcon,
-      color: 'bg-purple-500',
-      description: 'Average package price'
-    }
-  ], [packages, totalPackages]);
+  const statCards = useMemo(
+    () => [
+      {
+        title: "Total Packages",
+        value: totalPackages,
+        icon: CubeIconSolid,
+        color: "bg-blue-500",
+        description: "All available packages",
+      },
+      {
+        title: "Active Packages",
+        value: packages.filter((p) => p.isActive).length,
+        icon: CheckCircleIcon,
+        color: "bg-green-500",
+        description: "Currently active",
+      },
+      {
+        title: "Popular Packages",
+        value: packages.filter((p) => p.isPopular).length,
+        icon: StarIconSolid,
+        color: "bg-yellow-500",
+        description: "Marked as popular",
+      },
+      {
+        title: "Avg. Price",
+        value:
+          packages.length > 0
+            ? formatCurrency(
+                packages.reduce((sum, pkg) => sum + (pkg.price || 0), 0) /
+                  packages.length,
+              )
+            : "₹0",
+        icon: CurrencyRupeeIcon,
+        color: "bg-purple-500",
+        description: "Average package price",
+      },
+    ],
+    [packages, totalPackages],
+  );
 
   const categories = useMemo(() => getCategories(), [packages]);
 
   // ==================== RENDER FUNCTIONS ====================
 
   const renderTableRow = (pkg) => {
-    const savings = pkg.originalPrice ? calculateSavings(pkg.originalPrice, pkg.price) : null;
-    
+    const savings = pkg.originalPrice
+      ? calculateSavings(pkg.originalPrice, pkg.price)
+      : null;
+
     return (
-      <tr key={pkg._id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+      <tr
+        key={pkg._id}
+        className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+      >
         <td className="px-6 py-4">
           <div className="flex items-center">
             <div className="relative">
-              <div className={`p-3 ${pkg.isActive ? 'bg-blue-100 dark:bg-blue-900' : 'bg-gray-100 dark:bg-gray-700'} rounded-lg`}>
+              <div
+                className={`p-3 ${pkg.isActive ? "bg-blue-100 dark:bg-blue-900" : "bg-gray-100 dark:bg-gray-700"} rounded-lg`}
+              >
                 {pkg.image ? (
-                  <img 
-                    src={pkg.image} 
+                  <img
+                    src={pkg.image}
                     alt={pkg.name}
                     className="h-10 w-10 object-cover rounded"
                   />
@@ -327,7 +349,7 @@ const PackageManagement = () => {
                 )}
               </div>
               <div className="text-xs text-gray-500 dark:text-gray-400">
-                {pkg.category || 'Uncategorized'}
+                {pkg.category || "Uncategorized"}
               </div>
             </div>
           </div>
@@ -360,8 +382,10 @@ const PackageManagement = () => {
           </div>
         </td>
         <td className="px-6 py-4 whitespace-nowrap">
-          <span className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusColor(pkg.isActive)}`}>
-            {pkg.isActive ? 'Active' : 'Inactive'}
+          <span
+            className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusColor(pkg.isActive)}`}
+          >
+            {pkg.isActive ? "Active" : "Inactive"}
           </span>
         </td>
         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
@@ -369,11 +393,11 @@ const PackageManagement = () => {
             <button
               onClick={() => togglePopularStatus(pkg)}
               className={`p-1 rounded transition-colors ${
-                pkg.isPopular 
-                  ? 'text-yellow-600 hover:text-yellow-900 dark:text-yellow-400 dark:hover:text-yellow-300 hover:bg-yellow-50 dark:hover:bg-yellow-900/20'
-                  : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+                pkg.isPopular
+                  ? "text-yellow-600 hover:text-yellow-900 dark:text-yellow-400 dark:hover:text-yellow-300 hover:bg-yellow-50 dark:hover:bg-yellow-900/20"
+                  : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
               }`}
-              title={pkg.isPopular ? 'Remove from popular' : 'Mark as popular'}
+              title={pkg.isPopular ? "Remove from popular" : "Mark as popular"}
             >
               <StarIcon className="h-5 w-5" />
             </button>
@@ -421,8 +445,10 @@ const PackageManagement = () => {
           className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
         >
           <option value="all">All Categories</option>
-          {categories.map(category => (
-            <option key={category} value={category}>{category}</option>
+          {categories.map((category) => (
+            <option key={category} value={category}>
+              {category}
+            </option>
           ))}
         </select>
 
@@ -458,23 +484,29 @@ const PackageManagement = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Package Management</h1>
-          <p className="text-gray-600 dark:text-gray-400">Manage test packages and their details</p>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+            Package Management
+          </h1>
+          <p className="text-gray-600 dark:text-gray-400">
+            Manage test packages and their details
+          </p>
         </div>
         <div className="flex space-x-3 mt-4 md:mt-0">
-          <button 
+          <button
             onClick={() => setShowAddModal(true)}
             className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium flex items-center space-x-2 transition-colors"
           >
             <PlusIcon className="h-5 w-5" />
             <span>Add Package</span>
           </button>
-          <button 
+          <button
             onClick={fetchPackages}
             disabled={loading}
             className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center space-x-2 transition-colors disabled:opacity-50"
           >
-            <ArrowPathIcon className={`h-5 w-5 ${loading ? 'animate-spin' : ''}`} />
+            <ArrowPathIcon
+              className={`h-5 w-5 ${loading ? "animate-spin" : ""}`}
+            />
             <span>Refresh</span>
           </button>
         </div>
@@ -497,32 +529,34 @@ const PackageManagement = () => {
             <thead className="bg-gray-50 dark:bg-gray-700">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                  <button 
-                    onClick={() => handleSort('name')}
+                  <button
+                    onClick={() => handleSort("name")}
                     className="flex items-center space-x-1 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
                   >
                     <span>Package Name</span>
-                    {sortField === 'name' && (
-                      sortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
-                      <ChevronDownIcon className="h-4 w-4" />
-                    )}
+                    {sortField === "name" &&
+                      (sortOrder === "asc" ? (
+                        <ChevronUpIcon className="h-4 w-4" />
+                      ) : (
+                        <ChevronDownIcon className="h-4 w-4" />
+                      ))}
                   </button>
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                   Description
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                  <button 
-                    onClick={() => handleSort('price')}
+                  <button
+                    onClick={() => handleSort("price")}
                     className="flex items-center space-x-1 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
                   >
                     <span>Price</span>
-                    {sortField === 'price' && (
-                      sortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
-                      <ChevronDownIcon className="h-4 w-4" />
-                    )}
+                    {sortField === "price" &&
+                      (sortOrder === "asc" ? (
+                        <ChevronUpIcon className="h-4 w-4" />
+                      ) : (
+                        <ChevronDownIcon className="h-4 w-4" />
+                      ))}
                   </button>
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
@@ -550,7 +584,9 @@ const PackageManagement = () => {
                   <td colSpan="6" className="px-6 py-8 text-center">
                     <div className="flex flex-col items-center justify-center">
                       <CubeIcon className="h-12 w-12 text-gray-400 mb-3" />
-                      <p className="text-gray-500 dark:text-gray-400">No packages found</p>
+                      <p className="text-gray-500 dark:text-gray-400">
+                        No packages found
+                      </p>
                       {searchTerm && (
                         <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
                           Try a different search term
@@ -571,13 +607,21 @@ const PackageManagement = () => {
           <div className="px-6 py-4 border-t border-gray-200 dark:border-gray-700">
             <div className="flex items-center justify-between">
               <div className="text-sm text-gray-700 dark:text-gray-400">
-                Showing <span className="font-medium">{(currentPage - 1) * itemsPerPage + 1}</span> to{' '}
-                <span className="font-medium">{Math.min(currentPage * itemsPerPage, totalPackages)}</span> of{' '}
-                <span className="font-medium">{totalPackages}</span> packages
+                Showing{" "}
+                <span className="font-medium">
+                  {(currentPage - 1) * itemsPerPage + 1}
+                </span>{" "}
+                to{" "}
+                <span className="font-medium">
+                  {Math.min(currentPage * itemsPerPage, totalPackages)}
+                </span>{" "}
+                of <span className="font-medium">{totalPackages}</span> packages
               </div>
               <div className="flex items-center space-x-2">
                 <button
-                  onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                  onClick={() =>
+                    setCurrentPage((prev) => Math.max(prev - 1, 1))
+                  }
                   disabled={currentPage === 1}
                   className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
@@ -587,7 +631,9 @@ const PackageManagement = () => {
                   Page {currentPage} of {totalPages}
                 </span>
                 <button
-                  onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                  onClick={() =>
+                    setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+                  }
                   disabled={currentPage === totalPages}
                   className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
@@ -612,7 +658,9 @@ const PackageManagement = () => {
       <PackageFormModal
         isOpen={showEditModal}
         onClose={() => setShowEditModal(false)}
-        onSubmit={(formData) => handleUpdatePackage(selectedPackage._id, formData)}
+        onSubmit={(formData) =>
+          handleUpdatePackage(selectedPackage._id, formData)
+        }
         package={selectedPackage}
         tests={tests}
         mode="edit"

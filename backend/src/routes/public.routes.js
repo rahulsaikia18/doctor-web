@@ -21,6 +21,7 @@ router.get('/tests/:id', publicController.getTestById);
 
 // Packages
 router.get('/packages', publicController.getPackages);
+router.get('/packages/popular', publicController.getPopularPackages);
 router.get('/packages/:id', publicController.getPackageById);
 
 // Testimonials
