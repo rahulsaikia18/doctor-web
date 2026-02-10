@@ -32,7 +32,7 @@ router.get("/packages/popular", publicController.getPopularPackages);
 router.get("/packages/:id", publicController.getPackageById);
 
 // Testimonials
-router.get("/testimonials", publicController.getTestimonials);
+router.get('/testimonials', publicController.getAllTestimonials);
 
 // About Page
 router.get("/about", publicController.getAboutContent);

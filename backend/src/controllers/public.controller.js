@@ -3,6 +3,7 @@ const State = require('../models/state.model');
 const Doctor = require('../models/doctor.model');
 const Test = require('../models/test.model');
 const Package = require('../models/package.model');
+const Testimonial = require('../models/testimonial.model');
 const Prescription = require('../models/prescription.model');
 
 // Get popular tests for homepage
@@ -850,23 +851,33 @@ exports.getPackageById = async (req, res) => {
 };
 
 // Get testimonials (placeholder - create Testimonial model later)
-exports.getTestimonials = async (req, res) => {
+exports.getAllTestimonials = async (req, res) => {
   try {
-    // Placeholder - create Testimonial model
-    const testimonials = [
-      {
-        name: 'Patient 1',
-        rating: 5,
-        comment: 'Excellent service!',
-        date: new Date()
+    // Get ALL testimonials (no pagination, no filters)
+    const testimonials = await Testimonial.find({ isActive: true })
+      .sort({ order: 1, createdAt: -1 })
+      .lean();
+    
+    // Format testimonials with full image URLs
+    const formattedTestimonials = testimonials.map(testimonial => {
+      const testimonialObj = { ...testimonial };
+      
+      // Add full image URL
+      if (testimonialObj.image && !testimonialObj.image.startsWith('http')) {
+        testimonialObj.image = `${req.protocol}://${req.get('host')}${testimonialObj.image}`;
       }
-    ];
+      
+      return testimonialObj;
+    });
     
     res.status(200).json({
       success: true,
-      testimonials
+      count: testimonials.length,
+      testimonials: formattedTestimonials
     });
+    
   } catch (error) {
+    console.error('Error fetching all testimonials:', error);
     res.status(500).json({
       success: false,
       message: 'Error fetching testimonials',

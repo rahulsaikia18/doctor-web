@@ -61,6 +61,14 @@ router.get('/tests/export',
 // router.post('/tests', adminController.addTest);
 // router.get('/tests', adminController.getTests);
 // router.put('/tests/:id', adminController.updateTest);
+// Testimonial Management
+router.get('/testimonials', adminController.adminGetTestimonials);
+router.get('/testimonials/:id', adminController.adminGetTestimonialById);
+router.post('/testimonials', upload.single('image'), adminController.adminAddTestimonial);
+router.put('/testimonials/:id', upload.single('image'), adminController.adminUpdateTestimonial);
+router.delete('/testimonials/:id', adminController.adminDeleteTestimonial);
+router.patch('/testimonials/:id/status', adminController.adminToggleTestimonialStatus);
+router.put('/testimonials/bulk/update', adminController.adminBulkUpdateTestimonials);
 
 // Package Management
 // add upload middleware

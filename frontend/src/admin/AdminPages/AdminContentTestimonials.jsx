@@ -306,7 +306,7 @@ const AdminContentTestimonials = () => {
         <div className="flex items-center">
           {testimonial.image ? (
             <img
-              src={`${process.env.REACT_APP_API_URL || 'http://localhost:5000'}${testimonial.image}`}
+              src={`${'http://localhost:5000'}${testimonial.image}`}
               alt={testimonial.name}
               className="h-12 w-12 rounded-full object-cover"
             />

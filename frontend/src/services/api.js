@@ -37,6 +37,64 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+// ==================== TESTIMONIAL SERVICE ====================
+export const testimonialService = {
+  // Public - Get testimonials for website
+  getTestimonials: (params) => api.get('/testimonials', { params }),
+  
+  // Admin - Get all testimonials with filters
+  getAllTestimonials: (params) => api.get('/admin/testimonials', { params }),
+  
+  // Admin - Get single testimonial
+  getTestimonialById: (id) => api.get(`/admin/testimonials/${id}`),
+  
+  // Admin - Add new testimonial
+  addTestimonial: (formData) => {
+    const data = new FormData();
+    
+    // Append form data
+    Object.keys(formData).forEach(key => {
+      if (formData[key] !== undefined && formData[key] !== null) {
+        data.append(key, formData[key]);
+      }
+    });
+    
+    return api.post('/admin/testimonials', data, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+  },
+  
+  // Admin - Update testimonial
+  updateTestimonial: (id, formData) => {
+    const data = new FormData();
+    
+    // Append form data
+    Object.keys(formData).forEach(key => {
+      if (formData[key] !== undefined && formData[key] !== null) {
+        data.append(key, formData[key]);
+      }
+    });
+    
+    return api.put(`/admin/testimonials/${id}`, data, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+  },
+  
+  // Admin - Delete testimonial
+  deleteTestimonial: (id) => api.delete(`/admin/testimonials/${id}`),
+  
+  // Admin - Toggle testimonial status
+  toggleTestimonialStatus: (id) => api.patch(`/admin/testimonials/${id}/status`),
+  
+  // Admin - Bulk update testimonials
+  bulkUpdateTestimonials: (testimonialIds, updates) => 
+    api.put('/admin/testimonials/bulk/update', { testimonialIds, updates }),
+};
+
 
 // Admin API calls
 export const adminAPI = {
