@@ -9,15 +9,34 @@ if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }
 
+// Create specific directories
+const directories = ['tests', 'doctors', 'prescriptions', 'packages', 'reports', 'testimonials'];
+directories.forEach(dir => {
+  const dirPath = path.join(uploadDir, dir);
+  if (!fs.existsSync(dirPath)) {
+    fs.mkdirSync(dirPath, { recursive: true });
+  }
+});
+
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     let folder = 'general';
     
-    if (file.fieldname === 'doctorImage') folder = 'doctors';
-    else if (file.fieldname === 'prescription') folder = 'prescriptions';
-     else if (file.fieldname === 'image') folder = 'packages';
-    else if (file.fieldname === 'report') folder = 'reports';
-    else if (file.fieldname === 'testimonialImage') folder = 'testimonials';
+    // Determine folder based on fieldname and route
+    if (file.fieldname === 'doctorImage' || 
+        (req.baseUrl.includes('/doctors') && file.fieldname === 'image')) {
+      folder = 'doctors';
+    } else if (file.fieldname === 'prescription') {
+      folder = 'prescriptions';
+    } else if (file.fieldname === 'image' && req.baseUrl.includes('/packages')) {
+      folder = 'packages';
+    } else if (file.fieldname === 'image' && req.baseUrl.includes('/tests')) {
+      folder = 'tests';
+    } else if (file.fieldname === 'report') {
+      folder = 'reports';
+    } else if (file.fieldname === 'testimonialImage') {
+      folder = 'testimonials';
+    }
     
     const dir = path.join(uploadDir, folder);
     if (!fs.existsSync(dir)) {
@@ -27,7 +46,10 @@ const storage = multer.diskStorage({
   },
   filename: function (req, file, cb) {
     const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-    cb(null, file.fieldname + '-' + uniqueSuffix + path.extname(file.originalname));
+    const originalName = file.originalname.replace(/\s+/g, '_');
+    const extension = path.extname(originalName);
+    const filename = file.fieldname + '-' + uniqueSuffix + extension;
+    cb(null, filename);
   }
 });
 
@@ -38,20 +60,21 @@ const fileFilter = (req, file, cb) => {
     'image/jpg': 'jpg',
     'image/png': 'png',
     'image/gif': 'gif',
+    'image/webp': 'webp',
     'application/pdf': 'pdf'
   };
   
   if (allowedTypes[file.mimetype]) {
     cb(null, true);
   } else {
-    cb(new Error('Invalid file type. Only JPEG, PNG, GIF, and PDF are allowed.'));
+    cb(new Error('Invalid file type. Only JPEG, PNG, GIF, WebP, and PDF are allowed.'), false);
   }
 };
 
 const upload = multer({
   storage: storage,
   limits: {
-    fileSize: 5 * 1024 * 1024 // 5MB limit
+    fileSize: 10 * 1024 * 1024 // 10MB limit
   },
   fileFilter: fileFilter
 });

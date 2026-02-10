@@ -1,76 +1,703 @@
 // src/controllers/admin.controller.js
-const State = require('../models/state.model');
-const Doctor = require('../models/doctor.model');
-const Test = require('../models/test.model');
-const Package = require('../models/package.model');
-const Prescription = require('../models/prescription.model');
-const Order = require('../models/order.model');
-const User = require('../models/user.model');
-const TimeSlot = require('../models/timeslot.model');
-const path = require('path');
-const fs = require('fs');
+const State = require("../models/state.model");
+const Doctor = require("../models/doctor.model");
+const Test = require("../models/test.model");
+const Package = require("../models/package.model");
+const Prescription = require("../models/prescription.model");
+const Order = require("../models/order.model");
+const User = require("../models/user.model");
+const TimeSlot = require("../models/timeslot.model");
+const path = require("path");
+const fs = require("fs");
 
+// ==================== TEST MANAGEMENT ====================
 
+// Add new test with image upload
+exports.addTest = async (req, res) => {
+  try {
+    console.log("Request body:", req.body);
+    console.log("Request file:", req.file);
+
+    const testData = { ...req.body };
+
+    // Handle image upload
+    if (req.file) {
+      testData.image = `/uploads/tests/${req.file.filename}`;
+    }
+
+    // Parse numeric fields
+    if (testData.price) testData.price = parseFloat(testData.price);
+    if (testData.discountedPrice && testData.discountedPrice !== "") {
+      testData.discountedPrice = parseFloat(testData.discountedPrice);
+    } else {
+      testData.discountedPrice = null;
+    }
+    if (testData.preparationTime)
+      testData.preparationTime = parseInt(testData.preparationTime);
+    if (testData.numberOfParameters)
+      testData.numberOfParameters = parseInt(testData.numberOfParameters);
+
+    // Parse boolean fields
+    testData.isActive =
+      testData.isActive === "true" ||
+      testData.isActive === true ||
+      testData.isActive === "on";
+    testData.isPopular =
+      testData.isPopular === "true" ||
+      testData.isPopular === true ||
+      testData.isPopular === "on";
+
+    // Parse JSON fields
+    if (testData.parameters && testData.parameters !== "") {
+      try {
+        testData.parameters = JSON.parse(testData.parameters);
+      } catch (error) {
+        console.error("Error parsing parameters:", error);
+        testData.parameters = [];
+      }
+    } else {
+      testData.parameters = [];
+    }
+
+    // Create new test
+    const test = new Test(testData);
+    await test.save();
+
+    console.log("Test created successfully:", test);
+
+    res.status(201).json({
+      success: true,
+      message: "Test added successfully",
+      test,
+    });
+  } catch (error) {
+    console.error("Error adding test:", error);
+
+    // Clean up uploaded file if there was an error
+    if (req.file) {
+      const filePath = path.join(
+        __dirname,
+        "../../uploads/tests",
+        req.file.filename,
+      );
+      fs.unlink(filePath, (err) => {
+        if (err) console.error("Error deleting uploaded file:", err);
+      });
+    }
+
+    // Handle duplicate key error
+    if (error.code === 11000) {
+      return res.status(400).json({
+        success: false,
+        message: "Test with similar title already exists",
+      });
+    }
+
+    // Handle validation errors
+    if (error.name === "ValidationError") {
+      const messages = Object.values(error.errors).map((err) => err.message);
+      return res.status(400).json({
+        success: false,
+        message: "Validation error",
+        errors: messages,
+      });
+    }
+
+    res.status(500).json({
+      success: false,
+      message: "Error adding test",
+      error: error.message,
+    });
+  }
+};
+
+// Get all tests with advanced filtering
+exports.getTests = async (req, res) => {
+  try {
+    const {
+      page = 1,
+      limit = 15,
+      sortBy = "createdAt",
+      order = "desc",
+      search,
+      category,
+      isActive,
+      isPopular,
+      minPrice,
+      maxPrice,
+    } = req.query;
+
+    const skip = (parseInt(page) - 1) * parseInt(limit);
+
+    // Build filter
+    const filter = {};
+
+    // Search filter
+    if (search && search.trim() !== "") {
+      filter.$or = [
+        { title: { $regex: search, $options: "i" } },
+        { description: { $regex: search, $options: "i" } },
+        { category: { $regex: search, $options: "i" } },
+        { sampleType: { $regex: search, $options: "i" } },
+      ];
+    }
+
+    // Category filter
+    if (category && category !== "all") {
+      filter.category = category;
+    }
+
+    // Status filter
+    if (isActive === "true" || isActive === "false") {
+      filter.isActive = isActive === "true";
+    }
+
+    // Popular filter
+    if (isPopular === "true" || isPopular === "false") {
+      filter.isPopular = isPopular === "true";
+    }
+
+    // Price range filter
+    const priceFilter = {};
+    if (minPrice && !isNaN(minPrice)) {
+      priceFilter.$gte = parseFloat(minPrice);
+    }
+    if (maxPrice && !isNaN(maxPrice)) {
+      priceFilter.$lte = parseFloat(maxPrice);
+    }
+    if (Object.keys(priceFilter).length > 0) {
+      filter.price = priceFilter;
+    }
+
+    // Validate sort field
+    const allowedSortFields = [
+      "title",
+      "price",
+      "createdAt",
+      "updatedAt",
+      "preparationTime",
+      "numberOfParameters",
+    ];
+    const sortField = allowedSortFields.includes(sortBy) ? sortBy : "createdAt";
+    const sortOrder = order === "asc" ? 1 : -1;
+    const sort = { [sortField]: sortOrder };
+
+    // Get unique categories for filter dropdown
+    const categories = await Test.distinct("category", {
+      category: { $ne: null, $ne: "" },
+    });
+
+    // Execute queries in parallel
+    const [tests, total] = await Promise.all([
+      Test.find(filter).sort(sort).skip(skip).limit(parseInt(limit)).lean(),
+      Test.countDocuments(filter),
+    ]);
+
+    // Format tests with full image URLs
+    const formattedTests = tests.map((test) => {
+      const testObj = { ...test };
+
+      // Add full image URL if image exists
+      if (testObj.image && !testObj.image.startsWith("http")) {
+        testObj.image = `${req.protocol}://${req.get("host")}${testObj.image}`;
+      }
+
+      // Add discount percentage
+      if (testObj.discountedPrice && testObj.price) {
+        testObj.discountPercentage = Math.round(
+          ((testObj.price - testObj.discountedPrice) / testObj.price) * 100,
+        );
+      } else {
+        testObj.discountPercentage = 0;
+      }
+
+      return testObj;
+    });
+
+    // Get statistics
+    const stats = await Test.aggregate([
+      { $match: filter },
+      {
+        $group: {
+          _id: null,
+          totalTests: { $sum: 1 },
+          avgPrice: { $avg: "$price" },
+          minPrice: { $min: "$price" },
+          maxPrice: { $max: "$price" },
+          activeTests: {
+            $sum: { $cond: [{ $eq: ["$isActive", true] }, 1, 0] },
+          },
+          popularTests: {
+            $sum: { $cond: [{ $eq: ["$isPopular", true] }, 1, 0] },
+          },
+        },
+      },
+    ]);
+
+    res.status(200).json({
+      success: true,
+      count: formattedTests.length,
+      total,
+      totalPages: Math.ceil(total / limit),
+      currentPage: parseInt(page),
+      stats: stats[0] || {
+        totalTests: 0,
+        avgPrice: 0,
+        minPrice: 0,
+        maxPrice: 0,
+        activeTests: 0,
+        popularTests: 0,
+      },
+      categories: categories.filter((cat) => cat).sort(),
+      tests: formattedTests,
+    });
+  } catch (error) {
+    console.error("Error fetching tests:", error);
+    res.status(500).json({
+      success: false,
+      message: "Error fetching tests",
+      error: error.message,
+    });
+  }
+};
+
+// Update test with image handling
+exports.updateTest = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const updateData = { ...req.body };
+
+    console.log("Update request for test ID:", id);
+    console.log("Update data:", updateData);
+    console.log("File:", req.file);
+
+    // Find existing test
+    const existingTest = await Test.findById(id);
+    if (!existingTest) {
+      return res.status(404).json({
+        success: false,
+        message: "Test not found",
+      });
+    }
+
+    // Handle image upload - only update if new file provided
+    if (req.file) {
+      // Delete old image if exists
+      if (existingTest.image && existingTest.image.startsWith("/uploads/")) {
+        const oldImagePath = path.join(__dirname, "../..", existingTest.image);
+        fs.unlink(oldImagePath, (err) => {
+          if (err && err.code !== "ENOENT") {
+            console.error("Error deleting old image:", err);
+          }
+        });
+      }
+      updateData.image = `/uploads/tests/${req.file.filename}`;
+    } else if (updateData.image === "") {
+      // Handle explicit image removal (empty string sent from frontend)
+      console.log("Image removal requested");
+      if (existingTest.image && existingTest.image.startsWith("/uploads/")) {
+        const oldImagePath = path.join(__dirname, "../..", existingTest.image);
+        fs.unlink(oldImagePath, (err) => {
+          if (err && err.code !== "ENOENT") {
+            console.error("Error deleting old image:", err);
+          }
+        });
+      }
+      updateData.image = "";
+    } else if (
+      updateData.image === undefined ||
+      updateData.image === "undefined"
+    ) {
+      // If image field is not provided at all, keep existing
+      console.log("Image field not provided, keeping existing");
+      delete updateData.image;
+    }
+
+    // Parse numeric fields
+    if (updateData.price !== undefined) {
+      updateData.price = parseFloat(updateData.price);
+    }
+    if (updateData.discountedPrice !== undefined) {
+      if (updateData.discountedPrice && updateData.discountedPrice !== "") {
+        updateData.discountedPrice = parseFloat(updateData.discountedPrice);
+      } else {
+        updateData.discountedPrice = null;
+      }
+    }
+    if (updateData.preparationTime !== undefined) {
+      updateData.preparationTime = parseInt(updateData.preparationTime);
+    }
+    if (updateData.numberOfParameters !== undefined) {
+      updateData.numberOfParameters = parseInt(updateData.numberOfParameters);
+    }
+
+    // Parse boolean fields
+    if (updateData.isActive !== undefined) {
+      updateData.isActive =
+        updateData.isActive === "true" ||
+        updateData.isActive === true ||
+        updateData.isActive === "on";
+    }
+    if (updateData.isPopular !== undefined) {
+      updateData.isPopular =
+        updateData.isPopular === "true" ||
+        updateData.isPopular === true ||
+        updateData.isPopular === "on";
+    }
+
+    // Parse JSON fields
+    if (updateData.parameters !== undefined) {
+      if (
+        typeof updateData.parameters === "string" &&
+        updateData.parameters.trim() !== ""
+      ) {
+        try {
+          const parsed = JSON.parse(updateData.parameters);
+          updateData.parameters = Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          console.error("Invalid parameters JSON");
+          updateData.parameters = [];
+        }
+      } else if (Array.isArray(updateData.parameters)) {
+        // already correct
+      } else {
+        updateData.parameters = [];
+      }
+    }
+
+    if (updateData.title && updateData.title !== existingTest.title) {
+      updateData.slug = updateData.title
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, "")
+        .replace(/\s+/g, "-")
+        .replace(/--+/g, "-");
+    }
+    // Update test
+    const test = await Test.findByIdAndUpdate(id, updateData, {
+      new: true,
+      runValidators: true,
+      context: "query",
+    }).lean();
+
+    if (!test) {
+      return res.status(404).json({
+        success: false,
+        message: "Test not found after update",
+      });
+    }
+
+    // Add full image URL
+    if (test.image && !test.image.startsWith("http")) {
+      test.image = `${req.protocol}://${req.get("host")}${test.image}`;
+    }
+
+    console.log("Test updated successfully:", test);
+
+    res.status(200).json({
+      success: true,
+      message: "Test updated successfully",
+      test,
+    });
+  } catch (error) {
+    console.error("Error updating test:", error);
+
+    // Clean up uploaded file if there was an error
+    if (req.file) {
+      const filePath = path.join(
+        __dirname,
+        "../../uploads/tests",
+        req.file.filename,
+      );
+      fs.unlink(filePath, (err) => {
+        if (err) console.error("Error deleting uploaded file:", err);
+      });
+    }
+
+    // Handle validation errors
+    if (error.name === "ValidationError") {
+      const messages = Object.values(error.errors).map((err) => err.message);
+      return res.status(400).json({
+        success: false,
+        message: "Validation error",
+        errors: messages,
+      });
+    }
+
+    res.status(500).json({
+      success: false,
+      message: "Error updating test",
+      error: error.message,
+    });
+  }
+};
+
+// Delete test
+exports.deleteTest = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    // Find test first to get image path
+    const test = await Test.findById(id);
+
+    if (!test) {
+      return res.status(404).json({
+        success: false,
+        message: "Test not found",
+      });
+    }
+
+    // Delete associated image if exists
+    if (test.image && test.image.startsWith("/uploads/")) {
+      const imagePath = path.join(__dirname, "../..", test.image);
+      fs.unlink(imagePath, (err) => {
+        if (err && err.code !== "ENOENT") {
+          console.error("Error deleting test image:", err);
+        }
+      });
+    }
+
+    // Delete test from database
+    await Test.findByIdAndDelete(id);
+
+    res.status(200).json({
+      success: true,
+      message: "Test deleted successfully",
+    });
+  } catch (error) {
+    console.error("Error deleting test:", error);
+    res.status(500).json({
+      success: false,
+      message: "Error deleting test",
+      error: error.message,
+    });
+  }
+};
+
+// Get test by ID
+exports.getTestById = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const test = await Test.findById(id).lean();
+
+    if (!test) {
+      return res.status(404).json({
+        success: false,
+        message: "Test not found",
+      });
+    }
+
+    // Add full image URL
+    if (test.image && !test.image.startsWith("http")) {
+      test.image = `${req.protocol}://${req.get("host")}${test.image}`;
+    }
+
+    // Add discount percentage
+    if (test.discountedPrice && test.price) {
+      test.discountPercentage = Math.round(
+        ((test.price - test.discountedPrice) / test.price) * 100,
+      );
+    } else {
+      test.discountPercentage = 0;
+    }
+
+    res.status(200).json({
+      success: true,
+      test,
+    });
+  } catch (error) {
+    console.error("Error fetching test:", error);
+    res.status(500).json({
+      success: false,
+      message: "Error fetching test",
+      error: error.message,
+    });
+  }
+};
+
+// Bulk update tests
+exports.bulkUpdateTests = async (req, res) => {
+  try {
+    const { testIds, updates } = req.body;
+
+    if (!testIds || !Array.isArray(testIds) || testIds.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "No test IDs provided",
+      });
+    }
+
+    if (!updates || typeof updates !== "object") {
+      return res.status(400).json({
+        success: false,
+        message: "No updates provided",
+      });
+    }
+
+    // Prepare update data
+    const updateData = { ...updates };
+
+    // Parse boolean fields
+    if (updateData.isActive !== undefined) {
+      updateData.isActive =
+        updateData.isActive === "true" || updateData.isActive === true;
+    }
+    if (updateData.isPopular !== undefined) {
+      updateData.isPopular =
+        updateData.isPopular === "true" || updateData.isPopular === true;
+    }
+
+    // Update multiple tests
+    const result = await Test.updateMany(
+      { _id: { $in: testIds } },
+      updateData,
+      { runValidators: true },
+    );
+
+    res.status(200).json({
+      success: true,
+      message: `${result.modifiedCount} tests updated successfully`,
+      modifiedCount: result.modifiedCount,
+    });
+  } catch (error) {
+    console.error("Error in bulk update:", error);
+    res.status(500).json({
+      success: false,
+      message: "Error updating tests",
+      error: error.message,
+    });
+  }
+};
+
+// Export tests to CSV/Excel
+exports.exportTests = async (req, res) => {
+  try {
+    const { format = "csv" } = req.query;
+
+    const tests = await Test.find({}).lean();
+
+    // Format tests for export
+    const exportData = tests.map((test) => ({
+      Title: test.title,
+      Category: test.category,
+      Description: test.description,
+      Price: test.price,
+      Discounted_Price: test.discountedPrice || "",
+      Discount_Percentage:
+        test.discountedPrice && test.price
+          ? Math.round(((test.price - test.discountedPrice) / test.price) * 100)
+          : 0,
+      Preparation_Time: test.preparationTime,
+      Sample_Type: test.sampleType || "",
+      Report_Time: test.reportTime || "",
+      Number_of_Parameters: test.numberOfParameters,
+      Active: test.isActive ? "Yes" : "No",
+      Popular: test.isPopular ? "Yes" : "No",
+      Created_At: test.createdAt.toISOString().split("T")[0],
+    }));
+
+    if (format === "csv") {
+      // Convert to CSV
+      const headers = Object.keys(exportData[0] || {}).join(",");
+      const rows = exportData.map((obj) =>
+        Object.values(obj)
+          .map(
+            (val) =>
+              `"${val !== null && val !== undefined ? String(val).replace(/"/g, '""') : ""}"`,
+          )
+          .join(","),
+      );
+      const csv = [headers, ...rows].join("\n");
+
+      res.setHeader("Content-Type", "text/csv");
+      res.setHeader(
+        "Content-Disposition",
+        "attachment; filename=tests_export.csv",
+      );
+      return res.send(csv);
+    } else {
+      // Return JSON
+      res.status(200).json({
+        success: true,
+        count: exportData.length,
+        data: exportData,
+      });
+    }
+  } catch (error) {
+    console.error("Error exporting tests:", error);
+    res.status(500).json({
+      success: false,
+      message: "Error exporting tests",
+      error: error.message,
+    });
+  }
+};
 // ==================== USER MANAGEMENT ====================
 exports.getUsers = async (req, res) => {
   try {
     const { page = 1, limit = 20, role, search, status } = req.query;
     const skip = (page - 1) * limit;
-    
+
     const filter = {};
-    
+
     // Filter by role
-    if (role && ['user', 'admin'].includes(role)) {
+    if (role && ["user", "admin"].includes(role)) {
       filter.role = role;
     }
-    
+
     // Filter by status
     if (status !== undefined) {
-      filter.isActive = status === 'true';
+      filter.isActive = status === "true";
     }
-    
+
     // Search functionality
     if (search) {
       filter.$or = [
-        { phoneNumber: { $regex: search, $options: 'i' } },
-        { email: { $regex: search, $options: 'i' } },
-        { fullName: { $regex: search, $options: 'i' } }
+        { phoneNumber: { $regex: search, $options: "i" } },
+        { email: { $regex: search, $options: "i" } },
+        { fullName: { $regex: search, $options: "i" } },
       ];
     }
-    
+
     const users = await User.find(filter)
-      .select('-password -firebaseUID -__v')
-      .populate('addresses')
-      .populate('members')
+      .select("-password -firebaseUID -__v")
+      .populate("addresses")
+      .populate("members")
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(parseInt(limit));
-    
+
     // Get user stats
     const totalUsers = await User.countDocuments(filter);
-    const totalAdmins = await User.countDocuments({ ...filter, role: 'admin' });
-    const totalActive = await User.countDocuments({ ...filter, isActive: true });
-    const totalInactive = await User.countDocuments({ ...filter, isActive: false });
-    
+    const totalAdmins = await User.countDocuments({ ...filter, role: "admin" });
+    const totalActive = await User.countDocuments({
+      ...filter,
+      isActive: true,
+    });
+    const totalInactive = await User.countDocuments({
+      ...filter,
+      isActive: false,
+    });
+
     // Get user registration trends (last 7 days)
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-    
+
     const registrationTrends = await User.aggregate([
       {
         $match: {
-          createdAt: { $gte: sevenDaysAgo }
-        }
+          createdAt: { $gte: sevenDaysAgo },
+        },
       },
       {
         $group: {
           _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } },
-          count: { $sum: 1 }
-        }
+          count: { $sum: 1 },
+        },
       },
-      { $sort: { _id: 1 } }
+      { $sort: { _id: 1 } },
     ]);
-    
+
     res.status(200).json({
       success: true,
       count: users.length,
@@ -82,15 +709,15 @@ exports.getUsers = async (req, res) => {
         totalAdmins,
         totalActive,
         totalInactive,
-        registrationTrends
+        registrationTrends,
       },
-      users
+      users,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error fetching users',
-      error: error.message
+      message: "Error fetching users",
+      error: error.message,
     });
   }
 };
@@ -98,42 +725,42 @@ exports.getUsers = async (req, res) => {
 exports.getUserById = async (req, res) => {
   try {
     const { id } = req.params;
-    
+
     const user = await User.findById(id)
-      .select('-password -firebaseUID -__v')
-      .populate('addresses')
-      .populate('members');
-    
+      .select("-password -firebaseUID -__v")
+      .populate("addresses")
+      .populate("members");
+
     if (!user) {
       return res.status(404).json({
         success: false,
-        message: 'User not found'
+        message: "User not found",
       });
     }
-    
+
     // Get user's orders
     const userOrders = await Order.find({ user: id })
       .sort({ createdAt: -1 })
       .limit(10);
-    
+
     // Get user's prescriptions
     const userPrescriptions = await Prescription.find({ user: id })
       .sort({ createdAt: -1 })
       .limit(10);
-    
+
     res.status(200).json({
       success: true,
       user: {
         ...user.toObject(),
         orders: userOrders,
-        prescriptions: userPrescriptions
-      }
+        prescriptions: userPrescriptions,
+      },
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error fetching user details',
-      error: error.message
+      message: "Error fetching user details",
+      error: error.message,
     });
   }
 };
@@ -142,62 +769,61 @@ exports.updateUser = async (req, res) => {
   try {
     const { id } = req.params;
     const updateData = req.body;
-    
+
     // Prevent role changes for non-super admins
-    if (updateData.role && req.user.role !== 'admin' ) {
+    if (updateData.role && req.user.role !== "admin") {
       return res.status(403).json({
         success: false,
-        message: 'Only super admins can change user roles'
+        message: "Only super admins can change user roles",
       });
     }
-    
+
     // Validate email if provided
     if (updateData.email) {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(updateData.email)) {
         return res.status(400).json({
           success: false,
-          message: 'Invalid email format'
+          message: "Invalid email format",
         });
       }
-      
+
       // Check if email already exists for another user
-      const existingUser = await User.findOne({ 
+      const existingUser = await User.findOne({
         email: updateData.email,
-        _id: { $ne: id }
+        _id: { $ne: id },
       });
-      
+
       if (existingUser) {
         return res.status(400).json({
           success: false,
-          message: 'Email already exists'
+          message: "Email already exists",
         });
       }
     }
-    
-    const user = await User.findByIdAndUpdate(
-      id,
-      updateData,
-      { new: true, runValidators: true }
-    ).select('-password -firebaseUID -__v');
-    
+
+    const user = await User.findByIdAndUpdate(id, updateData, {
+      new: true,
+      runValidators: true,
+    }).select("-password -firebaseUID -__v");
+
     if (!user) {
       return res.status(404).json({
         success: false,
-        message: 'User not found'
+        message: "User not found",
       });
     }
-    
+
     res.status(200).json({
       success: true,
-      message: 'User updated successfully',
-      user
+      message: "User updated successfully",
+      user,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error updating user',
-      error: error.message
+      message: "Error updating user",
+      error: error.message,
     });
   }
 };
@@ -205,53 +831,53 @@ exports.updateUser = async (req, res) => {
 exports.deleteUser = async (req, res) => {
   try {
     const { id } = req.params;
-    
+
     // Check if user exists
     const user = await User.findById(id);
-    
+
     if (!user) {
       return res.status(404).json({
         success: false,
-        message: 'User not found'
+        message: "User not found",
       });
     }
-    
+
     // Prevent deleting own account
     if (user._id.toString() === req.user.id.toString()) {
       return res.status(400).json({
         success: false,
-        message: 'Cannot delete your own account'
+        message: "Cannot delete your own account",
       });
     }
-    
+
     // Check if user has active orders
     const activeOrders = await Order.countDocuments({
       user: id,
-      status: { $in: ['pending', 'confirmed', 'processing'] }
+      status: { $in: ["pending", "confirmed", "processing"] },
     });
-    
+
     if (activeOrders > 0) {
       return res.status(400).json({
         success: false,
-        message: 'Cannot delete user with active orders'
+        message: "Cannot delete user with active orders",
       });
     }
-    
+
     // Soft delete - mark as inactive
     user.isActive = false;
     user.deactivatedAt = new Date();
     user.deactivatedBy = req.user.id;
     await user.save();
-    
+
     res.status(200).json({
       success: true,
-      message: 'User deactivated successfully'
+      message: "User deactivated successfully",
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error deleting user',
-      error: error.message
+      message: "Error deleting user",
+      error: error.message,
     });
   }
 };
@@ -259,31 +885,31 @@ exports.deleteUser = async (req, res) => {
 exports.activateUser = async (req, res) => {
   try {
     const { id } = req.params;
-    
+
     const user = await User.findById(id);
-    
+
     if (!user) {
       return res.status(404).json({
         success: false,
-        message: 'User not found'
+        message: "User not found",
       });
     }
-    
+
     user.isActive = true;
     user.deactivatedAt = undefined;
     user.deactivatedBy = undefined;
     await user.save();
-    
+
     res.status(200).json({
       success: true,
-      message: 'User activated successfully',
-      user
+      message: "User activated successfully",
+      user,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error activating user',
-      error: error.message
+      message: "Error activating user",
+      error: error.message,
     });
   }
 };
@@ -294,67 +920,67 @@ exports.getUserStatistics = async (req, res) => {
     // Total users by month (last 6 months)
     const sixMonthsAgo = new Date();
     sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
-    
+
     const monthlyStats = await User.aggregate([
       {
         $match: {
-          createdAt: { $gte: sixMonthsAgo }
-        }
+          createdAt: { $gte: sixMonthsAgo },
+        },
       },
       {
         $group: {
           _id: {
             year: { $year: "$createdAt" },
-            month: { $month: "$createdAt" }
+            month: { $month: "$createdAt" },
           },
           count: { $sum: 1 },
           admins: {
-            $sum: { $cond: [{ $eq: ["$role", "admin"] }, 1, 0] }
-          }
-        }
+            $sum: { $cond: [{ $eq: ["$role", "admin"] }, 1, 0] },
+          },
+        },
       },
-      { $sort: { "_id.year": 1, "_id.month": 1 } }
+      { $sort: { "_id.year": 1, "_id.month": 1 } },
     ]);
-    
+
     // Users by city (top 10)
     const cityStats = await User.aggregate([
       { $unwind: "$addresses" },
       {
         $group: {
           _id: "$addresses.city",
-          count: { $sum: 1 }
-        }
+          count: { $sum: 1 },
+        },
       },
       { $sort: { count: -1 } },
-      { $limit: 10 }
+      { $limit: 10 },
     ]);
-    
+
     // User activity (last login in last 30 days)
     const thirtyDaysAgo = new Date();
     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-    
+
     const activeUsers = await User.countDocuments({
-      lastLogin: { $gte: thirtyDaysAgo }
+      lastLogin: { $gte: thirtyDaysAgo },
     });
-    
+
     const inactiveUsers = await User.countDocuments({
-      lastLogin: { $lt: thirtyDaysAgo }
+      lastLogin: { $lt: thirtyDaysAgo },
     });
-    
+
     res.status(200).json({
       success: true,
       statistics: {
         monthlyStats,
         cityStats,
         activeUsers,
-        inactiveUsers
-      }
+        inactiveUsers,
+      },
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error fetching user statistics',
-      error: error.message
+      message: "Error fetching user statistics",
+      error: error.message,
     });
   }
 };
@@ -363,25 +989,27 @@ exports.getUserStatistics = async (req, res) => {
 exports.addState = async (req, res) => {
   try {
     const { name, cities } = req.body;
-    
+
     const state = new State({
       name,
-      cities: cities ? cities.map(city => ({ name: city, isActive: true })) : [],
-      addedBy: req.user.id
+      cities: cities
+        ? cities.map((city) => ({ name: city, isActive: true }))
+        : [],
+      addedBy: req.user.id,
     });
-    
+
     await state.save();
-    
+
     res.status(201).json({
       success: true,
-      message: 'State added successfully',
-      state
+      message: "State added successfully",
+      state,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error adding state',
-      error: error.message
+      message: "Error adding state",
+      error: error.message,
     });
   }
 };
@@ -389,17 +1017,17 @@ exports.addState = async (req, res) => {
 exports.getStates = async (req, res) => {
   try {
     const states = await State.find().sort({ name: 1 });
-    
+
     res.status(200).json({
       success: true,
       count: states.length,
-      states
+      states,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error fetching states',
-      error: error.message
+      message: "Error fetching states",
+      error: error.message,
     });
   }
 };
@@ -408,35 +1036,36 @@ exports.updateState = async (req, res) => {
   try {
     const { id } = req.params;
     const { name, isActive, cities } = req.body;
-    
+
     const state = await State.findById(id);
-    
+
     if (!state) {
       return res.status(404).json({
         success: false,
-        message: 'State not found'
+        message: "State not found",
       });
     }
-    
+
     if (name) state.name = name;
     if (isActive !== undefined) state.isActive = isActive;
-    if (cities) state.cities = cities.map(city => ({ 
-      name: city, 
-      isActive: true 
-    }));
-    
+    if (cities)
+      state.cities = cities.map((city) => ({
+        name: city,
+        isActive: true,
+      }));
+
     await state.save();
-    
+
     res.status(200).json({
       success: true,
-      message: 'State updated successfully',
-      state
+      message: "State updated successfully",
+      state,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error updating state',
-      error: error.message
+      message: "Error updating state",
+      error: error.message,
     });
   }
 };
@@ -445,24 +1074,24 @@ exports.updateState = async (req, res) => {
 exports.addDoctor = async (req, res) => {
   try {
     const doctorData = req.body;
-    
+
     if (req.file) {
       doctorData.image = `/uploads/doctors/${req.file.filename}`;
     }
-    
+
     const doctor = new Doctor(doctorData);
     await doctor.save();
-    
+
     res.status(201).json({
       success: true,
-      message: 'Doctor added successfully',
-      doctor
+      message: "Doctor added successfully",
+      doctor,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error adding doctor',
-      error: error.message
+      message: "Error adding doctor",
+      error: error.message,
     });
   }
 };
@@ -470,17 +1099,17 @@ exports.addDoctor = async (req, res) => {
 exports.getDoctors = async (req, res) => {
   try {
     const doctors = await Doctor.find().sort({ name: 1 });
-    
+
     res.status(200).json({
       success: true,
       count: doctors.length,
-      doctors
+      doctors,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error fetching doctors',
-      error: error.message
+      message: "Error fetching doctors",
+      error: error.message,
     });
   }
 };
@@ -489,106 +1118,33 @@ exports.updateDoctor = async (req, res) => {
   try {
     const { id } = req.params;
     const updateData = req.body;
-    
+
     if (req.file) {
       updateData.image = `/uploads/doctors/${req.file.filename}`;
     }
-    
-    const doctor = await Doctor.findByIdAndUpdate(
-      id,
-      updateData,
-      { new: true, runValidators: true }
-    );
-    
+
+    const doctor = await Doctor.findByIdAndUpdate(id, updateData, {
+      new: true,
+      runValidators: true,
+    });
+
     if (!doctor) {
       return res.status(404).json({
         success: false,
-        message: 'Doctor not found'
+        message: "Doctor not found",
       });
     }
-    
+
     res.status(200).json({
       success: true,
-      message: 'Doctor updated successfully',
-      doctor
+      message: "Doctor updated successfully",
+      doctor,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error updating doctor',
-      error: error.message
-    });
-  }
-};
-
-// ==================== TEST MANAGEMENT ====================
-exports.addTest = async (req, res) => {
-  try {
-    const testData = req.body;
-    
-    const test = new Test(testData);
-    await test.save();
-    
-    res.status(201).json({
-      success: true,
-      message: 'Test added successfully',
-      test
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: 'Error adding test',
-      error: error.message
-    });
-  }
-};
-
-exports.getTests = async (req, res) => {
-  try {
-    const tests = await Test.find().sort({ title: 1 });
-    
-    res.status(200).json({
-      success: true,
-      count: tests.length,
-      tests
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: 'Error fetching tests',
-      error: error.message
-    });
-  }
-};
-
-exports.updateTest = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const updateData = req.body;
-    
-    const test = await Test.findByIdAndUpdate(
-      id,
-      updateData,
-      { new: true, runValidators: true }
-    );
-    
-    if (!test) {
-      return res.status(404).json({
-        success: false,
-        message: 'Test not found'
-      });
-    }
-    
-    res.status(200).json({
-      success: true,
-      message: 'Test updated successfully',
-      test
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: 'Error updating test',
-      error: error.message
+      message: "Error updating doctor",
+      error: error.message,
     });
   }
 };
@@ -619,10 +1175,10 @@ exports.addPackage = async (req, res) => {
     packageData.parameterCount = Number(packageData.parameterCount || 0);
 
     packageData.isActive =
-      packageData.isActive === 'true' || packageData.isActive === true;
+      packageData.isActive === "true" || packageData.isActive === true;
 
     packageData.isPopular =
-      packageData.isPopular === 'true' || packageData.isPopular === true;
+      packageData.isPopular === "true" || packageData.isPopular === true;
 
     // ================== IMAGE ==================
     if (req.file) {
@@ -636,35 +1192,33 @@ exports.addPackage = async (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: 'Package added successfully',
-      package: newPackage
+      message: "Package added successfully",
+      package: newPackage,
     });
-
   } catch (error) {
-    console.error('Add package error:', error);
+    console.error("Add package error:", error);
     res.status(500).json({
       success: false,
-      message: 'Error adding package',
-      error: error.message
+      message: "Error adding package",
+      error: error.message,
     });
   }
 };
 
-
 exports.getPackages = async (req, res) => {
   try {
     const packages = await Package.find().sort({ name: 1 });
-    
+
     res.status(200).json({
       success: true,
       count: packages.length,
-      packages
+      packages,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error fetching packages',
-      error: error.message
+      message: "Error fetching packages",
+      error: error.message,
     });
   }
 };
@@ -673,20 +1227,20 @@ exports.getPackages = async (req, res) => {
 //   try {
 //     const { id } = req.params;
 //     const updateData = req.body;
-    
+
 //     const package = await Package.findByIdAndUpdate(
 //       id,
 //       updateData,
 //       { new: true, runValidators: true }
 //     );
-    
+
 //     if (!package) {
 //       return res.status(404).json({
 //         success: false,
 //         message: 'Package not found'
 //       });
 //     }
-    
+
 //     res.status(200).json({
 //       success: true,
 //       message: 'Package updated successfully',
@@ -732,71 +1286,67 @@ exports.updatePackage = async (req, res) => {
     updateData.parameterCount = Number(updateData.parameterCount || 0);
 
     updateData.isActive =
-      updateData.isActive === 'true' || updateData.isActive === true;
+      updateData.isActive === "true" || updateData.isActive === true;
 
     updateData.isPopular =
-      updateData.isPopular === 'true' || updateData.isPopular === true;
+      updateData.isPopular === "true" || updateData.isPopular === true;
 
     // ================== IMAGE (ONLY IF FILE EXISTS) ==================
     if (req.file) {
       updateData.image = `/uploads/packages/${req.file.filename}`;
     }
 
-    const updatedPackage = await Package.findByIdAndUpdate(
-      id,
-      updateData,
-      { new: true, runValidators: true }
-    );
+    const updatedPackage = await Package.findByIdAndUpdate(id, updateData, {
+      new: true,
+      runValidators: true,
+    });
 
     if (!updatedPackage) {
       return res.status(404).json({
         success: false,
-        message: 'Package not found'
+        message: "Package not found",
       });
     }
 
     res.status(200).json({
       success: true,
-      message: 'Package updated successfully',
-      package: updatedPackage
+      message: "Package updated successfully",
+      package: updatedPackage,
     });
-
   } catch (error) {
-    console.error('Update package error:', error);
+    console.error("Update package error:", error);
     res.status(500).json({
       success: false,
-      message: 'Error updating package',
-      error: error.message
+      message: "Error updating package",
+      error: error.message,
     });
   }
 };
-
-
 
 // ==================== PRESCRIPTION MANAGEMENT ====================
 exports.getPrescriptions = async (req, res) => {
   try {
     const { status } = req.query;
     const filter = {};
-    
+
     if (status) {
       filter.status = status;
     }
-    
+
     const prescriptions = await Prescription.find(filter)
       .sort({ createdAt: -1 })
-      .populate('user', 'phoneNumber fullName');
-    
+      .populate("user", "phoneNumber fullName");
+
     res.status(200).json({
       success: true,
       count: prescriptions.length,
-      prescriptions
+      prescriptions,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error fetching prescriptions',
-      error: error.message
+      message: "Error fetching prescriptions",
+      error: error.message,
     });
   }
 };
@@ -805,36 +1355,36 @@ exports.updatePrescriptionStatus = async (req, res) => {
   try {
     const { id } = req.params;
     const { status, notes } = req.body;
-    
+
     const prescription = await Prescription.findById(id);
-    
+
     if (!prescription) {
       return res.status(404).json({
         success: false,
-        message: 'Prescription not found'
+        message: "Prescription not found",
       });
     }
-    
+
     prescription.status = status;
     if (notes) prescription.notes = notes;
-    
-    if (status === 'viewed') {
+
+    if (status === "viewed") {
       prescription.viewedBy = req.user.id;
       prescription.viewedAt = new Date();
     }
-    
+
     await prescription.save();
-    
+
     res.status(200).json({
       success: true,
-      message: 'Prescription updated successfully',
-      prescription
+      message: "Prescription updated successfully",
+      prescription,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error updating prescription',
-      error: error.message
+      message: "Error updating prescription",
+      error: error.message,
     });
   }
 };
@@ -845,32 +1395,32 @@ exports.getOrders = async (req, res) => {
     const { status, page = 1, limit = 20 } = req.query;
     const filter = {};
     const skip = (page - 1) * limit;
-    
+
     if (status) {
       filter.status = status;
     }
-    
+
     const orders = await Order.find(filter)
-      .populate('user', 'phoneNumber fullName')
+      .populate("user", "phoneNumber fullName")
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(parseInt(limit));
-    
+
     const total = await Order.countDocuments(filter);
-    
+
     res.status(200).json({
       success: true,
       count: orders.length,
       total,
       totalPages: Math.ceil(total / limit),
       currentPage: parseInt(page),
-      orders
+      orders,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error fetching orders',
-      error: error.message
+      message: "Error fetching orders",
+      error: error.message,
     });
   }
 };
@@ -879,29 +1429,29 @@ exports.updateOrderStatus = async (req, res) => {
   try {
     const { id } = req.params;
     const { status } = req.body;
-    
+
     const order = await Order.findById(id);
-    
+
     if (!order) {
       return res.status(404).json({
         success: false,
-        message: 'Order not found'
+        message: "Order not found",
       });
     }
-    
+
     order.status = status;
     await order.save();
-    
+
     res.status(200).json({
       success: true,
-      message: 'Order status updated successfully',
-      order
+      message: "Order status updated successfully",
+      order,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error updating order status',
-      error: error.message
+      message: "Error updating order status",
+      error: error.message,
     });
   }
 };
@@ -911,7 +1461,7 @@ exports.getDashboardStats = async (req, res) => {
   try {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    
+
     const [
       totalUsers,
       totalOrders,
@@ -919,22 +1469,22 @@ exports.getDashboardStats = async (req, res) => {
       todayOrders,
       pendingOrders,
       totalDoctors,
-      totalTests
+      totalTests,
     ] = await Promise.all([
       User.countDocuments(),
       Order.countDocuments(),
       Prescription.countDocuments(),
       Order.countDocuments({ createdAt: { $gte: today } }),
-      Order.countDocuments({ status: 'pending' }),
+      Order.countDocuments({ status: "pending" }),
       Doctor.countDocuments(),
-      Test.countDocuments()
+      Test.countDocuments(),
     ]);
-    
+
     const revenue = await Order.aggregate([
-      { $match: { 'payment.status': 'completed' } },
-      { $group: { _id: null, total: { $sum: '$finalAmount' } } }
+      { $match: { "payment.status": "completed" } },
+      { $group: { _id: null, total: { $sum: "$finalAmount" } } },
     ]);
-    
+
     res.status(200).json({
       success: true,
       stats: {
@@ -945,14 +1495,14 @@ exports.getDashboardStats = async (req, res) => {
         pendingOrders,
         totalDoctors,
         totalTests,
-        totalRevenue: revenue[0]?.total || 0
-      }
+        totalRevenue: revenue[0]?.total || 0,
+      },
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error fetching dashboard stats',
-      error: error.message
+      message: "Error fetching dashboard stats",
+      error: error.message,
     });
   }
 };
@@ -961,44 +1511,44 @@ exports.getDashboardStats = async (req, res) => {
 exports.uploadReport = async (req, res) => {
   try {
     const { orderId, title, description } = req.body;
-    
+
     if (!req.file) {
       return res.status(400).json({
         success: false,
-        message: 'Report file is required'
+        message: "Report file is required",
       });
     }
-    
+
     const order = await Order.findOne({ orderId });
-    
+
     if (!order) {
       return res.status(404).json({
         success: false,
-        message: 'Order not found'
+        message: "Order not found",
       });
     }
-    
+
     const report = {
       title: title || `Report ${order.reports.length + 1}`,
       fileUrl: `/uploads/reports/${req.file.filename}`,
       uploadedAt: new Date(),
       uploadedBy: req.user.id,
-      description
+      description,
     };
-    
+
     order.reports.push(report);
     await order.save();
-    
+
     res.status(201).json({
       success: true,
-      message: 'Report uploaded successfully',
-      report
+      message: "Report uploaded successfully",
+      report,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error uploading report',
-      error: error.message
+      message: "Error uploading report",
+      error: error.message,
     });
   }
 };
@@ -1007,27 +1557,27 @@ exports.uploadReport = async (req, res) => {
 exports.addTimeSlot = async (req, res) => {
   try {
     const { date, slotType, startTime, endTime, maxBookings } = req.body;
-    
+
     const timeSlot = new TimeSlot({
       date,
       slotType,
       startTime,
       endTime,
-      maxBookings: maxBookings || 10
+      maxBookings: maxBookings || 10,
     });
-    
+
     await timeSlot.save();
-    
+
     res.status(201).json({
       success: true,
-      message: 'Time slot added successfully',
-      timeSlot
+      message: "Time slot added successfully",
+      timeSlot,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error adding time slot',
-      error: error.message
+      message: "Error adding time slot",
+      error: error.message,
     });
   }
 };
@@ -1036,23 +1586,26 @@ exports.getTimeSlots = async (req, res) => {
   try {
     const { date } = req.query;
     const filter = { isAvailable: true };
-    
+
     if (date) {
       filter.date = new Date(date);
     }
-    
-    const timeSlots = await TimeSlot.find(filter).sort({ date: 1, startTime: 1 });
-    
+
+    const timeSlots = await TimeSlot.find(filter).sort({
+      date: 1,
+      startTime: 1,
+    });
+
     res.status(200).json({
       success: true,
       count: timeSlots.length,
-      timeSlots
+      timeSlots,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error fetching time slots',
-      error: error.message
+      message: "Error fetching time slots",
+      error: error.message,
     });
   }
 };

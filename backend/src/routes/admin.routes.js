@@ -23,9 +23,44 @@ router.get('/doctors', adminController.getDoctors);
 router.put('/doctors/:id', upload.single('doctorImage'), adminController.updateDoctor);
 
 // Test Management
-router.post('/tests', adminController.addTest);
-router.get('/tests', adminController.getTests);
-router.put('/tests/:id', adminController.updateTest);
+router.post('/tests', 
+  upload.single('image'), 
+  adminController.addTest
+);
+
+// Get all tests with filters
+router.get('/tests', 
+  adminController.getTests
+);
+
+// Get test by ID
+router.get('/tests/:id', 
+  adminController.getTestById
+);
+
+// Update test with optional image upload
+router.put('/tests/:id', 
+  upload.single('image'), 
+  adminController.updateTest
+);
+
+// Delete test
+router.delete('/tests/:id', 
+  adminController.deleteTest
+);
+
+// Bulk update tests
+router.put('/tests/bulk/update', 
+  adminController.bulkUpdateTests
+);
+
+// Export tests
+router.get('/tests/export', 
+  adminController.exportTests
+);
+// router.post('/tests', adminController.addTest);
+// router.get('/tests', adminController.getTests);
+// router.put('/tests/:id', adminController.updateTest);
 
 // Package Management
 // add upload middleware

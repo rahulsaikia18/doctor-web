@@ -1,107 +1,45 @@
+// src/components/home/BookTest.jsx
 import React, { useState, useEffect, useRef } from 'react';
-import { Stethoscope, Clock, Shield, ChevronLeft, ChevronRight, Activity } from 'lucide-react';
+import { Stethoscope, Clock, Shield, ChevronLeft, ChevronRight, Activity, Loader2 } from 'lucide-react';
+import { testApi } from '../../services/testApi';
+import { useNavigate } from 'react-router-dom';
 
 function BookTest() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [tests, setTests] = useState([]);
+  const [error, setError] = useState(null);
   const scrollContainerRef = useRef(null);
+  const navigate = useNavigate();
 
-  const tests = [
-    {
-      id: 'CG41',
-      title: 'CEP 8, Trisomy 8 By FISH',
-      parameters: '1 Parameters',
-      originalPrice: '₹4700',
-      discountedPrice: '₹4700',
-      discount: '0%',
-      link: '/diagnostic/cep-8-trisomy-8-by-fish',
-      category: 'Genetic Testing'
-    },
-    {
-      id: 'CL119',
-      title: 'Thyroid Profile Total',
-      parameters: '3 Parameters',
-      originalPrice: '₹550',
-      discountedPrice: '₹550',
-      discount: '0%',
-      link: '/diagnostic/thyroid-profile-total',
-      category: 'Hormone Test'
-    },
-    {
-      id: 'HM05',
-      title: 'Complete Blood Count (CBC)',
-      parameters: '29 Parameters',
-      originalPrice: '₹350',
-      discountedPrice: '₹350',
-      discount: '0%',
-      link: '/diagnostic/complete-blood-count-cbc',
-      category: 'Blood Test'
-    },
-    {
-      id: 'HM16',
-      title: 'Platelet Count',
-      parameters: '1 Parameters',
-      originalPrice: '₹50',
-      discountedPrice: '₹50',
-      discount: '0%',
-      link: '/diagnostic/platelet-count',
-      category: 'Blood Test'
-    },
-    {
-      id: 'MB141',
-      title: 'Acute Lymphoblastic Leukemia by PCR',
-      parameters: '1 Parameters',
-      originalPrice: '₹8000',
-      discountedPrice: '₹8000',
-      discount: '0%',
-      link: '/diagnostic/acute-lymphoblastic-leukemia-by-pcr',
-      category: 'Cancer Test'
-    },
-    {
-      id: 'MB24',
-      title: 'Clostridium Difficile, PCR',
-      parameters: '1 Parameters',
-      originalPrice: '₹4300',
-      discountedPrice: '₹4300',
-      discount: '0%',
-      link: '/diagnostic/clostridium-difficile-pcr',
-      category: 'Microbiology'
-    },
-    {
-      id: 'BC01',
-      title: 'Adenosine Deaminase (ADA)',
-      parameters: '10 Parameters',
-      originalPrice: '₹675',
-      discountedPrice: '₹675',
-      discount: '0%',
-      link: '/diagnostic/adenosine-deaminase-ada',
-      category: 'Biochemistry'
-    },
-    {
-      id: 'SE187',
-      title: 'Rapid Filaria Antigen Detection',
-      parameters: '1 Parameters',
-      originalPrice: '₹950',
-      discountedPrice: '₹950',
-      discount: '0%',
-      link: '/diagnostic/rapid-filaria-antigen-detection',
-      category: 'Serology'
-    },
-    {
-      id: 'PL152',
-      title: 'Lipistar Panel',
-      parameters: '8 Parameters',
-      originalPrice: '₹650',
-      discountedPrice: '₹650',
-      discount: '0%',
-      link: '/diagnostic/lipistar-panel',
-      category: 'Panel Test'
+  // Fetch popular tests from backend
+  useEffect(() => {
+    fetchPopularTests();
+  }, []);
+
+  const fetchPopularTests = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const response = await testApi.public.getPopularTests(12);
+      
+      if (response.success) {
+        setTests(response.tests);
+      } else {
+        setError('Failed to load popular tests');
+      }
+    } catch (err) {
+      console.error('Error fetching popular tests:', err);
+      setError('Unable to load tests. Please try again later.');
+    } finally {
+      setLoading(false);
     }
-  ];
+  };
 
   // Auto scroll effect - every 4 seconds
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || loading || tests.length === 0) return;
 
     const interval = setInterval(() => {
       if (window.innerWidth < 768) {
@@ -124,7 +62,7 @@ function BookTest() {
     }, 4000); // Auto scroll every 4 seconds
 
     return () => clearInterval(interval);
-  }, [isPaused, tests.length]);
+  }, [isPaused, tests.length, loading]);
 
   const scrollLeft = () => {
     if (window.innerWidth < 768) {
@@ -148,54 +86,167 @@ function BookTest() {
     }
   };
 
-  const handleBookNow = (link) => {
-    window.open(link, '_blank');
+  const handleBookNow = (test) => {
+    // Navigate to test details page with slug
+    navigate(`/tests/${test.id}/${test.title.toLowerCase().replace(/\s+/g, '-')}`);
+  };
+
+  const handleViewAllTests = () => {
+    navigate('/tests');
   };
 
   // Get category color
   const getCategoryColor = (category) => {
     const colors = {
-      'Blood Test': 'bg-red-100 text-red-700',
-      'Hormone Test': 'bg-purple-100 text-purple-700',
-      'Genetic Testing': 'bg-blue-100 text-blue-700',
-      'Cancer Test': 'bg-pink-100 text-pink-700',
-      'Microbiology': 'bg-green-100 text-green-700',
-      'Biochemistry': 'bg-yellow-100 text-yellow-700',
-      'Serology': 'bg-indigo-100 text-indigo-700',
-      'Panel Test': 'bg-teal-100 text-teal-700'
+      'Blood Test': 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300',
+      'Thyroid Test': 'bg-orange-100 text-orange-700 dark:bg-orange-900 dark:text-orange-300',
+      'Liver Function': 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300',
+      'Kidney Function': 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300',
+      'Diabetes Screening': 'bg-purple-100 text-purple-700 dark:bg-purple-900 dark:text-purple-300',
+      'Heart Health': 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300',
+      'Vitamin Test': 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300',
+      'Hormone Test': 'bg-pink-100 text-pink-700 dark:bg-pink-900 dark:text-pink-300',
+      'Cancer Screening': 'bg-pink-100 text-pink-700 dark:bg-pink-900 dark:text-pink-300',
+      'Allergy Test': 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300',
+      'STD Test': 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300',
+      'Genetic Test': 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300',
+      'General Test': 'bg-gray-100 text-gray-700 dark:bg-gray-900 dark:text-gray-300'
     };
-    return colors[category] || 'bg-gray-100 text-gray-700';
+    
+    // Find matching color
+    for (const [key, color] of Object.entries(colors)) {
+      if (category.toLowerCase().includes(key.toLowerCase())) {
+        return color;
+      }
+    }
+    
+    return 'bg-gray-100 text-gray-700 dark:bg-gray-900 dark:text-gray-300';
   };
+
+  // Format Indian currency
+  const formatIndianRupee = (amount) => {
+    if (!amount) return '₹0';
+    return '₹' + amount.toLocaleString('en-IN');
+  };
+
+  // Loading state
+  if (loading) {
+    return (
+      <section className="py-12 bg-gradient-to-b from-white to-blue-50 dark:from-gray-900 dark:to-gray-800">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-10">
+            <div className="flex items-center justify-center space-x-2 mb-4">
+              <Activity className="h-8 w-8 text-blue-600 dark:text-blue-400" />
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
+                Book Diagnostic Tests
+              </h2>
+            </div>
+            <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+              Get accurate diagnostic tests from NABL accredited labs with home collection facility
+            </p>
+          </div>
+          <div className="flex justify-center items-center h-64">
+            <Loader2 className="h-8 w-8 text-blue-600 animate-spin" />
+            <span className="ml-3 text-gray-600 dark:text-gray-300">Loading tests...</span>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // Error state
+  if (error) {
+    return (
+      <section className="py-12 bg-gradient-to-b from-white to-blue-50 dark:from-gray-900 dark:to-gray-800">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-10">
+            <div className="flex items-center justify-center space-x-2 mb-4">
+              <Activity className="h-8 w-8 text-blue-600 dark:text-blue-400" />
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
+                Book Diagnostic Tests
+              </h2>
+            </div>
+            <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+              Get accurate diagnostic tests from NABL accredited labs with home collection facility
+            </p>
+          </div>
+          <div className="text-center py-12">
+            <div className="text-red-500 mb-4">{error}</div>
+            <button
+              onClick={fetchPopularTests}
+              className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              Retry
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // No tests state
+  if (tests.length === 0) {
+    return (
+      <section className="py-12 bg-gradient-to-b from-white to-blue-50 dark:from-gray-900 dark:to-gray-800">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-10">
+            <div className="flex items-center justify-center space-x-2 mb-4">
+              <Activity className="h-8 w-8 text-blue-600 dark:text-blue-400" />
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
+                Book Diagnostic Tests
+              </h2>
+            </div>
+            <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+              Get accurate diagnostic tests from NABL accredited labs with home collection facility
+            </p>
+          </div>
+          <div className="text-center py-12">
+            <p className="text-gray-500 dark:text-gray-400 mb-4">No popular tests available at the moment.</p>
+            <button
+              onClick={handleViewAllTests}
+              className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              View All Tests
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   // Mobile view - show one card at a time
   if (typeof window !== 'undefined' && window.innerWidth < 768) {
     const currentTest = tests[currentIndex];
     
     return (
-      <section className="py-12 bg-gradient-to-b from-white to-blue-50">
+      <section className="py-12 bg-gradient-to-b from-white to-blue-50 dark:from-gray-900 dark:to-gray-800">
         <div className="container mx-auto px-4">
           {/* Header */}
           <div className="text-center mb-10">
             <div className="flex items-center justify-center space-x-2 mb-4">
-              <Activity className="h-8 w-8 text-blue-600" />
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Book Diagnostic Tests</h2>
+              <Activity className="h-8 w-8 text-blue-600 dark:text-blue-400" />
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
+                Book Diagnostic Tests
+              </h2>
             </div>
-            <p className="text-gray-600 max-w-2xl mx-auto">Get accurate diagnostic tests from NABL accredited labs with home collection facility</p>
+            <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+              Get accurate diagnostic tests from NABL accredited labs with home collection facility
+            </p>
           </div>
 
           {/* Features */}
           <div className="grid grid-cols-3 gap-4 mb-8">
-            <div className="text-center p-4 bg-white rounded-xl shadow-sm">
-              <Stethoscope className="h-6 w-6 text-blue-600 mx-auto mb-2" />
-              <div className="text-sm font-semibold text-gray-800">Expert Doctors</div>
+            <div className="text-center p-4 bg-white dark:bg-gray-800 rounded-xl shadow-sm">
+              <Stethoscope className="h-6 w-6 text-blue-600 dark:text-blue-400 mx-auto mb-2" />
+              <div className="text-sm font-semibold text-gray-800 dark:text-gray-200">Expert Doctors</div>
             </div>
-            <div className="text-center p-4 bg-white rounded-xl shadow-sm">
-              <Clock className="h-6 w-6 text-blue-600 mx-auto mb-2" />
-              <div className="text-sm font-semibold text-gray-800">Same Day Reports</div>
+            <div className="text-center p-4 bg-white dark:bg-gray-800 rounded-xl shadow-sm">
+              <Clock className="h-6 w-6 text-blue-600 dark:text-blue-400 mx-auto mb-2" />
+              <div className="text-sm font-semibold text-gray-800 dark:text-gray-200">Same Day Reports</div>
             </div>
-            <div className="text-center p-4 bg-white rounded-xl shadow-sm">
-              <Shield className="h-6 w-6 text-blue-600 mx-auto mb-2" />
-              <div className="text-sm font-semibold text-gray-800">NABL Accredited</div>
+            <div className="text-center p-4 bg-white dark:bg-gray-800 rounded-xl shadow-sm">
+              <Shield className="h-6 w-6 text-blue-600 dark:text-blue-400 mx-auto mb-2" />
+              <div className="text-sm font-semibold text-gray-800 dark:text-gray-200">NABL Accredited</div>
             </div>
           </div>
 
@@ -203,7 +254,7 @@ function BookTest() {
           <div className="relative">
             {/* Current Test Card */}
             <div 
-              className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden mx-auto max-w-sm"
+              className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden mx-auto max-w-sm"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
@@ -213,23 +264,45 @@ function BookTest() {
                   <span className={`px-3 py-1 text-xs font-semibold rounded-full ${getCategoryColor(currentTest.category)}`}>
                     {currentTest.category}
                   </span>
-                  <div className="text-xs font-medium text-gray-500">{currentTest.id}</div>
+                  {currentTest.discountPercentage > 0 && (
+                    <div className="text-xs font-medium text-green-600 dark:text-green-400">
+                      {currentTest.discountPercentage}% OFF
+                    </div>
+                  )}
                 </div>
 
+                {/* Test Image */}
+                {currentTest.image && (
+                  <div className="mb-4 h-40 w-full rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-700">
+                    <img 
+                      src={currentTest.image} 
+                      alt={currentTest.title}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                        e.target.parentElement.classList.add('flex', 'items-center', 'justify-center');
+                        e.target.parentElement.innerHTML = '<Activity className="h-12 w-12 text-blue-600 dark:text-blue-400" />';
+                      }}
+                    />
+                  </div>
+                )}
+
                 {/* Test Title */}
-                <h3 className="text-xl font-bold text-gray-900 mb-4 line-clamp-2 h-14">
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4 line-clamp-2">
                   {currentTest.title}
                 </h3>
 
                 {/* Test Details */}
                 <div className="space-y-3 mb-6">
                   <div className="flex items-center">
-                    <div className="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center mr-3">
-                      <Activity className="h-4 w-4 text-blue-600" />
+                    <div className="w-8 h-8 bg-blue-50 dark:bg-blue-900/20 rounded-lg flex items-center justify-center mr-3">
+                      <Activity className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                     </div>
                     <div>
-                      <div className="text-sm font-semibold text-gray-900">{currentTest.parameters}</div>
-                      <div className="text-xs text-gray-500">Comprehensive Analysis</div>
+                      <div className="text-sm font-semibold text-gray-900 dark:text-white">
+                        {currentTest.parameters}
+                      </div>
+                      <div className="text-xs text-gray-500 dark:text-gray-400">Comprehensive Analysis</div>
                     </div>
                   </div>
                 </div>
@@ -237,20 +310,26 @@ function BookTest() {
                 {/* Pricing */}
                 <div className="mb-6">
                   <div className="flex items-baseline space-x-3">
-                    <span className="text-3xl font-bold text-blue-900">{currentTest.discountedPrice}</span>
-                    <span className="text-gray-500">per test</span>
+                    <span className="text-3xl font-bold text-blue-900 dark:text-blue-300">
+                      {formatIndianRupee(currentTest.discountedPrice)}
+                    </span>
+                    <span className="text-gray-500 dark:text-gray-400">per test</span>
                   </div>
-                  {currentTest.discount !== '0%' && (
+                  {currentTest.discountPercentage > 0 && (
                     <div className="mt-2">
-                      <span className="text-sm text-gray-500 line-through mr-2">{currentTest.originalPrice}</span>
-                      <span className="text-sm font-semibold text-green-600">Save {currentTest.discount}</span>
+                      <span className="text-sm text-gray-500 dark:text-gray-400 line-through mr-2">
+                        {formatIndianRupee(currentTest.originalPrice)}
+                      </span>
+                      <span className="text-sm font-semibold text-green-600 dark:text-green-400">
+                        Save {currentTest.discountPercentage}%
+                      </span>
                     </div>
                   )}
                 </div>
 
                 {/* Book Now Button */}
                 <button
-                  onClick={() => handleBookNow(currentTest.link)}
+                  onClick={() => handleBookNow(currentTest)}
                   className="w-full py-3.5 bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white font-semibold rounded-lg transition-all duration-300 shadow-md hover:shadow-lg"
                 >
                   Book Test Now
@@ -264,22 +343,24 @@ function BookTest() {
                 onClick={scrollLeft}
                 onMouseEnter={() => setIsPaused(true)}
                 onMouseLeave={() => setIsPaused(false)}
-                className="w-12 h-12 rounded-full bg-white border border-gray-300 flex items-center justify-center hover:bg-gray-50 transition-colors shadow-lg"
+                className="w-12 h-12 rounded-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-lg"
                 aria-label="Previous test"
               >
-                <ChevronLeft className="h-6 w-6 text-gray-600" />
+                <ChevronLeft className="h-6 w-6 text-gray-600 dark:text-gray-400" />
               </button>
               
               {/* Indicator Dots */}
               <div className="flex space-x-2">
-                {tests.slice(0, 5).map((_, index) => (
+                {tests.slice(0, Math.min(5, tests.length)).map((_, index) => (
                   <button
                     key={index}
                     onClick={() => setCurrentIndex(index)}
                     onMouseEnter={() => setIsPaused(true)}
                     onMouseLeave={() => setIsPaused(false)}
                     className={`w-2.5 h-2.5 rounded-full transition-all ${
-                      index === currentIndex ? 'bg-blue-600 w-8' : 'bg-gray-300 hover:bg-gray-400'
+                      index === currentIndex 
+                        ? 'bg-blue-600 w-8' 
+                        : 'bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500'
                     }`}
                     aria-label={`Go to test ${index + 1}`}
                   />
@@ -290,17 +371,20 @@ function BookTest() {
                 onClick={scrollRight}
                 onMouseEnter={() => setIsPaused(true)}
                 onMouseLeave={() => setIsPaused(false)}
-                className="w-12 h-12 rounded-full bg-white border border-gray-300 flex items-center justify-center hover:bg-gray-50 transition-colors shadow-lg"
+                className="w-12 h-12 rounded-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-lg"
                 aria-label="Next test"
               >
-                <ChevronRight className="h-6 w-6 text-gray-600" />
+                <ChevronRight className="h-6 w-6 text-gray-600 dark:text-gray-400" />
               </button>
             </div>
           </div>
 
           {/* View All Button */}
           <div className="text-center mt-10">
-            <button className="px-8 py-3.5 bg-white border-2 border-blue-700 text-blue-700 font-semibold rounded-lg hover:bg-blue-50 transition-colors duration-300 shadow-sm">
+            <button 
+              onClick={handleViewAllTests}
+              className="px-8 py-3.5 bg-white dark:bg-gray-800 border-2 border-blue-700 dark:border-blue-500 text-blue-700 dark:text-blue-400 font-semibold rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors duration-300 shadow-sm"
+            >
               View All Tests
             </button>
           </div>
@@ -312,7 +396,7 @@ function BookTest() {
   // Desktop view - horizontal scrolling
   return (
     <section 
-      className="py-16 bg-gradient-to-b from-white to-blue-50"
+      className="py-16 bg-gradient-to-b from-white to-blue-50 dark:from-gray-900 dark:to-gray-800"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -320,54 +404,65 @@ function BookTest() {
         {/* Header */}
         <div className="text-center mb-12">
           <div className="flex items-center justify-center space-x-3 mb-4">
-            <Activity className="h-10 w-10 text-blue-600" />
-            <h2 className="text-3xl font-bold text-gray-900">Book Diagnostic Tests</h2>
+            <Activity className="h-10 w-10 text-blue-600 dark:text-blue-400" />
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
+              Book Diagnostic Tests
+            </h2>
           </div>
-          <p className="text-gray-600 max-w-2xl mx-auto text-lg">Get accurate diagnostic tests from NABL accredited labs with home collection facility</p>
+          <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto text-lg">
+            Get accurate diagnostic tests from NABL accredited labs with home collection facility
+          </p>
         </div>
 
         {/* Features */}
         <div className="flex justify-center space-x-6 mb-12">
-          <div className="flex items-center space-x-3 bg-white px-6 py-4 rounded-xl shadow-sm">
-            <Stethoscope className="h-6 w-6 text-blue-600" />
+          <div className="flex items-center space-x-3 bg-white dark:bg-gray-800 px-6 py-4 rounded-xl shadow-sm">
+            <Stethoscope className="h-6 w-6 text-blue-600 dark:text-blue-400" />
             <div>
-              <div className="font-semibold text-gray-900">Expert Doctors</div>
-              <div className="text-sm text-gray-600">Certified professionals</div>
+              <div className="font-semibold text-gray-900 dark:text-white">Expert Doctors</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Certified professionals</div>
             </div>
           </div>
-          <div className="flex items-center space-x-3 bg-white px-6 py-4 rounded-xl shadow-sm">
-            <Clock className="h-6 w-6 text-blue-600" />
+          <div className="flex items-center space-x-3 bg-white dark:bg-gray-800 px-6 py-4 rounded-xl shadow-sm">
+            <Clock className="h-6 w-6 text-blue-600 dark:text-blue-400" />
             <div>
-              <div className="font-semibold text-gray-900">Same Day Reports</div>
-              <div className="text-sm text-gray-600">Quick results</div>
+              <div className="font-semibold text-gray-900 dark:text-white">Same Day Reports</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Quick results</div>
             </div>
           </div>
-          <div className="flex items-center space-x-3 bg-white px-6 py-4 rounded-xl shadow-sm">
-            <Shield className="h-6 w-6 text-blue-600" />
+          <div className="flex items-center space-x-3 bg-white dark:bg-gray-800 px-6 py-4 rounded-xl shadow-sm">
+            <Shield className="h-6 w-6 text-blue-600 dark:text-blue-400" />
             <div>
-              <div className="font-semibold text-gray-900">NABL Accredited</div>
-              <div className="text-sm text-gray-600">Quality assured</div>
+              <div className="font-semibold text-gray-900 dark:text-white">NABL Accredited</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Quality assured</div>
             </div>
           </div>
         </div>
 
         {/* Navigation Controls */}
         <div className="flex items-center justify-between mb-8">
-          <h3 className="text-xl font-semibold text-gray-800">Popular Diagnostic Tests</h3>
+          <div>
+            <h3 className="text-xl font-semibold text-gray-800 dark:text-white">
+              Popular Diagnostic Tests
+            </h3>
+            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+              {tests.length} tests available
+            </p>
+          </div>
           <div className="flex space-x-3">
             <button
               onClick={scrollLeft}
-              className="w-10 h-10 rounded-full bg-white border border-gray-300 flex items-center justify-center hover:bg-gray-50 transition-colors shadow-sm"
+              className="w-10 h-10 rounded-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm"
               aria-label="Scroll left"
             >
-              <ChevronLeft className="h-5 w-5 text-gray-600" />
+              <ChevronLeft className="h-5 w-5 text-gray-600 dark:text-gray-400" />
             </button>
             <button
               onClick={scrollRight}
-              className="w-10 h-10 rounded-full bg-white border border-gray-300 flex items-center justify-center hover:bg-gray-50 transition-colors shadow-sm"
+              className="w-10 h-10 rounded-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm"
               aria-label="Scroll right"
             >
-              <ChevronRight className="h-5 w-5 text-gray-600" />
+              <ChevronRight className="h-5 w-5 text-gray-600 dark:text-gray-400" />
             </button>
           </div>
         </div>
@@ -382,52 +477,86 @@ function BookTest() {
             {tests.map((test) => (
               <div
                 key={test.id}
-                className="flex-shrink-0 w-80 bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 overflow-hidden"
+                className="flex-shrink-0 w-80 bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-700 overflow-hidden"
               >
                 <div className="p-6">
-                  {/* Category and ID */}
+                  {/* Category and Discount */}
                   <div className="flex justify-between items-start mb-4">
                     <span className={`px-3 py-1 text-xs font-semibold rounded-full ${getCategoryColor(test.category)}`}>
                       {test.category}
                     </span>
-                    <div className="text-xs font-medium text-gray-500">{test.id}</div>
+                    {test.discountPercentage > 0 && (
+                      <div className="text-xs font-medium text-green-600 dark:text-green-400">
+                        {test.discountPercentage}% OFF
+                      </div>
+                    )}
                   </div>
 
+                  {/* Test Image */}
+                  {test.image && (
+                    <div className="mb-4 h-48 w-full rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-700">
+                      <img 
+                        src={test.image} 
+                        alt={test.title}
+                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                        onError={(e) => {
+                          e.target.style.display = 'none';
+                          e.target.parentElement.classList.add('flex', 'items-center', 'justify-center');
+                          e.target.parentElement.innerHTML = '<Activity className="h-16 w-16 text-blue-600 dark:text-blue-400" />';
+                        }}
+                      />
+                    </div>
+                  )}
+
                   {/* Test Title */}
-                  <h3 className="text-lg font-bold text-gray-900 mb-4 hover:text-blue-600 transition-colors cursor-pointer line-clamp-2 h-14">
+                  <h3 
+                    onClick={() => handleBookNow(test)}
+                    className="text-lg font-bold text-gray-900 dark:text-white mb-4 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer line-clamp-2 h-14"
+                  >
                     {test.title}
                   </h3>
 
                   {/* Test Details */}
                   <div className="space-y-3 mb-6">
                     <div className="flex items-center">
-                      <div className="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center mr-3">
-                        <Activity className="h-5 w-5 text-blue-600" />
+                      <div className="w-10 h-10 bg-blue-50 dark:bg-blue-900/20 rounded-lg flex items-center justify-center mr-3">
+                        <Activity className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                       </div>
                       <div>
-                        <div className="text-sm font-semibold text-gray-900">{test.parameters}</div>
-                        <div className="text-xs text-gray-500">Comprehensive Analysis</div>
+                        <div className="text-sm font-semibold text-gray-900 dark:text-white">
+                          {test.parameters}
+                        </div>
+                        <div className="text-xs text-gray-500 dark:text-gray-400">Comprehensive Analysis</div>
                       </div>
+                    </div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">
+                      Report time: {test.reportTime || '24 hours'}
                     </div>
                   </div>
 
                   {/* Pricing */}
                   <div className="mb-6">
                     <div className="flex items-baseline space-x-3">
-                      <span className="text-2xl font-bold text-blue-900">{test.discountedPrice}</span>
-                      <span className="text-gray-500">per test</span>
+                      <span className="text-2xl font-bold text-blue-900 dark:text-blue-300">
+                        {formatIndianRupee(test.discountedPrice)}
+                      </span>
+                      <span className="text-gray-500 dark:text-gray-400">per test</span>
                     </div>
-                    {test.discount !== '0%' && (
+                    {test.discountPercentage > 0 && (
                       <div className="mt-2">
-                        <span className="text-sm text-gray-500 line-through mr-2">{test.originalPrice}</span>
-                        <span className="text-sm font-semibold text-green-600">Save {test.discount}</span>
+                        <span className="text-sm text-gray-500 dark:text-gray-400 line-through mr-2">
+                          {formatIndianRupee(test.originalPrice)}
+                        </span>
+                        <span className="text-sm font-semibold text-green-600 dark:text-green-400">
+                          Save {test.discountPercentage}%
+                        </span>
                       </div>
                     )}
                   </div>
 
                   {/* Book Now Button */}
                   <button
-                    onClick={() => handleBookNow(test.link)}
+                    onClick={() => handleBookNow(test)}
                     className="w-full py-3 bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-[1.02] shadow-md hover:shadow-lg"
                   >
                     Book Test Now
@@ -436,6 +565,16 @@ function BookTest() {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* View All Button */}
+        <div className="text-center mt-10">
+          <button 
+            onClick={handleViewAllTests}
+            className="px-8 py-3.5 bg-white dark:bg-gray-800 border-2 border-blue-700 dark:border-blue-500 text-blue-700 dark:text-blue-400 font-semibold rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors duration-300 shadow-sm"
+          >
+            View All Tests
+          </button>
         </div>
       </div>
 

@@ -1,47 +1,58 @@
 // src/routes/public.routes.js
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const publicController = require('../controllers/public.controller');
-const upload = require('../utils/fileUpload');
+const publicController = require("../controllers/public.controller");
+const upload = require("../utils/fileUpload");
 
 // States and Cities
-router.get('/states', publicController.getStates);
-router.get('/cities/:stateId', publicController.getCities);
+router.get("/states", publicController.getStates);
+router.get("/cities/:stateId", publicController.getCities);
 
 // Search
-router.get('/search', publicController.search);
+router.get("/search", publicController.search);
 
 // Doctors
-router.get('/doctors', publicController.getDoctors);
-router.get('/doctors/:id', publicController.getDoctorById);
+router.get("/doctors", publicController.getDoctors);
+router.get("/doctors/:id", publicController.getDoctorById);
 
 // Tests
-router.get('/tests', publicController.getTests);
-router.get('/tests/:id', publicController.getTestById);
+// router.get('/tests', publicController.getTests);
+// router.get('/tests/:id', publicController.getTestById);
+router.get("/tests/popular", publicController.getPopularTests);
+
+// Get all tests with filters (for Test.jsx page)
+router.get("/tests/all", publicController.getAllTests);
+
+// Get test by ID or slug
+router.get("/tests/:id", publicController.getTestById);
 
 // Packages
-router.get('/packages', publicController.getPackages);
-router.get('/packages/popular', publicController.getPopularPackages);
-router.get('/packages/:id', publicController.getPackageById);
+router.get("/packages", publicController.getPackages);
+router.get("/packages/popular", publicController.getPopularPackages);
+router.get("/packages/:id", publicController.getPackageById);
 
 // Testimonials
-router.get('/testimonials', publicController.getTestimonials);
+router.get("/testimonials", publicController.getTestimonials);
 
 // About Page
-router.get('/about', publicController.getAboutContent);
+router.get("/about", publicController.getAboutContent);
 
 // Branches
-router.get('/branches', publicController.getBranches);
+router.get("/branches", publicController.getBranches);
 
 // Upload Prescription
-router.post('/prescriptions', upload.single('prescription'), publicController.uploadPrescription);
+router.post(
+  "/prescriptions",
+  upload.single("prescription"),
+  publicController.uploadPrescription,
+);
 
 // Home Collection Request
-router.post('/home-collection', publicController.submitHomeCollection);
+router.post("/home-collection", publicController.submitHomeCollection);
 
 // Legal Pages
-router.get('/privacy-policy', publicController.getPrivacyPolicy);
-router.get('/terms', publicController.getTerms);
-router.get('/disclaimer', publicController.getDisclaimer);
+router.get("/privacy-policy", publicController.getPrivacyPolicy);
+router.get("/terms", publicController.getTerms);
+router.get("/disclaimer", publicController.getDisclaimer);
 
 module.exports = router;
