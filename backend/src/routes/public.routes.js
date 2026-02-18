@@ -46,6 +46,8 @@ router.post(
   upload.single("prescription"),
   publicController.uploadPrescription,
 );
+// About Page
+router.get('/about', publicController.getAboutContent);
 
 // Home Collection Request
 router.post("/home-collection", publicController.submitHomeCollection);

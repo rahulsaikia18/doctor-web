@@ -14,7 +14,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
     journey: [],
     whyChooseUs: [],
     boardOfDirectors: [],
-    images: []
+    isActive: true
   });
   
   const [newImages, setNewImages] = useState([]);
@@ -22,8 +22,14 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
   
   // Form sections
   const [journeyItem, setJourneyItem] = useState({ year: '', title: '', description: '' });
-  const [whyChooseUsItem, setWhyChooseUsItem] = useState({ title: '', description: '', icon: '' });
-  const [boardMember, setBoardMember] = useState({ name: '', position: '', description: '', image: null });
+  const [whyChooseUsItem, setWhyChooseUsItem] = useState({ title: '', description: '', icon: '✅' });
+  const [boardMember, setBoardMember] = useState({ 
+    name: '', 
+    position: '', 
+    description: '', 
+    image: null,
+    imageFile: null 
+  });
 
   useEffect(() => {
     if (aboutContent) {
@@ -37,30 +43,17 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
         visionDescription: aboutContent.visionDescription || '',
         journey: aboutContent.journey || [],
         whyChooseUs: aboutContent.whyChooseUs || [],
-        boardOfDirectors: aboutContent.boardOfDirectors || []
+        boardOfDirectors: aboutContent.boardOfDirectors || [],
+        isActive: aboutContent.isActive !== undefined ? aboutContent.isActive : true
       });
-    } else {
-      resetForm();
     }
-  }, [aboutContent]);
+  }, [aboutContent, isOpen]);
 
   const resetForm = () => {
-    setFormData({
-      title: '',
-      subtitle: '',
-      description: '',
-      missionTitle: '',
-      missionDescription: '',
-      visionTitle: '',
-      visionDescription: '',
-      journey: [],
-      whyChooseUs: [],
-      boardOfDirectors: []
-    });
-    setNewImages([]);
     setJourneyItem({ year: '', title: '', description: '' });
-    setWhyChooseUsItem({ title: '', description: '', icon: '' });
-    setBoardMember({ name: '', position: '', description: '', image: null });
+    setWhyChooseUsItem({ title: '', description: '', icon: '✅' });
+    setBoardMember({ name: '', position: '', description: '', image: null, imageFile: null });
+    setNewImages([]);
   };
 
   const handleImageUpload = (e) => {
@@ -87,6 +80,8 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
         journey: [...formData.journey, { ...journeyItem }]
       });
       setJourneyItem({ year: '', title: '', description: '' });
+    } else {
+      alert('Year and Title are required for journey milestones');
     }
   };
 
@@ -103,7 +98,9 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
         ...formData,
         whyChooseUs: [...formData.whyChooseUs, { ...whyChooseUsItem }]
       });
-      setWhyChooseUsItem({ title: '', description: '', icon: '' });
+      setWhyChooseUsItem({ title: '', description: '', icon: '✅' });
+    } else {
+      alert('Title and Description are required for features');
     }
   };
 
@@ -116,14 +113,22 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
 
   const addBoardMember = () => {
     if (boardMember.name && boardMember.position) {
+      const newMember = {
+        name: boardMember.name,
+        position: boardMember.position,
+        description: boardMember.description,
+        image: boardMember.imageFile ? URL.createObjectURL(boardMember.imageFile) : '',
+        imageFile: boardMember.imageFile // Store the file object separately
+      };
+      
       setFormData({
         ...formData,
-        boardOfDirectors: [...formData.boardOfDirectors, { 
-          ...boardMember,
-          image: boardMember.image ? URL.createObjectURL(boardMember.image) : ''
-        }]
+        boardOfDirectors: [...formData.boardOfDirectors, newMember]
       });
-      setBoardMember({ name: '', position: '', description: '', image: null });
+      
+      setBoardMember({ name: '', position: '', description: '', image: null, imageFile: null });
+    } else {
+      alert('Name and Position are required for board members');
     }
   };
 
@@ -137,7 +142,15 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
   const handleBoardMemberImage = (e) => {
     const file = e.target.files[0];
     if (file) {
-      setBoardMember({ ...boardMember, image: file });
+      if (file.size > 5 * 1024 * 1024) {
+        alert('Image size should be less than 5MB');
+        return;
+      }
+      setBoardMember({ 
+        ...boardMember, 
+        image: URL.createObjectURL(file),
+        imageFile: file 
+      });
     }
   };
 
@@ -157,10 +170,28 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
 
     try {
       setLoading(true);
-      await onSubmit(formData, newImages);
-      onClose();
+      
+      // Prepare board members data
+      const boardMembersData = formData.boardOfDirectors.map(member => ({
+        name: member.name,
+        position: member.position,
+        description: member.description,
+        // Image will be handled via file upload separately
+        image: member.imageFile || member.image
+      }));
+
+      // Prepare form data for submission
+      const dataToSubmit = {
+        ...formData,
+        boardOfDirectors: boardMembersData
+      };
+
+      // Pass new images and board member files separately
+      await onSubmit(dataToSubmit, newImages);
+      resetForm();
     } catch (error) {
       console.error('Form submission error:', error);
+      alert('Failed to save changes. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -173,9 +204,14 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
       <div className="bg-white dark:bg-gray-800 rounded-xl w-full max-w-6xl max-h-[90vh] overflow-y-auto">
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white">Edit About Page Content</h2>
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+              {aboutContent ? 'Edit About Page' : 'Add About Page Content'}
+            </h2>
             <button
-              onClick={onClose}
+              onClick={() => {
+                resetForm();
+                onClose();
+              }}
               className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
               disabled={loading}
             >
@@ -481,7 +517,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                   {formData.whyChooseUs.map((item, index) => (
                     <div key={index} className="flex items-center justify-between bg-gray-50 dark:bg-gray-700 p-3 rounded">
                       <div className="flex items-center space-x-3">
-                        {item.icon && <span>{item.icon}</span>}
+                        {item.icon && <span className="text-lg">{item.icon}</span>}
                         <div>
                           <div className="font-medium text-gray-900 dark:text-white">{item.title}</div>
                           <div className="text-sm text-gray-600 dark:text-gray-400">{item.description}</div>
@@ -577,7 +613,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                         ) : (
                           <div className="h-10 w-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center">
                             <span className="text-white font-bold">
-                              {member.name.charAt(0)}
+                              {member.name?.charAt(0) || '?'}
                             </span>
                           </div>
                         )}
@@ -600,10 +636,29 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
               )}
             </div>
 
+            {/* Status Toggle */}
+            <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
+              <label className="flex items-center space-x-3">
+                <input
+                  type="checkbox"
+                  checked={formData.isActive}
+                  onChange={(e) => setFormData({...formData, isActive: e.target.checked})}
+                  className="h-4 w-4 text-blue-600 rounded focus:ring-blue-500"
+                  disabled={loading}
+                />
+                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                  Page is active (visible to users)
+                </span>
+              </label>
+            </div>
+
             <div className="pt-6 border-t border-gray-200 dark:border-gray-700 flex justify-end space-x-3">
               <button
                 type="button"
-                onClick={onClose}
+                onClick={() => {
+                  resetForm();
+                  onClose();
+                }}
                 className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50"
                 disabled={loading}
               >

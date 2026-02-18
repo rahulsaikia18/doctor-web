@@ -5,7 +5,59 @@ const Test = require('../models/test.model');
 const Package = require('../models/package.model');
 const Testimonial = require('../models/testimonial.model');
 const Prescription = require('../models/prescription.model');
+const About = require('../models/about.model');
 
+// Get active about page content (for website)
+exports.getAboutContent = async (req, res) => {
+  try {
+    const about = await About.findOne({ isActive: true }).lean();
+    
+    if (!about) {
+      return res.status(404).json({
+        success: false,
+        message: 'About page not found or inactive'
+      });
+    }
+    
+    // Format images with full URLs
+    const formattedAbout = { ...about };
+    
+    if (formattedAbout.images && formattedAbout.images.length > 0) {
+      formattedAbout.images = formattedAbout.images.map(image => {
+        if (image && !image.startsWith('http')) {
+          return `${req.protocol}://${req.get('host')}${image}`;
+        }
+        return image;
+      });
+    }
+    
+    // Format board of directors images
+    if (formattedAbout.boardOfDirectors && formattedAbout.boardOfDirectors.length > 0) {
+      formattedAbout.boardOfDirectors = formattedAbout.boardOfDirectors.map(member => {
+        if (member.image && !member.image.startsWith('http')) {
+          return {
+            ...member,
+            image: `${req.protocol}://${req.get('host')}${member.image}`
+          };
+        }
+        return member;
+      });
+    }
+    
+    res.status(200).json({
+      success: true,
+      about: formattedAbout
+    });
+    
+  } catch (error) {
+    console.error('Error fetching about content:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Error fetching about content',
+      error: error.message
+    });
+  }
+};
 // Get popular tests for homepage
 exports.getPopularTests = async (req, res) => {
   try {

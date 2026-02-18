@@ -58,6 +58,13 @@ router.put('/tests/bulk/update',
 router.get('/tests/export', 
   adminController.exportTests
 );
+// About Page Management
+router.get('/about', adminController.adminGetAboutContent);
+router.put('/about', upload.fields([
+  { name: 'images', maxCount: 10 }
+]), adminController.adminUpdateAbout);
+router.delete('/about/images', adminController.adminDeleteImage);
+router.patch('/about/status', adminController.adminToggleStatus);
 // router.post('/tests', adminController.addTest);
 // router.get('/tests', adminController.getTests);
 // router.put('/tests/:id', adminController.updateTest);

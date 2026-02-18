@@ -8,62 +8,417 @@ const Order = require("../models/order.model");
 const User = require("../models/user.model");
 const TimeSlot = require("../models/timeslot.model");
 const Testimonial = require("../models/testimonial.model");
-
+const About = require("../models/about.model");
 const path = require("path");
 const fs = require("fs");
 
+// ==================== ADMIN CONTROLLERS ====================
+// 🔥 SAFE JSON ARRAY PARSER
+const safeParseArray = (value) => {
+  if (!value) return [];
+  if (Array.isArray(value)) return value;
+
+  if (typeof value === "string") {
+    try {
+      const parsed = JSON.parse(value);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  return [];
+};
+
+// Get about content (admin)
+exports.adminGetAboutContent = async (req, res) => {
+  try {
+    const about = await About.findOne().lean();
+
+    if (!about) {
+      // Return empty structure if no about content exists
+      return res.status(200).json({
+        success: true,
+        about: {
+          title: "",
+          subtitle: "",
+          description: "",
+          missionTitle: "",
+          missionDescription: "",
+          visionTitle: "",
+          visionDescription: "",
+          images: [],
+          journey: [],
+          whyChooseUs: [],
+          boardOfDirectors: [],
+          isActive: true,
+        },
+      });
+    }
+
+    // Format images with full URLs
+    const formattedAbout = { ...about };
+
+    if (formattedAbout.images && formattedAbout.images.length > 0) {
+      formattedAbout.images = formattedAbout.images.map((image) => {
+        if (image && !image.startsWith("http")) {
+          return `${req.protocol}://${req.get("host")}${image}`;
+        }
+        return image;
+      });
+    }
+
+    // Format board of directors images
+    if (
+      formattedAbout.boardOfDirectors &&
+      formattedAbout.boardOfDirectors.length > 0
+    ) {
+      formattedAbout.boardOfDirectors = formattedAbout.boardOfDirectors.map(
+        (member) => {
+          if (member.image && !member.image.startsWith("http")) {
+            return {
+              ...member,
+              image: `${req.protocol}://${req.get("host")}${member.image}`,
+            };
+          }
+          return member;
+        },
+      );
+    }
+
+    res.status(200).json({
+      success: true,
+      about: formattedAbout,
+    });
+  } catch (error) {
+    console.error("Error fetching about content:", error);
+    res.status(500).json({
+      success: false,
+      message: "Error fetching about content",
+      error: error.message,
+    });
+  }
+};
+
+// Create or update about content
+exports.adminUpdateAbout = async (req, res) => {
+  try {
+    const aboutData = { ...req.body };
+    console.log("About update request:", aboutData);
+
+    // Parse JSON fields if they come as strings
+    if (aboutData.journey && typeof aboutData.journey === "string") {
+      try {
+        aboutData.journey = JSON.parse(aboutData.journey);
+      } catch (error) {
+        console.error("Error parsing journey:", error);
+        aboutData.journey = [];
+      }
+    }
+
+    if (aboutData.whyChooseUs && typeof aboutData.whyChooseUs === "string") {
+      try {
+        aboutData.whyChooseUs = JSON.parse(aboutData.whyChooseUs);
+      } catch (error) {
+        console.error("Error parsing whyChooseUs:", error);
+        aboutData.whyChooseUs = [];
+      }
+    }
+    // 🔥 SANITIZE boardOfDirectors.image
+    if (Array.isArray(aboutData.boardOfDirectors)) {
+      aboutData.boardOfDirectors = aboutData.boardOfDirectors.map((member) => ({
+        ...member,
+        image: typeof member.image === "string" ? member.image : "",
+      }));
+    }
+    // ✅ FORCE correct data types BEFORE mongoose
+    aboutData.journey = safeParseArray(aboutData.journey);
+    aboutData.whyChooseUs = safeParseArray(aboutData.whyChooseUs);
+    aboutData.boardOfDirectors = safeParseArray(aboutData.boardOfDirectors);
+
+    // 🔥 FIX image:{} problem
+    aboutData.boardOfDirectors = aboutData.boardOfDirectors.map((member) => ({
+      ...member,
+      image: typeof member.image === "string" ? member.image : "",
+    }));
+
+    // Handle gallery images upload
+    const galleryImages = [];
+    if (req.files && req.files["images"]) {
+      const imageFiles = Array.isArray(req.files["images"])
+        ? req.files["images"]
+        : [req.files["images"]];
+
+      imageFiles.forEach((file) => {
+        galleryImages.push(`/uploads/about/${file.filename}`);
+      });
+    }
+
+    // ================= IMAGE SAVE FIX =================
+    let existingImages = [];
+
+    const existingAbout = await About.findOne();
+    if (existingAbout && Array.isArray(existingAbout.images)) {
+      existingImages = existingAbout.images;
+    }
+
+    const newImages = [];
+
+    if (req.files && req.files.images) {
+      req.files.images.forEach((file) => {
+        newImages.push(`/uploads/about/${file.filename}`);
+      });
+    }
+
+    // ✅ MERGE OLD + NEW
+    aboutData.images = [...existingImages, ...newImages];
+
+    // Handle board member images
+    if (
+      aboutData.boardOfDirectors &&
+      Array.isArray(aboutData.boardOfDirectors)
+    ) {
+      aboutData.boardOfDirectors = aboutData.boardOfDirectors.map((member) => {
+        // For new members with images uploaded in this request
+        // Note: You'll need to handle file uploads for board members separately
+        // For now, we'll just accept the existing image URLs
+        return member;
+      });
+    }
+
+    // Parse boolean fields
+    if (aboutData.isActive !== undefined) {
+      aboutData.isActive =
+        aboutData.isActive === "true" ||
+        aboutData.isActive === true ||
+        aboutData.isActive === "on";
+    }
+
+    // Check if about content exists
+    // const existingAbout = await About.findOne();
+
+    let about;
+    if (existingAbout) {
+      // Update existing
+      about = await About.findByIdAndUpdate(existingAbout._id, aboutData, {
+        new: true,
+        runValidators: true,
+        context: "query",
+      }).lean();
+    } else {
+      // Create new
+      about = new About(aboutData);
+      await about.save();
+      about = about.toObject();
+    }
+
+    // Format images with full URLs for response
+    if (about.images && about.images.length > 0) {
+      about.images = about.images.map((image) => {
+        if (image && !image.startsWith("http")) {
+          return `${req.protocol}://${req.get("host")}${image}`;
+        }
+        return image;
+      });
+    }
+
+    // Format board of directors images
+    if (about.boardOfDirectors && about.boardOfDirectors.length > 0) {
+      about.boardOfDirectors = about.boardOfDirectors.map((member) => {
+        if (member.image && !member.image.startsWith("http")) {
+          return {
+            ...member,
+            image: `${req.protocol}://${req.get("host")}${member.image}`,
+          };
+        }
+        return member;
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "About content updated successfully",
+      about,
+    });
+  } catch (error) {
+    console.error("Error updating about content:", error);
+
+    // Clean up uploaded files if there was an error
+    if (req.files && req.files["images"]) {
+      const imageFiles = Array.isArray(req.files["images"])
+        ? req.files["images"]
+        : [req.files["images"]];
+
+      imageFiles.forEach((file) => {
+        const filePath = path.join(
+          __dirname,
+          "../../uploads/about",
+          file.filename,
+        );
+        fs.unlink(filePath, (err) => {
+          if (err) console.error("Error deleting uploaded file:", err);
+        });
+      });
+    }
+
+    // Handle validation errors
+    if (error.name === "ValidationError") {
+      const messages = Object.values(error.errors).map((err) => err.message);
+      return res.status(400).json({
+        success: false,
+        message: "Validation error",
+        errors: messages,
+      });
+    }
+
+    res.status(500).json({
+      success: false,
+      message: "Error updating about content",
+      error: error.message,
+    });
+  }
+};
+
+// Delete image from about page
+exports.adminDeleteImage = async (req, res) => {
+  try {
+    const { imageUrl } = req.body;
+
+    if (!imageUrl) {
+      return res.status(400).json({
+        success: false,
+        message: "Image URL is required",
+      });
+    }
+
+    // Extract filename from URL
+    const filename = imageUrl.split("/").pop();
+    const imagePath = `/uploads/about/${filename}`;
+
+    // Find about document and remove image
+    const about = await About.findOne();
+
+    if (!about) {
+      return res.status(404).json({
+        success: false,
+        message: "About content not found",
+      });
+    }
+
+    // Remove image from array
+    about.images = about.images.filter((img) => img !== imagePath);
+    await about.save();
+
+    // Delete file from server
+    const fullPath = path.join(__dirname, "../..", imagePath);
+    fs.unlink(fullPath, (err) => {
+      if (err && err.code !== "ENOENT") {
+        console.error("Error deleting image file:", err);
+      }
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Image deleted successfully",
+    });
+  } catch (error) {
+    console.error("Error deleting image:", error);
+    res.status(500).json({
+      success: false,
+      message: "Error deleting image",
+      error: error.message,
+    });
+  }
+};
+
+// Toggle about page status
+exports.adminToggleStatus = async (req, res) => {
+  try {
+    const about = await About.findOne();
+
+    if (!about) {
+      return res.status(404).json({
+        success: false,
+        message: "About content not found",
+      });
+    }
+
+    about.isActive = !about.isActive;
+    await about.save();
+
+    res.status(200).json({
+      success: true,
+      message: `About page ${about.isActive ? "activated" : "deactivated"} successfully`,
+      isActive: about.isActive,
+    });
+  } catch (error) {
+    console.error("Error toggling about status:", error);
+    res.status(500).json({
+      success: false,
+      message: "Error updating about status",
+      error: error.message,
+    });
+  }
+};
+
 exports.adminGetTestimonials = async (req, res) => {
   try {
-    const { 
-      page = 1, 
-      limit = 15, 
-      sortBy = 'createdAt', 
-      order = 'desc',
+    const {
+      page = 1,
+      limit = 15,
+      sortBy = "createdAt",
+      order = "desc",
       search,
       rating,
       status,
-      featured 
+      featured,
     } = req.query;
-    
+
     const skip = (parseInt(page) - 1) * parseInt(limit);
-    
+
     // Build filter
     const filter = {};
-    
+
     // Search filter
-    if (search && search.trim() !== '') {
+    if (search && search.trim() !== "") {
       filter.$or = [
-        { name: { $regex: search, $options: 'i' } },
-        { comment: { $regex: search, $options: 'i' } },
-        { designation: { $regex: search, $options: 'i' } }
+        { name: { $regex: search, $options: "i" } },
+        { comment: { $regex: search, $options: "i" } },
+        { designation: { $regex: search, $options: "i" } },
       ];
     }
-    
+
     // Rating filter
-    if (rating && rating !== 'all') {
+    if (rating && rating !== "all") {
       filter.rating = parseInt(rating);
     }
-    
+
     // Status filter
-    if (status === 'active') {
+    if (status === "active") {
       filter.isActive = true;
-    } else if (status === 'inactive') {
+    } else if (status === "inactive") {
       filter.isActive = false;
     }
-    
+
     // Featured filter
-    if (featured === 'true') {
+    if (featured === "true") {
       filter.featured = true;
-    } else if (featured === 'false') {
+    } else if (featured === "false") {
       filter.featured = false;
     }
-    
+
     // Validate sort field
-    const allowedSortFields = ['name', 'rating', 'createdAt', 'updatedAt', 'order'];
-    const sortField = allowedSortFields.includes(sortBy) ? sortBy : 'createdAt';
-    const sortOrder = order === 'asc' ? 1 : -1;
+    const allowedSortFields = [
+      "name",
+      "rating",
+      "createdAt",
+      "updatedAt",
+      "order",
+    ];
+    const sortField = allowedSortFields.includes(sortBy) ? sortBy : "createdAt";
+    const sortOrder = order === "asc" ? 1 : -1;
     const sort = { [sortField]: sortOrder };
-    
+
     // Execute queries in parallel
     const [testimonials, total] = await Promise.all([
       Testimonial.find(filter)
@@ -71,36 +426,36 @@ exports.adminGetTestimonials = async (req, res) => {
         .skip(skip)
         .limit(parseInt(limit))
         .lean(),
-      Testimonial.countDocuments(filter)
+      Testimonial.countDocuments(filter),
     ]);
-    
+
     // Format testimonials with full image URLs
-    const formattedTestimonials = testimonials.map(testimonial => {
+    const formattedTestimonials = testimonials.map((testimonial) => {
       const testimonialObj = { ...testimonial };
-      
+
       // Add full image URL
-      if (testimonialObj.image && !testimonialObj.image.startsWith('http')) {
-        testimonialObj.image = `${req.protocol}://${req.get('host')}${testimonialObj.image}`;
+      if (testimonialObj.image && !testimonialObj.image.startsWith("http")) {
+        testimonialObj.image = `${req.protocol}://${req.get("host")}${testimonialObj.image}`;
       }
-      
+
       return testimonialObj;
     });
-    
+
     // Get statistics for dashboard
     const stats = await Testimonial.aggregate([
       {
         $group: {
           _id: null,
           total: { $sum: 1 },
-          active: { $sum: { $cond: [{ $eq: ['$isActive', true] }, 1, 0] } },
-          inactive: { $sum: { $cond: [{ $eq: ['$isActive', false] }, 1, 0] } },
-          avgRating: { $avg: '$rating' },
-          fiveStar: { $sum: { $cond: [{ $eq: ['$rating', 5] }, 1, 0] } },
-          featured: { $sum: { $cond: [{ $eq: ['$featured', true] }, 1, 0] } }
-        }
-      }
+          active: { $sum: { $cond: [{ $eq: ["$isActive", true] }, 1, 0] } },
+          inactive: { $sum: { $cond: [{ $eq: ["$isActive", false] }, 1, 0] } },
+          avgRating: { $avg: "$rating" },
+          fiveStar: { $sum: { $cond: [{ $eq: ["$rating", 5] }, 1, 0] } },
+          featured: { $sum: { $cond: [{ $eq: ["$featured", true] }, 1, 0] } },
+        },
+      },
     ]);
-    
+
     res.status(200).json({
       success: true,
       count: formattedTestimonials.length,
@@ -113,17 +468,16 @@ exports.adminGetTestimonials = async (req, res) => {
         inactive: 0,
         avgRating: 0,
         fiveStar: 0,
-        featured: 0
+        featured: 0,
       },
-      testimonials: formattedTestimonials
+      testimonials: formattedTestimonials,
     });
-    
   } catch (error) {
-    console.error('Error fetching testimonials:', error);
+    console.error("Error fetching testimonials:", error);
     res.status(500).json({
       success: false,
-      message: 'Error fetching testimonials',
-      error: error.message
+      message: "Error fetching testimonials",
+      error: error.message,
     });
   }
 };
@@ -132,32 +486,31 @@ exports.adminGetTestimonials = async (req, res) => {
 exports.adminGetTestimonialById = async (req, res) => {
   try {
     const { id } = req.params;
-    
+
     const testimonial = await Testimonial.findById(id).lean();
-    
+
     if (!testimonial) {
       return res.status(404).json({
         success: false,
-        message: 'Testimonial not found'
+        message: "Testimonial not found",
       });
     }
-    
+
     // Add full image URL
-    if (testimonial.image && !testimonial.image.startsWith('http')) {
-      testimonial.image = `${req.protocol}://${req.get('host')}${testimonial.image}`;
+    if (testimonial.image && !testimonial.image.startsWith("http")) {
+      testimonial.image = `${req.protocol}://${req.get("host")}${testimonial.image}`;
     }
-    
+
     res.status(200).json({
       success: true,
-      testimonial
+      testimonial,
     });
-    
   } catch (error) {
-    console.error('Error fetching testimonial:', error);
+    console.error("Error fetching testimonial:", error);
     res.status(500).json({
       success: false,
-      message: 'Error fetching testimonial',
-      error: error.message
+      message: "Error fetching testimonial",
+      error: error.message,
     });
   }
 };
@@ -166,80 +519,83 @@ exports.adminGetTestimonialById = async (req, res) => {
 exports.adminAddTestimonial = async (req, res) => {
   try {
     const testimonialData = { ...req.body };
-    
+
     // Handle image upload
     if (req.file) {
       testimonialData.image = `/uploads/testimonials/${req.file.filename}`;
     }
-    
+
     // Parse numeric fields
     if (testimonialData.rating) {
       testimonialData.rating = parseInt(testimonialData.rating);
     }
-    
+
     if (testimonialData.order) {
       testimonialData.order = parseInt(testimonialData.order);
     }
-    
+
     // Parse boolean fields
-    testimonialData.isActive = 
-      testimonialData.isActive === 'true' || 
+    testimonialData.isActive =
+      testimonialData.isActive === "true" ||
       testimonialData.isActive === true ||
-      testimonialData.isActive === 'on';
-    
-    testimonialData.featured = 
-      testimonialData.featured === 'true' || 
+      testimonialData.isActive === "on";
+
+    testimonialData.featured =
+      testimonialData.featured === "true" ||
       testimonialData.featured === true ||
-      testimonialData.featured === 'on';
-    
-    testimonialData.verified = 
-      testimonialData.verified === 'true' || 
+      testimonialData.featured === "on";
+
+    testimonialData.verified =
+      testimonialData.verified === "true" ||
       testimonialData.verified === true ||
-      testimonialData.verified === 'on';
-    
+      testimonialData.verified === "on";
+
     // Create new testimonial
     const testimonial = new Testimonial(testimonialData);
     await testimonial.save();
-    
+
     // Add full image URL for response
     const testimonialObj = testimonial.toObject();
-    if (testimonialObj.image && !testimonialObj.image.startsWith('http')) {
-      testimonialObj.image = `${req.protocol}://${req.get('host')}${testimonialObj.image}`;
+    if (testimonialObj.image && !testimonialObj.image.startsWith("http")) {
+      testimonialObj.image = `${req.protocol}://${req.get("host")}${testimonialObj.image}`;
     }
-    
-    console.log('Testimonial added successfully:', testimonialObj);
-    
+
+    console.log("Testimonial added successfully:", testimonialObj);
+
     res.status(201).json({
       success: true,
-      message: 'Testimonial added successfully',
-      testimonial: testimonialObj
+      message: "Testimonial added successfully",
+      testimonial: testimonialObj,
     });
-    
   } catch (error) {
-    console.error('Error adding testimonial:', error);
-    
+    console.error("Error adding testimonial:", error);
+
     // Clean up uploaded file if there was an error
     if (req.file) {
-      const filePath = path.join(__dirname, '../../uploads/testimonials', req.file.filename);
+      const filePath = path.join(
+        __dirname,
+        "../../uploads/testimonials",
+        req.file.filename,
+      );
       fs.unlink(filePath, (err) => {
-        if (err) console.error('Error deleting uploaded file:', err);
+        if (err) console.error("Error deleting uploaded file:", err);
       });
     }
-    
+
     // Handle validation errors
-    if (error.name === 'ValidationError') {
-      const messages = Object.values(error.errors).map(err => err.message);
+    if (error.name === "ValidationError") {
+      const messages = Object.values(error.errors).map((err) => err.message);
       return res.status(400).json({
         success: false,
-        message: 'Validation error',
-        errors: messages
+        message: "Validation error",
+        errors: messages,
       });
     }
-    
+
     res.status(500).json({
       success: false,
-      message: 'Error adding testimonial',
-      error: error.message
+      message: "Error adding testimonial",
+      error: error.message,
     });
   }
 };
@@ -249,132 +605,152 @@ exports.adminUpdateTestimonial = async (req, res) => {
   try {
     const { id } = req.params;
     const updateData = { ...req.body };
-    
-    console.log('Update request for testimonial ID:', id);
-    console.log('Update data:', updateData);
-    console.log('File:', req.file);
-    
+
+    console.log("Update request for testimonial ID:", id);
+    console.log("Update data:", updateData);
+    console.log("File:", req.file);
+
     // Find existing testimonial
     const existingTestimonial = await Testimonial.findById(id);
     if (!existingTestimonial) {
       return res.status(404).json({
         success: false,
-        message: 'Testimonial not found'
+        message: "Testimonial not found",
       });
     }
-    
+
     // Handle image upload - only update if new file provided
     if (req.file) {
       // Delete old image if exists
-      if (existingTestimonial.image && existingTestimonial.image.startsWith('/uploads/')) {
-        const oldImagePath = path.join(__dirname, '../..', existingTestimonial.image);
+      if (
+        existingTestimonial.image &&
+        existingTestimonial.image.startsWith("/uploads/")
+      ) {
+        const oldImagePath = path.join(
+          __dirname,
+          "../..",
+          existingTestimonial.image,
+        );
         fs.unlink(oldImagePath, (err) => {
-          if (err && err.code !== 'ENOENT') {
-            console.error('Error deleting old image:', err);
+          if (err && err.code !== "ENOENT") {
+            console.error("Error deleting old image:", err);
           }
         });
       }
       updateData.image = `/uploads/testimonials/${req.file.filename}`;
-    } else if (updateData.image === '') {
+    } else if (updateData.image === "") {
       // Handle explicit image removal (empty string sent from frontend)
-      console.log('Image removal requested');
-      if (existingTestimonial.image && existingTestimonial.image.startsWith('/uploads/')) {
-        const oldImagePath = path.join(__dirname, '../..', existingTestimonial.image);
+      console.log("Image removal requested");
+      if (
+        existingTestimonial.image &&
+        existingTestimonial.image.startsWith("/uploads/")
+      ) {
+        const oldImagePath = path.join(
+          __dirname,
+          "../..",
+          existingTestimonial.image,
+        );
         fs.unlink(oldImagePath, (err) => {
-          if (err && err.code !== 'ENOENT') {
-            console.error('Error deleting old image:', err);
+          if (err && err.code !== "ENOENT") {
+            console.error("Error deleting old image:", err);
           }
         });
       }
-      updateData.image = '';
-    } else if (updateData.image === undefined || updateData.image === 'undefined') {
+      updateData.image = "";
+    } else if (
+      updateData.image === undefined ||
+      updateData.image === "undefined"
+    ) {
       // If image field is not provided at all, keep existing
-      console.log('Image field not provided, keeping existing');
+      console.log("Image field not provided, keeping existing");
       delete updateData.image;
     }
-    
+
     // Parse numeric fields
     if (updateData.rating !== undefined) {
       updateData.rating = parseInt(updateData.rating);
     }
-    
+
     if (updateData.order !== undefined) {
       updateData.order = parseInt(updateData.order);
     }
-    
+
     // Parse boolean fields
     if (updateData.isActive !== undefined) {
-      updateData.isActive = 
-        updateData.isActive === 'true' || 
+      updateData.isActive =
+        updateData.isActive === "true" ||
         updateData.isActive === true ||
-        updateData.isActive === 'on';
+        updateData.isActive === "on";
     }
-    
+
     if (updateData.featured !== undefined) {
-      updateData.featured = 
-        updateData.featured === 'true' || 
+      updateData.featured =
+        updateData.featured === "true" ||
         updateData.featured === true ||
-        updateData.featured === 'on';
+        updateData.featured === "on";
     }
-    
+
     if (updateData.verified !== undefined) {
-      updateData.verified = 
-        updateData.verified === 'true' || 
+      updateData.verified =
+        updateData.verified === "true" ||
         updateData.verified === true ||
-        updateData.verified === 'on';
+        updateData.verified === "on";
     }
-    
+
     // Update testimonial
     const testimonial = await Testimonial.findByIdAndUpdate(id, updateData, {
       new: true,
-      runValidators: true
+      runValidators: true,
     }).lean();
-    
+
     if (!testimonial) {
       return res.status(404).json({
         success: false,
-        message: 'Testimonial not found after update'
+        message: "Testimonial not found after update",
       });
     }
-    
+
     // Add full image URL
-    if (testimonial.image && !testimonial.image.startsWith('http')) {
-      testimonial.image = `${req.protocol}://${req.get('host')}${testimonial.image}`;
+    if (testimonial.image && !testimonial.image.startsWith("http")) {
+      testimonial.image = `${req.protocol}://${req.get("host")}${testimonial.image}`;
     }
-    
-    console.log('Testimonial updated successfully:', testimonial);
-    
+
+    console.log("Testimonial updated successfully:", testimonial);
+
     res.status(200).json({
       success: true,
-      message: 'Testimonial updated successfully',
-      testimonial
+      message: "Testimonial updated successfully",
+      testimonial,
     });
-    
   } catch (error) {
-    console.error('Error updating testimonial:', error);
-    
+    console.error("Error updating testimonial:", error);
+
     // Clean up uploaded file if there was an error
     if (req.file) {
-      const filePath = path.join(__dirname, '../../uploads/testimonials', req.file.filename);
+      const filePath = path.join(
+        __dirname,
+        "../../uploads/testimonials",
+        req.file.filename,
+      );
       fs.unlink(filePath, (err) => {
-        if (err) console.error('Error deleting uploaded file:', err);
+        if (err) console.error("Error deleting uploaded file:", err);
       });
     }
-    
+
     // Handle validation errors
-    if (error.name === 'ValidationError') {
-      const messages = Object.values(error.errors).map(err => err.message);
+    if (error.name === "ValidationError") {
+      const messages = Object.values(error.errors).map((err) => err.message);
       return res.status(400).json({
         success: false,
-        message: 'Validation error',
-        errors: messages
+        message: "Validation error",
+        errors: messages,
       });
     }
-    
+
     res.status(500).json({
       success: false,
-      message: 'Error updating testimonial',
-      error: error.message
+      message: "Error updating testimonial",
+      error: error.message,
     });
   }
 };
@@ -383,41 +759,40 @@ exports.adminUpdateTestimonial = async (req, res) => {
 exports.adminDeleteTestimonial = async (req, res) => {
   try {
     const { id } = req.params;
-    
+
     // Find testimonial first to get image path
     const testimonial = await Testimonial.findById(id);
-    
+
     if (!testimonial) {
       return res.status(404).json({
         success: false,
-        message: 'Testimonial not found'
+        message: "Testimonial not found",
       });
     }
-    
+
     // Delete associated image if exists
-    if (testimonial.image && testimonial.image.startsWith('/uploads/')) {
-      const imagePath = path.join(__dirname, '../..', testimonial.image);
+    if (testimonial.image && testimonial.image.startsWith("/uploads/")) {
+      const imagePath = path.join(__dirname, "../..", testimonial.image);
       fs.unlink(imagePath, (err) => {
-        if (err && err.code !== 'ENOENT') {
-          console.error('Error deleting testimonial image:', err);
+        if (err && err.code !== "ENOENT") {
+          console.error("Error deleting testimonial image:", err);
         }
       });
     }
-    
+
     // Delete testimonial from database
     await Testimonial.findByIdAndDelete(id);
-    
+
     res.status(200).json({
       success: true,
-      message: 'Testimonial deleted successfully'
+      message: "Testimonial deleted successfully",
     });
-    
   } catch (error) {
-    console.error('Error deleting testimonial:', error);
+    console.error("Error deleting testimonial:", error);
     res.status(500).json({
       success: false,
-      message: 'Error deleting testimonial',
-      error: error.message
+      message: "Error deleting testimonial",
+      error: error.message,
     });
   }
 };
@@ -426,37 +801,37 @@ exports.adminDeleteTestimonial = async (req, res) => {
 exports.adminToggleTestimonialStatus = async (req, res) => {
   try {
     const { id } = req.params;
-    
+
     const testimonial = await Testimonial.findById(id);
-    
+
     if (!testimonial) {
       return res.status(404).json({
         success: false,
-        message: 'Testimonial not found'
+        message: "Testimonial not found",
       });
     }
-    
+
     // Toggle isActive status
     testimonial.isActive = !testimonial.isActive;
     await testimonial.save();
-    
+
     res.status(200).json({
       success: true,
-      message: `Testimonial ${testimonial.isActive ? 'activated' : 'deactivated'} successfully`,
+      message: `Testimonial ${testimonial.isActive ? "activated" : "deactivated"} successfully`,
       testimonial: {
         ...testimonial.toObject(),
-        image: testimonial.image && !testimonial.image.startsWith('http') 
-          ? `${req.protocol}://${req.get('host')}${testimonial.image}`
-          : testimonial.image
-      }
+        image:
+          testimonial.image && !testimonial.image.startsWith("http")
+            ? `${req.protocol}://${req.get("host")}${testimonial.image}`
+            : testimonial.image,
+      },
     });
-    
   } catch (error) {
-    console.error('Error toggling testimonial status:', error);
+    console.error("Error toggling testimonial status:", error);
     res.status(500).json({
       success: false,
-      message: 'Error updating testimonial status',
-      error: error.message
+      message: "Error updating testimonial status",
+      error: error.message,
     });
   }
 };
@@ -465,54 +840,57 @@ exports.adminToggleTestimonialStatus = async (req, res) => {
 exports.adminBulkUpdateTestimonials = async (req, res) => {
   try {
     const { testimonialIds, updates } = req.body;
-    
-    if (!testimonialIds || !Array.isArray(testimonialIds) || testimonialIds.length === 0) {
+
+    if (
+      !testimonialIds ||
+      !Array.isArray(testimonialIds) ||
+      testimonialIds.length === 0
+    ) {
       return res.status(400).json({
         success: false,
-        message: 'No testimonial IDs provided'
+        message: "No testimonial IDs provided",
       });
     }
-    
-    if (!updates || typeof updates !== 'object') {
+
+    if (!updates || typeof updates !== "object") {
       return res.status(400).json({
         success: false,
-        message: 'No updates provided'
+        message: "No updates provided",
       });
     }
-    
+
     // Prepare update data
     const updateData = { ...updates };
-    
+
     // Parse boolean fields
     if (updateData.isActive !== undefined) {
-      updateData.isActive = 
-        updateData.isActive === 'true' || updateData.isActive === true;
+      updateData.isActive =
+        updateData.isActive === "true" || updateData.isActive === true;
     }
-    
+
     if (updateData.featured !== undefined) {
-      updateData.featured = 
-        updateData.featured === 'true' || updateData.featured === true;
+      updateData.featured =
+        updateData.featured === "true" || updateData.featured === true;
     }
-    
+
     // Update multiple testimonials
     const result = await Testimonial.updateMany(
       { _id: { $in: testimonialIds } },
       updateData,
-      { runValidators: true }
+      { runValidators: true },
     );
-    
+
     res.status(200).json({
       success: true,
       message: `${result.modifiedCount} testimonials updated successfully`,
-      modifiedCount: result.modifiedCount
+      modifiedCount: result.modifiedCount,
     });
-    
   } catch (error) {
-    console.error('Error in bulk update:', error);
+    console.error("Error in bulk update:", error);
     res.status(500).json({
       success: false,
-      message: 'Error updating testimonials',
-      error: error.message
+      message: "Error updating testimonials",
+      error: error.message,
     });
   }
 };
