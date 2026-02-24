@@ -30,10 +30,12 @@ import BranchManagement from "./admin/AdminPages/BranchManagement";
 import Notification from "./admin/AdminPages/Notification";
 import AdminContentAbout from "./admin/AdminPages/AdminContentAbout";
 import AdminContentTestimonials from "./admin/AdminPages/AdminContentTestimonials";
+import GlobalBannerModal from "./components/GlobalBannerModal";
 
 function App() {
   return (
     <BrowserRouter>
+    <GlobalBannerModal/>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/tests" element={<Test />} />
