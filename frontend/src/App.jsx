@@ -35,7 +35,7 @@ import GlobalBannerModal from "./components/GlobalBannerModal";
 function App() {
   return (
     <BrowserRouter>
-    <GlobalBannerModal/>
+    {/* <GlobalBannerModal/> */}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/tests" element={<Test />} />

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, User, Phone, MapPin, CheckCircle } from 'lucide-react';
+import banner from "./img/banner1.png"
 
 function HeroSection() {
   const [formData, setFormData] = useState({
@@ -13,8 +14,8 @@ function HeroSection() {
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const images = [
-    'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/careers/1740808116171387717316989241261696504251nbnew.png',
-    'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/careers/1179x483724112504135078.jpg'
+    `${banner}`,
+    `${banner}`    
   ];
 
   const cities = [

@@ -11,39 +11,41 @@ function Testimonial() {
 
   // Format date for display
   const formatDateForDisplay = (dateString) => {
-    if (!dateString) return 'Recently';
-    
+    if (!dateString) return "Recently";
+
     try {
       const date = new Date(dateString);
       const now = new Date();
       const diffTime = Math.abs(now - date);
       const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-      
-      if (diffDays === 0) return 'Today';
-      if (diffDays === 1) return 'Yesterday';
+
+      if (diffDays === 0) return "Today";
+      if (diffDays === 1) return "Yesterday";
       if (diffDays < 7) return `${diffDays} days ago`;
       if (diffDays < 30) return `${Math.floor(diffDays / 7)} weeks ago`;
       if (diffDays < 365) return `${Math.floor(diffDays / 30)} months ago`;
       return `${Math.floor(diffDays / 365)} years ago`;
     } catch (e) {
-      return 'Recently';
+      return "Recently";
     }
   };
 
   // Generate avatar based on name initials
   const generateAvatar = (name) => {
-    const initials = name ? name.charAt(0).toUpperCase() : 'U';
+    const initials = name ? name.charAt(0).toUpperCase() : "U";
     const colors = [
-      'bg-blue-100 text-blue-600',
-      'bg-green-100 text-green-600',
-      'bg-purple-100 text-purple-600',
-      'bg-red-100 text-red-600',
-      'bg-yellow-100 text-yellow-600'
+      "bg-blue-100 text-blue-600",
+      "bg-green-100 text-green-600",
+      "bg-purple-100 text-purple-600",
+      "bg-red-100 text-red-600",
+      "bg-yellow-100 text-yellow-600",
     ];
     const colorIndex = name ? name.charCodeAt(0) % colors.length : 0;
-    
+
     return (
-      <div className={`w-12 h-12 rounded-full flex items-center justify-center ${colors[colorIndex]} font-bold text-lg`}>
+      <div
+        className={`w-12 h-12 rounded-full flex items-center justify-center ${colors[colorIndex]} font-bold text-lg`}
+      >
         {initials}
       </div>
     );
@@ -54,25 +56,25 @@ function Testimonial() {
     try {
       setLoading(true);
       setError(null);
-      
-      console.log('Fetching testimonials from API...');
-      
+
+      console.log("Fetching testimonials from API...");
+
       // Your current endpoint - based on your backend code
-      const response = await api.get('/testimonials');
-      
-      console.log('API Response:', response.data);
-      
+      const response = await api.get("/testimonials");
+
+      console.log("API Response:", response.data);
+
       if (response.data.success) {
         const testimonialsData = response.data.testimonials || [];
-        
-        console.log('Testimonials received:', testimonialsData.length);
-        
+
+        console.log("Testimonials received:", testimonialsData.length);
+
         // Format testimonials for the component
         const formattedTestimonials = testimonialsData.map((testimonial) => {
           let avatarComponent;
-          
+
           // Check if testimonial has an image
-          if (testimonial.image && testimonial.image.trim() !== '') {
+          if (testimonial.image && testimonial.image.trim() !== "") {
             avatarComponent = (
               <div className="w-12 h-12 rounded-full overflow-hidden mr-4">
                 <img
@@ -81,14 +83,18 @@ function Testimonial() {
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     // If image fails to load, generate avatar from name
-                    e.target.style.display = 'none';
+                    e.target.style.display = "none";
                     const parent = e.target.parentElement;
-                    const name = testimonial.name || 'Customer';
+                    const name = testimonial.name || "Customer";
                     const initials = name.charAt(0).toUpperCase();
-                    const colors = ['bg-blue-100 text-blue-600', 'bg-green-100 text-green-600', 'bg-purple-100 text-purple-600'];
+                    const colors = [
+                      "bg-blue-100 text-blue-600",
+                      "bg-green-100 text-green-600",
+                      "bg-purple-100 text-purple-600",
+                    ];
                     const colorIndex = name.charCodeAt(0) % colors.length;
-                    
-                    parent.innerHTML = '';
+
+                    parent.innerHTML = "";
                     parent.className = `w-12 h-12 rounded-full flex items-center justify-center ${colors[colorIndex]} font-bold text-lg mr-4`;
                     parent.textContent = initials;
                   }}
@@ -99,31 +105,34 @@ function Testimonial() {
             // No image, generate avatar from name
             avatarComponent = generateAvatar(testimonial.name);
           }
-          
+
           return {
             id: testimonial._id,
-            name: testimonial.name || 'Anonymous',
-            role: testimonial.designation || 'Customer',
-            location: 'India', // Add location to your model if needed
+            name: testimonial.name || "Anonymous",
+            role: testimonial.designation || "Customer",
+            location: "India", // Add location to your model if needed
             rating: testimonial.rating || 5,
-            content: testimonial.comment || '',
+            content: testimonial.comment || "",
             avatar: avatarComponent,
             date: formatDateForDisplay(testimonial.createdAt),
             isFeatured: testimonial.featured || false,
-            verified: testimonial.verified || true
+            verified: testimonial.verified || true,
           };
         });
-        
-        console.log('Formatted testimonials:', formattedTestimonials.length);
+
+        console.log("Formatted testimonials:", formattedTestimonials.length);
         setTestimonials(formattedTestimonials);
-        
       } else {
-        throw new Error(response.data.message || 'Failed to fetch testimonials');
+        throw new Error(
+          response.data.message || "Failed to fetch testimonials",
+        );
       }
     } catch (err) {
-      console.error('Error fetching testimonials:', err);
-      setError(err.message || 'Unable to load testimonials. Please try again later.');
-      
+      console.error("Error fetching testimonials:", err);
+      setError(
+        err.message || "Unable to load testimonials. Please try again later.",
+      );
+
       // Set empty state
       setTestimonials([]);
     } finally {
@@ -137,9 +146,9 @@ function Testimonial() {
       const container = scrollContainerRef.current;
       const cardWidth = container.clientWidth / 3;
       container.scrollBy({ left: -cardWidth, behavior: "smooth" });
-      
+
       // Update current index
-      setCurrentIndex(prev => {
+      setCurrentIndex((prev) => {
         const newIndex = prev - 1;
         return newIndex < 0 ? testimonials.length - 1 : newIndex;
       });
@@ -151,9 +160,9 @@ function Testimonial() {
       const container = scrollContainerRef.current;
       const cardWidth = container.clientWidth / 3;
       container.scrollBy({ left: cardWidth, behavior: "smooth" });
-      
+
       // Update current index
-      setCurrentIndex(prev => {
+      setCurrentIndex((prev) => {
         const newIndex = prev + 1;
         return newIndex >= testimonials.length ? 0 : newIndex;
       });
@@ -214,9 +223,7 @@ function Testimonial() {
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               What Our <span className="text-blue-700">Patients Say</span>
             </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto mb-4">
-              {error}
-            </p>
+            <p className="text-gray-600 max-w-2xl mx-auto mb-4">{error}</p>
             <button
               onClick={fetchTestimonials}
               className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
@@ -242,7 +249,8 @@ function Testimonial() {
               What Our <span className="text-blue-700">Patients Say</span>
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              No testimonials available yet. Be the first to share your experience!
+              No testimonials available yet. Be the first to share your
+              experience!
             </p>
             <div className="mt-6">
               <p className="text-sm text-gray-500 mb-2">
@@ -273,7 +281,8 @@ function Testimonial() {
             What Our <span className="text-blue-700">Patients Say</span>
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Hear from our satisfied customers who trust us for their healthcare needs
+            Hear from our satisfied customers who trust us for their healthcare
+            needs
           </p>
           {testimonials.length > 0 && (
             <div className="mt-2 text-sm text-gray-500">
@@ -358,7 +367,10 @@ function Testimonial() {
                             {testimonial.name}
                           </div>
                           {testimonial.verified && (
-                            <span className="ml-2 text-blue-600" title="Verified">
+                            <span
+                              className="ml-2 text-blue-600"
+                              title="Verified"
+                            >
                               ✓
                             </span>
                           )}
@@ -401,58 +413,6 @@ function Testimonial() {
                 aria-label={`Go to testimonial ${index + 1}`}
               />
             ))}
-          </div>
-        )}
-
-        {/* Stats and Refresh Button */}
-        <div className="flex flex-col md:flex-row justify-center items-center mt-8 space-y-4 md:space-y-0 md:space-x-8">
-          <div className="text-center">
-            <div className="text-2xl font-bold text-blue-700">
-              {testimonials.length}
-            </div>
-            <div className="text-sm text-gray-600">Total Testimonials</div>
-          </div>
-          
-          <div className="text-center">
-            <div className="text-2xl font-bold text-yellow-600">
-              {testimonials.length > 0 
-                ? (testimonials.reduce((sum, t) => sum + t.rating, 0) / testimonials.length).toFixed(1)
-                : '0.0'
-              }
-            </div>
-            <div className="text-sm text-gray-600">Avg. Rating</div>
-          </div>
-          
-          <div className="text-center">
-            <div className="text-2xl font-bold text-green-600">
-              {testimonials.filter(t => t.rating === 5).length}
-            </div>
-            <div className="text-sm text-gray-600">5-Star Reviews</div>
-          </div>
-          
-          <button
-            onClick={fetchTestimonials}
-            className="flex items-center space-x-2 px-4 py-2 bg-white border border-blue-200 text-blue-600 rounded-lg hover:bg-blue-50 transition-colors disabled:opacity-50"
-            disabled={loading}
-          >
-            {loading ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Quote className="h-4 w-4" />
-            )}
-            <span>{loading ? 'Loading...' : 'Refresh'}</span>
-          </button>
-        </div>
-
-        {/* Debug Info */}
-        {process.env.NODE_ENV === 'development' && (
-          <div className="mt-8 p-4 bg-gray-100 rounded-lg text-sm">
-            <div className="font-medium text-gray-700 mb-2">Debug Info:</div>
-            <div className="text-gray-600">
-              <div>Testimonials loaded: {testimonials.length}</div>
-              <div>Current index: {currentIndex}</div>
-              <div>API Endpoint: /testimonials/all</div>
-            </div>
           </div>
         )}
       </div>
