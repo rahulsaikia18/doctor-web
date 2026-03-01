@@ -25,6 +25,7 @@ import api from '../../services/api';
 import StatCard from '../common/StatCard';
 import ReportUploadModal from '../common/ReportUploadModal';
 import ConfirmModal from '../common/ConfirmModal';
+import { AppUrl } from '../../lib/AppUrl';
 
 const ReportManagement = () => {
   const [reports, setReports] = useState([]);
@@ -344,7 +345,7 @@ const ReportManagement = () => {
             <ArrowDownTrayIcon className="h-5 w-5" />
           </button>
           <button
-            onClick={() => window.open(`${process.env.REACT_APP_API_URL || 'https://dupleixdiagnostics.online'}${report.fileUrl}`, '_blank')}
+            onClick={() => window.open(`${AppUrl}${report.fileUrl}`, '_blank')}
             className="text-green-600 hover:text-green-900 dark:text-green-400 dark:hover:text-green-300 p-1 rounded hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors"
             title="View Report"
           >

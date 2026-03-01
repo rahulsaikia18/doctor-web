@@ -1,6 +1,7 @@
 // src/components/admin/DoctorFormModal.jsx
 import React, { useState, useEffect } from 'react';
 import { PhotoIcon, CloudArrowUpIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { AppUrl } from '../../lib/AppUrl';
 
 const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states, mode = 'add' }) => {
   const [formData, setFormData] = useState({
@@ -37,7 +38,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states, mode = 'ad
         rating: doctor.rating || 0
       });
       if (doctor.image) {
-        setImagePreview(`${'https://dupleixdiagnostics.online'}${doctor.image}`);
+        setImagePreview(`${AppUrl}${doctor.image}`);
       }
     } else {
       resetForm();

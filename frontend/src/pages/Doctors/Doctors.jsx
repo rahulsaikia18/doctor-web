@@ -16,6 +16,7 @@ import {
   MagnifyingGlassIcon,
   UserIcon
 } from '@heroicons/react/24/outline';
+import { AppUrl } from '../../lib/AppUrl';
 
 const Doctors = () => {
   const [doctors, setDoctors] = useState([]);
@@ -420,7 +421,7 @@ const Doctors = () => {
                       <div className="w-20 h-20 rounded-full overflow-hidden bg-gradient-to-r from-blue-100 to-purple-100">
                         {doctor.image ? (
                           <img
-                            src={`${'https://dupleixdiagnostics.online'}${doctor.image}`}
+                            src={`${AppUrl}${doctor.image}`}
                             alt={doctor.name}
                             className="w-full h-full object-cover"
                             onError={(e) => {

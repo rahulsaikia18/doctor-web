@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Layout from "../../Layout/Layout";
 import packageApi from "../../services/packageApi";
+import { AppUrl } from "../../lib/AppUrl";
 
 const Packs = () => {
   const [packages, setPackages] = useState([]);
@@ -65,7 +66,7 @@ const Packs = () => {
           id: pkg._id,
           name: pkg.name,
           image: pkg.image
-            ? `https://dupleixdiagnostics.online${pkg.image}`
+            ? `${AppUrl}${pkg.image}`
             : "/no-image.png",
           profiles: pkg.profiles || 0,
           tests: pkg.testCount || 0,

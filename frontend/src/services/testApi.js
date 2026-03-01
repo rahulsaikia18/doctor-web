@@ -1,9 +1,10 @@
 // src/services/api.js
 import axios from 'axios';
+import { AppUrl } from '../lib/AppUrl';
 
 // Create axios instance with default config
 const api = axios.create({
-  baseURL:'https://dupleixdiagnostics.online/api',
+  baseURL:`${AppUrl}/api`,
   headers: {
     'Content-Type': 'application/json',
   },

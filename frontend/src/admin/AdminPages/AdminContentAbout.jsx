@@ -16,6 +16,7 @@ import api from "../../services/api";
 import StatCard from "../common/StatCard";
 import AboutFormModal from "../common/AboutFormModal";
 import ConfirmModal from "../common/ConfirmModal";
+import { AppUrl } from "../../lib/AppUrl";
 
 const AdminContentAbout = () => {
   const [aboutContent, setAboutContent] = useState(null);
@@ -243,7 +244,7 @@ const AdminContentAbout = () => {
           // Get full image URL
           const imageUrl = image.startsWith("http")
             ? image
-            : `${process.env.REACT_APP_API_BASE_URL || "https://dupleixdiagnostics.online"}${image}`;
+            : `${AppUrl}${image}`;
 
           return (
             <div key={index} className="relative group">
@@ -365,7 +366,7 @@ const AdminContentAbout = () => {
           const imageUrl = member.image?.startsWith("http")
             ? member.image
             : member.image
-              ? `${process.env.REACT_APP_API_BASE_URL || "https://dupleixdiagnostics.online"}${member.image}`
+              ? `${AppUrl}${member.image}`
               : null;
 
           return (

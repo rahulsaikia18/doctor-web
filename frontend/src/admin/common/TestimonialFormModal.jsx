@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { XMarkIcon, StarIcon, PhotoIcon, CloudArrowUpIcon } from '@heroicons/react/24/outline';
 import { StarIcon as StarIconSolid } from '@heroicons/react/24/solid';
+import { AppUrl } from '../../lib/AppUrl';
 
 const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = 'add' }) => {
   const [formData, setFormData] = useState({
@@ -26,7 +27,7 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
         isActive: testimonial.isActive ?? true
       });
       if (testimonial.image) {
-        setImagePreview(`${process.env.REACT_APP_API_URL || 'https://dupleixdiagnostics.online'}${testimonial.image}`);
+        setImagePreview(`${AppUrl}${testimonial.image}`);
       }
     } else {
       resetForm();

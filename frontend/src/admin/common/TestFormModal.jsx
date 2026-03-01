@@ -8,6 +8,7 @@ import {
   BeakerIcon,
 } from "@heroicons/react/24/outline";
 import { StarIcon } from "@heroicons/react/24/solid";
+import { AppUrl } from '../../lib/AppUrl';
 
 const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
   const [formData, setFormData] = useState({
@@ -102,7 +103,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
       if (test.image) {
         const imageUrl = test.image.startsWith("http")
           ? test.image
-          : `${process.env.REACT_APP_API_URL || "https://dupleixdiagnostics.online"}${test.image}`;
+          : `${AppUrl}${test.image}`;
         setPreviewImage(imageUrl);
       } else {
         setPreviewImage(null);

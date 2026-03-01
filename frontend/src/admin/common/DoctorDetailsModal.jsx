@@ -13,6 +13,7 @@ import {
   ClockIcon
 } from '@heroicons/react/24/outline';
 import { StarIcon as StarIconSolid } from '@heroicons/react/24/solid';
+import { AppUrl } from '../../lib/AppUrl';
 
 const DoctorDetailsModal = ({ 
   isOpen, 
@@ -45,7 +46,7 @@ const DoctorDetailsModal = ({
                 <div className="h-48 w-48 rounded-lg overflow-hidden bg-gray-200">
                   {doctor.image ? (
                     <img 
-                      src={`${'https://dupleixdiagnostics.online'}${doctor.image}`} 
+                      src={`${AppUrl}${doctor.image}`} 
                       alt={doctor.name}
                       className="h-full w-full object-cover"
                     />

@@ -33,6 +33,7 @@ import ConfirmModal from '../common/ConfirmModal';
 import DoctorDetailsModal from '../common/DoctorDetailsModal';
 import Pagination from '../common/Pagination';
 import StatCard from '../common/StatCard';
+import { AppUrl } from '../../lib/AppUrl';
 
 const DoctorManagement = () => {
   const [doctors, setDoctors] = useState([]);
@@ -442,7 +443,7 @@ const DoctorManagement = () => {
           <div className="h-12 w-12 flex-shrink-0 rounded-lg overflow-hidden bg-gray-200">
             {doctor.image ? (
               <img 
-                src={`${'https://dupleixdiagnostics.online'}${doctor.image}`} 
+                src={`${AppUrl}${doctor.image}`} 
                 alt={doctor.name}
                 className="h-full w-full object-cover"
                 onError={(e) => {

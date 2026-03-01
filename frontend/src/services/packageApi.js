@@ -1,6 +1,7 @@
 import axios from 'axios';
+import { AppUrl } from '../lib/AppUrl';
 
-const API_BASE_URL =  'https://dupleixdiagnostics.online/api';
+const API_BASE_URL =  `${AppUrl}/api`;
 
 const packageApi = {
   // Fetch popular packages

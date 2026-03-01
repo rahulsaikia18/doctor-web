@@ -24,6 +24,7 @@ import api from '../../services/api';
 import StatCard from '../common/StatCard';
 import TestimonialFormModal from '../common/TestimonialFormModal';
 import ConfirmModal from '../common/ConfirmModal';
+import { AppUrl } from '../../lib/AppUrl';
 
 const AdminContentTestimonials = () => {
   const [testimonials, setTestimonials] = useState([]);
@@ -306,7 +307,7 @@ const AdminContentTestimonials = () => {
         <div className="flex items-center">
           {testimonial.image ? (
             <img
-              src={`${'https://dupleixdiagnostics.online'}${testimonial.image}`}
+              src={`${AppUrl}${testimonial.image}`}
               alt={testimonial.name}
               className="h-12 w-12 rounded-full object-cover"
             />
