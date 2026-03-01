@@ -420,7 +420,7 @@ const Doctors = () => {
                       <div className="w-20 h-20 rounded-full overflow-hidden bg-gradient-to-r from-blue-100 to-purple-100">
                         {doctor.image ? (
                           <img
-                            src={`${'http://localhost:5000'}${doctor.image}`}
+                            src={`${'https://dupleixdiagnostics.online'}${doctor.image}`}
                             alt={doctor.name}
                             className="w-full h-full object-cover"
                             onError={(e) => {

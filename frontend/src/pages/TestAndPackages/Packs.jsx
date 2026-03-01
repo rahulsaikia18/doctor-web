@@ -65,7 +65,7 @@ const Packs = () => {
           id: pkg._id,
           name: pkg.name,
           image: pkg.image
-            ? `http://localhost:5000${pkg.image}`
+            ? `https://dupleixdiagnostics.online${pkg.image}`
             : "/no-image.png",
           profiles: pkg.profiles || 0,
           tests: pkg.testCount || 0,

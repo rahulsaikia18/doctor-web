@@ -37,7 +37,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states, mode = 'ad
         rating: doctor.rating || 0
       });
       if (doctor.image) {
-        setImagePreview(`${'http://localhost:5000'}${doctor.image}`);
+        setImagePreview(`${'https://dupleixdiagnostics.online'}${doctor.image}`);
       }
     } else {
       resetForm();

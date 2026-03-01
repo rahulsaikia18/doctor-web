@@ -102,7 +102,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
       if (test.image) {
         const imageUrl = test.image.startsWith("http")
           ? test.image
-          : `${process.env.REACT_APP_API_URL || "http://localhost:5000"}${test.image}`;
+          : `${process.env.REACT_APP_API_URL || "https://dupleixdiagnostics.online"}${test.image}`;
         setPreviewImage(imageUrl);
       } else {
         setPreviewImage(null);

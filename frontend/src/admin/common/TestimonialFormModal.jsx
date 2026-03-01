@@ -26,7 +26,7 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
         isActive: testimonial.isActive ?? true
       });
       if (testimonial.image) {
-        setImagePreview(`${process.env.REACT_APP_API_URL || 'http://localhost:5000'}${testimonial.image}`);
+        setImagePreview(`${process.env.REACT_APP_API_URL || 'https://dupleixdiagnostics.online'}${testimonial.image}`);
       }
     } else {
       resetForm();

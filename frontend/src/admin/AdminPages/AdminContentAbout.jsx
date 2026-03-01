@@ -243,7 +243,7 @@ const AdminContentAbout = () => {
           // Get full image URL
           const imageUrl = image.startsWith("http")
             ? image
-            : `${process.env.REACT_APP_API_BASE_URL || "http://localhost:5000"}${image}`;
+            : `${process.env.REACT_APP_API_BASE_URL || "https://dupleixdiagnostics.online"}${image}`;
 
           return (
             <div key={index} className="relative group">
@@ -365,7 +365,7 @@ const AdminContentAbout = () => {
           const imageUrl = member.image?.startsWith("http")
             ? member.image
             : member.image
-              ? `${process.env.REACT_APP_API_BASE_URL || "http://localhost:5000"}${member.image}`
+              ? `${process.env.REACT_APP_API_BASE_URL || "https://dupleixdiagnostics.online"}${member.image}`
               : null;
 
           return (

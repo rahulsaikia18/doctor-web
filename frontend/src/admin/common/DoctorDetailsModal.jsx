@@ -45,7 +45,7 @@ const DoctorDetailsModal = ({
                 <div className="h-48 w-48 rounded-lg overflow-hidden bg-gray-200">
                   {doctor.image ? (
                     <img 
-                      src={`${'http://localhost:5000'}${doctor.image}`} 
+                      src={`${'https://dupleixdiagnostics.online'}${doctor.image}`} 
                       alt={doctor.name}
                       className="h-full w-full object-cover"
                     />

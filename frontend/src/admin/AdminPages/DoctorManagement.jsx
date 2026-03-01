@@ -442,7 +442,7 @@ const DoctorManagement = () => {
           <div className="h-12 w-12 flex-shrink-0 rounded-lg overflow-hidden bg-gray-200">
             {doctor.image ? (
               <img 
-                src={`${'http://localhost:5000'}${doctor.image}`} 
+                src={`${'https://dupleixdiagnostics.online'}${doctor.image}`} 
                 alt={doctor.name}
                 className="h-full w-full object-cover"
                 onError={(e) => {
