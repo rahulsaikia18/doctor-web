@@ -162,7 +162,7 @@ const Login = () => {
             Dupleix Diagnostic Center
           </h2>
           <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-            Secure login for staff and administrators
+            Secure login 
           </p>
         </div>
 
