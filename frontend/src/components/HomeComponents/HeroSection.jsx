@@ -65,19 +65,28 @@ function HeroSection() {
   };
 
   const validateForm = () => {
-    const newErrors = {};
-    if (!formData.name.trim()) newErrors.name = 'Name is required';
-    // Mobile validation is optional now because it's pre-filled and disabled
-    // but we still check if it's empty (just in case)
-    if (!formData.mobile.trim()) {
-      newErrors.mobile = 'Mobile number is required';
-    } else if (!/^\d{10}$/.test(formData.mobile)) {
+  const newErrors = {};
+  if (!formData.name.trim()) newErrors.name = 'Name is required';
+
+  if (!formData.mobile.trim()) {
+    newErrors.mobile = 'Mobile number is required';
+  } else {
+    // Remove +91 if present
+    const cleanedMobile = formData.mobile.replace('+91', '').trim();
+
+    if (!/^\d{10}$/.test(cleanedMobile)) {
       newErrors.mobile = 'Please enter a valid 10-digit mobile number';
     }
-    if (!formData.city || formData.city === 'Select City') newErrors.city = 'Please select a city';
-    if (!formData.authorize) newErrors.authorize = 'Please authorize to continue';
-    return newErrors;
-  };
+  }
+
+  if (!formData.city || formData.city === 'Select City')
+    newErrors.city = 'Please select a city';
+
+  if (!formData.authorize)
+    newErrors.authorize = 'Please authorize to continue';
+
+  return newErrors;
+};
 
   const handleSubmit = async (e) => {
     e.preventDefault();
