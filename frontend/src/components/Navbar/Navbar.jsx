@@ -62,6 +62,16 @@ function Navbar() {
     setIsMobileSearchOpen((prev) => !prev);
     setIsMobileMenuOpen(false);
   };
+
+  // Handler for Download Report button - checks authentication
+  const handleDownloadClick = () => {
+    if (isAuthenticated) {
+      navigate("/reports");
+    } else {
+      navigate("/login", { state: { from: "/reports" } });
+    }
+  };
+
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "About Us", path: "/about-us" },
@@ -79,7 +89,6 @@ function Navbar() {
         {/* Top Line */}
         <div className="flex items-center justify-between py-3 border-b border-gray-200">
           {/* Logo */}
-
           <span className="text-lg md:text-xl font-semibold tracking-tight text-blue-900 font-[Poppins]">
             Dupleix Diagnostic Center
           </span>
@@ -282,13 +291,13 @@ function Navbar() {
                 key={index}
                 to={link.path}
                 className={({ isActive }) => `
-        font-medium px-4 py-2.5 rounded-lg transition-all duration-200
-        ${
-          isActive
-            ? "bg-blue-600 text-white shadow-md"
-            : "text-gray-900 hover:bg-gray-100 hover:text-blue-700"
-        }
-      `}
+                  font-medium px-4 py-2.5 rounded-lg transition-all duration-200
+                  ${
+                    isActive
+                      ? "bg-blue-600 text-white shadow-md"
+                      : "text-gray-900 hover:bg-gray-100 hover:text-blue-700"
+                  }
+                `}
                 end={link.path === "/"}
               >
                 {link.name}
@@ -298,14 +307,16 @@ function Navbar() {
 
           {/* Action Buttons */}
           <div className="flex items-center space-x-6">
-            <Link to="/reports">
-              <button
-                className={`flex items-center space-x-2 px-4 py-2 rounded-xl ${theme.hover} transition-all duration-200 font-bold ${theme.darkBlue}`}
-              >
-                <Download className="h-4.5 w-4.5" />
-                <span>Download Report</span>
-              </button>
-            </Link>
+            {/* Download Report - Protected with authentication check */}
+            <button
+              onClick={handleDownloadClick}
+              className={`flex items-center space-x-2 px-4 py-2 rounded-xl ${theme.hover} transition-all duration-200 font-bold ${theme.darkBlue}`}
+            >
+              <Download className="h-4.5 w-4.5" />
+              <span>Download Report</span>
+            </button>
+
+            {/* Upload Prescription - Remains as Link (no check) */}
             <Link to="/upload-prescription">
               <button
                 className={`flex items-center space-x-2 px-4 py-2 rounded-xl ${theme.hover} transition-all duration-200 font-bold ${theme.darkBlue}`}
@@ -317,6 +328,7 @@ function Navbar() {
           </div>
         </div>
       </div>
+
       {/* Mobile Search */}
       {isMobileSearchOpen && (
         <div className="md:hidden bg-white border-t border-gray-200 py-4 px-4">
@@ -345,13 +357,13 @@ function Navbar() {
                 key={index}
                 to={link.path}
                 className={({ isActive }) => `
-        block px-4 py-3 rounded-xl font-medium transition-colors duration-150
-        ${
-          isActive
-            ? "bg-blue-600 text-white"
-            : "bg-gray-50 text-gray-800 hover:bg-gray-100"
-        }
-      `}
+                  block px-4 py-3 rounded-xl font-medium transition-colors duration-150
+                  ${
+                    isActive
+                      ? "bg-blue-600 text-white"
+                      : "bg-gray-50 text-gray-800 hover:bg-gray-100"
+                  }
+                `}
                 onClick={() => setIsMobileMenuOpen(false)}
                 end={link.path === "/"}
               >
@@ -362,14 +374,16 @@ function Navbar() {
 
           {/* Mobile Action Buttons */}
           <div className="space-y-3 mb-6">
-            <Link to="/reports">
-              <button
-                className={`flex items-center space-x-3 w-full py-3 px-4 rounded-xl ${theme.hover} transition-all duration-200 font-bold ${theme.darkBlue}`}
-              >
-                <Download className="h-5 w-5" />
-                <span>Download Report</span>
-              </button>
-            </Link>
+            {/* Download Report - Protected with authentication check */}
+            <button
+              onClick={handleDownloadClick}
+              className={`flex items-center space-x-3 w-full py-3 px-4 rounded-xl ${theme.hover} transition-all duration-200 font-bold ${theme.darkBlue}`}
+            >
+              <Download className="h-5 w-5" />
+              <span>Download Report</span>
+            </button>
+
+            {/* Upload Prescription - Remains as Link (no check) */}
             <Link to="/upload-prescription">
               <button
                 className={`flex items-center space-x-3 w-full py-3 px-4 rounded-xl ${theme.hover} transition-all duration-200 font-bold ${theme.darkBlue}`}
