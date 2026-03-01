@@ -10,9 +10,6 @@ function Footer() {
     'Terms of Use',
     'Disclaimer',
     'Privacy Policy',
-    'Blogs',
-    'Video',
-    'EDOS'
   ];
 
   const socialMedia = [
@@ -49,10 +46,10 @@ function Footer() {
           <div className="space-y-4">
             <div className="flex items-center space-x-3 mb-6">
               <div className="w-12 h-12 bg-blue-800 rounded-lg flex items-center justify-center">
-                <span className="text-lg font-bold">P</span>
+                <span className="text-lg font-bold">D</span>
               </div>
               <div>
-                <h3 className="text-xl font-bold">Pathkind Labs</h3>
+                <h3 className="text-xl font-bold">Dupleix Diagnostic Center</h3>
                 <p className="text-gray-400 text-sm">Trusted Diagnostics</p>
               </div>
             </div>
