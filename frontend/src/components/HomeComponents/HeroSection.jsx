@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, User, Phone, MapPin, CheckCircle } from 'lucide-react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import banner from "./img/banner1.png"
 
 function HeroSection() {
@@ -12,6 +14,10 @@ function HeroSection() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [errors, setErrors] = useState({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { isAuthenticated } = useSelector((state) => state.auth);
 
   const images = [
     `${banner}`,
@@ -80,6 +86,13 @@ function HeroSection() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    // Redirect to login if not authenticated
+    if (!isAuthenticated) {
+      navigate('/login', { state: { from: location.pathname } });
+      return;
+    }
+
     const validationErrors = validateForm();
     
     if (Object.keys(validationErrors).length === 0) {
@@ -116,7 +129,7 @@ function HeroSection() {
                 >
                   <img
                     src={img}
-                    alt={`Pathkind Labs ${index + 1}`}
+                    alt={`Dupleix Diagnostic Center ${index + 1}`}
                     className="w-full h-full object-scale-down"
                   />
                 </div>
@@ -263,7 +276,7 @@ function HeroSection() {
                           </div>
                         </div>
                         <span className="text-xs text-gray-700 leading-tight">
-                          I authorize Pathkind Labs and its affiliates/ representatives to contact me via phone calls, email, RCS, SMS or WhatsApp.
+                          I authorize Dupleix Diagnostic Center and its affiliates/ representatives to contact me via phone calls, email, RCS, SMS or WhatsApp.
                         </span>
                       </label>
                     </div>

@@ -1,4 +1,3 @@
-// Login.jsx
 import React, { useState, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { login } from '../redux/slices/authSlice';
@@ -27,6 +26,7 @@ const Login = () => {
   const { loading, error } = useSelector((state) => state.auth);
 
   const recaptchaContainerRef = useRef(null);
+
   // Countdown timer
   useEffect(() => {
     let timer;
@@ -35,6 +35,7 @@ const Login = () => {
     }
     return () => clearTimeout(timer);
   }, [countdown]);
+
   const handleSendOTP = async () => {
     if (phoneNumber.length !== 10) {
       toast.error('Please enter a valid 10-digit phone number');
@@ -60,6 +61,7 @@ const Login = () => {
       setSendingOTP(false);
     }
   };
+
   const handleVerifyOTP = async (e) => {
     e.preventDefault();
 
@@ -85,7 +87,7 @@ const Login = () => {
         if (result.payload?.user?.role === 'admin') {
           toast.success('Login successful!');
           navigate('/admin/dashboard');
-        }else if (result.payload?.user?.role === 'user') {
+        } else if (result.payload?.user?.role === 'user') {
           toast.success('Login successful!');
           navigate('/dashboard');
         } else if (result.payload?.user) {
@@ -106,6 +108,7 @@ const Login = () => {
       setVerifyingOTP(false);
     }
   };
+
   const handleResendOTP = async () => {
     if (countdown > 0) {
       toast.error(`Please wait ${countdown} seconds before resending OTP`);
@@ -131,21 +134,22 @@ const Login = () => {
       setSendingOTP(false);
     }
   };
+
   const handleKeyPress = (e) => {
     // Only allow numbers
     if (!/[0-9]/.test(e.key)) {
       e.preventDefault();
     }
   };
+
   const formatPhoneNumber = (value) => {
     // Remove all non-digits
     const cleaned = value.replace(/\D/g, '');
-
     // Limit to 10 digits
     const limited = cleaned.slice(0, 10);
-
     return limited;
   };
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 p-4">
       <div className="max-w-md w-full space-y-8 p-8 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl">
@@ -155,12 +159,13 @@ const Login = () => {
             <ShieldCheckIcon className="h-8 w-8 text-white" />
           </div>
           <h2 className="mt-6 text-3xl font-bold text-gray-900 dark:text-white">
-            Medical Admin Portal
+            Dupleix Diagnostic Center
           </h2>
           <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-            Secure access to the administration dashboard
+            Secure login for staff and administrators
           </p>
         </div>
+
         {/* Error Display */}
         {error && (
           <div className="bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 rounded-lg p-4">
@@ -176,8 +181,10 @@ const Login = () => {
             </div>
           </div>
         )}
+
         {/* reCAPTCHA Container (invisible) */}
         <div id="recaptcha-container" ref={recaptchaContainerRef}></div>
+
         {/* Phone Number Input */}
         {!showOtp ? (
           <div className="space-y-6">
@@ -210,6 +217,7 @@ const Login = () => {
                 Enter your 10-digit mobile number to receive OTP
               </p>
             </div>
+
             <button
               id="send-otp-button"
               type="button"
@@ -232,13 +240,6 @@ const Login = () => {
                 </>
               )}
             </button>
-            {/* Demo Note */}
-            <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-              <p className="text-sm text-blue-800 dark:text-blue-300">
-                <strong>Demo Note:</strong> For testing without Firebase, use phone number as both phone and OTP.
-                The backend will simulate OTP verification.
-              </p>
-            </div>
           </div>
         ) : (
           /* OTP Input Section */
@@ -299,6 +300,7 @@ const Login = () => {
                 </button>
               </div>
             </div>
+
             <div className="grid grid-cols-2 gap-4">
               <button
                 type="button"
@@ -330,6 +332,7 @@ const Login = () => {
                 )}
               </button>
             </div>
+
             {/* Security Note */}
             <div className="mt-6 p-4 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800">
               <div className="flex">
@@ -346,18 +349,20 @@ const Login = () => {
             </div>
           </form>
         )}
+
         {/* Footer */}
         <div className="pt-6 border-t border-gray-200 dark:border-gray-700">
           <div className="text-center">
             <p className="text-xs text-gray-500 dark:text-gray-400">
-              © {new Date().getFullYear()} Medical Admin. All rights reserved.
+              © {new Date().getFullYear()} Dupleix Diagnostic Center. All rights reserved.
             </p>
             <p className="mt-1 text-xs text-gray-400 dark:text-gray-500">
-              v1.0.0 • Secure OTP Authentication
+              Secure OTP Login
             </p>
           </div>
         </div>
       </div>
+
       {/* Background Pattern */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <svg className="absolute left-[max(50%,25rem)] top-0 h-[64rem] w-[128rem] -translate-x-1/2 stroke-gray-200 dark:stroke-gray-800 [mask-image:radial-gradient(64rem_64rem_at_top,white,transparent)]">
