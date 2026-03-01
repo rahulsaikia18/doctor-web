@@ -1,643 +1,254 @@
-// src/pages/admin/HomeCollection.jsx
-import React, { useState, useEffect, useMemo } from 'react';
-import { toast } from 'react-hot-toast';
-import {
-  HomeIcon,
-  PhoneIcon,
-  MapPinIcon,
+import React, { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
+import axios from 'axios';
+import { API_BASE } from '../../lib/AppUrl';
+import { 
+  ClockIcon, 
+  UserIcon, 
+  PhoneIcon, 
+  MapPinIcon, 
   CalendarIcon,
-  ClockIcon,
   CheckCircleIcon,
   XCircleIcon,
-  UserIcon,
-  EyeIcon,
-  CheckIcon,
-  XMarkIcon,
-  MagnifyingGlassIcon,
-  ArrowPathIcon,
-  ChevronUpIcon,
-  ChevronDownIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  TruckIcon
+  TruckIcon,
+  ArchiveBoxIcon
 } from '@heroicons/react/24/outline';
-import {
-  HomeIcon as HomeIconSolid
-} from '@heroicons/react/24/solid';
-import api from '../../services/api';
-import StatCard from '../common/StatCard';
-import HomeCollectionDetailsModal from '../common/HomeCollectionDetailsModal';
+import toast from 'react-hot-toast';
 
-
-const HomeCollection = () => {
-  const [requests, setRequests] = useState([]);
-  const [filteredRequests, setFilteredRequests] = useState([]);
+const HomeCollections = () => {
+  const { token } = useSelector((state) => state.auth);
+  const [collections, setCollections] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [selectedRequest, setSelectedRequest] = useState(null);
-  const [showDetailsModal, setShowDetailsModal] = useState(false);
-  const [showAssignModal, setShowAssignModal] = useState(false);
-  const [requestToUpdate, setRequestToUpdate] = useState(null);
-  const [agents, setAgents] = useState([]);
-  
-  // Filters
-  const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState('all');
-  const [cityFilter, setCityFilter] = useState('all');
-  
-  // Pagination
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [totalRequests, setTotalRequests] = useState(0);
-  const [itemsPerPage, setItemsPerPage] = useState(15);
-  
-  // Sorting
-  const [sortField, setSortField] = useState('createdAt');
-  const [SortOrder, setSortOrder] = useState('desc');
+  const [pagination, setPagination] = useState({
+    page: 1,
+    limit: 10,
+    total: 0,
+    totalPages: 1
+  });
+  const [statusFilter, setStatusFilter] = useState('');
+  const [updatingId, setUpdatingId] = useState(null);
 
-  useEffect(() => {
-    fetchRequests();
-    fetchAgents();
-  }, [currentPage, sortField, SortOrder]);
+  // Status options with colors and icons
+  const statusOptions = [
+    { value: 'pending', label: 'Pending', color: 'bg-yellow-100 text-yellow-800', icon: ClockIcon },
+    { value: 'confirmed', label: 'Confirmed', color: 'bg-green-100 text-green-800', icon: CheckCircleIcon },
+    { value: 'collected', label: 'Collected', color: 'bg-blue-100 text-blue-800', icon: TruckIcon },
+    { value: 'cancelled', label: 'Cancelled', color: 'bg-red-100 text-red-800', icon: XCircleIcon }
+  ];
 
-  useEffect(() => {
-    filterRequests();
-  }, [searchTerm, statusFilter, cityFilter, requests]);
-
-  // ==================== API FUNCTIONS ====================
-
-  const fetchRequests = async () => {
+  const fetchCollections = async (page = pagination.page, status = statusFilter) => {
+    setLoading(true);
     try {
-      setLoading(true);
-      // Note: You'll need to create this endpoint in your backend
-      const response = await api.get('/admin/home-collection', {
-        params: {
-          page: currentPage,
-          limit: itemsPerPage,
-          sortBy: sortField,
-          order: SortOrder
-        }
+      const params = new URLSearchParams();
+      params.append('page', page);
+      params.append('limit', pagination.limit);
+      if (status) params.append('status', status);
+
+      const response = await axios.get(`${API_BASE}/admin/home-collections?${params}`, {
+        headers: { Authorization: `Bearer ${token}` }
       });
-      
-      if (response.data.success) {
-        setRequests(response.data.requests || []);
-        setFilteredRequests(response.data.requests || []);
-        setTotalRequests(response.data.count || 0);
-        setTotalPages(response.data.totalPages || 1);
-      } else {
-        toast.error('Failed to fetch home collection requests');
-      }
+      setCollections(response.data.data);
+      setPagination({
+        page: response.data.currentPage,
+        limit: response.data.limit || pagination.limit,
+        total: response.data.total,
+        totalPages: response.data.totalPages
+      });
     } catch (error) {
-      console.error('Error fetching requests:', error);
-      toast.error(error.response?.data?.message || 'Failed to load requests');
+      toast.error('Failed to load home collections');
+      console.error(error);
     } finally {
       setLoading(false);
     }
   };
 
-  const fetchAgents = async () => {
+  useEffect(() => {
+    fetchCollections(1, statusFilter);
+  }, [statusFilter]); // Refetch when filter changes
+
+  const handleStatusChange = async (id, newStatus) => {
+    setUpdatingId(id);
     try {
-      // Note: You'll need to create this endpoint in your backend
-      const response = await api.get('/admin/agents');
-      if (response.data.success) {
-        setAgents(response.data.agents || []);
-      }
-    } catch (error) {
-      console.error('Error fetching agents:', error);
-    }
-  };
-
-  const handleUpdateStatus = async (requestId, status, agentId = null, notes = '') => {
-    try {
-      // Note: You'll need to create this endpoint in your backend
-      const response = await api.put(`/admin/home-collection/${requestId}`, {
-        status,
-        assignedTo: agentId,
-        notes
-      });
-      
-      if (response.data.success) {
-        toast.success(`Request ${status} successfully`);
-        fetchRequests();
-        if (selectedRequest && selectedRequest._id === requestId) {
-          setSelectedRequest(response.data.request);
-        }
-      }
-    } catch (error) {
-      console.error('Error updating request:', error);
-      toast.error(error.response?.data?.message || 'Failed to update request');
-    }
-  };
-
-  const handleVerifyOtp = async (requestId, otp) => {
-    try {
-      // Note: You'll need to create this endpoint in your backend
-      const response = await api.post(`/admin/home-collection/${requestId}/verify`, { otp });
-      
-      if (response.data.success) {
-        toast.success('OTP verified successfully');
-        fetchRequests();
-      }
-    } catch (error) {
-      console.error('Error verifying OTP:', error);
-      toast.error('Invalid OTP or verification failed');
-    }
-  };
-
-  // ==================== UTILITY FUNCTIONS ====================
-
-  const filterRequests = () => {
-    let filtered = [...requests];
-    
-    // Search filter
-    if (searchTerm) {
-      filtered = filtered.filter(request =>
-        request.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        request.phoneNumber?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        request.email?.toLowerCase().includes(searchTerm.toLowerCase())
+      await axios.put(
+        `${API_BASE}/admin/home-collections/${id}`,
+        { status: newStatus },
+        { headers: { Authorization: `Bearer ${token}` } }
       );
-    }
-    
-    // Status filter
-    if (statusFilter !== 'all') {
-      filtered = filtered.filter(request => 
-        request.status === statusFilter
+      toast.success('Status updated');
+      // Update local state
+      setCollections(prev =>
+        prev.map(item =>
+          item._id === id ? { ...item, status: newStatus } : item
+        )
       );
+    } catch (error) {
+      toast.error('Failed to update status');
+    } finally {
+      setUpdatingId(null);
     }
-    
-    // City filter
-    if (cityFilter !== 'all') {
-      filtered = filtered.filter(request => 
-        request.city === cityFilter
-      );
-    }
-    
-    setFilteredRequests(filtered);
   };
 
-  const handleSort = (field) => {
-    if (sortField === field) {
-      setSortOrder(SortOrder === 'asc' ? 'desc' : 'asc');
-    } else {
-      setSortField(field);
-      setSortOrder('asc');
-    }
-    setCurrentPage(1);
+  const handlePageChange = (newPage) => {
+    fetchCollections(newPage, statusFilter);
   };
 
-  const handleViewRequest = (request) => {
-    setSelectedRequest(request);
-    setShowDetailsModal(true);
-  };
-
-  const handleAssignAgent = (request) => {
-    setRequestToUpdate(request);
-    setShowAssignModal(true);
-  };
-
-  const formatDate = (date) => {
-    return new Date(date).toLocaleDateString('en-IN', {
-      day: 'numeric',
+  const formatDate = (dateString) => {
+    return new Date(dateString).toLocaleString('en-IN', {
+      day: '2-digit',
       month: 'short',
-      year: 'numeric'
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
     });
   };
 
-  const formatTime = (time) => {
-    return time || 'Any time';
-  };
-
-  const getStatusColor = (status) => {
-    const colors = {
-      pending: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300',
-      confirmed: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300',
-      assigned: 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300',
-      collected: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300',
-      cancelled: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300'
-    };
-    return colors[status] || 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300';
-  };
-
-  const getCities = () => {
-    const cities = new Set(requests.map(r => r.city).filter(Boolean));
-    return Array.from(cities);
-  };
-
-  // ==================== COMPUTED VALUES ====================
-
-  const statusOptions = ['pending', 'confirmed', 'assigned', 'collected', 'cancelled'];
-
-  const statCards = useMemo(() => [
-    {
-      title: 'Total Requests',
-      value: totalRequests,
-      icon: HomeIconSolid,
-      color: 'bg-blue-500',
-      description: 'All home collection requests'
-    },
-    {
-      title: 'Pending Requests',
-      value: requests.filter(r => r.status === 'pending').length,
-      icon: ClockIcon,
-      color: 'bg-yellow-500',
-      description: 'Awaiting confirmation'
-    },
-    {
-      title: 'Collected Today',
-      value: requests.filter(r => 
-        r.status === 'collected' && 
-        new Date(r.updatedAt).toDateString() === new Date().toDateString()
-      ).length,
-      icon: CheckCircleIcon,
-      color: 'bg-green-500',
-      description: 'Successfully collected'
-    },
-    {
-      title: 'Cities Served',
-      value: getCities().length,
-      icon: MapPinIcon,
-      color: 'bg-purple-500',
-      description: 'Different cities'
-    }
-  ], [requests, totalRequests]);
-
-  const cities = useMemo(() => getCities(), [requests]);
-
-  // ==================== RENDER FUNCTIONS ====================
-
-  const renderTableRow = (request) => (
-    <tr key={request._id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-      <td className="px-6 py-4">
-        <div className="text-sm font-medium text-gray-900 dark:text-white">
-          {request.name}
-        </div>
-        <div className="text-xs text-gray-500 dark:text-gray-400">
-          {request.phoneNumber}
-        </div>
-      </td>
-      <td className="px-6 py-4">
-        <div className="text-sm text-gray-900 dark:text-white">
-          {request.city}
-        </div>
-        <div className="text-xs text-gray-500 dark:text-gray-400">
-          {request.address || 'No address provided'}
-        </div>
-      </td>
-      <td className="px-6 py-4 whitespace-nowrap">
-        <div className="text-sm text-gray-900 dark:text-white">
-          {formatDate(request.preferredDate)}
-        </div>
-        <div className="text-xs text-gray-500 dark:text-gray-400">
-          {formatTime(request.preferredTime)}
-        </div>
-      </td>
-      <td className="px-6 py-4 whitespace-nowrap">
-        <div className="flex items-center">
-          <span className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusColor(request.status)}`}>
-            {request.status.charAt(0).toUpperCase() + request.status.slice(1)}
-          </span>
-          {!request.isVerified && (
-            <span className="ml-2 px-2 py-1 text-xs bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300 rounded-full">
-              Unverified
-            </span>
-          )}
-        </div>
-      </td>
-      <td className="px-6 py-4 whitespace-nowrap">
-        <div className="text-sm text-gray-900 dark:text-white">
-          {request.assignedTo?.name || 'Not assigned'}
-        </div>
-      </td>
-      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-        <div className="flex items-center space-x-2">
-          <button
-            onClick={() => handleViewRequest(request)}
-            className="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300 p-1 rounded hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
-            title="View Details"
-          >
-            <EyeIcon className="h-5 w-5" />
-          </button>
-          {request.status === 'pending' && (
-            <>
-              <button
-                onClick={() => handleUpdateStatus(request._id, 'confirmed')}
-                className="text-green-600 hover:text-green-900 dark:text-green-400 dark:hover:text-green-300 p-1 rounded hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors"
-                title="Confirm Request"
-              >
-                <CheckIcon className="h-5 w-5" />
-              </button>
-              <button
-                onClick={() => handleUpdateStatus(request._id, 'cancelled')}
-                className="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300 p-1 rounded hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
-                title="Cancel Request"
-              >
-                <XMarkIcon className="h-5 w-5" />
-              </button>
-            </>
-          )}
-          {request.status === 'confirmed' && (
-            <button
-              onClick={() => handleAssignAgent(request)}
-              className="text-purple-600 hover:text-purple-900 dark:text-purple-400 dark:hover:text-purple-300 p-1 rounded hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors"
-              title="Assign Agent"
-            >
-              <UserIcon className="h-5 w-5" />
-            </button>
-          )}
-        </div>
-      </td>
-    </tr>
-  );
-
-  const renderEmptyState = () => (
-    <tr>
-      <td colSpan="6" className="px-6 py-8 text-center">
-        <div className="flex flex-col items-center justify-center">
-          <HomeIcon className="h-12 w-12 text-gray-400 mb-3" />
-          <p className="text-gray-500 dark:text-gray-400">No home collection requests found</p>
-          {searchTerm && (
-            <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
-              Try a different search term
-            </p>
-          )}
-        </div>
-      </td>
-    </tr>
-  );
-
-  // ==================== LOADING STATE ====================
-
-  if (loading && !requests.length) {
+  const StatusBadge = ({ status }) => {
+    const option = statusOptions.find(opt => opt.value === status) || statusOptions[0];
+    const Icon = option.icon;
     return (
-      <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${option.color}`}>
+        <Icon className="h-3 w-3 mr-1" />
+        {option.label}
+      </span>
+    );
+  };
+
+  if (loading && collections.length === 0) {
+    return (
+      <div className="flex justify-center items-center h-64">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
       </div>
     );
   }
 
-  // ==================== MAIN RENDER ====================
-
   return (
-    <div className="space-y-6">
+    <div className="p-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Home Collection Management</h1>
-          <p className="text-gray-600 dark:text-gray-400">Manage home sample collection requests</p>
-        </div>
-        <div className="flex space-x-3 mt-4 md:mt-0">
-          <button 
-            onClick={fetchRequests}
-            disabled={loading}
-            className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center space-x-2 transition-colors disabled:opacity-50"
-          >
-            <ArrowPathIcon className={`h-5 w-5 ${loading ? 'animate-spin' : ''}`} />
-            <span>Refresh</span>
-          </button>
-        </div>
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-gray-900">Home Collection Requests</h1>
+        <p className="text-gray-600 mt-2">Manage and track all home collection bookings</p>
       </div>
 
-      {/* Stats Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {statCards.map((stat, index) => (
-          <StatCard key={index} {...stat} />
-        ))}
-      </div>
-
-      {/* Filters and Search */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Search */}
-          <div className="relative">
-            <MagnifyingGlassIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-            <input
-              type="text"
-              placeholder="Search requests..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-            />
-          </div>
-
-          {/* Status Filter */}
+      {/* Filters */}
+      <div className="mb-6 flex flex-wrap gap-4 items-center justify-between">
+        <div className="flex gap-2">
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+            className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           >
-            <option value="all">All Status</option>
-            {statusOptions.map(status => (
-              <option key={status} value={status}>
-                {status.charAt(0).toUpperCase() + status.slice(1)}
-              </option>
-            ))}
-          </select>
-
-          {/* City Filter */}
-          <select
-            value={cityFilter}
-            onChange={(e) => setCityFilter(e.target.value)}
-            className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-          >
-            <option value="all">All Cities</option>
-            {cities.map(city => (
-              <option key={city} value={city}>{city}</option>
+            <option value="">All Status</option>
+            {statusOptions.map(opt => (
+              <option key={opt.value} value={opt.value}>{opt.label}</option>
             ))}
           </select>
         </div>
+        <div className="text-sm text-gray-600">
+          Total: <span className="font-medium">{pagination.total}</span> requests
+        </div>
       </div>
 
-      {/* Requests Table */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+      {/* Table */}
+      <div className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-            <thead className="bg-gray-50 dark:bg-gray-700">
+          <table className="min-w-full divide-y divide-gray-200">
+            <thead className="bg-gray-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                  <button 
-                    onClick={() => handleSort('name')}
-                    className="flex items-center space-x-1 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
-                  >
-                    <span>Customer</span>
-                    {sortField === 'name' && (
-                      SortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
-                      <ChevronDownIcon className="h-4 w-4" />
-                    )}
-                  </button>
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                  Location
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                  <button 
-                    onClick={() => handleSort('preferredDate')}
-                    className="flex items-center space-x-1 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
-                  >
-                    <span>Preferred Date & Time</span>
-                    {sortField === 'preferredDate' && (
-                      SortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
-                      <ChevronDownIcon className="h-4 w-4" />
-                    )}
-                  </button>
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                  Status
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                  Assigned Agent
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                  Actions
-                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date & Time</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Contact</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">City</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
-            <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
-              {loading ? (
-                <tr>
-                  <td colSpan="6" className="px-6 py-8 text-center">
-                    <div className="flex justify-center">
-                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
+            <tbody className="bg-white divide-y divide-gray-200">
+              {collections.map((item) => (
+                <tr key={item._id} className="hover:bg-gray-50">
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    {formatDate(item.createdAt)}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="flex items-center">
+                      <UserIcon className="h-5 w-5 text-gray-400 mr-2" />
+                      <div>
+                        <div className="text-sm font-medium text-gray-900">{item.name}</div>
+                        {item.user && (
+                          <div className="text-xs text-gray-500">
+                            ID: {item.user.phoneNumber || item.user._id}
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="flex items-center text-sm text-gray-900">
+                      <PhoneIcon className="h-4 w-4 text-gray-400 mr-1" />
+                      {item.phoneNumber}
+                    </div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="flex items-center text-sm text-gray-900">
+                      <MapPinIcon className="h-4 w-4 text-gray-400 mr-1" />
+                      {item.city}
+                    </div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <StatusBadge status={item.status} />
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm">
+                    <select
+                      value={item.status}
+                      onChange={(e) => handleStatusChange(item._id, e.target.value)}
+                      disabled={updatingId === item._id}
+                      className="px-2 py-1 border border-gray-300 rounded text-sm focus:ring-1 focus:ring-blue-500 disabled:opacity-50"
+                    >
+                      {statusOptions.map(opt => (
+                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                      ))}
+                    </select>
+                  </td>
                 </tr>
-              ) : filteredRequests.length === 0 ? (
-                renderEmptyState()
-              ) : (
-                filteredRequests.map(renderTableRow)
+              ))}
+              {collections.length === 0 && (
+                <tr>
+                  <td colSpan="6" className="px-6 py-12 text-center text-gray-500">
+                    No home collection requests found.
+                  </td>
+                </tr>
               )}
             </tbody>
           </table>
         </div>
 
         {/* Pagination */}
-        {totalPages > 1 && (
-          <div className="px-6 py-4 border-t border-gray-200 dark:border-gray-700">
-            <div className="flex items-center justify-between">
-              <div className="text-sm text-gray-700 dark:text-gray-400">
-                Showing <span className="font-medium">{(currentPage - 1) * itemsPerPage + 1}</span> to{' '}
-                <span className="font-medium">{Math.min(currentPage * itemsPerPage, totalRequests)}</span> of{' '}
-                <span className="font-medium">{totalRequests}</span> requests
-              </div>
-              <div className="flex items-center space-x-2">
-                <button
-                  onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                  disabled={currentPage === 1}
-                  className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <ChevronLeftIcon className="h-5 w-5" />
-                </button>
-                <span className="px-3 py-1 text-sm">
-                  Page {currentPage} of {totalPages}
-                </span>
-                <button
-                  onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                  disabled={currentPage === totalPages}
-                  className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <ChevronRightIcon className="h-5 w-5" />
-                </button>
-              </div>
+        {pagination.totalPages > 1 && (
+          <div className="px-6 py-4 bg-white border-t border-gray-200 flex items-center justify-between">
+            <div className="text-sm text-gray-700">
+              Showing page <span className="font-medium">{pagination.page}</span> of{' '}
+              <span className="font-medium">{pagination.totalPages}</span>
+            </div>
+            <div className="flex space-x-2">
+              <button
+                onClick={() => handlePageChange(pagination.page - 1)}
+                disabled={pagination.page === 1}
+                className="px-3 py-1 border border-gray-300 rounded-md text-sm disabled:opacity-50 hover:bg-gray-50"
+              >
+                Previous
+              </button>
+              <button
+                onClick={() => handlePageChange(pagination.page + 1)}
+                disabled={pagination.page === pagination.totalPages}
+                className="px-3 py-1 border border-gray-300 rounded-md text-sm disabled:opacity-50 hover:bg-gray-50"
+              >
+                Next
+              </button>
             </div>
           </div>
         )}
       </div>
-
-      {/* Request Details Modal */}
-      <HomeCollectionDetailsModal
-        isOpen={showDetailsModal}
-        onClose={() => setShowDetailsModal(false)}
-        request={selectedRequest}
-        onStatusUpdate={handleUpdateStatus}
-        onVerifyOtp={handleVerifyOtp}
-        formatDate={formatDate}
-        formatTime={formatTime}
-        getStatusColor={getStatusColor}
-      />
-
-      {/* Assign Agent Modal */}
-      {requestToUpdate && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white dark:bg-gray-800 rounded-xl w-full max-w-md">
-            <div className="p-6">
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-bold text-gray-900 dark:text-white">Assign Collection Agent</h2>
-                <button
-                  onClick={() => {
-                    setShowAssignModal(false);
-                    setRequestToUpdate(null);
-                  }}
-                  className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-                >
-                  <XMarkIcon className="h-6 w-6" />
-                </button>
-              </div>
-              
-              <div className="space-y-4">
-                <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
-                  <p className="text-sm text-blue-700 dark:text-blue-300">
-                    Request #{requestToUpdate._id.slice(-8)}
-                  </p>
-                  <p className="font-medium text-blue-800 dark:text-blue-200 mt-1">
-                    {requestToUpdate.name} • {requestToUpdate.city}
-                  </p>
-                </div>
-                
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Select Agent
-                  </label>
-                  <select
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-                  >
-                    <option value="">Select an agent</option>
-                    {agents.map(agent => (
-                      <option key={agent._id} value={agent._id}>
-                        {agent.name} • {agent.phoneNumber}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Notes (Optional)
-                  </label>
-                  <textarea
-                    rows="3"
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-                    placeholder="Add any notes for the agent..."
-                  />
-                </div>
-              </div>
-              
-              <div className="mt-6 flex justify-end space-x-3">
-                <button
-                  onClick={() => {
-                    setShowAssignModal(false);
-                    setRequestToUpdate(null);
-                  }}
-                  className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700"
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={() => {
-                    // Handle assign logic here
-                    setShowAssignModal(false);
-                    setRequestToUpdate(null);
-                  }}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
-                >
-                  Assign Agent
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
 
-export default HomeCollection;
+export default HomeCollections;

@@ -2,7 +2,47 @@
 const User = require('../models/user.model');
 const Order = require('../models/order.model');
 const mongoose = require('mongoose');
+const homeCollectionModel = require('../models/homeCollection.model');
 
+
+// Submit home collection request
+exports.submitHomeCollection = async (req, res) => {
+  try {
+    const { name, mobile, city, authorize } = req.body;
+
+    // Validation (optional – you already validated on frontend)
+    if (!name || !mobile || !city) {
+      return res.status(400).json({
+        success: false,
+        message: 'Name, mobile, and city are required'
+      });
+    }
+
+    // Create new home collection entry
+    const homeCollection = new homeCollectionModel({
+      user: req.user.id,          // from auth middleware
+      name: name.trim(),
+      phoneNumber: mobile.trim(),
+      city: city.trim(),
+      // authorize flag can be stored if needed; we'll store as a note or ignore
+      // You could add a field 'consentGiven' if you modify the model
+    });
+
+    await homeCollection.save();
+
+    res.status(201).json({
+      success: true,
+      message: 'Home collection request submitted successfully',
+      data: homeCollection
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error submitting home collection request',
+      error: error.message
+    });
+  }
+};
 // Get user profile
 exports.getProfile = async (req, res) => {
   try {

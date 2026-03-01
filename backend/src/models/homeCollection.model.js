@@ -1,4 +1,4 @@
-// src/models/homeCollection.model.js
+// models/homeCollection.model.js
 const mongoose = require('mongoose');
 
 const homeCollectionSchema = new mongoose.Schema({

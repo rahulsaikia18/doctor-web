@@ -31,6 +31,7 @@ import Notification from "./admin/AdminPages/Notification";
 import AdminContentAbout from "./admin/AdminPages/AdminContentAbout";
 import AdminContentTestimonials from "./admin/AdminPages/AdminContentTestimonials";
 import GlobalBannerModal from "./components/GlobalBannerModal";
+import HomeCollections from "./admin/AdminPages/HomeCollection";
 
 function App() {
   return (
@@ -65,6 +66,7 @@ function App() {
           <Route path="/admin/reports" element={<ReportManegement />} />
           <Route path="/admin/states" element={<StateAndCity />} />
           <Route path="/admin/timeslots" element={<TimeManagement />} />
+          <Route path="/admin/home-collections" element={<HomeCollections />} />
           <Route path="/admin/branches" element={<BranchManagement />} />
           {/* <Route path="/admin/analytics" element={<AdminAnalytics />} /> */}
           <Route path="/admin/notifications" element={<Notification />} />

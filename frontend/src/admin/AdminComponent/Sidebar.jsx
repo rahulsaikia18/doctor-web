@@ -21,7 +21,6 @@ import {
   BellIcon
 } from '@heroicons/react/24/outline';
 
-
 const Sidebar = () => {
   const { sidebarOpen } = useSelector((state) => state.ui);
   const { user } = useSelector((state) => state.auth);
@@ -31,6 +30,11 @@ const Sidebar = () => {
       title: 'Dashboard',
       icon: <HomeIcon className="h-5 w-5" />,
       path: '/admin/dashboard'
+    },
+    {
+      title: 'Home Collection',
+      icon: <ClockIcon className="h-5 w-5" />,
+      path: '/admin/home-collections'
     },
     {
       title: 'User Management',
@@ -104,7 +108,7 @@ const Sidebar = () => {
     },
     {
       title: 'Settings',
-      icon:<Cog6ToothIcon className="h-5 w-5" />,
+      icon: <Cog6ToothIcon className="h-5 w-5" />,
       path: '/admin/settings'
     }
   ];

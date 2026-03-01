@@ -7,6 +7,8 @@ const upload = require('../utils/fileUpload');
 // Profile routes
 router.get('/profile', userController.getProfile);
 router.put('/profile', userController.updateProfile);
+// Add this line
+router.post('/home-collection', userController.submitHomeCollection);
 
 // Address routes
 router.post('/addresses', userController.addAddress);

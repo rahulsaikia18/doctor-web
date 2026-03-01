@@ -2,7 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Calendar, User, Phone, MapPin, CheckCircle } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import banner from "./img/banner1.png"
+import banner from "./img/banner1.png";
+import axios from 'axios';
+import { API_BASE } from '../../lib/AppUrl';
+import toast from 'react-hot-toast';
 
 function HeroSection() {
   const [formData, setFormData] = useState({
@@ -17,12 +20,10 @@ function HeroSection() {
 
   const navigate = useNavigate();
   const location = useLocation();
-  const { isAuthenticated } = useSelector((state) => state.auth);
+  // Get both token and isAuthenticated from Redux
+  const { token, isAuthenticated } = useSelector((state) => state.auth);
 
-  const images = [
-    `${banner}`,
-    `${banner}`    
-  ];
+  const images = [banner, banner];
 
   const cities = [
     'Select City',
@@ -41,7 +42,6 @@ function HeroSection() {
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % images.length);
     }, 5000);
-
     return () => clearInterval(interval);
   }, [images.length]);
 
@@ -51,41 +51,27 @@ function HeroSection() {
       ...formData,
       [name]: type === 'checkbox' ? checked : value
     });
-    
     if (errors[name]) {
-      setErrors({
-        ...errors,
-        [name]: ''
-      });
+      setErrors({ ...errors, [name]: '' });
     }
   };
 
   const validateForm = () => {
     const newErrors = {};
-    
-    if (!formData.name.trim()) {
-      newErrors.name = 'Name is required';
-    }
-    
+    if (!formData.name.trim()) newErrors.name = 'Name is required';
     if (!formData.mobile.trim()) {
       newErrors.mobile = 'Mobile number is required';
     } else if (!/^\d{10}$/.test(formData.mobile)) {
       newErrors.mobile = 'Please enter a valid 10-digit mobile number';
     }
-    
-    if (!formData.city || formData.city === 'Select City') {
-      newErrors.city = 'Please select a city';
-    }
-    
-    if (!formData.authorize) {
-      newErrors.authorize = 'Please authorize to continue';
-    }
-    
+    if (!formData.city || formData.city === 'Select City') newErrors.city = 'Please select a city';
+    if (!formData.authorize) newErrors.authorize = 'Please authorize to continue';
     return newErrors;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    console.log("Form submitted");
 
     // Redirect to login if not authenticated
     if (!isAuthenticated) {
@@ -94,21 +80,33 @@ function HeroSection() {
     }
 
     const validationErrors = validateForm();
-    
-    if (Object.keys(validationErrors).length === 0) {
-      setIsSubmitted(true);
-      setTimeout(() => {
-        setIsSubmitted(false);
-        alert('Thank you! Our representative will contact you shortly.');
-        setFormData({
-          name: '',
-          mobile: '',
-          city: '',
-          authorize: false
-        });
-      }, 1500);
-    } else {
+    if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      return;
+    }
+
+    setIsSubmitted(true);
+    try {
+      // Use the token from Redux
+      await axios.post(
+        `${API_BASE}/user/home-collection`,
+        {
+          name: formData.name,
+          mobile: formData.mobile,
+          city: formData.city,
+          authorize: formData.authorize
+        },
+        {
+          headers: { Authorization: `Bearer ${token}` }
+        }
+      );
+      toast.success('Request submitted! Our representative will contact you shortly.');
+      setFormData({ name: '', mobile: '', city: '', authorize: false });
+    } catch (error) {
+      console.error('Submission error:', error.response || error.message);
+      toast.error(error.response?.data?.message || 'Submission failed');
+    } finally {
+      setIsSubmitted(false);
     }
   };
 
@@ -116,7 +114,6 @@ function HeroSection() {
     <section className="relative bg-gradient-to-br from-blue-50 to-white py-6 md:py-10">
       <div className="container mx-auto px-4">
         <div className="lg:flex lg:space-x-6">
-          
           {/* Left Side - Image Slider (70%) */}
           <div className="lg:w-[70%] mb-6 lg:mb-0">
             <div className="relative rounded-2xl overflow-hidden shadow-xl h-[300px] lg:h-[380px]">
@@ -134,7 +131,6 @@ function HeroSection() {
                   />
                 </div>
               ))}
-              
               {/* Slide Indicators */}
               <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex space-x-2">
                 {images.map((_, index) => (
@@ -142,9 +138,7 @@ function HeroSection() {
                     key={index}
                     onClick={() => setCurrentSlide(index)}
                     className={`w-2 h-2 rounded-full transition-all ${
-                      index === currentSlide 
-                        ? 'bg-blue-600 w-6' 
-                        : 'bg-gray-300 hover:bg-gray-400'
+                      index === currentSlide ? 'bg-blue-600 w-6' : 'bg-gray-300 hover:bg-gray-400'
                     }`}
                     aria-label={`Go to slide ${index + 1}`}
                   />
@@ -158,9 +152,7 @@ function HeroSection() {
             <div className="bg-white rounded-2xl shadow-xl border border-gray-100 h-[300px] lg:h-[380px] flex flex-col">
               <div className="p-5 flex-1 flex flex-col">
                 <div className="mb-3">
-                  <h3 className="text-lg font-bold text-gray-900 mb-1">
-                    Schedule Home Collection
-                  </h3>
+                  <h3 className="text-lg font-bold text-gray-900 mb-1">Schedule Home Collection</h3>
                   <div className="flex items-center text-blue-600">
                     <Calendar className="h-3 w-3 mr-1" />
                     <span className="text-xs font-medium">Quick & Easy Booking</span>
@@ -189,9 +181,7 @@ function HeroSection() {
                       />
                       <User className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-400" />
                     </div>
-                    {errors.name && (
-                      <p className="mt-1 text-xs text-red-600">{errors.name}</p>
-                    )}
+                    {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
                   </div>
 
                   {/* Mobile Field */}
@@ -216,9 +206,7 @@ function HeroSection() {
                       />
                       <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-400" />
                     </div>
-                    {errors.mobile && (
-                      <p className="mt-1 text-xs text-red-600">{errors.mobile}</p>
-                    )}
+                    {errors.mobile && <p className="mt-1 text-xs text-red-600">{errors.mobile}</p>}
                   </div>
 
                   {/* City Field */}
@@ -246,16 +234,16 @@ function HeroSection() {
                       </select>
                       <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-400" />
                     </div>
-                    {errors.city && (
-                      <p className="mt-1 text-xs text-red-600">{errors.city}</p>
-                    )}
+                    {errors.city && <p className="mt-1 text-xs text-red-600">{errors.city}</p>}
                   </div>
 
                   {/* Authorization Checkbox */}
                   <div className="flex-1 flex flex-col justify-end">
-                    <div className={`p-2 rounded-lg border ${
-                      errors.authorize ? 'border-red-300 bg-red-50' : 'border-gray-200 bg-gray-50'
-                    }`}>
+                    <div
+                      className={`p-2 rounded-lg border ${
+                        errors.authorize ? 'border-red-300 bg-red-50' : 'border-gray-200 bg-gray-50'
+                      }`}
+                    >
                       <label className="flex items-start space-x-2 cursor-pointer">
                         <div className="relative mt-0.5 flex-shrink-0">
                           <input
@@ -265,24 +253,21 @@ function HeroSection() {
                             onChange={handleInputChange}
                             className="sr-only"
                           />
-                          <div className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${
-                            formData.authorize 
-                              ? 'bg-blue-600 border-blue-600' 
-                              : 'border-gray-300'
-                          }`}>
-                            {formData.authorize && (
-                              <CheckCircle className="h-2.5 w-2.5 text-white" />
-                            )}
+                          <div
+                            className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${
+                              formData.authorize ? 'bg-blue-600 border-blue-600' : 'border-gray-300'
+                            }`}
+                          >
+                            {formData.authorize && <CheckCircle className="h-2.5 w-2.5 text-white" />}
                           </div>
                         </div>
                         <span className="text-xs text-gray-700 leading-tight">
-                          I authorize Dupleix Diagnostic Center and its affiliates/ representatives to contact me via phone calls, email, RCS, SMS or WhatsApp.
+                          I authorize Dupleix Diagnostic Center and its affiliates/ representatives to contact me via
+                          phone calls, email, RCS, SMS or WhatsApp.
                         </span>
                       </label>
                     </div>
-                    {errors.authorize && (
-                      <p className="mt-1 text-xs text-red-600">{errors.authorize}</p>
-                    )}
+                    {errors.authorize && <p className="mt-1 text-xs text-red-600">{errors.authorize}</p>}
                   </div>
 
                   {/* Submit Button */}

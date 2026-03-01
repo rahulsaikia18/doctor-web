@@ -11,7 +11,80 @@ const Testimonial = require("../models/testimonial.model");
 const About = require("../models/about.model");
 const path = require("path");
 const fs = require("fs");
+const homeCollectionModel = require("../models/homeCollection.model");
 
+
+// Get all home collection requests (admin only)
+exports.getHomeCollections = async (req, res) => {
+  try {
+    const { page = 1, limit = 20, status } = req.query;
+    const skip = (page - 1) * limit;
+    
+    const filter = {};
+    if (status) filter.status = status;
+
+    const homeCollections = await homeCollectionModel.find(filter)
+      .populate('user', 'phoneNumber fullName email') // populate user details
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(parseInt(limit));
+
+    const total = await homeCollectionModel.countDocuments(filter);
+
+    res.status(200).json({
+      success: true,
+      count: homeCollections.length,
+      total,
+      totalPages: Math.ceil(total / limit),
+      currentPage: parseInt(page),
+      data: homeCollections
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error fetching home collection requests',
+      error: error.message
+    });
+  }
+};
+
+// Optional: update status of a home collection request
+exports.updateHomeCollectionStatus = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { status, notes, assignedTo } = req.body;
+
+    const updateData = {};
+    if (status) updateData.status = status;
+    if (notes) updateData.notes = notes;
+    if (assignedTo) updateData.assignedTo = assignedTo;
+
+    const homeCollection = await homeCollectionModel.findByIdAndUpdate(
+      id,
+      updateData,
+      { new: true, runValidators: true }
+    );
+
+    if (!homeCollection) {
+      return res.status(404).json({
+        success: false,
+        message: 'Home collection request not found'
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: 'Home collection request updated successfully',
+      data: homeCollection
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error updating home collection request',
+      error: error.message
+    });
+  }
+};
 // ==================== ADMIN CONTROLLERS ====================
 // 🔥 SAFE JSON ARRAY PARSER
 const safeParseArray = (value) => {

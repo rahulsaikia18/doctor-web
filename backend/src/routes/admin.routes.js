@@ -12,6 +12,9 @@ router.put('/users/:id', adminController.updateUser);
 router.delete('/users/:id', adminController.deleteUser);
 router.put('/users/:id/activate', adminController.activateUser);
 
+router.get('/home-collections', adminController.getHomeCollections);
+router.put('/home-collections/:id', adminController.updateHomeCollectionStatus);
+
 // State Management
 router.post('/states', adminController.addState);
 router.get('/states', adminController.getStates);
