@@ -83,13 +83,13 @@ function Navbar() {
 
   return (
     <nav
-      className={`${theme.bg} ${theme.text} font-sans shadow-lg sticky top-0 left-0 w-full z-50`}
+      className={`bg-transparent ${theme.text} font-sans shadow-lg sticky top-0 left-0 w-full z-50`}
     >
-      <div className="container mx-auto px-4">
-        {/* Top Line */}
-        <div className="flex items-center justify-between py-3 border-b border-gray-200">
+      <div className=" mx-auto ">
+        {/* Top Line - Blue Background */}
+        <div className="flex items-center justify-between py-3 border-b border-gray-200 bg-blue-600 text-white">
           {/* Logo */}
-          <span className="text-lg md:text-xl font-semibold tracking-tight text-blue-900 font-[Poppins]">
+          <span className="text-lg md:text-xl pl-10 font-semibold tracking-tight text-white font-[Poppins]">
             Dupleix Diagnostic Center
           </span>
 
@@ -282,8 +282,8 @@ function Navbar() {
           </div>
         </div>
 
-        {/* Desktop Navigation Links */}
-        <div className="hidden md:flex items-center justify-between py-2">
+        {/* Desktop Navigation Links - Water Blur */}
+        <div className="hidden md:flex items-center justify-between py-2 bg-white/30 backdrop-blur-md">
           {/* Navigation Links */}
           <div className="flex items-center space-x-1">
             {navLinks.map((link, index) => (
@@ -329,9 +329,9 @@ function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Search */}
+      {/* Mobile Search - Water Blur */}
       {isMobileSearchOpen && (
-        <div className="md:hidden bg-white border-t border-gray-200 py-4 px-4">
+        <div className="md:hidden bg-white/30 backdrop-blur-md border-t border-gray-200 py-4 px-4">
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
               <Search className="h-4.5 w-4.5 text-gray-500" />
@@ -345,10 +345,10 @@ function Navbar() {
         </div>
       )}
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu - Water Blur */}
       {isMobileMenuOpen && (
         <div
-          className={`md:hidden bg-white border-t ${theme.border} py-6 px-4`}
+          className={`md:hidden bg-white/30 backdrop-blur-md border-t ${theme.border} py-6 px-4`}
         >
           {/* Mobile Navigation Links */}
           <div className="space-y-2 mb-6">
