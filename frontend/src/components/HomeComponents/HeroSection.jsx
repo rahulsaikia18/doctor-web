@@ -20,8 +20,8 @@ function HeroSection() {
 
   const navigate = useNavigate();
   const location = useLocation();
-  // Get both token and isAuthenticated from Redux
-  const { token, isAuthenticated } = useSelector((state) => state.auth);
+  // Get token, isAuthenticated, and user from Redux
+  const { token, isAuthenticated, user } = useSelector((state) => state.auth);
 
   const images = [banner, banner];
 
@@ -45,8 +45,16 @@ function HeroSection() {
     return () => clearInterval(interval);
   }, [images.length]);
 
+  // Pre-fill mobile number from logged-in user when component mounts
+  useEffect(() => {
+    if (user?.phoneNumber) {
+      setFormData(prev => ({ ...prev, mobile: user.phoneNumber }));
+    }
+  }, [user]);
+
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
+    // Only allow changes to fields that are not disabled
     setFormData({
       ...formData,
       [name]: type === 'checkbox' ? checked : value
@@ -59,6 +67,8 @@ function HeroSection() {
   const validateForm = () => {
     const newErrors = {};
     if (!formData.name.trim()) newErrors.name = 'Name is required';
+    // Mobile validation is optional now because it's pre-filled and disabled
+    // but we still check if it's empty (just in case)
     if (!formData.mobile.trim()) {
       newErrors.mobile = 'Mobile number is required';
     } else if (!/^\d{10}$/.test(formData.mobile)) {
@@ -73,7 +83,7 @@ function HeroSection() {
     e.preventDefault();
     console.log("Form submitted");
 
-    // Redirect to login if not authenticated
+    // Redirect to login if not authenticated (should never happen if user is already logged in)
     if (!isAuthenticated) {
       navigate('/login', { state: { from: location.pathname } });
       return;
@@ -101,7 +111,7 @@ function HeroSection() {
         }
       );
       toast.success('Request submitted! Our representative will contact you shortly.');
-      setFormData({ name: '', mobile: '', city: '', authorize: false });
+      setFormData({ name: '', mobile: user?.phoneNumber || '', city: '', authorize: false });
     } catch (error) {
       console.error('Submission error:', error.response || error.message);
       toast.error(error.response?.data?.message || 'Submission failed');
@@ -184,7 +194,7 @@ function HeroSection() {
                     {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
                   </div>
 
-                  {/* Mobile Field */}
+                  {/* Mobile Field - Disabled and Pre-filled */}
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1">
                       <div className="flex items-center">
@@ -198,7 +208,8 @@ function HeroSection() {
                         name="mobile"
                         value={formData.mobile}
                         onChange={handleInputChange}
-                        className={`w-full px-3 py-2 pl-9 rounded-lg border text-sm ${
+                        disabled={true} // Disable editing
+                        className={`w-full px-3 py-2 pl-9 rounded-lg border text-sm bg-gray-100 cursor-not-allowed ${
                           errors.mobile ? 'border-red-300' : 'border-gray-300'
                         } focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200`}
                         placeholder="10-digit mobile number"
