@@ -15,6 +15,7 @@ const adminRoutes = require("./routes/admin.routes");
 const userRoutes = require("./routes/user.routes");
 const publicRoutes = require("./routes/public.routes");
 const paymentRoutes = require("./routes/payment.routes");
+const bookingRoutes = require('./routes/booking.routes');
 
 // Import middleware
 const errorHandler = require("./middleware/errorHandler");
@@ -84,7 +85,7 @@ app.use(
 );
 
 // Static files
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 
 // Routes
 app.use("/api/auth", authRoutes);
@@ -97,6 +98,7 @@ app.use(
 app.use("/api/user", authMiddleware.protect, userRoutes);
 app.use("/api", publicRoutes);
 app.use("/api/payment", authMiddleware.protect, paymentRoutes);
+app.use('/api/booking', bookingRoutes);
 
 // Error handling middleware
 app.use(errorHandler);

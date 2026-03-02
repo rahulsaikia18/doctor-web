@@ -32,6 +32,8 @@ import AdminContentAbout from "./admin/AdminPages/AdminContentAbout";
 import AdminContentTestimonials from "./admin/AdminPages/AdminContentTestimonials";
 import GlobalBannerModal from "./components/GlobalBannerModal";
 import HomeCollections from "./admin/AdminPages/HomeCollection";
+import PackageBooking from "./pages/booking/PackageBooking"; // adjust the path as needed
+import BookingSuccess from "./pages/booking/BookingSuccess"; // optional success page
 
 function App() {
   return (
@@ -45,6 +47,9 @@ function App() {
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/upload-prescription" element={<Prescription />} />
         <Route path="/login" element={<Login />} />
+
+        <Route path="/package/:packageId/book" element={<PackageBooking />} />
+        <Route path="/booking-success" element={<BookingSuccess />} />
         
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />

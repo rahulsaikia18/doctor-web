@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Heart, ChevronLeft, ChevronRight } from "lucide-react";
 import packageApi from "../../services/packageApi";
+import { useNavigate } from 'react-router-dom';
 
 function PopularPack() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -10,6 +11,8 @@ function PopularPack() {
   const [error, setError] = useState(null);
   const scrollContainerRef = useRef(null);
   const [failedImages, setFailedImages] = useState(new Set());
+
+  const navigate = useNavigate();
 
   // Fetch popular packages on component mount
   useEffect(() => {
@@ -96,7 +99,8 @@ function PopularPack() {
   };
 
   const handleBookNow = (link) => {
-    window.location.href = link;
+    const packageId = link.split('/').pop(); // extract ID from link
+    navigate(`/package/${packageId}/book`);
   };
 
   const handleImageError = (e, imageUrl) => {
