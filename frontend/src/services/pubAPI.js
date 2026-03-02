@@ -1,8 +1,9 @@
 // src/services/api.js
 import axios from 'axios';
+import { API_BASE } from '../lib/AppUrl';
 
 const api = axios.create({
-  baseURL: 'http://localhost:5000/api',
+  baseURL: API_BASE,
   headers: {
     'Content-Type': 'application/json'
   }
