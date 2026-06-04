@@ -98,31 +98,31 @@ function Navbar() {
       <nav
         className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 border-b ${
           scrolled 
-            ? "bg-white/70 backdrop-blur-xl shadow-lg border-white/20" 
-            : "bg-white/10 backdrop-blur-md border-white/10"
+            ? "bg-gray-100/90 backdrop-blur-xl shadow-lg border-gray-200/50" 
+            : "bg-gray-50/80 backdrop-blur-md border-gray-200/30"
         }`}
       >
         {/* Top bar with quick actions */}
-        <div className="hidden lg:flex justify-between items-center px-8 py-1.5 bg-blue-900/90 backdrop-blur-md text-white text-sm">
+        <div className="hidden lg:flex justify-between items-center px-8 py-1.5 bg-blue-900/90 backdrop-blur-md text-white text-sm border-b border-gray-200/50">
           <div className="flex items-center space-x-6">
             <span className="flex items-center space-x-2">
-              <MapPin className="h-4 w-4 text-blue-300" />
-              <span>Available across Eastern India</span>
+              <MapPin className="h-4 w-4 text-blue-600" />
+              <span className="font-medium">Available across Eastern India</span>
             </span>
             <span className="flex items-center space-x-2">
-              <Phone className="h-4 w-4 text-blue-300" />
-              <span>Emergency: +91-234-567-890</span>
+              <Phone className="h-4 w-4 text-blue-600" />
+              <span className="font-medium">Emergency: +91-234-567-890</span>
             </span>
           </div>
           <div className="flex items-center space-x-6">
             <button
               onClick={toggleLanguage}
-              className="flex items-center space-x-1.5 hover:text-blue-300 transition-colors"
+              className="flex items-center space-x-1.5 hover:text-blue-600 font-medium transition-colors"
             >
               <Globe className="h-4 w-4" />
               <span>{language}</span>
             </button>
-            <Link to="/upload-prescription" className="hover:text-blue-300 transition-colors">
+            <Link to="/upload-prescription" className="hover:text-blue-600 font-medium transition-colors">
               Upload Prescription
             </Link>
           </div>
@@ -240,9 +240,9 @@ function Navbar() {
         </div>
 
         {/* Desktop Navigation Links */}
-        <div className="hidden lg:block border-t border-white/20 bg-white/20 backdrop-blur-md">
+        <div className="hidden lg:block border-t border-gray-200/50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center space-x-8 py-3">
+            <div className="flex justify-end items-center space-x-8 py-3">
               {navLinks.map((link, index) => (
                 <NavLink
                   key={index}
