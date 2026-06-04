@@ -139,7 +139,7 @@ function TrustBadges() {
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         .overflow-hidden {
           scrollbar-width: none;
           -ms-overflow-style: none;
