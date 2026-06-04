@@ -18,7 +18,7 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { logout } from "../../redux/slices/authSlice";
 import toast from "react-hot-toast";
-import heroBg from "../../assets/hero.png";
+import logo from "../../assets/logo.jpg";
 
 function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -132,9 +132,7 @@ function Navbar() {
           <div className="flex justify-between items-center h-20">
             {/* Logo */}
             <div className="flex-shrink-0 flex items-center cursor-pointer" onClick={() => navigate("/")}>
-              <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center mr-3 shadow-md shadow-blue-200">
-                <span className="text-white font-bold text-xl">D</span>
-              </div>
+              <img src={logo} alt="Dupleix Diagnostic Center" className="h-12 w-auto mr-3 rounded" />
               <div className="flex flex-col drop-shadow-sm">
                 <span className="text-xl font-bold text-gray-900 leading-tight">Dupleix</span>
                 <span className="text-xs font-semibold text-blue-700 tracking-wider uppercase">Diagnostic Center</span>
@@ -309,19 +307,13 @@ function Navbar() {
 
       {/* Glassmorphism Sidebar */}
       <div 
-        className={`fixed top-0 right-0 h-full w-[85%] max-w-sm bg-cover bg-center border-l border-white/50 z-[60] lg:hidden shadow-[-10px_0_30px_rgba(0,0,0,0.1)] transform transition-transform duration-300 ease-in-out flex flex-col ${
+        className={`fixed top-0 right-0 h-full w-[85%] max-w-sm bg-white/80 backdrop-blur-2xl border-l border-white/50 z-[60] lg:hidden shadow-[-10px_0_30px_rgba(0,0,0,0.1)] transform transition-transform duration-300 ease-in-out flex flex-col ${
           isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
-        style={{ backgroundImage: `url(${heroBg})` }}
       >
-        {/* Overlay for glassmorphism effect over the background image */}
-        <div className="absolute inset-0 bg-white/80 backdrop-blur-xl z-[-1]"></div>
-        
         <div className="flex items-center justify-between p-5 border-b border-white/40 bg-white/30">
           <div className="flex items-center">
-             <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center mr-2 shadow-md">
-                <span className="text-white font-bold text-lg">D</span>
-              </div>
+              <img src={logo} alt="Logo" className="h-8 w-auto mr-2 rounded" />
               <span className="text-lg font-bold text-gray-900 drop-shadow-sm">Menu</span>
           </div>
           <button 
