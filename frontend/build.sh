@@ -4,11 +4,11 @@ echo "🔨 Building project..."
 npm run build
 
 echo "🚀 Uploading dist folder to server..."
-scp -r dist doctor:/home/ubuntu
+scp -r dist duplex:/home/ubuntu
 
 echo "📦 Deploying on server..."
 
-ssh doctor << 'EOF'
+ssh duplex << 'EOF'
 
 sudo systemctl start nginx
 

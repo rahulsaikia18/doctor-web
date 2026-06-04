@@ -34,6 +34,7 @@ import GlobalBannerModal from "./components/GlobalBannerModal";
 import HomeCollections from "./admin/AdminPages/HomeCollection";
 import PackageBooking from "./pages/booking/PackageBooking"; // adjust the path as needed
 import BookingSuccess from "./pages/booking/BookingSuccess"; // optional success page
+import PaymentSuccess from "./pages/booking/PaymentSuccess";
 
 function App() {
   return (
@@ -50,6 +51,7 @@ function App() {
 
         <Route path="/package/:packageId/book" element={<PackageBooking />} />
         <Route path="/booking-success" element={<BookingSuccess />} />
+        <Route path="/payment-success" element={<PaymentSuccess />} />
         
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />

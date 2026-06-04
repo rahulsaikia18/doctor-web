@@ -11,6 +11,54 @@ function Payment({
   setBookingOrder,
   bookingOrder,
 }) {
+  // const handlePay = async () => {
+  //   try {
+  //     // Initiate booking if not already done
+  //     let order = bookingOrder;
+  //     if (!order) {
+  //       const res = await bookingApi.initiateBooking({
+  //         packageId: packageData._id,
+  //         memberId: selectedMember._id,
+  //         addressId: selectedAddress._id,
+  //         slotDate: selectedSlot.date.toISOString().split("T")[0],
+  //         slotTime: selectedSlot.time,
+  //       });
+
+  //       console.log("Initiate Booking Response:", res);
+
+  //       if (res.data.success) {
+  //         order = res.data.order;
+  //         setBookingOrder(order);
+  //       } else {
+  //         alert("Failed to initiate booking");
+  //         return;
+  //       }
+  //     }
+
+  //     // Load Cashfree and launch checkout
+  //     await loadCashfreeScript();
+  //     const cashfree = new window.Cashfree({ mode: "sandbox" });
+  //     // const cashfree = new window.Cashfree({ mode: 'production' }); // or 'sandbox'
+  //     cashfree.checkout({
+  //       paymentSessionId: order.paymentSessionId,
+  //       redirectTarget: "_self", // or '_blank' to open in new tab
+  //       onSuccess: (data) => {
+  //         // Call backend to confirm booking
+  //         bookingApi.confirmBooking({ orderId: order.orderId }).then(() => {
+  //           window.location.href = "/booking-success";
+  //         });
+  //       },
+
+  //       onFailure: (error) => {
+  //         alert("Payment failed");
+  //         console.error(error);
+  //       },
+  //     });
+  //   } catch (error) {
+  //     console.error(error);
+  //     alert("Something went wrong");
+  //   }
+  // };
   const handlePay = async () => {
     try {
       // Initiate booking if not already done
@@ -24,8 +72,6 @@ function Payment({
           slotTime: selectedSlot.time,
         });
 
-        console.log("Initiate Booking Response:", res);
-
         if (res.data.success) {
           order = res.data.order;
           setBookingOrder(order);
@@ -35,28 +81,26 @@ function Payment({
         }
       }
 
-      // Load Cashfree and launch checkout
+      // Load Cashfree SDK
       await loadCashfreeScript();
-      const cashfree = new window.Cashfree({ mode: "sandbox" });
-      // const cashfree = new window.Cashfree({ mode: 'production' }); // or 'sandbox'
+      const cashfree = new window.Cashfree({ mode: "sandbox" }); // use env variable
+
+      // Build return URL – after payment, user comes back here
+      const returnUrl = `${window.location.origin}/payment-success?order_id=${order.orderId}`;
+
+      // Launch checkout
       cashfree.checkout({
         paymentSessionId: order.paymentSessionId,
-        redirectTarget: "_self", // or '_blank' to open in new tab
-        onSuccess: (data) => {
-          // Call backend to confirm booking
-          bookingApi.confirmBooking({ orderId: order.orderId }).then(() => {
-            window.location.href = "/booking-success";
-          });
-        },
-
+        redirectTarget: "_self", // stay in same tab
+        returnUrl: returnUrl, // Cashfree will redirect here after payment
         onFailure: (error) => {
-          alert("Payment failed");
+          alert("Payment failed: " + (error.message || "Unknown error"));
           console.error(error);
         },
       });
     } catch (error) {
       console.error(error);
-      alert("Something went wrong");
+      alert("Something went wrong. Please try again.");
     }
   };
 
