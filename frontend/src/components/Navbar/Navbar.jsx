@@ -18,6 +18,7 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { logout } from "../../redux/slices/authSlice";
 import toast from "react-hot-toast";
+import heroBg from "../../assets/hero.png";
 
 function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -274,15 +275,21 @@ function Navbar() {
             isMobileSearchOpen ? "max-h-24 opacity-100" : "max-h-0 opacity-0"
           }`}
         >
-          <div className="p-4">
+          <div className="p-4 relative">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500" />
               <input
                 type="text"
                 placeholder="Search tests, doctors..."
-                className="w-full pl-10 pr-4 py-3 bg-white/70 backdrop-blur-md border border-white/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:bg-white transition-all shadow-sm placeholder-gray-500"
+                className="w-full pl-10 pr-12 py-3 bg-white/70 backdrop-blur-md border border-white/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:bg-white transition-all shadow-sm placeholder-gray-500"
                 autoFocus={isMobileSearchOpen}
               />
+              <button 
+                onClick={() => setIsMobileSearchOpen(false)}
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-gray-200/50 hover:bg-gray-200 text-gray-600 transition-colors"
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
           </div>
         </div>
@@ -302,10 +309,14 @@ function Navbar() {
 
       {/* Glassmorphism Sidebar */}
       <div 
-        className={`fixed top-0 right-0 h-full w-[85%] max-w-sm bg-white/80 backdrop-blur-2xl border-l border-white/50 z-[60] lg:hidden shadow-[-10px_0_30px_rgba(0,0,0,0.1)] transform transition-transform duration-300 ease-in-out flex flex-col ${
+        className={`fixed top-0 right-0 h-full w-[85%] max-w-sm bg-cover bg-center border-l border-white/50 z-[60] lg:hidden shadow-[-10px_0_30px_rgba(0,0,0,0.1)] transform transition-transform duration-300 ease-in-out flex flex-col ${
           isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
+        style={{ backgroundImage: `url(${heroBg})` }}
       >
+        {/* Overlay for glassmorphism effect over the background image */}
+        <div className="absolute inset-0 bg-white/80 backdrop-blur-xl z-[-1]"></div>
+        
         <div className="flex items-center justify-between p-5 border-b border-white/40 bg-white/30">
           <div className="flex items-center">
              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center mr-2 shadow-md">

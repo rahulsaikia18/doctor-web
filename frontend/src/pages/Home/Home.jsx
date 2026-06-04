@@ -1,6 +1,7 @@
 import React from "react";
 import Navbar from "../../components/Navbar/Navbar";
 import HeroSection from "../../components/HomeComponents/HeroSection";
+import HomeCollection from "../../components/HomeComponents/HomeCollection";
 import PopularPack from "../../components/HomeComponents/PopularPack";
 import BookTest from "../../components/HomeComponents/BookTest";
 import WhyChooseUs from "../../components/HomeComponents/WhyChooseUs";
@@ -13,6 +14,7 @@ function Home() {
   return (
     <Layout>
       <HeroSection />
+      <HomeCollection />
       <PopularPack />
       <BookTest />
       <WhyChooseUs />

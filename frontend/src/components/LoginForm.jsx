@@ -185,6 +185,7 @@ const LoginForm = ({ onSuccess }) => {
           </div>
 
           <button
+            id="send-otp-button"
             type="button"
             onClick={handleSendOTP}
             disabled={sendingOTP || phoneNumber.length !== 10}
