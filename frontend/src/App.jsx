@@ -14,7 +14,7 @@ import Addrss from "./UserPages/Addrss";
 import DashboardLayout from "./DashboardLayout";
 import Address from "./UserPages/Addrss";
 import Prescription from "./pages/UploadPrescription/Prescription";
-import Login from "./pages/Login";
+import AuthModal from "./components/AuthModal";
 import Layout from "./admin/AdminComponent/Layout";
 import AdminDashboard from "./admin/AdminPages/AdminDashboard";
 import UserManagement from "./admin/AdminPages/UserManagement";
@@ -40,6 +40,7 @@ function App() {
   return (
     <BrowserRouter>
     {/* <GlobalBannerModal/> */}
+    <AuthModal />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/tests" element={<Test />} />
@@ -47,7 +48,6 @@ function App() {
         <Route path="/doctors" element={<Doctors />} />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/upload-prescription" element={<Prescription />} />
-        <Route path="/login" element={<Login />} />
 
         <Route path="/package/:packageId/book" element={<PackageBooking />} />
         <Route path="/booking-success" element={<BookingSuccess />} />

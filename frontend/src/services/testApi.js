@@ -46,7 +46,7 @@ api.interceptors.response.use(
         case 401:
           // Unauthorized - clear token and redirect to login
           localStorage.removeItem('token');
-          window.location.href = '/login';
+          window.location.href = '/';
           break;
         case 403:
           // Forbidden - show access denied message

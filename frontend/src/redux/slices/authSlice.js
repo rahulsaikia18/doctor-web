@@ -20,6 +20,26 @@ export const login = createAsyncThunk(
   }
 );
 
+export const updateProfile = createAsyncThunk(
+  'auth/updateProfile',
+  async (profileData, { getState, rejectWithValue }) => {
+    try {
+      const token = getState().auth.token;
+      const response = await axios.put(`${API_BASE}/auth/profile`, profileData, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (response.data.success) {
+        const user = response.data.user;
+        localStorage.setItem('user', JSON.stringify(user));
+        return user;
+      }
+      return rejectWithValue(response.data.message);
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.message || 'Update failed');
+    }
+  }
+);
+
 export const logout = createAsyncThunk('auth/logout', async () => {
   localStorage.removeItem('token');
   localStorage.removeItem('user');
@@ -33,7 +53,8 @@ const authSlice = createSlice({
     token: localStorage.getItem('token') || null,
     loading: false,
     error: null,
-    isAuthenticated: !!localStorage.getItem('token')
+    isAuthenticated: !!localStorage.getItem('token'),
+    isAuthModalOpen: false,
   },
   reducers: {
     setUser: (state, action) => {
@@ -42,6 +63,12 @@ const authSlice = createSlice({
     },
     clearError: (state) => {
       state.error = null;
+    },
+    openAuthModal: (state) => {
+      state.isAuthModalOpen = true;
+    },
+    closeAuthModal: (state) => {
+      state.isAuthModalOpen = false;
     }
   },
   extraReducers: (builder) => {
@@ -62,13 +89,17 @@ const authSlice = createSlice({
         state.error = action.payload;
         state.isAuthenticated = false;
       })
+      .addCase(updateProfile.fulfilled, (state, action) => {
+        state.user = action.payload;
+      })
       .addCase(logout.fulfilled, (state) => {
         state.user = null;
         state.token = null;
         state.isAuthenticated = false;
+        state.isAuthModalOpen = false;
       });
   }
 });
 
-export const { setUser, clearError } = authSlice.actions;
+export const { setUser, clearError, openAuthModal, closeAuthModal } = authSlice.actions;
 export default authSlice.reducer;

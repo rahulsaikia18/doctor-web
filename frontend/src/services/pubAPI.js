@@ -27,6 +27,7 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       // Handle unauthorized (e.g., redirect to login)
+      window.location.href = '/';
     }
     return Promise.reject(error);
   }

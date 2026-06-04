@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import { logout } from "../../redux/slices/authSlice";
+import { logout, openAuthModal } from "../../redux/slices/authSlice";
 import toast from "react-hot-toast";
 import logo from "../../assets/logo.jpg";
 
@@ -70,7 +70,7 @@ function Navbar() {
   };
 
   const handleSignIn = () => {
-    navigate("/login");
+    dispatch(openAuthModal());
     setIsMobileSearchOpen(false);
     setIsMobileMenuOpen(false);
   };
@@ -79,7 +79,7 @@ function Navbar() {
     if (isAuthenticated) {
       navigate("/reports");
     } else {
-      navigate("/login", { state: { from: "/reports" } });
+      dispatch(openAuthModal());
     }
     setIsMobileMenuOpen(false);
   };

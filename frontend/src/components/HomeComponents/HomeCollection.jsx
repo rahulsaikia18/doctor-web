@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { MapPin, ShieldCheck, CheckCircle, Clock, Calendar, User, Phone, X } from 'lucide-react';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import axios from 'axios';
 import { API_BASE } from '../../lib/AppUrl';
 import toast from 'react-hot-toast';
-import LoginForm from '../LoginForm'; // Assuming this exists
+import { openAuthModal } from '../../redux/slices/authSlice';
 
 function HomeCollection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const dispatch = useDispatch();
   
   const { token, isAuthenticated, user } = useSelector((state) => state.auth);
 
@@ -87,10 +88,15 @@ function HomeCollection() {
   };
 
   const handleBookClick = () => {
+    if (!isAuthenticated) {
+      dispatch(openAuthModal());
+      return;
+    }
     setIsModalOpen(true);
   };
 
   return (
+
     <section className="py-16 bg-blue-50/50">
       <div className="container mx-auto px-4 max-w-5xl">
         <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-blue-100 flex flex-col md:flex-row items-center justify-between gap-12">
@@ -156,12 +162,6 @@ function HomeCollection() {
               <X className="h-5 w-5" />
             </button>
 
-            {!isAuthenticated ? (
-              <div className="mt-2">
-                <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">Login to Book</h3>
-                <LoginForm onSuccess={() => {}} />
-              </div>
-            ) : (
               <div className="mt-2">
                 <div className="mb-6">
                   <h3 className="text-2xl font-extrabold text-gray-900 mb-2">Book Collection</h3>
@@ -287,9 +287,8 @@ function HomeCollection() {
                     </button>
                   </div>
                 </form>
-              </div>
-            )}
           </div>
+        </div>
         </div>
       )}
     </section>

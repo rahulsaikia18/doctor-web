@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
+import { openAuthModal } from '../../redux/slices/authSlice';
 import packageApi from '../../services/packageApi';
 import StepIndicator from './StepIndicator';
 import PackageDetails from '../../components/booking/PackageDetails';
@@ -14,6 +15,7 @@ const steps = ['Package Details', 'Select Member & Address', 'Select Time Slot',
 function PackageBooking() {
   const { packageId } = useParams();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const { isAuthenticated } = useSelector(state => state.auth);
   const [currentStep, setCurrentStep] = useState(0);
   const [packageData, setPackageData] = useState(null);
@@ -42,7 +44,7 @@ function PackageBooking() {
   const handleNext = () => {
     if (currentStep === 0) {
       if (!isAuthenticated) {
-        navigate('/login', { state: { from: `/package/${packageId}/book` } });
+        dispatch(openAuthModal());
         return;
       }
       setCurrentStep(1);

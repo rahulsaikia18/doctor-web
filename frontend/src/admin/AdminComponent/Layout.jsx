@@ -9,10 +9,10 @@ const Layout = () => {
   const { sidebarOpen } = useSelector((state) => state.ui);
   const { isAuthenticated, user } = useSelector((state) => state.auth);
 
-  // Redirect to login if not authenticated or not admin
+  // Redirect to home if not authenticated or not admin
   React.useEffect(() => {
     if (!isAuthenticated || user?.role !== 'admin') {
-      window.location.href = '/login';
+      window.location.href = '/';
     }
   }, [isAuthenticated, user]);
 
