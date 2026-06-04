@@ -173,7 +173,7 @@ exports.corsOptions = {
     if (!origin) return callback(null, true);
     
     const allowedOrigins = [
-      process.env.CORS_ORIGIN || 'http://localhost:3000',
+      process.env.CORS_ORIGIN || 'http://localhost:5173',
       'https://yourdomain.com',
       'https://www.yourdomain.com'
     ];
