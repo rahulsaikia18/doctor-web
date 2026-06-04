@@ -18,7 +18,8 @@ function Layout({ children }) {
       <Navbar />
 
       {/* Main Content */}
-      <main className="flex-grow">{children}</main>
+      {/* pt accounts for fixed navbar: mobile ~80px, desktop ~156px (top bar + main bar + nav links) */}
+      <main className="flex-grow pt-20 lg:pt-40">{children}</main>
 
       {/* Footer - You'll need to import your Footer component */}
       {/* <Footer /> */}
