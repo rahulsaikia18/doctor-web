@@ -115,4 +115,15 @@ router.get('/dashboard', adminController.getDashboardStats);
 // Report Upload
 router.post('/reports/upload', upload.single('report'), adminController.uploadReport);
 
+// Coupon Management
+router.get('/coupons', adminController.getCoupons);
+router.post('/coupons', adminController.createCoupon);
+router.put('/coupons/:id', adminController.updateCoupon);
+router.delete('/coupons/:id', adminController.deleteCoupon);
+// Branch Management
+router.get('/branches', adminController.getBranches);
+router.post('/branches', adminController.createBranch);
+router.put('/branches/:id', adminController.updateBranch);
+router.delete('/branches/:id', adminController.deleteBranch);
+
 module.exports = router;

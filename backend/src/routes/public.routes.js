@@ -57,4 +57,7 @@ router.get("/privacy-policy", publicController.getPrivacyPolicy);
 router.get("/terms", publicController.getTerms);
 router.get("/disclaimer", publicController.getDisclaimer);
 
+// Coupon validation (public)
+router.post('/coupons/validate', publicController.validateCoupon);
+
 module.exports = router;

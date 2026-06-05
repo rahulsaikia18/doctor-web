@@ -1,334 +1,368 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Layout from "../../Layout/Layout";
+import {
+  Shield, Award, Users, Clock, CheckCircle, Star,
+  Heart, Target, Microscope, Building2, ChevronRight,
+  Home, Zap, Globe
+} from "lucide-react";
+
+const stats = [
+  { value: "25+", label: "Years of Excellence", icon: Award, color: "blue" },
+  { value: "500+", label: "Collection Centers", icon: Building2, color: "green" },
+  { value: "5M+", label: "Tests Conducted", icon: Microscope, color: "purple" },
+  { value: "99.9%", label: "Accuracy Rate", icon: Target, color: "amber" },
+];
+
+const missionPillars = [
+  { icon: "⭐", title: "Trusted Brand", description: "Building trust through accuracy and transparency", color: "from-blue-500 to-blue-600" },
+  { icon: "🗺️", title: "Pan-India Footprint", description: "Nationwide presence in 200+ cities", color: "from-indigo-500 to-indigo-600" },
+  { icon: "💰", title: "Affordable", description: "World-class diagnostics at reasonable cost", color: "from-green-500 to-green-600" },
+  { icon: "💡", title: "Innovation", description: "AI-powered diagnostics & digital records", color: "from-amber-500 to-amber-600" },
+  { icon: "🔬", title: "Superior Quality", description: "NABL-accredited labs & ISO certification", color: "from-red-500 to-red-600" },
+  { icon: "🏥", title: "Accessibility", description: "Healthcare available for all — anytime", color: "from-purple-500 to-purple-600" },
+];
+
+const boardMembers = [
+  {
+    name: "Dr. Sushil Shah",
+    designation: "Founder & Chairman",
+    image: "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/sushil.png",
+    description: "Pioneer in Indian diagnostics industry with over 4 decades of experience in clinical excellence.",
+  },
+  {
+    name: "Mr. Ashutosh Raghuvanshi",
+    designation: "CEO & Managing Director",
+    image: "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/ashutosh.png",
+    description: "Leading healthcare transformation with strategic vision and operational expertise.",
+  },
+  {
+    name: "Dr. Kunal Sarkar",
+    designation: "Medical Director",
+    image: "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/kunal.png",
+    description: "Renowned cardiologist ensuring clinical excellence across all diagnostic verticals.",
+  },
+  {
+    name: "Dr. Aarti Shah",
+    designation: "Director — Operations",
+    image: "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/aarti.png",
+    description: "Driving operational efficiency and maintaining gold-standard quality benchmarks.",
+  },
+];
+
+const milestones = [
+  { year: "1996", title: "Foundation", description: "Started as a single diagnostic lab in Mumbai with a vision for accessible healthcare.", icon: Heart },
+  { year: "2005", title: "Expansion", description: "Launched our pioneering franchise model to reach smaller cities and towns.", icon: Globe },
+  { year: "2012", title: "Technology", description: "Implemented a fully integrated LIMS system across all our network labs.", icon: Zap },
+  { year: "2018", title: "Digital First", description: "Launched our online booking & digital report delivery platform.", icon: Clock },
+  { year: "2021", title: "Pan-India", description: "Reached 500+ collection centers serving millions of patients across India.", icon: Building2 },
+  { year: "2023", title: "AI Diagnostics", description: "Launched AI-assisted diagnostics for faster, smarter health insights.", icon: Microscope },
+];
+
+const whyChooseUs = [
+  {
+    icon: CheckCircle,
+    title: "Accuracy & Precision",
+    description: "State-of-the-art equipment and expert technicians ensure 99.9% accuracy in every result.",
+    color: "blue",
+  },
+  {
+    icon: Clock,
+    title: "Quick Turnaround",
+    description: "Most reports delivered digitally within 24 hours for immediate access from anywhere.",
+    color: "green",
+  },
+  {
+    icon: Users,
+    title: "Expert Team",
+    description: "Experienced pathologists, microbiologists, and biochemists with international expertise.",
+    color: "purple",
+  },
+  {
+    icon: Shield,
+    title: "NABL Certified",
+    description: "All our labs are NABL-accredited and ISO-certified for highest quality standards.",
+    color: "amber",
+  },
+  {
+    icon: Home,
+    title: "Home Collection",
+    description: "Free home sample collection at your doorstep — no queues, no travel needed.",
+    color: "red",
+  },
+  {
+    icon: Star,
+    title: "Trusted by Millions",
+    description: "Trusted by 5M+ patients across India with an average rating of 4.8 stars.",
+    color: "indigo",
+  },
+];
 
 const AboutUs = () => {
-  // Static data
-  const heroContent = {
-    title: "Dupleix Diagnostic Center",
-    subtitle: "Bharosa sahi jaanch ka",
-    description:
-      "Making superior quality diagnostic services accessible across length and breadth of the country through innovative means.",
-    bannerImage:
-      "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/aboutbanner.png",
+  const [activeYear, setActiveYear] = useState(null);
+
+  const colorMap = {
+    blue: { bg: "bg-blue-50", border: "border-blue-100", icon: "bg-blue-100", text: "text-blue-700", badge: "bg-blue-600" },
+    green: { bg: "bg-green-50", border: "border-green-100", icon: "bg-green-100", text: "text-green-700", badge: "bg-green-600" },
+    purple: { bg: "bg-purple-50", border: "border-purple-100", icon: "bg-purple-100", text: "text-purple-700", badge: "bg-purple-600" },
+    amber: { bg: "bg-amber-50", border: "border-amber-100", icon: "bg-amber-100", text: "text-amber-700", badge: "bg-amber-600" },
+    red: { bg: "bg-red-50", border: "border-red-100", icon: "bg-red-100", text: "text-red-700", badge: "bg-red-600" },
+    indigo: { bg: "bg-indigo-50", border: "border-indigo-100", icon: "bg-indigo-100", text: "text-indigo-700", badge: "bg-indigo-600" },
   };
-
-  const missionContent = {
-    title: "Our Mission",
-    description:
-      "To be a Trusted Brand having Pan-India Footprint, making Superior Quality Diagnostics Services Accessible to the masses at Affordable Price through Innovative means.",
-    image:
-      "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/mp.png",
-  };
-
-  const missionPillars = [
-    { icon: "⭐", title: "Trusted Brand", description: "Building trust through accuracy" },
-    { icon: "🗺️", title: "Pan-India Footprint", description: "Nationwide presence" },
-    { icon: "💰", title: "Affordable", description: "Cost-effective solutions" },
-    { icon: "💡", title: "Innovation", description: "Cutting-edge technology" },
-    { icon: "🔬", title: "Superior Quality", description: "Premium diagnostics" },
-    { icon: "🏥", title: "Accessibility", description: "Available to all" },
-  ];
-
-  const boardMembers = [
-    {
-      name: "Dr. Sushil Shah",
-      designation: "Founder & Chairman",
-      image:
-        "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/sushil.png",
-      description:
-        "Pioneer in Indian diagnostics industry with over 4 decades of experience",
-    },
-    {
-      name: "Mr. Ashutosh Raghuvanshi",
-      designation: "CEO & MD",
-      image:
-        "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/ashutosh.png",
-      description: "Leading healthcare transformation with strategic vision",
-    },
-    {
-      name: "Dr. Kunal Sarkar",
-      designation: "Medical Director",
-      image:
-        "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/kunal.png",
-      description: "Renowned cardiologist ensuring clinical excellence",
-    },
-    {
-      name: "Dr. Aarti Shah",
-      designation: "Director - Operations",
-      image:
-        "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/aarti.png",
-      description: "Driving operational efficiency and quality standards",
-    },
-  ];
-
-  const milestones = [
-    { year: "1996", title: "Foundation", description: "Started as a single lab in Mumbai" },
-    { year: "2005", title: "Expansion", description: "Launched first franchise model" },
-    { year: "2012", title: "Technology", description: "Implemented LIMS across all labs" },
-    { year: "2018", title: "Digital", description: "Launched online booking platform" },
-    { year: "2021", title: "Pan-India", description: "Reached 500+ collection centers" },
-    { year: "2023", title: "Innovation", description: "AI-powered diagnostics launched" },
-  ];
-
-  const whyChooseUs = [
-    {
-      icon: "✓",
-      title: "Accuracy & Precision",
-      description:
-        "State-of-the-art equipment and highly trained technicians ensure 99.9% accuracy in test results.",
-    },
-    {
-      icon: "⏱️",
-      title: "Quick Turnaround",
-      description:
-        "Most test reports delivered within 24 hours through digital platforms for immediate access.",
-    },
-    {
-      icon: "👥",
-      title: "Expert Team",
-      description:
-        "Team of experienced pathologists, microbiologists, and biochemists with international expertise.",
-    },
-  ];
 
   return (
     <Layout>
-      {/* Hero Section */}
-      <div className="relative bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl overflow-hidden mb-16">
-        <div className="container mx-auto px-4 py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {/* Left Side - Image */}
-            <div className="relative">
-              <img
-                src={heroContent.bannerImage}
-                alt="Dupleix Diagnostic Center Team"
-                className="rounded-2xl shadow-2xl w-full h-auto"
-                loading="lazy"
-              />
-            </div>
+      <div className="min-h-screen">
 
-            {/* Right Side - Content */}
-            <div>
-              <div className="mb-6">
-                <div className="flex items-center space-x-2 mb-4">
-                  <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
-                    <span className="text-white text-2xl font-bold">D</span>
-                  </div>
-                  <h1 className="text-2xl md:text-3xl font-semibold text-gray-800">
-                    Dupleix Diagnostic{" "}
-                    <span className="text-blue-600">Center</span>
-                  </h1>
+        {/* Hero Section */}
+        <div className="relative bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 pt-10 pb-24 overflow-hidden">
+          <div className="absolute inset-0 opacity-10">
+            <div className="absolute top-10 right-20 w-96 h-96 bg-blue-300 rounded-full blur-3xl" />
+            <div className="absolute bottom-0 left-10 w-80 h-80 bg-indigo-400 rounded-full blur-3xl" />
+          </div>
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav className="flex items-center gap-2 text-blue-200 text-sm mb-8">
+              <span className="hover:text-white flex items-center gap-1 cursor-pointer" onClick={() => window.history.back()}>
+                <Home className="h-3.5 w-3.5" /> Home
+              </span>
+              <ChevronRight className="h-3.5 w-3.5" />
+              <span className="text-white font-semibold">About Us</span>
+            </nav>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 text-blue-100 text-sm font-semibold mb-6">
+                  <Shield className="h-4 w-4 text-blue-300" /> NABL Accredited · ISO Certified · Since 1996
                 </div>
-
-                <p className="text-2xl font-medium text-gray-600 italic mb-6">
-                  "{heroContent.subtitle}"
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 leading-tight">
+                  Dupleix<br />
+                  <span className="text-blue-300">Diagnostic Center</span>
+                </h1>
+                <p className="text-xl text-blue-100 italic font-medium mb-4">"Bharosa sahi jaanch ka"</p>
+                <p className="text-blue-100 text-lg leading-relaxed mb-8">
+                  Making superior quality diagnostic services accessible across the length and breadth of the country through innovative means — empowering millions to take charge of their health.
                 </p>
-
-                <p className="text-lg text-gray-700 leading-relaxed">
-                  {heroContent.description}
-                </p>
+                <div className="flex flex-wrap gap-3">
+                  <span className="flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 text-white text-sm font-semibold">
+                    <CheckCircle className="h-4 w-4 text-green-400" /> NABL Accredited Labs
+                  </span>
+                  <span className="flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 text-white text-sm font-semibold">
+                    <CheckCircle className="h-4 w-4 text-green-400" /> ISO Certified
+                  </span>
+                  <span className="flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 text-white text-sm font-semibold">
+                    <CheckCircle className="h-4 w-4 text-green-400" /> Free Home Collection
+                  </span>
+                </div>
               </div>
 
-              <div className="flex flex-wrap gap-4">
-                <div className="flex items-center space-x-2 bg-white px-4 py-3 rounded-lg shadow-sm">
-                  <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-                    <span className="text-green-600 font-bold text-xl">✓</span>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-gray-800">NABL Accredited</p>
-                    <p className="text-sm text-gray-600">Highest Quality Standards</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-2 bg-white px-4 py-3 rounded-lg shadow-sm">
-                  <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                    <span className="text-blue-600 font-bold text-xl">500+</span>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-gray-800">Collection Centers</p>
-                    <p className="text-sm text-gray-600">Across India</p>
-                  </div>
-                </div>
+              <div>
+                <img
+                  src="https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/aboutbanner.png"
+                  alt="Dupleix Diagnostic Center"
+                  className="rounded-3xl shadow-2xl w-full h-auto ring-4 ring-white/10"
+                  loading="lazy"
+                  onError={e => { e.target.style.display = 'none'; }}
+                />
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Mission Section */}
-      <div className="mb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {/* Left Side - Image */}
-          <div className="relative">
-            <img
-              src={missionContent.image}
-              alt="Our Mission"
-              className="rounded-2xl shadow-lg w-full h-auto"
-              loading="lazy"
-            />
+        {/* Stats Strip */}
+        <div className="bg-white shadow-lg border-b border-gray-100">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-0">
+            <div className="grid grid-cols-2 md:grid-cols-4 -mt-8 gap-4">
+              {stats.map(({ value, label, icon: Icon, color }) => {
+                const c = colorMap[color];
+                return (
+                  <div key={label} className={`${c.bg} ${c.border} border rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition-shadow`}>
+                    <div className={`w-12 h-12 ${c.icon} rounded-xl flex items-center justify-center mx-auto mb-3`}>
+                      <Icon className={`h-6 w-6 ${c.text}`} />
+                    </div>
+                    <p className={`text-3xl font-extrabold ${c.text}`}>{value}</p>
+                    <p className="text-gray-600 text-sm font-semibold mt-1">{label}</p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
+        </div>
 
-          {/* Right Side - Mission Content */}
-          <div>
-            <div className="mb-8">
-              <div className="flex items-center space-x-3 mb-6">
-                <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
-                  <svg
-                    className="w-6 h-6 text-white"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-                    />
-                  </svg>
-                </div>
-                <h2 className="text-3xl font-bold text-gray-800">
-                  {missionContent.title}
-                </h2>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          {/* Mission Section */}
+          <section className="py-20">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+              <div>
+                <img
+                  src="https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/mp.png"
+                  alt="Our Mission"
+                  className="rounded-3xl shadow-xl w-full h-auto"
+                  loading="lazy"
+                  onError={e => { e.target.style.display = 'none'; }}
+                />
               </div>
+              <div>
+                <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Our Purpose</span>
+                <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2 mb-6">
+                  Our Mission
+                </h2>
+                <p className="text-gray-600 text-lg leading-relaxed mb-10">
+                  To be a Trusted Brand having Pan-India Footprint, making Superior Quality Diagnostics Services Accessible to the masses at Affordable Price through Innovative means.
+                </p>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                  {missionPillars.map((pillar) => (
+                    <div
+                      key={pillar.title}
+                      className="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
+                    >
+                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${pillar.color} flex items-center justify-center mb-3 text-2xl shadow-md`}>
+                        {pillar.icon}
+                      </div>
+                      <h3 className="font-bold text-gray-900 text-sm mb-1">{pillar.title}</h3>
+                      <p className="text-gray-500 text-xs leading-relaxed">{pillar.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
 
-              <p className="text-lg text-gray-700 leading-relaxed mb-8">
-                {missionContent.description}
+          {/* Why Choose Us */}
+          <section className="py-16">
+            <div className="text-center mb-12">
+              <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Our Advantage</span>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2 mb-4">
+                Why Choose Dupleix Diagnostic
+              </h2>
+              <p className="text-gray-500 max-w-2xl mx-auto">
+                Delivering world-class diagnostics with unmatched accuracy, speed, and convenience across India.
               </p>
             </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {whyChooseUs.map(({ icon: Icon, title, description, color }) => {
+                const c = colorMap[color];
+                return (
+                  <div key={title} className={`${c.bg} border ${c.border} rounded-2xl p-6 hover:shadow-lg transition-shadow group`}>
+                    <div className={`w-12 h-12 ${c.icon} rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                      <Icon className={`h-6 w-6 ${c.text}`} />
+                    </div>
+                    <h3 className="font-bold text-gray-900 text-lg mb-2">{title}</h3>
+                    <p className="text-gray-600 text-sm leading-relaxed">{description}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
 
-            {/* Mission Pillars */}
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-              {missionPillars.map((pillar, index) => (
-                <div
-                  key={index}
-                  className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
-                >
-                  <div className="text-3xl mb-3">{pillar.icon}</div>
-                  <h3 className="font-bold text-gray-800 mb-1">{pillar.title}</h3>
-                  <p className="text-sm text-gray-600">{pillar.description}</p>
+          {/* Board of Directors */}
+          <section className="py-16">
+            <div className="text-center mb-12">
+              <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Leadership</span>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2 mb-4">Board of Directors</h2>
+              <p className="text-gray-500 max-w-2xl mx-auto">
+                Led by visionary leaders who bring decades of experience in healthcare and diagnostics.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {boardMembers.map((member) => (
+                <div key={member.name} className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                  <div className="relative h-64 overflow-hidden bg-gradient-to-br from-blue-100 to-indigo-100">
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                      onError={e => {
+                        e.target.onerror = null;
+                        e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=3b82f6&color=fff&size=256`;
+                      }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <span className="inline-block bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+                        {member.designation}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-5">
+                    <h3 className="font-bold text-gray-900 text-base mb-2">{member.name}</h3>
+                    <p className="text-gray-500 text-sm leading-relaxed">{member.description}</p>
+                  </div>
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-      </div>
+          </section>
 
-      {/* Board of Directors */}
-      <div className="mb-20">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-800 mb-4">Board of Directors</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Led by visionary leaders who bring decades of experience in healthcare and diagnostics
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {boardMembers.map((member, index) => (
-            <div
-              key={index}
-              className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow"
-            >
-              <div className="relative h-64">
-                <img
-                  src={member.image}
-                  alt={member.name}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=3b82f6&color=fff&size=256`;
-                  }}
-                />
-              </div>
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-800 mb-1">{member.name}</h3>
-                <p className="text-blue-600 font-medium mb-3">{member.designation}</p>
-                <p className="text-gray-600 text-sm">{member.description}</p>
-              </div>
+          {/* Journey Timeline */}
+          <section className="py-16">
+            <div className="text-center mb-12">
+              <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Our Story</span>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2 mb-4">Our Journey</h2>
+              <p className="text-gray-500 max-w-2xl mx-auto">
+                From a humble beginning to becoming one of India's most trusted diagnostic chains.
+              </p>
             </div>
-          ))}
-        </div>
-      </div>
 
-      {/* Journey Timeline */}
-      <div className="mb-16">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-800 mb-4">Our Journey</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            From a humble beginning to becoming a leading diagnostic chain in India
-          </p>
-        </div>
+            <div className="relative">
+              {/* Center line */}
+              <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-200 via-blue-400 to-blue-200" />
 
-        <div className="relative">
-          {/* Timeline Line */}
-          <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-blue-200"></div>
+              <div className="space-y-10">
+                {milestones.map((milestone, index) => {
+                  const Icon = milestone.icon;
+                  const isLeft = index % 2 === 0;
+                  return (
+                    <div key={milestone.year} className={`relative flex flex-col md:flex-row items-center ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
+                      {/* Dot */}
+                      <div className="absolute left-1/2 -translate-x-1/2 z-10 hidden md:flex">
+                        <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center shadow-lg ring-4 ring-white">
+                          <Icon className="h-5 w-5 text-white" />
+                        </div>
+                      </div>
 
-          {/* Milestones */}
-          <div className="space-y-12">
-            {milestones.map((milestone, index) => (
-              <div
-                key={index}
-                className={`relative flex flex-col md:flex-row items-center ${
-                  index % 2 === 0 ? "md:flex-row-reverse" : ""
-                }`}
-              >
-                {/* Timeline Node */}
-                <div className="absolute left-1/2 transform -translate-x-1/2 md:left-1/2 md:-translate-x-1/2 w-8 h-8 bg-blue-600 rounded-full border-4 border-white z-10"></div>
-
-                {/* Content */}
-                <div className={`md:w-5/12 ${index % 2 === 0 ? "md:pr-12" : "md:pl-12"}`}>
-                  <div className="bg-white p-6 rounded-xl shadow-lg">
-                    <div className="flex items-center space-x-3 mb-3">
-                      <span className="text-2xl font-bold text-blue-600">{milestone.year}</span>
-                      <span className="text-lg font-bold text-gray-800">{milestone.title}</span>
+                      {/* Card */}
+                      <div className={`md:w-5/12 ${isLeft ? 'md:pr-16' : 'md:pl-16'}`}>
+                        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-lg transition-shadow group">
+                          <div className="flex items-center gap-3 mb-3">
+                            <span className="text-3xl font-extrabold text-blue-600">{milestone.year}</span>
+                            <div className="md:hidden w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
+                              <Icon className="h-5 w-5 text-blue-600" />
+                            </div>
+                            <h3 className="text-xl font-bold text-gray-900">{milestone.title}</h3>
+                          </div>
+                          <p className="text-gray-600 leading-relaxed">{milestone.description}</p>
+                        </div>
+                      </div>
+                      {/* Spacer for other side */}
+                      <div className="hidden md:block md:w-5/12" />
                     </div>
-                    <p className="text-gray-600">{milestone.description}</p>
-                  </div>
-                </div>
+                  );
+                })}
               </div>
-            ))}
+            </div>
+          </section>
+        </div>
+
+        {/* Bottom CTA */}
+        <div className="relative bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 py-20 overflow-hidden">
+          <div className="absolute inset-0 opacity-10">
+            <div className="absolute top-10 right-20 w-64 h-64 bg-white rounded-full blur-3xl" />
+            <div className="absolute bottom-0 left-10 w-48 h-48 bg-blue-300 rounded-full blur-3xl" />
+          </div>
+          <div className="relative max-w-3xl mx-auto px-4 text-center">
+            <div className="text-6xl mb-6">🔬</div>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-6">
+              Continuing Our Legacy of Trust
+            </h2>
+            <p className="text-blue-100 text-lg leading-relaxed mb-8">
+              At Dupleix Diagnostic Center, we believe that accurate diagnostics form the foundation of good healthcare. With every test we conduct, we uphold our promise of reliability, accessibility, and excellence.
+            </p>
+            <blockquote className="text-blue-200 text-xl italic font-medium">
+              "Your health is our priority. Your trust is our commitment."
+            </blockquote>
           </div>
         </div>
-      </div>
 
-      {/* Why Choose Us */}
-      <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-8 md:p-12 mb-16">
-        <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">
-          Why Choose Dupleix Diagnostic Center
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {whyChooseUs.map((item, index) => (
-            <div key={index} className="bg-white p-6 rounded-xl shadow-sm">
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                <span className="text-2xl">{item.icon}</span>
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 mb-3">{item.title}</h3>
-              <p className="text-gray-600">{item.description}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Additional Information */}
-      <div className="mt-16 text-center">
-        <div className="max-w-3xl mx-auto">
-          <div className="text-5xl mb-6">🔬</div>
-          <h2 className="text-3xl font-bold text-gray-800 mb-6">
-            Continuing Our Legacy of Trust
-          </h2>
-          <p className="text-lg text-gray-700 leading-relaxed mb-8">
-            At Dupleix Diagnostic Center, we believe that accurate diagnostics form the
-            foundation of good healthcare. With every test we conduct, we uphold
-            our promise of reliability, accessibility, and excellence. Our
-            journey continues as we innovate and expand, bringing world-class
-            diagnostic services to every corner of India.
-          </p>
-          <p className="text-gray-600 italic">
-            "Your health is our priority. Your trust is our commitment."
-          </p>
-        </div>
       </div>
     </Layout>
   );

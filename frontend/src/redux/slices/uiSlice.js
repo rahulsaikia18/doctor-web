@@ -7,7 +7,8 @@ const uiSlice = createSlice({
     sidebarOpen: true,
     theme: localStorage.getItem('theme') || 'light',
     loading: false,
-    notification: null
+    notification: null,
+    prescriptionModalOpen: false
   },
   reducers: {
     toggleSidebar: (state) => {
@@ -25,9 +26,12 @@ const uiSlice = createSlice({
     },
     clearNotification: (state) => {
       state.notification = null;
+    },
+    togglePrescriptionModal: (state, action) => {
+      state.prescriptionModalOpen = action.payload !== undefined ? action.payload : !state.prescriptionModalOpen;
     }
   }
 });
 
-export const { toggleSidebar, setTheme, setLoading, setNotification, clearNotification } = uiSlice.actions;
+export const { toggleSidebar, setTheme, setLoading, setNotification, clearNotification, togglePrescriptionModal } = uiSlice.actions;
 export default uiSlice.reducer;

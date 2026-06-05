@@ -31,10 +31,14 @@ import BranchManagement from "./admin/AdminPages/BranchManagement";
 import Notification from "./admin/AdminPages/Notification";
 import AdminContentAbout from "./admin/AdminPages/AdminContentAbout";
 import AdminContentTestimonials from "./admin/AdminPages/AdminContentTestimonials";
+import CartPage from "./pages/Cart/CartPage";
+import Branches from "./pages/LocationsAndBranches/Branches";
+import PrescriptionModal from "./components/PrescriptionModal";
+import CouponManagement from "./admin/AdminPages/CouponManagement";
 import GlobalBannerModal from "./components/GlobalBannerModal";
 import HomeCollections from "./admin/AdminPages/HomeCollection";
-import PackageBooking from "./pages/booking/PackageBooking"; // adjust the path as needed
-import BookingSuccess from "./pages/booking/BookingSuccess"; // optional success page
+import PackageBooking from "./pages/booking/PackageBooking";
+import BookingSuccess from "./pages/booking/BookingSuccess";
 import PaymentSuccess from "./pages/booking/PaymentSuccess";
 
 function App() {
@@ -43,13 +47,15 @@ function App() {
     {/* <GlobalBannerModal/> */}
     <AuthModal />
     <FloatingSupport />
+    <PrescriptionModal />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/tests" element={<Test />} />
         <Route path="/packages" element={<Packs />} />
         <Route path="/doctors" element={<Doctors />} />
         <Route path="/about-us" element={<AboutUs />} />
-        <Route path="/upload-prescription" element={<Prescription />} />
+        <Route path="/cart" element={<CartPage />} />
+        <Route path="/branches" element={<Branches />} />
 
         <Route path="/package/:packageId/book" element={<PackageBooking />} />
         <Route path="/booking-success" element={<BookingSuccess />} />
@@ -77,6 +83,7 @@ function App() {
           <Route path="/admin/timeslots" element={<TimeManagement />} />
           <Route path="/admin/home-collections" element={<HomeCollections />} />
           <Route path="/admin/branches" element={<BranchManagement />} />
+          <Route path="/admin/coupons" element={<CouponManagement />} />
           {/* <Route path="/admin/analytics" element={<AdminAnalytics />} /> */}
           <Route path="/admin/notifications" element={<Notification />} />
           {/* <Route path="/admin/settings" element={<AdminSettings />} /> */}

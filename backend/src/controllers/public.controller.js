@@ -1116,3 +1116,24 @@ exports.getDisclaimer = async (req, res) => {
     });
   }
 };
+
+const Coupon = require('../models/coupon.model');
+exports.validateCoupon = async (req, res) => {
+  try {
+    const { code, orderAmount } = req.body;
+    if (!code) return res.status(400).json({ success: false, message: 'Coupon code is required' });
+    const coupon = await Coupon.findOne({ code: code.toUpperCase(), isActive: true });
+    if (!coupon) return res.status(404).json({ success: false, message: 'Invalid or expired coupon code' });
+    if (coupon.validUntil && new Date() > new Date(coupon.validUntil))
+      return res.status(400).json({ success: false, message: 'Coupon has expired' });
+    if (coupon.maxUses && coupon.usedCount >= coupon.maxUses)
+      return res.status(400).json({ success: false, message: 'Coupon usage limit reached' });
+    if (orderAmount && coupon.minOrderAmount && orderAmount < coupon.minOrderAmount)
+      return res.status(400).json({ success: false, message: `Minimum order amount is ₹${coupon.minOrderAmount}` });
+    res.json({
+      success: true,
+      message: `Coupon applied! You get ${coupon.discountPercentage}% off`,
+      coupon: { code: coupon.code, discountPercentage: coupon.discountPercentage, description: coupon.description }
+    });
+  } catch (e) { res.status(500).json({ success: false, message: e.message }); }
+};

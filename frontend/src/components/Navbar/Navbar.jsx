@@ -18,6 +18,7 @@ import {
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { logout, openAuthModal } from "../../redux/slices/authSlice";
+import { togglePrescriptionModal } from "../../redux/slices/uiSlice";
 import toast from "react-hot-toast";
 import logo from "../../assets/logo.jpg";
 
@@ -39,6 +40,7 @@ function Navbar() {
   const dispatch = useDispatch();
 
   const { isAuthenticated, user } = useSelector((state) => state.auth);
+  const cartCount = useSelector(s => s.cart?.items?.reduce((sum, i) => sum + i.quantity, 0) || 0);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -133,9 +135,9 @@ function Navbar() {
               <Globe className="h-4 w-4" />
               <span>{language}</span>
             </button>
-            <Link to="/upload-prescription" className="hover:text-blue-600 font-medium transition-colors">
+            <button onClick={() => dispatch(togglePrescriptionModal(true))} className="hover:text-blue-600 font-medium transition-colors">
               Upload Prescription
-            </Link>
+            </button>
           </div>
         </div>
 
@@ -187,10 +189,13 @@ function Navbar() {
 
               <button
                 onClick={() => navigate('/cart')}
-                className="flex items-center space-x-2 px-4 py-2 rounded-full text-blue-700 bg-white/60 backdrop-blur-md hover:bg-white/90 border border-white/40 font-semibold transition-all shadow-sm hover:-translate-y-0.5 group"
+                className="relative flex items-center space-x-2 px-4 py-2 rounded-full text-blue-700 bg-white/60 backdrop-blur-md hover:bg-white/90 border border-white/40 font-semibold transition-all shadow-sm hover:-translate-y-0.5 group"
               >
                 <ShoppingCart className="h-4.5 w-4.5 text-blue-600 group-hover:scale-110 transition-transform" />
                 <span>Cart</span>
+                {cartCount > 0 && (
+                  <span className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center shadow">{cartCount > 9 ? '9+' : cartCount}</span>
+                )}
               </button>
 
               <button
@@ -415,16 +420,15 @@ function Navbar() {
                 <span className="text-xs font-bold text-gray-800">Get Reports</span>
               </button>
               
-              <Link
-                to="/upload-prescription"
-                onClick={() => setIsMobileMenuOpen(false)}
+              <button
+                onClick={() => { setIsMobileMenuOpen(false); dispatch(togglePrescriptionModal(true)); }}
                 className="flex flex-col items-center justify-center p-4 bg-white/50 backdrop-blur-md rounded-2xl border border-white/60 hover:bg-white/80 transition-colors shadow-sm group"
               >
                 <div className="w-10 h-10 bg-white/80 rounded-full flex items-center justify-center mb-2 shadow-sm text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                    <Upload className="h-5 w-5" />
                 </div>
                 <span className="text-xs font-bold text-gray-800">Prescription</span>
-              </Link>
+              </button>
           </div>
 
           {/* Nav Links */}
@@ -493,15 +497,15 @@ function Navbar() {
           </div>
           <span className="text-[10px] font-bold">Reports</span>
         </button>
-        <Link 
-          to="/upload-prescription" 
+        <button
+          onClick={() => dispatch(togglePrescriptionModal(true))}
           className="flex flex-col items-center p-2 text-gray-700 hover:text-blue-600 transition-colors w-1/4"
         >
           <div className="p-1.5 bg-white/50 rounded-xl mb-1 shadow-sm border border-white/60">
             <Upload className="h-5 w-5" />
           </div>
           <span className="text-[10px] font-bold">Upload</span>
-        </Link>
+        </button>
         <button 
           onClick={() => setIsMobileMenuOpen(true)} 
           className="flex flex-col items-center p-2 text-gray-700 hover:text-blue-600 transition-colors w-1/4"

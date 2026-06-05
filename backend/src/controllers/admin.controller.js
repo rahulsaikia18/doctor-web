@@ -2566,3 +2566,61 @@ exports.getTimeSlots = async (req, res) => {
     });
   }
 };
+
+const Coupon = require('../models/coupon.model');
+const Branch = require('../models/branch.model');
+
+// ========== COUPON MANAGEMENT ==========
+exports.getCoupons = async (req, res) => {
+  try {
+    const coupons = await Coupon.find().sort({ createdAt: -1 });
+    res.json({ success: true, coupons });
+  } catch (e) { res.status(500).json({ success: false, message: e.message }); }
+};
+exports.createCoupon = async (req, res) => {
+  try {
+    const coupon = new Coupon(req.body);
+    await coupon.save();
+    res.status(201).json({ success: true, coupon, message: 'Coupon created successfully' });
+  } catch (e) { res.status(400).json({ success: false, message: e.message }); }
+};
+exports.updateCoupon = async (req, res) => {
+  try {
+    const coupon = await Coupon.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    if (!coupon) return res.status(404).json({ success: false, message: 'Coupon not found' });
+    res.json({ success: true, coupon, message: 'Coupon updated' });
+  } catch (e) { res.status(400).json({ success: false, message: e.message }); }
+};
+exports.deleteCoupon = async (req, res) => {
+  try {
+    await Coupon.findByIdAndDelete(req.params.id);
+    res.json({ success: true, message: 'Coupon deleted' });
+  } catch (e) { res.status(500).json({ success: false, message: e.message }); }
+};
+// ========== BRANCH MANAGEMENT ==========
+exports.getBranches = async (req, res) => {
+  try {
+    const branches = await Branch.find().sort({ createdAt: -1 });
+    res.json({ success: true, branches });
+  } catch (e) { res.status(500).json({ success: false, message: e.message }); }
+};
+exports.createBranch = async (req, res) => {
+  try {
+    const branch = new Branch(req.body);
+    await branch.save();
+    res.status(201).json({ success: true, branch, message: 'Branch created successfully' });
+  } catch (e) { res.status(400).json({ success: false, message: e.message }); }
+};
+exports.updateBranch = async (req, res) => {
+  try {
+    const branch = await Branch.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    if (!branch) return res.status(404).json({ success: false, message: 'Branch not found' });
+    res.json({ success: true, branch, message: 'Branch updated' });
+  } catch (e) { res.status(400).json({ success: false, message: e.message }); }
+};
+exports.deleteBranch = async (req, res) => {
+  try {
+    await Branch.findByIdAndDelete(req.params.id);
+    res.json({ success: true, message: 'Branch deleted' });
+  } catch (e) { res.status(500).json({ success: false, message: e.message }); }
+};

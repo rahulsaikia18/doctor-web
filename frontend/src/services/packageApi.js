@@ -10,6 +10,12 @@ const packageApi = {
       const response = await axios.get(`${API_BASE_URL}/packages/popular`, {
         params: { limit }
       });
+      if (response.data && response.data.packages) {
+        response.data.packages = response.data.packages.map(pkg => ({
+          ...pkg,
+          image: pkg.image?.startsWith('http') ? pkg.image : `${AppUrl}${pkg.image?.startsWith('/') ? '' : '/'}${pkg.image}`
+        }));
+      }
       return response.data;
     } catch (error) {
       console.error('Error fetching popular packages:', error);
@@ -21,6 +27,12 @@ const packageApi = {
   getAllPackages: async (params = {}) => {
     try {
       const response = await axios.get(`${API_BASE_URL}/packages`, { params });
+      if (response.data && response.data.packages) {
+        response.data.packages = response.data.packages.map(pkg => ({
+          ...pkg,
+          image: pkg.image?.startsWith('http') ? pkg.image : `${AppUrl}${pkg.image?.startsWith('/') ? '' : '/'}${pkg.image}`
+        }));
+      }
       return response.data;
     } catch (error) {
       console.error('Error fetching packages:', error);

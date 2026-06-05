@@ -82,6 +82,11 @@ const Sidebar = () => {
       path: '/admin/branches'
     },
     {
+      title: 'Coupons',
+      icon: <AdjustmentsHorizontalIcon className="h-5 w-5" />,
+      path: '/admin/coupons'
+    },
+    {
       title: 'State & Cities',
       icon: <AdjustmentsHorizontalIcon className="h-5 w-5" />,
       path: '/admin/states'
