@@ -110,7 +110,7 @@ function HeroSection() {
         }
       `}</style>
 
-      <section className="relative min-h-[95vh] lg:min-h-screen flex items-center pt-24 pb-12 lg:pt-32 lg:pb-0 overflow-hidden">
+      <section className="relative min-h-[95vh] lg:min-h-screen flex items-center  pb-12 lg:pt-10 lg:pb-0 overflow-hidden">
 
         {/* ── background images (crossfade via opacity) ────────────── */}
         {slides.map((s, i) => (
@@ -268,7 +268,7 @@ function HeroSection() {
         </div>
 
         {/* ── Prev / Next arrows ───────────────────────────────────── */}
-        <button
+        {/* <button
           onClick={prev}
           aria-label="Previous slide"
           className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all duration-200 shadow-lg"
@@ -281,7 +281,7 @@ function HeroSection() {
           className="absolute right-20 md:right-24 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all duration-200 shadow-lg"
         >
           <ChevronRight className="h-6 w-6" />
-        </button>
+        </button> */}
 
         {/* ── Dot indicators ───────────────────────────────────────── */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
