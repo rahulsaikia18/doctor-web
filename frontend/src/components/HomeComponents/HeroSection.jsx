@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { CheckCircle, ShieldCheck, Clock, FileText, MessageCircle, Phone, MessageSquare, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CheckCircle, ShieldCheck, Clock, FileText, MessageCircle, Phone, MessageSquare, ChevronLeft, ChevronRight, Home, Plus } from 'lucide-react';
 import heroBg  from '../../assets/hero.png';
 import slide2  from '../../assets/hero_slide_2.png';
 import slide3  from '../../assets/hero_slide_3.png';
@@ -167,6 +167,36 @@ function HeroSection() {
 
             {/* Animated text block */}
             <div className={`lg:w-[80%] text-white pt-8 lg:pt-0 ${animDir}`}>
+
+              {/* Trust Badges - Horizontal top row (Responsive) */}
+              <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-6 mb-8 w-full max-w-4xl">
+                {/* Card 1: 10% OFF */}
+                <div className="flex items-center p-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl shadow-lg w-full max-w-[320px] transform transition-transform duration-300 hover:scale-105 hover:bg-white/15 cursor-default relative overflow-hidden">
+                  <div className="w-12 h-12 rounded-full bg-blue-500/30 flex items-center justify-center border border-blue-400/50 flex-shrink-0 text-white font-black text-2xl mr-4 shadow-inner">
+                    %
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="text-white font-bold text-sm leading-snug mb-1.5">Book Online to Avail Flat 10% OFF Now</h4>
+                    <hr className="border-white/20 mb-1.5" />
+                    <p className="text-blue-100 text-[11px] leading-tight">Coupon Auto Applied on checkout</p>
+                  </div>
+                </div>
+
+                {/* Card 2: Free Home Collection */}
+                <div className="flex items-center p-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl shadow-lg w-full max-w-[320px] transform transition-transform duration-300 hover:scale-105 hover:bg-white/15 cursor-default relative overflow-hidden">
+                  <div className="w-12 h-12 rounded-full bg-green-500/30 flex items-center justify-center border border-green-400/50 flex-shrink-0 text-white relative mr-4 shadow-inner">
+                    <Home className="w-6 h-6" />
+                    <div className="absolute top-1.5 right-1.5 bg-green-500 rounded-full w-3.5 h-3.5 flex items-center justify-center border border-white/20">
+                      <Plus className="w-3 h-3 text-white" strokeWidth={4} />
+                    </div>
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="text-white font-bold text-sm leading-snug mb-1.5">Free Home Sample Collection</h4>
+                    <hr className="border-white/20 mb-1.5" />
+                    <p className="text-green-100 text-[11px] leading-tight">Free Home Collection</p>
+                  </div>
+                </div>
+              </div>
 
               {/* Badge */}
               <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-sm font-semibold mb-8 shadow-sm">

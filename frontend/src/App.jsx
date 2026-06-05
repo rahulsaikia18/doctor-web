@@ -15,6 +15,7 @@ import DashboardLayout from "./DashboardLayout";
 import Address from "./UserPages/Addrss";
 import Prescription from "./pages/UploadPrescription/Prescription";
 import AuthModal from "./components/AuthModal";
+import FloatingSupport from "./components/FloatingSupport";
 import Layout from "./admin/AdminComponent/Layout";
 import AdminDashboard from "./admin/AdminPages/AdminDashboard";
 import UserManagement from "./admin/AdminPages/UserManagement";
@@ -41,6 +42,7 @@ function App() {
     <BrowserRouter>
     {/* <GlobalBannerModal/> */}
     <AuthModal />
+    <FloatingSupport />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/tests" element={<Test />} />

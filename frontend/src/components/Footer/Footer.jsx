@@ -176,7 +176,7 @@ function Footer() {
       {/* Back to Top Button - Appears on scroll */}
       <button 
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className={`fixed bottom-6 right-6 w-12 h-12 bg-blue-900 hover:bg-blue-950 rounded-full flex items-center justify-center shadow-xl transition-all duration-300 z-50 ${
+        className={`fixed bottom-24 lg:bottom-6 right-6 w-12 h-12 bg-blue-900 hover:bg-blue-950 rounded-full flex items-center justify-center shadow-xl transition-all duration-300 z-50 ${
           showBackToTop 
             ? 'opacity-100 translate-y-0' 
             : 'opacity-0 translate-y-10 pointer-events-none'
