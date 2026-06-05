@@ -92,7 +92,9 @@ const TestManagement = () => {
 
   const handleAddTest = async (formData) => {
     try {
-      const response = await api.post('/admin/tests', formData);
+      const response = await api.post('/admin/tests', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
       if (response.data.success) {
         toast.success('Test added successfully');
         setShowAddModal(false);
@@ -108,7 +110,9 @@ const TestManagement = () => {
 
   const handleUpdateTest = async (testId, formData) => {
     try {
-      const response = await api.put(`/admin/tests/${testId}`, formData);
+      const response = await api.put(`/admin/tests/${testId}`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
       if (response.data.success) {
         toast.success('Test updated successfully');
         setShowEditModal(false);
