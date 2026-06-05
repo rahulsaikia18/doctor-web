@@ -155,10 +155,14 @@ export const testApi = {
       try {
         const response = await api.get('/tests/popular', { params: { limit } });
         if (response.data && response.data.tests) {
-          response.data.tests = response.data.tests.map(test => ({
-            ...test,
-            icon: test.icon?.startsWith('http') ? test.icon : (test.icon ? `${AppUrl}${test.icon.startsWith('/') ? '' : '/'}${test.icon}` : null)
-          }));
+          response.data.tests = response.data.tests.map(test => {
+            const getFullUrl = (url) => url?.startsWith('http') ? url : (url ? `${AppUrl}${url.startsWith('/') ? '' : '/'}${url}` : null);
+            return {
+              ...test,
+              icon: getFullUrl(test.icon),
+              image: getFullUrl(test.image)
+            };
+          });
         }
         return response.data;
       } catch (error) {
@@ -175,10 +179,14 @@ export const testApi = {
       try {
         const response = await api.get('/tests/all', { params });
         if (response.data && response.data.tests) {
-          response.data.tests = response.data.tests.map(test => ({
-            ...test,
-            icon: test.icon?.startsWith('http') ? test.icon : (test.icon ? `${AppUrl}${test.icon.startsWith('/') ? '' : '/'}${test.icon}` : null)
-          }));
+          response.data.tests = response.data.tests.map(test => {
+            const getFullUrl = (url) => url?.startsWith('http') ? url : (url ? `${AppUrl}${url.startsWith('/') ? '' : '/'}${url}` : null);
+            return {
+              ...test,
+              icon: getFullUrl(test.icon),
+              image: getFullUrl(test.image)
+            };
+          });
         }
         return response.data;
       } catch (error) {

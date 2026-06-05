@@ -78,8 +78,10 @@ exports.getPopularTests = async (req, res) => {
       if (test.image) {
         if (test.image.startsWith('http')) {
           imageUrl = test.image;
+        } else if (test.image.startsWith('/')) {
+          imageUrl = test.image;
         } else {
-          imageUrl = `${req.protocol}://${req.get('host')}${test.image}`;
+          imageUrl = `/uploads/${test.image}`;
         }
       }
       
@@ -340,8 +342,10 @@ exports.getTestById = async (req, res) => {
     if (test.image) {
       if (test.image.startsWith('http')) {
         imageUrl = test.image;
+      } else if (test.image.startsWith('/')) {
+        imageUrl = test.image;
       } else {
-        imageUrl = `${req.protocol}://${req.get('host')}${test.image}`;
+        imageUrl = `/uploads/${test.image}`;
       }
     }
     
@@ -382,7 +386,7 @@ exports.getTestById = async (req, res) => {
       discount: t.discountedPrice && t.price ? 
         Math.round(((t.price - t.discountedPrice) / t.price) * 100) : 0,
       image: t.image ? 
-        (t.image.startsWith('http') ? t.image : `${req.protocol}://${req.get('host')}${t.image}`) : 
+        (t.image.startsWith('http') ? t.image : (t.image.startsWith('/') ? t.image : `/uploads/${t.image}`)) : 
         getDefaultTestIcon(t.category),
       slug: t.slug
     })));
@@ -501,16 +505,14 @@ exports.getPopularPackages = async (req, res) => {
     // Format packages for frontend
     const formattedPackages = packages.map(pkg => {
       // Create absolute image URL
-      let imageUrl = `${baseUrl}/images/default-package.jpg`; // Default as absolute URL
+      let imageUrl = `/images/default-package.jpg`; // Default as absolute URL
       if (pkg.image) {
         if (pkg.image.startsWith('http')) {
           imageUrl = pkg.image; // Already absolute URL
-        } else if (pkg.image.startsWith('/uploads/')) {
-          imageUrl = `${baseUrl}${pkg.image}`; // Convert relative to absolute
         } else if (pkg.image.startsWith('/')) {
-          imageUrl = `${baseUrl}${pkg.image}`; // Any other absolute path
+          imageUrl = pkg.image; // Convert relative to absolute
         } else {
-          imageUrl = `${baseUrl}/uploads/${pkg.image}`; // Filename only
+          imageUrl = `/uploads/${pkg.image}`; // Filename only
         }
       }
       
@@ -582,16 +584,14 @@ exports.getPackages = async (req, res) => {
     // Format packages for frontend
     const formattedPackages = packages.map(pkg => {
       // Create absolute image URL
-      let imageUrl = `${baseUrl}/images/default-package.jpg`; // Default as absolute URL
+      let imageUrl = `/images/default-package.jpg`; // Default as absolute URL
       if (pkg.image) {
         if (pkg.image.startsWith('http')) {
           imageUrl = pkg.image; // Already absolute URL
-        } else if (pkg.image.startsWith('/uploads/')) {
-          imageUrl = `${baseUrl}${pkg.image}`; // Convert relative to absolute
         } else if (pkg.image.startsWith('/')) {
-          imageUrl = `${baseUrl}${pkg.image}`; // Any other absolute path
+          imageUrl = pkg.image; // Convert relative to absolute
         } else {
-          imageUrl = `${baseUrl}/uploads/${pkg.image}`; // Filename only
+          imageUrl = `/uploads/${pkg.image}`; // Filename only
         }
       }
       

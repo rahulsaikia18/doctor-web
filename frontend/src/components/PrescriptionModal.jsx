@@ -52,7 +52,7 @@ export default function PrescriptionModal() {
       const fd = new FormData();
       fd.append('prescription', file);
       fd.append('name', form.name);
-      fd.append('phone', form.phone);
+      fd.append('phoneNumber', form.phone);
       fd.append('notes', form.notes);
       await axios.post(`${AppUrl}/api/prescriptions`, fd);
       setSuccess(true);
@@ -67,21 +67,24 @@ export default function PrescriptionModal() {
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4" onClick={e => e.target === e.currentTarget && close()}>
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-900/60 via-slate-900/70 to-purple-900/60 backdrop-blur-md" onClick={close} />
+      <div className="absolute inset-0 bg-gradient-to-br from-indigo-900/60 via-slate-900/80 to-purple-900/60 backdrop-blur-lg" onClick={close} />
 
       {/* Modal */}
-      <div className="relative w-full max-w-lg animate-[fadeInScale_0.3s_ease] z-10">
-        <div className="bg-white/10 backdrop-blur-2xl border border-white/20 rounded-3xl shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-lg animate-[fadeInScale_0.4s_ease-out] z-10">
+        <div className="bg-white/10 backdrop-blur-2xl border border-white/20 rounded-[2rem] shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] overflow-hidden">
           {/* Glassmorphism gradient header */}
-          <div className="relative bg-gradient-to-r from-blue-600/80 via-blue-500/70 to-indigo-600/80 backdrop-blur-md px-6 py-5 flex items-center justify-between border-b border-white/20">
-            <div className="flex items-center gap-3">
-              <img src={logo} alt="Dupleix Diagnostic" className="h-10 w-auto rounded-xl shadow-lg ring-2 ring-white/30" />
+          <div className="relative bg-gradient-to-r from-blue-600/80 via-blue-500/70 to-indigo-600/80 backdrop-blur-md px-6 py-5 flex items-center justify-between border-b border-white/20 shadow-inner">
+            <div className="flex items-center gap-4">
+              <div className="relative">
+                <div className="absolute inset-0 bg-white/40 blur-md rounded-xl"></div>
+                <img src={logo} alt="Dupleix Diagnostic" className="relative h-12 w-12 object-contain rounded-xl shadow-lg ring-2 ring-white/40 bg-white" />
+              </div>
               <div>
-                <h2 className="text-white font-bold text-lg leading-tight">Upload Prescription</h2>
-                <p className="text-blue-100 text-xs font-medium">Dupleix Diagnostic Center</p>
+                <h2 className="text-white font-extrabold text-xl leading-tight drop-shadow-md">Upload Prescription</h2>
+                <p className="text-blue-100 text-sm font-medium drop-shadow-sm">Dupleix Diagnostic Center</p>
               </div>
             </div>
-            <button onClick={close} className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/20">
+            <button onClick={close} className="p-2.5 rounded-full bg-white/10 hover:bg-white/30 text-white transition-all duration-300 border border-white/20 hover:scale-105 hover:shadow-[0_0_15px_rgba(255,255,255,0.3)]">
               <X className="h-5 w-5" />
             </button>
           </div>

@@ -11,10 +11,13 @@ const packageApi = {
         params: { limit }
       });
       if (response.data && response.data.packages) {
-        response.data.packages = response.data.packages.map(pkg => ({
-          ...pkg,
-          image: pkg.image?.startsWith('http') ? pkg.image : `${AppUrl}${pkg.image?.startsWith('/') ? '' : '/'}${pkg.image}`
-        }));
+        response.data.packages = response.data.packages.map(pkg => {
+          const getFullUrl = (url) => url?.startsWith('http') ? url : (url ? `${AppUrl}${url.startsWith('/') ? '' : '/'}${url}` : null);
+          return {
+            ...pkg,
+            image: getFullUrl(pkg.image)
+          };
+        });
       }
       return response.data;
     } catch (error) {
@@ -28,10 +31,13 @@ const packageApi = {
     try {
       const response = await axios.get(`${API_BASE_URL}/packages`, { params });
       if (response.data && response.data.packages) {
-        response.data.packages = response.data.packages.map(pkg => ({
-          ...pkg,
-          image: pkg.image?.startsWith('http') ? pkg.image : `${AppUrl}${pkg.image?.startsWith('/') ? '' : '/'}${pkg.image}`
-        }));
+        response.data.packages = response.data.packages.map(pkg => {
+          const getFullUrl = (url) => url?.startsWith('http') ? url : (url ? `${AppUrl}${url.startsWith('/') ? '' : '/'}${url}` : null);
+          return {
+            ...pkg,
+            image: getFullUrl(pkg.image)
+          };
+        });
       }
       return response.data;
     } catch (error) {

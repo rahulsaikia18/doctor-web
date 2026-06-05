@@ -480,26 +480,29 @@ function Navbar() {
       {/* Mobile Bottom Tab Bar (App-like Navigation) */}
       <div className="lg:hidden fixed bottom-0 left-0 w-full bg-white/70 backdrop-blur-2xl border-t border-white/50 shadow-[0_-10px_30px_rgba(0,0,0,0.1)] z-40 flex justify-around items-center pt-2 pb-safe px-2">
         <button 
-          onClick={() => { setIsMobileSearchOpen((prev) => !prev); setIsMobileMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }} 
-          className="flex flex-col items-center p-2 text-gray-700 hover:text-blue-600 transition-colors w-1/4"
+          onClick={() => { navigate('/'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} 
+          className="flex flex-col items-center p-2 text-gray-700 hover:text-blue-600 transition-colors flex-1"
         >
           <div className="p-1.5 bg-white/50 rounded-xl mb-1 shadow-sm border border-white/60">
-            <Search className="h-5 w-5" />
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
           </div>
-          <span className="text-[10px] font-bold">Search</span>
+          <span className="text-[10px] font-bold">Home</span>
         </button>
         <button 
-          onClick={handleDownloadClick} 
-          className="flex flex-col items-center p-2 text-gray-700 hover:text-blue-600 transition-colors w-1/4"
+          onClick={() => navigate('/cart')} 
+          className="flex flex-col items-center p-2 text-gray-700 hover:text-blue-600 transition-colors flex-1 relative"
         >
           <div className="p-1.5 bg-white/50 rounded-xl mb-1 shadow-sm border border-white/60">
-            <Download className="h-5 w-5" />
+            <ShoppingCart className="h-5 w-5" />
           </div>
-          <span className="text-[10px] font-bold">Reports</span>
+          <span className="text-[10px] font-bold">Cart</span>
+          {cartCount > 0 && (
+            <span className="absolute top-1 right-2 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow">{cartCount > 9 ? '9+' : cartCount}</span>
+          )}
         </button>
         <button
           onClick={() => dispatch(togglePrescriptionModal(true))}
-          className="flex flex-col items-center p-2 text-gray-700 hover:text-blue-600 transition-colors w-1/4"
+          className="flex flex-col items-center p-2 text-gray-700 hover:text-blue-600 transition-colors flex-1"
         >
           <div className="p-1.5 bg-white/50 rounded-xl mb-1 shadow-sm border border-white/60">
             <Upload className="h-5 w-5" />
@@ -508,7 +511,7 @@ function Navbar() {
         </button>
         <button 
           onClick={() => setIsMobileMenuOpen(true)} 
-          className="flex flex-col items-center p-2 text-gray-700 hover:text-blue-600 transition-colors w-1/4"
+          className="flex flex-col items-center p-2 text-gray-700 hover:text-blue-600 transition-colors flex-1"
         >
           <div className="p-1.5 bg-blue-600 text-white rounded-xl mb-1 shadow-md border border-blue-500/50">
             <Menu className="h-5 w-5" />
