@@ -418,7 +418,7 @@ function Testimonial() {
       </div>
 
       {/* Custom CSS */}
-      <style jsx>{`
+      <style>{`
         .scrollbar-hide {
           -ms-overflow-style: none;
           scrollbar-width: none;

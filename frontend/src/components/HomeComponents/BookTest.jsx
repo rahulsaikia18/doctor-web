@@ -579,7 +579,7 @@ function BookTest() {
       </div>
 
       {/* Custom CSS to hide scrollbar */}
-      <style jsx>{`
+      <style>{`
         .scrollbar-hide {
           -ms-overflow-style: none;
           scrollbar-width: none;

@@ -207,7 +207,7 @@ function Footer() {
       </button>
 
       {/* CSS Animations */}
-      <style jsx>{`
+      <style>{`
         @keyframes arrowUp1 {
           0%, 100% {
             transform: translateY(100%);
