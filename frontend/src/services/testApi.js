@@ -153,7 +153,7 @@ export const testApi = {
     // Get popular tests for homepage
     getPopularTests: async (limit = 12) => {
       try {
-        const response = await api.get('/tests/popular', { params: { limit } });
+        const response = await api.get('/public/tests/popular', { params: { limit } });
         if (response.data && response.data.tests) {
           response.data.tests = response.data.tests.map(test => {
             const getFullUrl = (url) => url?.startsWith('http') ? url : (url ? `${AppUrl}${url.startsWith('/') ? '' : '/'}${url}` : null);
@@ -177,7 +177,7 @@ export const testApi = {
     // Get all tests with filters
     getAllTests: async (params = {}) => {
       try {
-        const response = await api.get('/tests/all', { params });
+        const response = await api.get('/public/tests/all', { params });
         if (response.data && response.data.tests) {
           response.data.tests = response.data.tests.map(test => {
             const getFullUrl = (url) => url?.startsWith('http') ? url : (url ? `${AppUrl}${url.startsWith('/') ? '' : '/'}${url}` : null);
@@ -205,7 +205,7 @@ export const testApi = {
     // Get test by ID or slug
     getTestById: async (id) => {
       try {
-        const response = await api.get(`/tests/${id}`);
+        const response = await api.get(`/public/tests/${id}`);
         return response.data;
       } catch (error) {
         throw error;

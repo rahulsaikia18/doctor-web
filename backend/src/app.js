@@ -96,7 +96,7 @@ app.use(
   adminRoutes,
 );
 app.use("/api/user", authMiddleware.protect, userRoutes);
-app.use("/api", publicRoutes);
+app.use("/api/public", publicRoutes);
 app.use("/api/payment", authMiddleware.protect, paymentRoutes);
 app.use('/api/booking', bookingRoutes);
 

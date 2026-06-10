@@ -22,7 +22,7 @@ const prescriptionSchema = new mongoose.Schema({
   },
   status: {
     type: String,
-    enum: ['new', 'viewed', 'contacted', 'processed'],
+    enum: ['new', 'pending', 'processing', 'reviewed', 'approved', 'rejected', 'viewed', 'contacted', 'processed'],
     default: 'new'
   },
   notes: String,

@@ -185,6 +185,7 @@ const PrescriptionManagement = () => {
 
   const getStatusColor = (status) => {
     const colors = {
+      new: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-300',
       pending: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300',
       processing: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300',
       reviewed: 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300',
@@ -196,6 +197,7 @@ const PrescriptionManagement = () => {
 
   const getStatusIcon = (status) => {
     const icons = {
+      new: DocumentTextIcon,
       pending: ClockIcon,
       processing: ArrowPathIcon,
       reviewed: EyeIcon,
@@ -208,7 +210,7 @@ const PrescriptionManagement = () => {
   // ==================== COMPUTED VALUES ====================
 
   const statusOptions = [
-    'pending', 'processing', 'reviewed', 'approved', 'rejected'
+    'new', 'pending', 'processing', 'reviewed', 'approved', 'rejected'
   ];
 
   const statCards = useMemo(() => [
@@ -262,10 +264,10 @@ const PrescriptionManagement = () => {
         </td>
         <td className="px-6 py-4">
           <div className="text-sm text-gray-900 dark:text-white">
-            {prescription.user?.fullName || 'N/A'}
+            {prescription.user?.fullName || prescription.name || 'N/A'}
           </div>
           <div className="text-xs text-gray-500 dark:text-gray-400">
-            {prescription.user?.phoneNumber || 'No phone'}
+            {prescription.user?.phoneNumber || prescription.phoneNumber || 'No phone'}
           </div>
         </td>
         <td className="px-6 py-4">

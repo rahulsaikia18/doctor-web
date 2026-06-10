@@ -2030,10 +2030,23 @@ exports.updateState = async (req, res) => {
 // ==================== DOCTOR MANAGEMENT ====================
 exports.addDoctor = async (req, res) => {
   try {
-    const doctorData = req.body;
+    const doctorData = { ...req.body };
 
     if (req.file) {
       doctorData.image = `/uploads/doctors/${req.file.filename}`;
+    }
+
+    // Remove empty state to avoid ObjectId CastError
+    if (!doctorData.state || doctorData.state === '') {
+      delete doctorData.state;
+    }
+
+    // Parse JSON-stringified arrays from FormData
+    if (doctorData.languages && typeof doctorData.languages === 'string') {
+      try { doctorData.languages = JSON.parse(doctorData.languages); } catch { doctorData.languages = []; }
+    }
+    if (doctorData.cities && typeof doctorData.cities === 'string') {
+      try { doctorData.cities = JSON.parse(doctorData.cities); } catch { doctorData.cities = []; }
     }
 
     const doctor = new Doctor(doctorData);
@@ -2074,10 +2087,23 @@ exports.getDoctors = async (req, res) => {
 exports.updateDoctor = async (req, res) => {
   try {
     const { id } = req.params;
-    const updateData = req.body;
+    const updateData = { ...req.body };
 
     if (req.file) {
       updateData.image = `/uploads/doctors/${req.file.filename}`;
+    }
+
+    // Remove empty state to avoid ObjectId CastError
+    if (!updateData.state || updateData.state === '') {
+      delete updateData.state;
+    }
+
+    // Parse JSON-stringified arrays from FormData
+    if (updateData.languages && typeof updateData.languages === 'string') {
+      try { updateData.languages = JSON.parse(updateData.languages); } catch { updateData.languages = []; }
+    }
+    if (updateData.cities && typeof updateData.cities === 'string') {
+      try { updateData.cities = JSON.parse(updateData.cities); } catch { updateData.cities = []; }
     }
 
     const doctor = await Doctor.findByIdAndUpdate(id, updateData, {

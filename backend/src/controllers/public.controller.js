@@ -990,7 +990,7 @@ exports.getBranches = async (req, res) => {
 // Upload prescription
 exports.uploadPrescription = async (req, res) => {
   try {
-    const { name, email, phoneNumber, city } = req.body;
+    const { name, email, phoneNumber, city, notes } = req.body;
     
     if (!req.file) {
       return res.status(400).json({
@@ -1004,6 +1004,7 @@ exports.uploadPrescription = async (req, res) => {
       email,
       phoneNumber,
       city,
+      notes,
       prescriptionFile: `/uploads/prescriptions/${req.file.filename}`,
       status: 'new'
     });
