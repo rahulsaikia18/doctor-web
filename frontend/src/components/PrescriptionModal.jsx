@@ -54,7 +54,7 @@ export default function PrescriptionModal() {
       fd.append('name', form.name);
       fd.append('phoneNumber', form.phone);
       fd.append('notes', form.notes);
-      await axios.post(`${AppUrl}/api/prescriptions`, fd);
+      await axios.post(`${AppUrl}/api/public/prescriptions`, fd);
       setSuccess(true);
       toast.success('Prescription uploaded successfully!');
     } catch (err) {
