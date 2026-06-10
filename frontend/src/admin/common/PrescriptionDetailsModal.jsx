@@ -1,5 +1,6 @@
 // src/components/admin/PrescriptionDetailsModal.jsx
 import React, { useState } from 'react';
+import { AppUrl } from '../../lib/AppUrl';
 import {
   XMarkIcon,
   UserIcon,
@@ -60,39 +61,28 @@ const PrescriptionDetailsModal = ({
 
           <div className="space-y-6">
             {/* Prescription Summary */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
                 <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Patient Information</h3>
                 <div className="space-y-2">
                   <div className="flex items-center space-x-2">
                     <UserIcon className="h-4 w-4 text-gray-400" />
-                    <span className="text-sm text-gray-900 dark:text-white">{prescription.user?.fullName || 'N/A'}</span>
+                    <span className="text-sm text-gray-900 dark:text-white">{prescription.name || prescription.user?.fullName || 'N/A'}</span>
                   </div>
                   <div className="flex items-center space-x-2">
                     <PhoneIcon className="h-4 w-4 text-gray-400" />
-                    <span className="text-sm text-gray-900 dark:text-white">{prescription.user?.phoneNumber || 'N/A'}</span>
+                    <span className="text-sm text-gray-900 dark:text-white">{prescription.phoneNumber || prescription.user?.phoneNumber || 'N/A'}</span>
                   </div>
-                  <div className="flex items-center space-x-2">
-                    <CalendarIcon className="h-4 w-4 text-gray-400" />
-                    <span className="text-sm text-gray-900 dark:text-white">
-                      {prescription.user?.dateOfBirth ? new Date(prescription.user.dateOfBirth).toLocaleDateString() : 'N/A'}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Doctor Information</h3>
-                <div className="space-y-2">
-                  <div className="text-sm font-medium text-gray-900 dark:text-white">
-                    {prescription.doctorName || 'Dr. Not Specified'}
-                  </div>
-                  <div className="text-sm text-gray-600 dark:text-gray-300">
-                    {prescription.specialization || 'General Physician'}
-                  </div>
-                  <div className="text-sm text-gray-600 dark:text-gray-300">
-                    License: {prescription.doctorLicense || 'N/A'}
-                  </div>
+                  {prescription.email && (
+                    <div className="flex items-center space-x-2">
+                      <span className="text-sm text-gray-900 dark:text-white">{prescription.email}</span>
+                    </div>
+                  )}
+                  {prescription.city && (
+                    <div className="flex items-center space-x-2">
+                      <span className="text-sm text-gray-900 dark:text-white">{prescription.city}</span>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -122,6 +112,36 @@ const PrescriptionDetailsModal = ({
                 </div>
               </div>
             </div>
+
+            {/* Uploaded Prescription */}
+            {prescription.prescriptionFile && (
+              <div>
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Uploaded Prescription Document</h3>
+                <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                  <div className="flex items-center space-x-4">
+                    <a 
+                      href={`${AppUrl}/${prescription.prescriptionFile}`} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                    >
+                      <DocumentTextIcon className="h-5 w-5" />
+                      <span>View Full Document</span>
+                    </a>
+                  </div>
+                  {prescription.prescriptionFile.match(/\.(jpg|jpeg|png|gif)$/i) && (
+                    <div className="mt-4">
+                      <img 
+                        src={`${AppUrl}/${prescription.prescriptionFile}`} 
+                        alt="Prescription" 
+                        className="max-w-full h-auto rounded shadow-sm border border-gray-200 dark:border-gray-600"
+                        style={{ maxHeight: '400px' }}
+                      />
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
 
             {/* Diagnosis & Symptoms */}
             {(prescription.diagnosis || prescription.symptoms) && (
