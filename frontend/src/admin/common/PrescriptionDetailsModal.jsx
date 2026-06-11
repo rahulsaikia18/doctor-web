@@ -23,8 +23,17 @@ const PrescriptionDetailsModal = ({
 }) => {
   const [status, setStatus] = useState(prescription?.status || '');
   const [notes, setNotes] = useState(prescription?.notes || '');
+  const [isImageOpen, setIsImageOpen] = useState(false);
 
   if (!isOpen || !prescription) return null;
+
+  const getFileUrl = (path) => {
+    if (!path) return '';
+    if (path.startsWith('http')) return path;
+    const base = AppUrl.endsWith('/') ? AppUrl.slice(0, -1) : AppUrl;
+    const cleanPath = path.startsWith('/') ? path : `/${path}`;
+    return `${base}${cleanPath}`;
+  };
 
   const statusOptions = [
     { value: 'pending', label: 'Pending', icon: ClockIcon },
@@ -120,7 +129,7 @@ const PrescriptionDetailsModal = ({
                 <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
                   <div className="flex items-center space-x-4">
                     <a 
-                      href={`${AppUrl}/${prescription.prescriptionFile}`} 
+                      href={getFileUrl(prescription.prescriptionFile)} 
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
@@ -128,14 +137,22 @@ const PrescriptionDetailsModal = ({
                       <DocumentTextIcon className="h-5 w-5" />
                       <span>View Full Document</span>
                     </a>
+                    {prescription.prescriptionFile.match(/\.(jpg|jpeg|png|gif)$/i) && (
+                      <button
+                        onClick={() => setIsImageOpen(true)}
+                        className="flex items-center space-x-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+                      >
+                        <span>View Image</span>
+                      </button>
+                    )}
                   </div>
                   {prescription.prescriptionFile.match(/\.(jpg|jpeg|png|gif)$/i) && (
-                    <div className="mt-4">
+                    <div className="mt-4 cursor-pointer" onClick={() => setIsImageOpen(true)}>
                       <img 
-                        src={`${AppUrl}/${prescription.prescriptionFile}`} 
-                        alt="Prescription" 
-                        className="max-w-full h-auto rounded shadow-sm border border-gray-200 dark:border-gray-600"
-                        style={{ maxHeight: '400px' }}
+                        src={getFileUrl(prescription.prescriptionFile)} 
+                        alt="Prescription Preview" 
+                        className="max-w-full h-auto rounded shadow-sm border border-gray-200 dark:border-gray-600 hover:opacity-90 transition-opacity"
+                        style={{ maxHeight: '300px' }}
                       />
                     </div>
                   )}
@@ -305,6 +322,27 @@ const PrescriptionDetailsModal = ({
           </div>
         </div>
       </div>
+
+      {/* Full Screen Image Overlay */}
+      {isImageOpen && prescription.prescriptionFile?.match(/\.(jpg|jpeg|png|gif)$/i) && (
+        <div 
+          className="fixed inset-0 bg-black/90 z-[60] flex items-center justify-center p-4 cursor-zoom-out"
+          onClick={() => setIsImageOpen(false)}
+        >
+          <button 
+            onClick={() => setIsImageOpen(false)}
+            className="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors bg-black/50 p-2 rounded-full"
+          >
+            <XMarkIcon className="h-8 w-8" />
+          </button>
+          <img 
+            src={getFileUrl(prescription.prescriptionFile)} 
+            alt="Prescription Full" 
+            className="max-w-full max-h-full object-contain cursor-default"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </div>
   );
 };
