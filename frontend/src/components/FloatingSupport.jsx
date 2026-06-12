@@ -38,11 +38,11 @@ const FloatingSupport = () => {
   ];
 
   return (
-    <div className="fixed bottom-24 lg:bottom-6 left-6 z-50 flex flex-col items-start space-y-4">
+    <div className="fixed bottom-24 lg:bottom-6 left-6 z-50 flex flex-col items-start space-y-4 pointer-events-none">
       {/* Options Menu */}
       <div 
         className={`flex flex-col space-y-3 transition-all duration-300 ease-in-out origin-bottom-left ${
-          isOpen ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-90 translate-y-8 pointer-events-none'
+          isOpen ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto' : 'opacity-0 scale-90 translate-y-8 pointer-events-none'
         }`}
       >
         {supportOptions.map((option, index) => (
@@ -62,7 +62,7 @@ const FloatingSupport = () => {
       {/* Main Toggle Button */}
       <button
         onClick={toggleOpen}
-        className={`flex items-center justify-center h-14 rounded-full shadow-2xl bg-blue-600 hover:bg-blue-700 text-white transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-blue-300 ${
+        className={`pointer-events-auto flex items-center justify-center h-14 rounded-full shadow-2xl bg-blue-600 hover:bg-blue-700 text-white transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-blue-300 ${
           isOpen ? 'w-14' : 'px-5'
         }`}
       >
