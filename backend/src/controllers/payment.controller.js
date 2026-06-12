@@ -113,32 +113,18 @@ exports.createOrder = async (req, res) => {
 
 exports.verifyPayment = async (req, res) => {
   try {
-    const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
+    const { orderId } = req.body;
     
-    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+    if (!orderId) {
       return res.status(400).json({
         success: false,
         message: 'Missing payment verification parameters'
       });
     }
     
-    // Verify signature
-    const body = razorpay_order_id + "|" + razorpay_payment_id;
-    const expectedSignature = crypto
-      .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET || 'example_secret')
-      .update(body.toString())
-      .digest('hex');
-    
-    if (expectedSignature !== razorpay_signature) {
-      return res.status(400).json({
-        success: false,
-        message: 'Payment verification failed: Invalid signature'
-      });
-    }
-    
     // Find order
     const order = await Order.findOne({ 
-      'payment.razorpayOrderId': razorpay_order_id,
+      'payment.cashfreeOrderId': orderId,
       user: req.user.id 
     });
     
@@ -149,26 +135,22 @@ exports.verifyPayment = async (req, res) => {
       });
     }
     
-    // Verify payment with Razorpay API
-    const payment = await razorpay.payments.fetch(razorpay_payment_id);
+    // Verify payment with Cashfree API
+    const cfOrder = await cashfreeService.getOrder(orderId);
     
-    if (payment.status !== 'captured' && payment.status !== 'authorized') {
+    if (cfOrder.order_status !== 'PAID') {
       return res.status(400).json({
         success: false,
-        message: `Payment not completed. Status: ${payment.status}`
+        message: `Payment not completed. Status: ${cfOrder.order_status}`
       });
     }
     
     // Update order
-    order.payment.razorpayPaymentId = razorpay_payment_id;
-    order.payment.razorpaySignature = razorpay_signature;
     order.payment.status = 'completed';
     order.status = 'confirmed';
     order.payment.completedAt = new Date();
     
     await order.save();
-    
-    // TODO: Send confirmation email/SMS
     
     res.status(200).json({
       success: true,
@@ -197,7 +179,7 @@ exports.getPaymentStatus = async (req, res) => {
     const order = await Order.findOne({ 
       orderId,
       user: req.user.id 
-    }).select('orderId status payment.finalAmount payment.status payment.razorpayOrderId');
+    }).select('orderId status payment.finalAmount payment.status payment.cashfreeOrderId');
     
     if (!order) {
       return res.status(404).json({
@@ -213,7 +195,7 @@ exports.getPaymentStatus = async (req, res) => {
         status: order.status,
         paymentStatus: order.payment.status,
         amount: order.payment.finalAmount,
-        razorpayOrderId: order.payment.razorpayOrderId
+        cashfreeOrderId: order.payment.cashfreeOrderId
       }
     });
   } catch (error) {
@@ -289,19 +271,16 @@ exports.cancelOrder = async (req, res) => {
     order.cancelledAt = new Date();
     
     // Initiate refund if payment was completed
-    if (order.payment.status === 'completed' && order.payment.razorpayPaymentId) {
+    if (order.payment.status === 'completed' && order.payment.cashfreeOrderId) {
       try {
-        const refund = await razorpay.payments.refund(order.payment.razorpayPaymentId, {
-          amount: Math.round(order.finalAmount * 100),
-          speed: 'normal',
-          notes: {
-            reason: reason || 'Customer requested cancellation',
-            orderId: order.orderId
-          }
+        const refund = await cashfreeService.initiateRefund(order.payment.cashfreeOrderId, {
+          refund_amount: order.finalAmount,
+          refund_id: `REF_${Date.now()}`,
+          refund_note: reason || 'Customer requested cancellation'
         });
         
-        order.payment.refundId = refund.id;
-        order.payment.refundStatus = refund.status;
+        order.payment.refundId = refund.refund_id || refund.cf_refund_id;
+        order.payment.refundStatus = refund.refund_status;
       } catch (refundError) {
         console.error('Refund initiation failed:', refundError);
       }
@@ -334,7 +313,7 @@ exports.getRefundStatus = async (req, res) => {
     const order = await Order.findOne({ 
       orderId,
       user: req.user.id 
-    }).select('orderId payment.refundId payment.refundStatus');
+    }).select('orderId payment.cashfreeOrderId payment.refundId payment.refundStatus');
     
     if (!order) {
       return res.status(404).json({
@@ -350,18 +329,18 @@ exports.getRefundStatus = async (req, res) => {
       });
     }
     
-    // Fetch refund details from Razorpay
-    const refund = await razorpay.refunds.fetch(order.payment.refundId);
+    // Fetch refund details from Cashfree
+    const refund = await cashfreeService.getRefund(order.payment.cashfreeOrderId, order.payment.refundId);
     
     res.status(200).json({
       success: true,
       refund: {
-        id: refund.id,
-        amount: refund.amount / 100,
-        status: refund.status,
-        speedRequested: refund.speed_requested,
-        speedProcessed: refund.speed_processed,
-        createdAt: new Date(refund.created_at * 1000)
+        id: refund.cf_refund_id,
+        amount: refund.refund_amount,
+        status: refund.refund_status,
+        speedRequested: refund.refund_speed,
+        speedProcessed: refund.refund_speed,
+        createdAt: refund.created_at
       }
     });
   } catch (error) {

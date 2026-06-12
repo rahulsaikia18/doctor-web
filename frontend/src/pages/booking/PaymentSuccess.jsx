@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import bookingApi from "../../services/bookingApi";
+import api from "../../services/api";
 import LoadingSpinner from "./LoadingSpinner";
 
 function PaymentSuccess() {
@@ -17,7 +18,12 @@ function PaymentSuccess() {
       }
 
       try {
-        const response = await bookingApi.confirmBooking({ orderId });
+        let response;
+        if (orderId.startsWith("BOOK_")) {
+          response = await bookingApi.confirmBooking({ orderId });
+        } else {
+          response = await api.post("/payment/verify-payment", { orderId });
+        }
 
         console.log("Confirm Response:", response); // debug
 

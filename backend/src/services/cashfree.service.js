@@ -19,3 +19,18 @@ exports.createOrder = async (orderData) => {
   const response = await cashfree.post('/orders', orderData);
   return response.data;
 };
+
+exports.getOrder = async (orderId) => {
+  const response = await cashfree.get(`/orders/${orderId}`);
+  return response.data;
+};
+
+exports.initiateRefund = async (orderId, refundData) => {
+  const response = await cashfree.post(`/orders/${orderId}/refunds`, refundData);
+  return response.data;
+};
+
+exports.getRefund = async (orderId, refundId) => {
+  const response = await cashfree.get(`/orders/${orderId}/refunds/${refundId}`);
+  return response.data;
+};
