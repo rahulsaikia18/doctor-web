@@ -100,13 +100,15 @@ const JobApplicationOffcanvas = ({ isOpen, onClose, job }) => {
 
   return (
     <>
+      {/* Blurred Backdrop */}
       <div 
-        className="fixed inset-0 bg-black bg-opacity-50 z-[9998] transition-opacity"
+        className={`fixed inset-0 bg-white/40 backdrop-blur-md z-[9998] transition-all duration-500 ease-out ${isOpen ? "opacity-100" : "opacity-0 pointer-events-none"}`}
         onClick={onClose}
       />
       
-      <div className={`fixed inset-y-0 right-0 max-w-md w-full h-full bg-white shadow-xl z-[9999] transform transition-transform duration-300 ease-in-out flex flex-col ${isOpen ? "translate-x-0" : "translate-x-full"}`}>
-        <div className="flex justify-between items-center p-6 border-b">
+      {/* Sliding Form */}
+      <div className={`fixed inset-y-0 right-0 max-w-md w-full h-full bg-white shadow-[0_0_50px_rgba(0,0,0,0.15)] z-[9999] transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col ${isOpen ? "translate-x-0" : "translate-x-full"}`}>
+        <div className="flex justify-between items-center p-6 border-b border-gray-100">
           <h2 className="text-xl font-bold text-gray-900">Apply Now</h2>
           <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
             <X className="w-6 h-6" />
