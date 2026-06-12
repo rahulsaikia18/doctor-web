@@ -1,17 +1,36 @@
 // src/components/admin/ReportUploadModal.jsx
 import React, { useState } from 'react';
 import { XMarkIcon, CloudArrowUpIcon, DocumentTextIcon } from '@heroicons/react/24/outline';
+import api from '../../services/api';
 
 const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
   const [formData, setFormData] = useState({
     orderId: '',
     title: '',
-    description: ''
+    description: '',
+    phoneNumber: ''
   });
   
   const [file, setFile] = useState(null);
   const [fileName, setFileName] = useState('');
   const [loading, setLoading] = useState(false);
+  const [fetchingOrder, setFetchingOrder] = useState(false);
+
+  const handlePhoneBlur = async () => {
+    if (formData.phoneNumber && formData.phoneNumber.length >= 10 && !formData.orderId) {
+      try {
+        setFetchingOrder(true);
+        const response = await api.get(`/admin/orders/latest-by-phone?phoneNumber=${formData.phoneNumber}`);
+        if (response.data.success && response.data.orderId) {
+          setFormData(prev => ({ ...prev, orderId: response.data.orderId }));
+        }
+      } catch (err) {
+        console.log('No order found for this phone number');
+      } finally {
+        setFetchingOrder(false);
+      }
+    }
+  };
 
   const handleFileChange = (e) => {
     const selectedFile = e.target.files[0];
@@ -48,8 +67,8 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
     e.preventDefault();
     
     // Validation
-    if (!formData.orderId.trim()) {
-      alert('Order ID is required');
+    if (!formData.orderId.trim() && !formData.phoneNumber.trim()) {
+      alert('Either Order ID or Phone Number is required');
       return;
     }
     
@@ -79,7 +98,8 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
     setFormData({
       orderId: '',
       title: '',
-      description: ''
+      description: '',
+      phoneNumber: ''
     });
     setFile(null);
     setFileName('');
@@ -103,19 +123,36 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Order ID */}
+            {/* Phone Number */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Order ID *
+                Phone Number (Auto-fills Order ID & Sends WhatsApp)
               </label>
               <input
                 type="text"
-                required
+                value={formData.phoneNumber}
+                onChange={(e) => setFormData({...formData, phoneNumber: e.target.value})}
+                onBlur={handlePhoneBlur}
+                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                placeholder="Enter phone number"
+                disabled={loading || fetchingOrder}
+              />
+            </div>
+
+            {/* Order ID */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Order ID {!formData.phoneNumber && '*'}
+                {fetchingOrder && <span className="ml-2 text-xs text-blue-500">Fetching latest order...</span>}
+              </label>
+              <input
+                type="text"
+                required={!formData.phoneNumber}
                 value={formData.orderId}
                 onChange={(e) => setFormData({...formData, orderId: e.target.value})}
                 className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
                 placeholder="Enter order ID"
-                disabled={loading}
+                disabled={loading || fetchingOrder}
               />
             </div>
 

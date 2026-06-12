@@ -102,6 +102,7 @@ router.get('/prescriptions', adminController.getPrescriptions);
 router.put('/prescriptions/:id', adminController.updatePrescriptionStatus);
 
 // Order Management
+router.get('/orders/latest-by-phone', adminController.getLatestOrderByPhone);
 router.get('/orders', adminController.getOrders);
 router.put('/orders/:id', adminController.updateOrderStatus);
 

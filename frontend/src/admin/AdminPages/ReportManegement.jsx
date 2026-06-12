@@ -109,6 +109,7 @@ const ReportManagement = () => {
       formDataToSend.append('orderId', formData.orderId);
       formDataToSend.append('title', formData.title);
       formDataToSend.append('description', formData.description);
+      if (formData.phoneNumber) formDataToSend.append('phoneNumber', formData.phoneNumber);
       formDataToSend.append('report', file);
       
       const response = await api.post('/admin/reports/upload', formDataToSend, {

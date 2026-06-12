@@ -2490,10 +2490,39 @@ exports.getDashboardStats = async (req, res) => {
   }
 };
 
+// ==================== ORDER MANAGEMENT ====================
+exports.getLatestOrderByPhone = async (req, res) => {
+  try {
+    const { phoneNumber } = req.query;
+    if (!phoneNumber) {
+      return res.status(400).json({ success: false, message: 'Phone number is required' });
+    }
+    
+    // Find user by phone number
+    const User = require('../models/user.model');
+    const user = await User.findOne({ phoneNumber });
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found for this phone number' });
+    }
+
+    // Find latest order for this user
+    const Order = require('../models/order.model');
+    const latestOrder = await Order.findOne({ user: user._id }).sort({ createdAt: -1 });
+    
+    if (!latestOrder) {
+      return res.status(404).json({ success: false, message: 'No orders found for this user' });
+    }
+
+    res.status(200).json({ success: true, orderId: latestOrder.orderId });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Error fetching latest order', error: error.message });
+  }
+};
+
 // ==================== REPORT UPLOAD ====================
 exports.uploadReport = async (req, res) => {
   try {
-    const { orderId, title, description } = req.body;
+    const { orderId, title, description, phoneNumber } = req.body;
 
     if (!req.file) {
       return res.status(400).json({
@@ -2502,30 +2531,101 @@ exports.uploadReport = async (req, res) => {
       });
     }
 
-    const order = await Order.findOne({ orderId });
-
-    if (!order) {
-      return res.status(404).json({
-        success: false,
-        message: "Order not found",
-      });
-    }
-
-    const report = {
-      title: title || `Report ${order.reports.length + 1}`,
-      fileUrl: `/uploads/reports/${req.file.filename}`,
+    const fileUrl = `/uploads/reports/${req.file.filename}`;
+    let report = {
+      title: title || `Report`,
+      fileUrl,
       uploadedAt: new Date(),
       uploadedBy: req.user.id,
       description,
     };
 
-    order.reports.push(report);
-    await order.save();
+    let savedToOrder = false;
+
+    // Save to order if orderId is provided
+    if (orderId) {
+      const Order = require('../models/order.model');
+      const order = await Order.findOne({ orderId });
+      if (order) {
+        report.title = title || `Report ${order.reports.length + 1}`;
+        order.reports.push(report);
+        await order.save();
+        savedToOrder = true;
+      } else if (!phoneNumber) {
+        // If orderId was given but invalid, and no phoneNumber is present
+        return res.status(404).json({
+          success: false,
+          message: "Order not found",
+        });
+      }
+    } else if (!phoneNumber) {
+      return res.status(400).json({
+        success: false,
+        message: "Either Order ID or Phone Number is required",
+      });
+    }
+
+    // Try finding an order by phoneNumber if orderId was missing/invalid
+    if (!savedToOrder && phoneNumber) {
+      const User = require('../models/user.model');
+      const Order = require('../models/order.model');
+      const user = await User.findOne({ phoneNumber });
+      if (user) {
+        const order = await Order.findOne({ user: user._id }).sort({ createdAt: -1 });
+        if (order) {
+          report.title = title || `Report ${order.reports.length + 1}`;
+          order.reports.push(report);
+          await order.save();
+          savedToOrder = true;
+        }
+      }
+    }
+
+    // Send WhatsApp Message via Twilio if phone number is provided
+    let twilioStatus = 'skipped';
+    if (phoneNumber) {
+      try {
+        const twilio = require('twilio');
+        const accountSid = process.env.TWILIO_ACCOUNT_SID;
+        const authToken = process.env.TWILIO_AUTH_TOKEN;
+        const fromNumber = process.env.TWILIO_WHATSAPP_NUMBER || 'whatsapp:+14155238886';
+        
+        if (accountSid && authToken) {
+          const client = twilio(accountSid, authToken);
+          // Format phone number to E.164 (Assuming India +91 if 10 digits)
+          let formattedPhone = phoneNumber.replace(/[^0-9+]/g, '');
+          if (formattedPhone.length === 10) formattedPhone = '+91' + formattedPhone;
+          if (!formattedPhone.startsWith('+')) formattedPhone = '+' + formattedPhone;
+          
+          // Full media URL (e.g., https://yourdomain.com/uploads/reports/...)
+          // Fallback to a placeholder if host is not perfectly resolved (for dev)
+          const protocol = req.protocol === 'http' && req.headers['x-forwarded-proto'] ? req.headers['x-forwarded-proto'] : req.protocol;
+          const host = req.get('host');
+          const fullMediaUrl = `${protocol}://${host}${fileUrl}`;
+
+          await client.messages.create({
+            from: fromNumber.startsWith('whatsapp:') ? fromNumber : `whatsapp:${fromNumber}`,
+            to: `whatsapp:${formattedPhone}`,
+            body: `Hello, here is your uploaded report: ${report.title}`,
+            mediaUrl: [fullMediaUrl]
+          });
+          twilioStatus = 'sent';
+        } else {
+          twilioStatus = 'missing_credentials';
+          console.warn('Twilio credentials missing in .env');
+        }
+      } catch (twError) {
+        console.error('Twilio Error:', twError);
+        twilioStatus = 'failed';
+      }
+    }
 
     res.status(201).json({
       success: true,
       message: "Report uploaded successfully",
       report,
+      savedToOrder,
+      twilioStatus
     });
   } catch (error) {
     res.status(500).json({
