@@ -2,6 +2,7 @@
 const express = require("express");
 const router = express.Router();
 const publicController = require("../controllers/public.controller");
+const jobController = require("../controllers/job.controller");
 const upload = require("../utils/fileUpload");
 
 // States and Cities
@@ -59,5 +60,9 @@ router.get("/disclaimer", publicController.getDisclaimer);
 
 // Coupon validation (public)
 router.post('/coupons/validate', publicController.validateCoupon);
+
+// Careers
+router.get("/jobs", jobController.getAllJobs);
+router.post("/jobs/apply", upload.single("cv"), jobController.applyForJob);
 
 module.exports = router;

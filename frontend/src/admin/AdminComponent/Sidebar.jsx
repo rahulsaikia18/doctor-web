@@ -92,6 +92,14 @@ const Sidebar = () => {
       path: '/admin/states'
     },
     {
+      title: 'Jobs',
+      icon: <DocumentTextIcon className="h-5 w-5" />,
+      children: [
+        { title: 'Manage Jobs', path: '/admin/jobs' },
+        { title: 'Job Applications', path: '/admin/job-applications' }
+      ]
+    },
+    {
       title: 'Content Management',
       icon: <BookOpenIcon className="h-5 w-5" />,
       children: [

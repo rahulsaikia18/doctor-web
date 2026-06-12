@@ -40,6 +40,9 @@ import HomeCollections from "./admin/AdminPages/HomeCollection";
 import PackageBooking from "./pages/booking/PackageBooking";
 import BookingSuccess from "./pages/booking/BookingSuccess";
 import PaymentSuccess from "./pages/booking/PaymentSuccess";
+import Careers from "./pages/Careers/Careers";
+import ManageJobs from "./admin/AdminPages/ManageJobs";
+import JobApplications from "./admin/AdminPages/JobApplications";
 
 function App() {
   return (
@@ -56,6 +59,7 @@ function App() {
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/cart" element={<CartPage />} />
         <Route path="/branches" element={<Branches />} />
+        <Route path="/careers" element={<Careers />} />
 
         <Route path="/package/:packageId/book" element={<PackageBooking />} />
         <Route path="/booking-success" element={<BookingSuccess />} />
@@ -84,6 +88,8 @@ function App() {
           <Route path="/admin/home-collections" element={<HomeCollections />} />
           <Route path="/admin/branches" element={<BranchManagement />} />
           <Route path="/admin/coupons" element={<CouponManagement />} />
+          <Route path="/admin/jobs" element={<ManageJobs />} />
+          <Route path="/admin/job-applications" element={<JobApplications />} />
           {/* <Route path="/admin/analytics" element={<AdminAnalytics />} /> */}
           <Route path="/admin/notifications" element={<Notification />} />
           {/* <Route path="/admin/settings" element={<AdminSettings />} /> */}

@@ -2,6 +2,7 @@
 const express = require('express');
 const router = express.Router();
 const adminController = require('../controllers/admin.controller');
+const jobController = require('../controllers/job.controller');
 const upload = require('../utils/fileUpload');
 
 // User Management
@@ -126,5 +127,12 @@ router.get('/branches', adminController.getBranches);
 router.post('/branches', adminController.createBranch);
 router.put('/branches/:id', adminController.updateBranch);
 router.delete('/branches/:id', adminController.deleteBranch);
+
+// Job Management
+router.post('/jobs', jobController.createJob);
+router.get('/jobs', jobController.getAllJobsAdmin);
+router.put('/jobs/:id', jobController.updateJob);
+router.delete('/jobs/:id', jobController.deleteJob);
+router.get('/job-applications', jobController.getAllApplications);
 
 module.exports = router;

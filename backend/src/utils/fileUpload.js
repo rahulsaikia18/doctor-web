@@ -18,6 +18,7 @@ const directories = [
   "packages",
   "reports",
   "testimonials",
+  "cvs"
 ];
 directories.forEach((dir) => {
   const dirPath = path.join(uploadDir, dir);
@@ -54,6 +55,8 @@ const storage = multer.diskStorage({
       (req.baseUrl.includes("/testimonials") && file.fieldname === "image")
     ) {
       folder = "testimonials";
+    } else if (file.fieldname === "cv") {
+      folder = "cvs";
     }
 
     const dir = path.join(uploadDir, folder);
@@ -80,6 +83,8 @@ const fileFilter = (req, file, cb) => {
     "image/gif": "gif",
     "image/webp": "webp",
     "application/pdf": "pdf",
+    "application/msword": "doc",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
   };
 
   if (allowedTypes[file.mimetype]) {
