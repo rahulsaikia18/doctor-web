@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import { Link } from "react-router-dom";
-import { Calendar, ArrowRight } from "lucide-react";
+import { Calendar } from "lucide-react";
 import { AppUrl } from "../../lib/AppUrl";
 import Layout from "../../Layout/Layout";
 
 const Blogs = () => {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [expandedBlogs, setExpandedBlogs] = useState({});
 
   useEffect(() => {
     const fetchBlogs = async () => {
@@ -25,92 +25,94 @@ const Blogs = () => {
     fetchBlogs();
   }, []);
 
-  const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
+  const toggleExpand = (blogId) => {
+    setExpandedBlogs((prev) => ({
+      ...prev,
+      [blogId]: !prev[blogId],
+    }));
   };
 
-  const truncateText = (text, maxLength = 150) => {
-    if (!text) return "";
-    if (text.length <= maxLength) return text;
-    return text.substring(0, maxLength) + "...";
+  const formatDate = (dateString) => {
+    const options = { day: "numeric", month: "short", year: "numeric" };
+    const date = new Date(dateString);
+    const formatted = date.toLocaleDateString("en-US", options);
+    const day = date.getDate();
+    const nth = (d) => {
+      if (d > 3 && d < 21) return "th";
+      switch (d % 10) {
+        case 1:  return "st";
+        case 2:  return "nd";
+        case 3:  return "rd";
+        default: return "th";
+      }
+    };
+    return `${day}${nth(day)} ${formatted.split(" ")[0]} ${formatted.split(" ")[2]}`;
   };
 
   return (
     <Layout>
-      <div className="min-h-screen bg-white">
-        {/* Hero Section */}
-      <div className="bg-white py-20 border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
-            Insights & <span className="text-blue-600">Stories</span>
-          </h1>
-          <p className="max-w-2xl mx-auto text-lg text-gray-500 font-medium">
-            Discover our latest articles, health tips, and updates from the world of medical diagnostics.
-          </p>
+      <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          <h1 className="text-3xl font-bold text-red-600 mb-8">Latest Blogs</h1>
+
+          {loading ? (
+            <div className="flex justify-center items-center h-40">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+            </div>
+          ) : blogs.length === 0 ? (
+            <p className="text-gray-600">No blogs published yet. Check back later.</p>
+          ) : (
+            <div className="space-y-6">
+              {blogs.map((blog) => (
+                <div key={blog._id} className="bg-white rounded-lg shadow border border-gray-200 p-6">
+                  <div className="flex justify-between items-start mb-4">
+                    <div>
+                      <h2 className="text-2xl font-bold text-[#0A2540] mb-3">{blog.title}</h2>
+                      <div className="flex flex-col space-y-2 text-gray-600 mb-4">
+                        <div className="flex items-center">
+                          <Calendar className="w-5 h-5 text-red-500 mr-2" />
+                          <span>Published on: {formatDate(blog.createdAt)}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {blog.imageUrl && (
+                    <div className="mb-6 rounded-lg overflow-hidden max-w-xl">
+                      <img
+                        src={`${AppUrl}${blog.imageUrl}`}
+                        alt={blog.title}
+                        className="w-full h-auto object-cover max-h-80"
+                      />
+                    </div>
+                  )}
+
+                  {expandedBlogs[blog._id] ? (
+                    <div className="mt-4 border-t pt-4">
+                      <div className="text-gray-600 whitespace-pre-wrap">
+                        {blog.description}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="text-gray-600 line-clamp-3 overflow-hidden">
+                      {blog.description}
+                    </div>
+                  )}
+
+                  <div className="mt-4 pt-4 flex justify-start">
+                    <button
+                      onClick={() => toggleExpand(blog._id)}
+                      className="bg-teal-400 hover:bg-teal-500 text-white px-4 py-1.5 rounded-full text-sm font-medium transition"
+                    >
+                      {expandedBlogs[blog._id] ? "View Less" : "View More"}
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
-
-      {/* Blog Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {loading ? (
-          <div className="flex justify-center items-center h-64">
-            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-600"></div>
-          </div>
-        ) : blogs.length === 0 ? (
-          <div className="text-center py-20">
-            <p className="text-xl text-gray-500">No articles published yet. Check back soon.</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            {blogs.map((blog) => (
-              <div 
-                key={blog._id} 
-                className="group flex flex-col bg-white rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-transparent hover:border-gray-100"
-              >
-                <Link to={`/blog/${blog._id}`} className="block relative aspect-[4/3] overflow-hidden">
-                  <div className="absolute inset-0 bg-gray-100 animate-pulse" /> {/* Placeholder while loading */}
-                  <img
-                    src={`${AppUrl}${blog.imageUrl}`}
-                    alt={blog.title}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                </Link>
-                
-                <div className="flex flex-col flex-1 p-6">
-                  <div className="flex items-center text-sm text-gray-500 mb-3 font-medium">
-                    <Calendar className="w-4 h-4 mr-1.5" />
-                    {formatDate(blog.createdAt)}
-                  </div>
-                  
-                  <Link to={`/blog/${blog._id}`} className="block mb-3">
-                    <h3 className="text-xl font-bold text-gray-900 leading-tight group-hover:text-blue-600 transition-colors">
-                      {blog.title}
-                    </h3>
-                  </Link>
-                  
-                  <p className="text-gray-600 leading-relaxed mb-6 flex-1">
-                    {truncateText(blog.description)}
-                  </p>
-                  
-                  <Link 
-                    to={`/blog/${blog._id}`} 
-                    className="inline-flex items-center text-blue-600 font-semibold group/link"
-                  >
-                    Read Article
-                    <ArrowRight className="w-4 h-4 ml-1.5 transform transition-transform group-hover/link:translate-x-1" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
     </Layout>
   );
 };

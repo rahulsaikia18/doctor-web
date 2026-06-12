@@ -18,12 +18,7 @@ const Careers = () => {
         const response = await axios.get(`${AppUrl}/api/public/jobs`);
         if (response.data.success) {
           setJobs(response.data.data);
-          // Initialize all jobs as expanded initially
-          const initialExpanded = {};
-          response.data.data.forEach(job => {
-            initialExpanded[job._id] = true;
-          });
-          setExpandedJobs(initialExpanded);
+          // Jobs will be collapsed by default since expandedJobs won't have truthy keys
         }
       } catch (error) {
         console.error("Error fetching jobs:", error);
