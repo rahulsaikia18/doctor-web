@@ -22,6 +22,10 @@ const errorHandler = require("./middleware/errorHandler");
 const authMiddleware = require("./middleware/auth");
 
 const app = express();
+
+// Trust reverse proxy (e.g., when deploying behind Nginx or AWS ELB)
+app.set("trust proxy", 1);
+
 // ==================== SECURITY MIDDLEWARE ====================
 
 // Set security HTTP headers
