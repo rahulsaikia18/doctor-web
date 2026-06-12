@@ -3,6 +3,7 @@ const express = require("express");
 const router = express.Router();
 const publicController = require("../controllers/public.controller");
 const jobController = require("../controllers/job.controller");
+const blogController = require("../controllers/blog.controller");
 const upload = require("../utils/fileUpload");
 
 // States and Cities
@@ -64,5 +65,9 @@ router.post('/coupons/validate', publicController.validateCoupon);
 // Careers
 router.get("/jobs", jobController.getAllJobs);
 router.post("/jobs/apply", upload.single("cv"), jobController.applyForJob);
+
+// Blogs
+router.get("/blogs", blogController.getAllBlogs);
+router.get("/blogs/:id", blogController.getBlogById);
 
 module.exports = router;

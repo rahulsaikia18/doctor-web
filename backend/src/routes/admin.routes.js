@@ -3,6 +3,7 @@ const express = require('express');
 const router = express.Router();
 const adminController = require('../controllers/admin.controller');
 const jobController = require('../controllers/job.controller');
+const blogController = require('../controllers/blog.controller');
 const upload = require('../utils/fileUpload');
 
 // User Management
@@ -134,5 +135,11 @@ router.get('/jobs', jobController.getAllJobsAdmin);
 router.put('/jobs/:id', jobController.updateJob);
 router.delete('/jobs/:id', jobController.deleteJob);
 router.get('/job-applications', jobController.getAllApplications);
+
+// Blog Management
+router.post('/blogs', upload.single('blogImage'), blogController.createBlog);
+router.get('/blogs', blogController.getAllBlogsAdmin);
+router.put('/blogs/:id', upload.single('blogImage'), blogController.updateBlog);
+router.delete('/blogs/:id', blogController.deleteBlog);
 
 module.exports = router;

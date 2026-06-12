@@ -53,7 +53,7 @@ const Doctors = () => {
         city: selectedCity !== 'all' ? selectedCity : undefined,
         sortBy,
       };
-      const response = await api.get('/doctors', { params });
+      const response = await api.get('/public/doctors', { params });
       if (response.data.success) {
         setDoctors(response.data.doctors || []);
         setFilteredDoctors(response.data.doctors || []);
@@ -66,7 +66,7 @@ const Doctors = () => {
 
   const fetchSpecializations = async () => {
     try {
-      const response = await api.get('/doctors');
+      const response = await api.get('/public/doctors');
       if (response.data.success) {
         const docs = response.data.doctors || [];
         const unique = [...new Set(docs.map(d => d.specialization).filter(Boolean))];
@@ -77,7 +77,7 @@ const Doctors = () => {
 
   const fetchStates = async () => {
     try {
-      const r = await api.get('/states');
+      const r = await api.get('/public/states');
       if (r.data.success) setStates(r.data.states || []);
     } catch {}
   };
@@ -85,7 +85,7 @@ const Doctors = () => {
   const fetchCities = async () => {
     if (selectedState !== 'all') {
       try {
-        const r = await api.get(`/cities/${selectedState}`);
+        const r = await api.get(`/public/cities/${selectedState}`);
         if (r.data.success) setCities(r.data.cities || []);
       } catch {}
     } else { setCities([]); }

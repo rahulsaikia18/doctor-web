@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { MapPin, Briefcase, Calendar, Users, Clock } from "lucide-react";
 import JobApplicationOffcanvas from "../../components/JobApplicationOffcanvas";
+import { AppUrl } from "../../lib/AppUrl";
 
 const Careers = () => {
   const [jobs, setJobs] = useState([]);
@@ -13,7 +14,7 @@ const Careers = () => {
   useEffect(() => {
     const fetchJobs = async () => {
       try {
-        const response = await axios.get("http://localhost:5000/api/public/jobs");
+        const response = await axios.get(`${AppUrl}/api/public/jobs`);
         if (response.data.success) {
           setJobs(response.data.data);
           // Initialize all jobs as expanded initially

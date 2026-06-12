@@ -105,6 +105,7 @@ const Sidebar = () => {
       children: [
         { title: 'About Us', path: '/admin/content/about' },
         { title: 'Testimonials', path: '/admin/content/testimonials' },
+        { title: 'Blogs', path: '/admin/blogs' },
         { title: 'Legal Pages', path: '/admin/content/legal' },
         { title: 'Home Page', path: '/admin/content/home' }
       ]

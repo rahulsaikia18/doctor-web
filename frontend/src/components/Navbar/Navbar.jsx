@@ -104,6 +104,7 @@ function Navbar() {
     { name: "Doctors", path: "/doctors" },
     { name: "Packages", path: "/packages" },
     { name: "Tests", path: "/tests" },
+    { name: "Blogs", path: "/blogs" },
   ];
 
   return (

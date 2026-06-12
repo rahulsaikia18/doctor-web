@@ -41,8 +41,11 @@ import PackageBooking from "./pages/booking/PackageBooking";
 import BookingSuccess from "./pages/booking/BookingSuccess";
 import PaymentSuccess from "./pages/booking/PaymentSuccess";
 import Careers from "./pages/Careers/Careers";
+import Blogs from "./pages/Blogs/Blogs";
+import BlogDetails from "./pages/Blogs/BlogDetails";
 import ManageJobs from "./admin/AdminPages/ManageJobs";
 import JobApplications from "./admin/AdminPages/JobApplications";
+import ManageBlogs from "./admin/AdminPages/ManageBlogs";
 
 function App() {
   return (
@@ -60,6 +63,8 @@ function App() {
         <Route path="/cart" element={<CartPage />} />
         <Route path="/branches" element={<Branches />} />
         <Route path="/careers" element={<Careers />} />
+        <Route path="/blogs" element={<Blogs />} />
+        <Route path="/blog/:id" element={<BlogDetails />} />
 
         <Route path="/package/:packageId/book" element={<PackageBooking />} />
         <Route path="/booking-success" element={<BookingSuccess />} />
@@ -90,6 +95,7 @@ function App() {
           <Route path="/admin/coupons" element={<CouponManagement />} />
           <Route path="/admin/jobs" element={<ManageJobs />} />
           <Route path="/admin/job-applications" element={<JobApplications />} />
+          <Route path="/admin/blogs" element={<ManageBlogs />} />
           {/* <Route path="/admin/analytics" element={<AdminAnalytics />} /> */}
           <Route path="/admin/notifications" element={<Notification />} />
           {/* <Route path="/admin/settings" element={<AdminSettings />} /> */}

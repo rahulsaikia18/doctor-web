@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { X, Upload } from "lucide-react";
 import toast from "react-hot-toast";
 import axios from "axios";
+import { AppUrl } from "../lib/AppUrl";
 
 const JobApplicationOffcanvas = ({ isOpen, onClose, job }) => {
   const [formData, setFormData] = useState({
@@ -65,7 +66,7 @@ const JobApplicationOffcanvas = ({ isOpen, onClose, job }) => {
       data.append("jobId", job._id);
       data.append("cv", cvFile);
 
-      const response = await axios.post("http://localhost:5000/api/public/jobs/apply", data, {
+      const response = await axios.post(`${AppUrl}/api/public/jobs/apply`, data, {
         headers: {
           "Content-Type": "multipart/form-data",
         },

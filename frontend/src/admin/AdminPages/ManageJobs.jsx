@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { AppUrl } from '../../lib/AppUrl';
 import toast from 'react-hot-toast';
 import { Plus, Edit2, Trash2, X } from 'lucide-react';
 
@@ -22,7 +23,7 @@ const ManageJobs = () => {
 
   const fetchJobs = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/admin/jobs', {
+      const response = await axios.get(`${AppUrl}/api/admin/jobs`, {
         withCredentials: true
       });
       if (response.data.success) {
@@ -59,12 +60,12 @@ const ManageJobs = () => {
       };
 
       if (editingJob) {
-        await axios.put(`http://localhost:5000/api/admin/jobs/${editingJob._id}`, payload, {
+        await axios.put(`${AppUrl}/api/admin/jobs/${editingJob._id}`, payload, {
           withCredentials: true
         });
         toast.success('Job updated successfully');
       } else {
-        await axios.post('http://localhost:5000/api/admin/jobs', payload, {
+        await axios.post(`${AppUrl}/api/admin/jobs`, payload, {
           withCredentials: true
         });
         toast.success('Job created successfully');
@@ -81,7 +82,7 @@ const ManageJobs = () => {
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this job?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/admin/jobs/${id}`, {
+        await axios.delete(`${AppUrl}/api/admin/jobs/${id}`, {
           withCredentials: true
         });
         toast.success('Job deleted successfully');

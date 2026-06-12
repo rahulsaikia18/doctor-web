@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Download, FileText, Calendar } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { AppUrl } from '../../lib/AppUrl';
 
 const JobApplications = () => {
   const [applications, setApplications] = useState([]);
@@ -10,7 +11,7 @@ const JobApplications = () => {
   useEffect(() => {
     const fetchApplications = async () => {
       try {
-        const response = await axios.get('http://localhost:5000/api/admin/job-applications', {
+        const response = await axios.get(`${AppUrl}/api/admin/job-applications`, {
           withCredentials: true
         });
         if (response.data.success) {
@@ -87,7 +88,7 @@ const JobApplications = () => {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                       <a
-                        href={`http://localhost:5000${app.cvUrl}`}
+                        href={`${AppUrl}${app.cvUrl}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
