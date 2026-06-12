@@ -40,8 +40,18 @@ export default function CartPage() {
   const [showCheckout, setShowCheckout] = useState(false);
   const [step, setStep] = useState(1);
   const [checkoutForm, setCheckoutForm] = useState({
-    name: '', phone: '', address: '', date: '', timeSlot: 'morning', collectionType: 'home'
+    name: user?.fullName || '', phone: user?.phoneNumber || '', address: '', date: '', timeSlot: 'morning', collectionType: 'home'
   });
+
+  useEffect(() => {
+    if (user) {
+      setCheckoutForm(prev => ({
+        ...prev,
+        name: prev.name || user.fullName || '',
+        phone: prev.phone || user.phoneNumber || ''
+      }));
+    }
+  }, [user]);
 
   const discountAmt = coupon ? Math.round((total * coupon.discountPercentage) / 100) : 0;
   const finalTotal = Math.max(0, total - discountAmt);

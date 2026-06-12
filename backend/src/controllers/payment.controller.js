@@ -16,12 +16,14 @@ exports.createOrder = async (req, res) => {
       });
     }
     
-    // Validate address
-    if (!address || !address.addressLine1) {
-      return res.status(400).json({
-        success: false,
-        message: 'Complete address is required'
-      });
+    // Validate address if home collection
+    if (schedule && schedule.type === 'home') {
+      if (!address || !address.addressLine1) {
+        return res.status(400).json({
+          success: false,
+          message: 'Complete address is required'
+        });
+      }
     }
     
     // Calculate total amount with validation
@@ -36,15 +38,19 @@ exports.createOrder = async (req, res) => {
       totalAmount += item.price * (item.quantity || 1);
     }
     
+    // Generate Order ID
+    const orderId = `ORD_${Date.now()}_${req.user.id.substring(req.user.id.length - 4)}`;
+
     // Create order in database
     const order = new Order({
+      orderId,
       user: req.user.id,
       items,
       totalAmount,
       discount: 0,
       tax: 0,
       finalAmount: totalAmount,
-      address,
+      address: address || {},
       schedule,
       member,
       status: 'pending',
