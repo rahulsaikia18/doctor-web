@@ -3,6 +3,7 @@ import axios from "axios";
 import { Link } from "react-router-dom";
 import { Calendar, ArrowRight } from "lucide-react";
 import { AppUrl } from "../../lib/AppUrl";
+import Layout from "../../Layout/Layout";
 
 const Blogs = () => {
   const [blogs, setBlogs] = useState([]);
@@ -39,8 +40,9 @@ const Blogs = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero Section */}
+    <Layout>
+      <div className="min-h-screen bg-white">
+        {/* Hero Section */}
       <div className="bg-white py-20 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
@@ -109,6 +111,7 @@ const Blogs = () => {
         )}
       </div>
     </div>
+    </Layout>
   );
 };
 

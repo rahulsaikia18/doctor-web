@@ -3,12 +3,6 @@ const Order = require('../models/order.model');
 const User = require('../models/user.model');
 const crypto = require('crypto');
 const cashfreeService = require('../services/cashfree.service');
-const Razorpay = require('razorpay');
-
-const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID || 'rzp_test_example',
-  key_secret: process.env.RAZORPAY_KEY_SECRET || 'example_secret'
-});
 
 exports.createOrder = async (req, res) => {
   try {

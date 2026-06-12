@@ -3,6 +3,7 @@ import axios from 'axios';
 import { Download, FileText, Calendar } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { AppUrl } from '../../lib/AppUrl';
+import api from '../../services/api';
 
 const JobApplications = () => {
   const [applications, setApplications] = useState([]);
@@ -11,9 +12,7 @@ const JobApplications = () => {
   useEffect(() => {
     const fetchApplications = async () => {
       try {
-        const response = await axios.get(`${AppUrl}/api/admin/job-applications`, {
-          withCredentials: true
-        });
+        const response = await api.get('/admin/job-applications');
         if (response.data.success) {
           setApplications(response.data.data);
         }
