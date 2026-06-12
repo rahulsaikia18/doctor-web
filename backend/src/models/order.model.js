@@ -21,7 +21,7 @@ const orderSchema = new mongoose.Schema({
   items: [{
     itemType: {
       type: String,
-      enum: ['test', 'package', 'consultation'],
+      enum: ['test', 'package', 'consultation', 'doctor'],
       required: true
     },
     itemId: {

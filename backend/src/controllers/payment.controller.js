@@ -62,31 +62,37 @@ exports.createOrder = async (req, res) => {
     
     await order.save();
     
-    // Create Cashfree order
-    const orderDataForCf = {
-      order_amount: totalAmount,
-      order_currency: 'INR',
-      order_id: order.orderId,
-      customer_details: {
-        customer_id: req.user.id.toString(),
-        customer_name: req.body.customerName || address.addressLine1 || req.user.name || 'Customer',
-        customer_email: req.user.email || 'customer@example.com',
-        customer_phone: req.body.customerPhone || address.phoneNumber || req.user.phoneNumber || '9999999999'
-      }
-    };
+    let cashfreeOrder = null;
     
-    const cashfreeOrder = await cashfreeService.createOrder(orderDataForCf);
-    
-    // Update order with Cashfree order ID
-    order.payment.cashfreeOrderId = cashfreeOrder.order_id;
-    order.payment.paymentSessionId = cashfreeOrder.payment_session_id;
-    order.payment.method = 'cashfree';
-    await order.save();
+    try {
+      // Create Cashfree order
+      const orderDataForCf = {
+        order_amount: totalAmount,
+        order_currency: 'INR',
+        order_id: order.orderId,
+        customer_details: {
+          customer_id: req.user.id.toString(),
+          customer_name: req.body.customerName || address.addressLine1 || req.user.name || 'Customer',
+          customer_email: req.user.email || 'customer@example.com',
+          customer_phone: req.body.customerPhone || address.phoneNumber || req.user.phoneNumber || '9999999999'
+        }
+      };
+      
+      cashfreeOrder = await cashfreeService.createOrder(orderDataForCf);
+      
+      // Update order with Cashfree order ID
+      order.payment.cashfreeOrderId = cashfreeOrder.order_id;
+      order.payment.paymentSessionId = cashfreeOrder.payment_session_id;
+      order.payment.method = 'cashfree';
+      await order.save();
+    } catch (cfError) {
+      console.warn('Cashfree API error, proceeding without payment session:', cfError.message);
+    }
     
     // Generate audit log
     console.log(`Order created: ${order.orderId} for user: ${req.user.id}`);
     
-    res.status(200).json({
+    const responsePayload = {
       success: true,
       message: 'Order created successfully',
       order: {
@@ -95,12 +101,17 @@ exports.createOrder = async (req, res) => {
         totalAmount: order.totalAmount,
         finalAmount: order.finalAmount,
         status: order.status
-      },
-      cashfreeOrder: {
+      }
+    };
+
+    if (cashfreeOrder) {
+      responsePayload.cashfreeOrder = {
         orderId: cashfreeOrder.order_id,
         paymentSessionId: cashfreeOrder.payment_session_id
-      }
-    });
+      };
+    }
+
+    res.status(200).json(responsePayload);
   } catch (error) {
     console.error('Order creation error:', error);
     res.status(500).json({
