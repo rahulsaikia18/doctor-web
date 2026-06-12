@@ -99,193 +99,156 @@ const JobApplicationOffcanvas = ({ isOpen, onClose, job }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] overflow-hidden pointer-events-none">
-      {/* Backdrop */}
+    <>
       <div 
-        className={`absolute inset-0 bg-black/50 transition-opacity pointer-events-auto ${isOpen ? 'opacity-100' : 'opacity-0'}`}
+        className="fixed inset-0 bg-black bg-opacity-50 z-[9998] transition-opacity"
         onClick={onClose}
       />
       
-      {/* Top to Bottom Offcanvas Form */}
-      <div className={`absolute top-0 left-0 right-0 max-w-3xl mx-auto w-full bg-white shadow-2xl transform transition-transform duration-500 ease-out flex flex-col rounded-b-3xl max-h-[90vh] pointer-events-auto ${isOpen ? "translate-y-0" : "-translate-y-full"}`}>
-        <div className="flex justify-between items-center p-6 border-b border-gray-100 shrink-0">
-          <div>
-            <h2 className="text-2xl font-bold text-[#0A2540]">Apply Now</h2>
-            <p className="text-gray-500 text-sm mt-1">Fill in your details for {job?.title}</p>
-          </div>
-          <button onClick={onClose} className="p-2 rounded-full hover:bg-gray-100 text-gray-500 transition-colors">
+      <div className={`fixed inset-y-0 right-0 max-w-md w-full h-full bg-white shadow-xl z-[9999] transform transition-transform duration-300 ease-in-out flex flex-col ${isOpen ? "translate-x-0" : "translate-x-full"}`}>
+        <div className="flex justify-between items-center p-6 border-b">
+          <h2 className="text-xl font-bold text-gray-900">Apply Now</h2>
+          <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
             <X className="w-6 h-6" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 md:p-8 custom-scrollbar">
-          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="flex-1 overflow-y-auto p-6">
+          <div className="mb-6">
+            <h3 className="text-lg font-bold text-gray-900 mb-1">Work with us</h3>
+            <p className="text-gray-500 text-sm">Fill in your details and know about the current job openings.</p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Your Legal Name *</label>
               <input
                 type="text"
                 name="legalName"
-                placeholder="John Doe"
+                placeholder="Your Legal Name *"
                 required
                 value={formData.legalName}
                 onChange={handleChange}
-                className="w-full border border-gray-300 rounded-lg p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                className="w-full border border-gray-300 rounded p-3 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Your Email Address</label>
               <input
                 type="email"
                 name="email"
-                placeholder="john@example.com"
+                placeholder="Your Email Address"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full border border-gray-300 rounded-lg p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
-              />
-            </div>
-
-            <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-1">Select Job Profile</label>
-              <input
-                type="text"
-                name="jobProfile"
-                value={formData.jobProfile}
-                readOnly
-                className="w-full border border-gray-200 rounded-lg p-3 text-sm bg-gray-50 text-gray-600 focus:outline-none"
+                className="w-full border border-gray-300 rounded p-3 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Total Experience (Years) *</label>
+              <input
+                type="text"
+                name="jobProfile"
+                placeholder="Select Job Profile"
+                value={formData.jobProfile}
+                readOnly
+                className="w-full border border-gray-300 rounded p-3 text-sm bg-gray-50 text-gray-600 focus:outline-none"
+              />
+            </div>
+
+            <div>
               <input
                 type="number"
                 name="totalExperience"
-                placeholder="e.g. 2.5"
+                placeholder="Total Experience (in Years) *"
                 required
                 min="0"
                 step="0.1"
                 value={formData.totalExperience}
                 onChange={handleChange}
-                className="w-full border border-gray-300 rounded-lg p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                className="w-full border border-gray-300 rounded p-3 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Current Organization *</label>
               <input
                 type="text"
                 name="currentOrganization"
-                placeholder="Company Name"
+                placeholder="Current Organization *"
                 required
                 value={formData.currentOrganization}
                 onChange={handleChange}
-                className="w-full border border-gray-300 rounded-lg p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                className="w-full border border-gray-300 rounded p-3 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Current Designation *</label>
               <input
                 type="text"
                 name="currentDesignation"
-                placeholder="e.g. Senior Developer"
+                placeholder="Current Designation *"
                 required
                 value={formData.currentDesignation}
                 onChange={handleChange}
-                className="w-full border border-gray-300 rounded-lg p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                className="w-full border border-gray-300 rounded p-3 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Notice Period (Months) *</label>
               <input
                 type="number"
                 name="noticePeriod"
-                placeholder="e.g. 1"
+                placeholder="Notice Period (in Months) *"
                 required
                 min="0"
                 value={formData.noticePeriod}
                 onChange={handleChange}
-                className="w-full border border-gray-300 rounded-lg p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                className="w-full border border-gray-300 rounded p-3 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
               />
             </div>
 
-            <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-1">Address</label>
+            <div>
               <textarea
                 name="address"
-                placeholder="Full address"
+                placeholder="Address"
                 rows="2"
                 value={formData.address}
                 onChange={handleChange}
-                className="w-full border border-gray-300 rounded-lg p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-none"
+                className="w-full border border-gray-300 rounded p-3 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 resize-none"
               ></textarea>
             </div>
 
-            <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-2">Upload CV *</label>
-              <div className="border-2 border-dashed border-gray-300 rounded-xl p-8 flex flex-col items-center justify-center relative cursor-pointer hover:bg-gray-50 transition-colors group">
-                <input
-                  type="file"
-                  name="cv"
-                  accept=".pdf,.doc,.docx"
-                  required
-                  onChange={handleFileChange}
-                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                />
-                <Upload className="w-10 h-10 text-gray-400 mb-3 group-hover:text-blue-500 transition-colors" />
-                <p className="text-sm font-medium text-gray-700 text-center">
-                  Click to upload or drag and drop
+            <div className="border border-gray-300 rounded p-6 flex flex-col items-center justify-center relative cursor-pointer hover:bg-gray-50">
+              <input
+                type="file"
+                name="cv"
+                accept=".pdf,.doc,.docx"
+                required
+                onChange={handleFileChange}
+                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+              />
+              <Upload className="w-8 h-8 text-gray-400 mb-2" />
+              <p className="text-sm text-gray-500 text-center">
+                Upload CV (Doc, Docx and PDF format only) *
+              </p>
+              {cvFile && (
+                <p className="text-xs text-blue-600 mt-2 truncate w-full text-center px-4">
+                  {cvFile.name}
                 </p>
-                <p className="text-xs text-gray-500 mt-1 text-center">
-                  Doc, Docx or PDF (max 10MB)
-                </p>
-                {cvFile && (
-                  <div className="mt-4 px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium truncate max-w-xs flex items-center shadow-sm">
-                    {cvFile.name}
-                  </div>
-                )}
-              </div>
+              )}
             </div>
 
-            <div className="md:col-span-2 pt-4 border-t border-gray-100 mt-2">
+            <div className="pt-4">
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#1e4066] hover:bg-[#153050] text-white font-bold py-3.5 px-4 rounded-xl transition duration-200 shadow-lg shadow-[#1e4066]/30 flex items-center justify-center gap-2"
+                className="w-full bg-[#1e4066] hover:bg-[#153050] text-white font-bold py-3 px-4 rounded transition duration-200"
               >
-                {loading ? (
-                  <>
-                    <span className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin"></span>
-                    SUBMITTING...
-                  </>
-                ) : (
-                  "SUBMIT APPLICATION"
-                )}
+                {loading ? "SUBMITTING..." : "SUBMIT"}
               </button>
             </div>
           </form>
         </div>
       </div>
-
-      <style jsx>{`
-        .custom-scrollbar::-webkit-scrollbar {
-          width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-          background: #f1f1f1; 
-          border-radius: 4px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: #c1c1c1; 
-          border-radius: 4px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: #a8a8a8; 
-        }
-      `}</style>
-    </div>
+    </>
   );
 };
 
