@@ -12,6 +12,7 @@ import axios from 'axios';
 import { AppUrl } from '../../lib/AppUrl';
 import toast from 'react-hot-toast';
 import { loadCashfreeScript } from '../../utils/cashfreeLoader';
+import { useEffect } from 'react';
 
 const typeIcon = { test: FlaskConical, package: Package, doctor: Stethoscope };
 const typeColor = {
