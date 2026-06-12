@@ -11,6 +11,7 @@ import Layout from '../../Layout/Layout';
 import axios from 'axios';
 import { AppUrl } from '../../lib/AppUrl';
 import toast from 'react-hot-toast';
+import { loadCashfreeScript } from '../../utils/cashfreeLoader';
 
 const typeIcon = { test: FlaskConical, package: Package, doctor: Stethoscope };
 const typeColor = {
@@ -49,7 +50,7 @@ export default function CartPage() {
     if (!couponCode.trim()) return;
     setCouponLoading(true); setCouponError(''); setCoupon(null);
     try {
-      const res = await axios.post(`${AppUrl}/api/coupons/validate`, { code: couponCode, orderAmount: total });
+      const res = await axios.post(`${AppUrl}/api/public/coupons/validate`, { code: couponCode, orderAmount: total });
       setCoupon(res.data.coupon);
       toast.success(res.data.message || 'Coupon applied!');
     } catch (e) {
@@ -88,14 +89,36 @@ export default function CartPage() {
         discount: discountAmt,
         finalAmount: finalTotal,
         couponCode: coupon?.code,
+        customerName: checkoutForm.name,
+        customerPhone: checkoutForm.phone,
         address: { addressLine1: checkoutForm.address, phoneNumber: checkoutForm.phone },
         schedule: { date: checkoutForm.date, timeSlot: checkoutForm.timeSlot, type: checkoutForm.collectionType },
       };
-      await axios.post(`${AppUrl}/api/user/orders`, orderData, { headers: { Authorization: `Bearer ${token}` } });
+      const res = await axios.post(`${AppUrl}/api/user/orders`, orderData, { headers: { Authorization: `Bearer ${token}` } });
+      
+      const order = res.data.order;
+      const cashfreeData = res.data.cashfreeOrder;
+      
       dispatch(clearCart());
       setShowCheckout(false);
-      toast.success('🎉 Order placed successfully!');
-      navigate('/dashboard');
+      
+      if (cashfreeData) {
+        await loadCashfreeScript();
+        const cashfree = new window.Cashfree({ mode: "sandbox" });
+        const returnUrl = `${window.location.origin}/payment-success?order_id=${order.orderId}`;
+        cashfree.checkout({
+          paymentSessionId: cashfreeData.paymentSessionId,
+          redirectTarget: "_self",
+          returnUrl: returnUrl,
+          onFailure: (error) => {
+            alert("Payment failed: " + (error.message || "Unknown error"));
+            console.error(error);
+          },
+        });
+      } else {
+        toast.success('🎉 Order placed successfully!');
+        navigate('/dashboard');
+      }
     } catch (e) {
       toast.error(e?.response?.data?.message || 'Failed to place order. Please try again.');
     } finally { setCheckoutLoading(false); }

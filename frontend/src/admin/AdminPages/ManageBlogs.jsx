@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { AppUrl } from '../../lib/AppUrl';
+import api from '../../services/api';
 import toast from 'react-hot-toast';
 import { Plus, Edit2, Trash2, X, Image as ImageIcon } from 'lucide-react';
 
@@ -20,9 +21,7 @@ const ManageBlogs = () => {
 
   const fetchBlogs = async () => {
     try {
-      const response = await axios.get(`${AppUrl}/api/admin/blogs`, {
-        withCredentials: true
-      });
+      const response = await api.get('/admin/blogs');
       if (response.data.success) {
         setBlogs(response.data.data);
       }
@@ -75,14 +74,12 @@ const ManageBlogs = () => {
       }
 
       if (editingBlog) {
-        await axios.put(`${AppUrl}/api/admin/blogs/${editingBlog._id}`, data, {
-          withCredentials: true,
+        await api.put(`/admin/blogs/${editingBlog._id}`, data, {
           headers: { 'Content-Type': 'multipart/form-data' }
         });
         toast.success('Blog updated successfully');
       } else {
-        await axios.post(`${AppUrl}/api/admin/blogs`, data, {
-          withCredentials: true,
+        await api.post('/admin/blogs', data, {
           headers: { 'Content-Type': 'multipart/form-data' }
         });
         toast.success('Blog created successfully');
@@ -99,9 +96,7 @@ const ManageBlogs = () => {
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this blog?')) {
       try {
-        await axios.delete(`${AppUrl}/api/admin/blogs/${id}`, {
-          withCredentials: true
-        });
+        await api.delete(`/admin/blogs/${id}`);
         toast.success('Blog deleted successfully');
         fetchBlogs();
       } catch (error) {

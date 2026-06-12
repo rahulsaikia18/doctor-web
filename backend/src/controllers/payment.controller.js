@@ -2,6 +2,7 @@
 const Order = require('../models/order.model');
 const User = require('../models/user.model');
 const crypto = require('crypto');
+const cashfreeService = require('../services/cashfree.service');
 const Razorpay = require('razorpay');
 
 const razorpay = new Razorpay({
@@ -61,20 +62,25 @@ exports.createOrder = async (req, res) => {
     
     await order.save();
     
-    // Create Razorpay order with timeout
-    const razorpayOrder = await razorpay.orders.create({
-      amount: Math.round(totalAmount * 100), // Convert to paise
-      currency: 'INR',
-      receipt: order.orderId,
-      notes: {
-        orderId: order.orderId,
-        userId: req.user.id.toString()
-      },
-      timeout: 900 // 15 minutes timeout
-    });
+    // Create Cashfree order
+    const orderDataForCf = {
+      order_amount: totalAmount,
+      order_currency: 'INR',
+      order_id: order.orderId,
+      customer_details: {
+        customer_id: req.user.id.toString(),
+        customer_name: req.body.customerName || address.addressLine1 || req.user.name || 'Customer',
+        customer_email: req.user.email || 'customer@example.com',
+        customer_phone: req.body.customerPhone || address.phoneNumber || req.user.phoneNumber || '9999999999'
+      }
+    };
     
-    // Update order with Razorpay order ID
-    order.payment.razorpayOrderId = razorpayOrder.id;
+    const cashfreeOrder = await cashfreeService.createOrder(orderDataForCf);
+    
+    // Update order with Cashfree order ID
+    order.payment.cashfreeOrderId = cashfreeOrder.order_id;
+    order.payment.paymentSessionId = cashfreeOrder.payment_session_id;
+    order.payment.method = 'cashfree';
     await order.save();
     
     // Generate audit log
@@ -90,11 +96,9 @@ exports.createOrder = async (req, res) => {
         finalAmount: order.finalAmount,
         status: order.status
       },
-      razorpayOrder: {
-        id: razorpayOrder.id,
-        amount: razorpayOrder.amount,
-        currency: razorpayOrder.currency,
-        receipt: razorpayOrder.receipt
+      cashfreeOrder: {
+        orderId: cashfreeOrder.order_id,
+        paymentSessionId: cashfreeOrder.payment_session_id
       }
     });
   } catch (error) {
