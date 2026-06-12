@@ -17,7 +17,7 @@ exports.createOrder = async (req, res) => {
     }
     
     // Validate address
-    if (!address || !address.addressLine1 || !address.city || !address.pincode) {
+    if (!address || !address.addressLine1) {
       return res.status(400).json({
         success: false,
         message: 'Complete address is required'

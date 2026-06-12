@@ -94,7 +94,7 @@ export default function CartPage() {
         address: { addressLine1: checkoutForm.address, phoneNumber: checkoutForm.phone },
         schedule: { date: checkoutForm.date, timeSlot: checkoutForm.timeSlot, type: checkoutForm.collectionType },
       };
-      const res = await axios.post(`${AppUrl}/api/user/orders`, orderData, { headers: { Authorization: `Bearer ${token}` } });
+      const res = await axios.post(`${AppUrl}/api/payment/create-order`, orderData, { headers: { Authorization: `Bearer ${token}` } });
       
       const order = res.data.order;
       const cashfreeData = res.data.cashfreeOrder;
