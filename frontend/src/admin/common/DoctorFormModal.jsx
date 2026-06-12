@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { PhotoIcon, CloudArrowUpIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { AppUrl } from '../../lib/AppUrl';
 
-const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states, mode = 'add' }) => {
+const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode = 'add' }) => {
   const [formData, setFormData] = useState({
     name: '',
     specialization: '',
@@ -18,10 +18,16 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states, mode = 'ad
   });
   
   const [languageInput, setLanguageInput] = useState('');
-  const [cityInput, setCityInput] = useState('');
   const [imagePreview, setImagePreview] = useState(null);
   const [imageFile, setImageFile] = useState(null);
   const [loading, setLoading] = useState(false);
+
+  // Derive city list from the currently selected state
+  const availableCities = React.useMemo(() => {
+    if (!formData.state) return [];
+    const found = states.find(s => s._id === formData.state);
+    return found?.cities?.filter(c => c.isActive !== false) || [];
+  }, [formData.state, states]);
 
   useEffect(() => {
     if (doctor && mode === 'edit') {
@@ -59,7 +65,6 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states, mode = 'ad
       rating: 0
     });
     setLanguageInput('');
-    setCityInput('');
     setImagePreview(null);
     setImageFile(null);
   };
@@ -248,7 +253,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states, mode = 'ad
                 </label>
                 <select
                   value={formData.state}
-                  onChange={(e) => setFormData({...formData, state: e.target.value})}
+                  onChange={(e) => setFormData({...formData, state: e.target.value, cities: []})}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
                   disabled={loading}
                 >
@@ -319,45 +324,48 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states, mode = 'ad
               </div>
             </div>
 
-            {/* Cities */}
+            {/* Cities - Multi-checkbox from selected state */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Cities
+                Cities {formData.state ? `(${availableCities.length} available)` : '— select a state first'}
               </label>
-              <div className="flex gap-2 mb-2">
-                <input
-                  type="text"
-                  value={cityInput}
-                  onChange={(e) => setCityInput(e.target.value)}
-                  onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addCity())}
-                  className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-                  placeholder="Add city (press Enter)"
-                  disabled={loading}
-                />
-                <button
-                  type="button"
-                  onClick={addCity}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
-                  disabled={loading}
-                >
-                  Add
-                </button>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {formData.cities.map((city, index) => (
-                  <span key={index} className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300">
-                    {city}
-                    <button
-                      type="button"
-                      onClick={() => removeCity(city)}
-                      className="text-red-500 hover:text-red-700"
-                      disabled={loading}
-                    >
-                      <XMarkIcon className="h-4 w-4" />
-                    </button>
-                  </span>
-                ))}
-              </div>
+              {!formData.state ? (
+                <p className="text-sm text-gray-400 italic">Please select a state above to see available cities.</p>
+              ) : availableCities.length === 0 ? (
+                <p className="text-sm text-amber-600">No cities found for this state. Add cities in State & Cities management.</p>
+              ) : (
+                <div className="border border-gray-200 rounded-lg p-3 max-h-48 overflow-y-auto bg-gray-50">
+                  <div className="grid grid-cols-2 gap-2">
+                    {availableCities.map((city, idx) => {
+                      const cityName = typeof city === 'string' ? city : city.name;
+                      const isChecked = formData.cities.includes(cityName);
+                      return (
+                        <label key={idx} className="flex items-center gap-2 cursor-pointer hover:bg-white rounded-md p-1.5 transition-colors">
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() => {
+                              const updated = isChecked
+                                ? formData.cities.filter(c => c !== cityName)
+                                : [...formData.cities, cityName];
+                              setFormData({ ...formData, cities: updated });
+                            }}
+                            className="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                            disabled={loading}
+                          />
+                          <span className="text-sm text-gray-700">{cityName}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                  {formData.cities.length > 0 && (
+                    <div className="mt-2 pt-2 border-t border-gray-200 flex items-center justify-between">
+                      <span className="text-xs text-blue-600 font-medium">{formData.cities.length} city/cities selected</span>
+                      <button type="button" onClick={() => setFormData({...formData, cities: []})} className="text-xs text-red-500 hover:text-red-700">Clear all</button>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Image Upload */}

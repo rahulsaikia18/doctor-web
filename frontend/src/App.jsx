@@ -46,6 +46,7 @@ import BlogDetails from "./pages/Blogs/BlogDetails";
 import ManageJobs from "./admin/AdminPages/ManageJobs";
 import JobApplications from "./admin/AdminPages/JobApplications";
 import ManageBlogs from "./admin/AdminPages/ManageBlogs";
+import AdminSettings from "./admin/AdminPages/AdminSettings";
 
 function App() {
   return (
@@ -98,7 +99,7 @@ function App() {
           <Route path="/admin/blogs" element={<ManageBlogs />} />
           {/* <Route path="/admin/analytics" element={<AdminAnalytics />} /> */}
           <Route path="/admin/notifications" element={<Notification />} />
-          {/* <Route path="/admin/settings" element={<AdminSettings />} /> */}
+          <Route path="/admin/settings" element={<AdminSettings />} />
 
           {/* Content Management Sub-routes */}
           <Route path="/admin/content/about" element={<AdminContentAbout />} />

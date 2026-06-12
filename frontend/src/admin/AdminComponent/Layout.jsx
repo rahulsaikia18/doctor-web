@@ -23,9 +23,10 @@ const Layout = () => {
   return (
     <div className="flex h-screen bg-gray-50">
       <Sidebar />
-      <div className={`flex-1 flex flex-col overflow-hidden ${sidebarOpen ? 'ml-64' : ''}`}>
+      {/* ml-64 when sidebar expanded (sidebarOpen=true), ml-16 when collapsed */}
+      <div className={`flex-1 flex flex-col overflow-hidden transition-all duration-300 ${sidebarOpen ? 'ml-64' : 'ml-16'}`}>
         <Navbar />
-        <main className="flex-1 overflow-y-auto p-6">
+        <main className="flex-1 overflow-y-auto p-6 bg-gray-50">
           <Outlet />
         </main>
       </div>
@@ -33,4 +34,4 @@ const Layout = () => {
   );
 };
 
-export default Layout;
+export default Layout;

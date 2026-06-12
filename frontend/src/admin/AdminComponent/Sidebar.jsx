@@ -1,241 +1,262 @@
-// src/components/Layout/Sidebar.jsx
-import React from 'react';
-import { NavLink } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import React, { useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { useSelector, useDispatch } from 'react-redux';
+import { toggleSidebar } from '../../redux/slices/uiSlice';
 import {
-  HomeIcon,
-  UserGroupIcon,
-  UserIcon,
-  BeakerIcon,
-  CubeIcon,
-  DocumentTextIcon,
-  ShoppingCartIcon,
-  DocumentChartBarIcon,
-  ClockIcon,
-  BuildingOfficeIcon,
-  Cog6ToothIcon,
-  ChartBarIcon,
-  CalendarDaysIcon,
-  AdjustmentsHorizontalIcon,
-  BookOpenIcon,
-  BellIcon
-} from '@heroicons/react/24/outline';
+  LayoutDashboard,
+  Users,
+  UserCog,
+  FlaskConical,
+  Package,
+  ShoppingCart,
+  FileText,
+  BarChart2,
+  Clock,
+  Building2,
+  Tag,
+  MapPin,
+  Briefcase,
+  BookOpen,
+  Settings,
+  ChevronRight,
+  ChevronDown,
+  ClipboardList,
+  X,
+  Menu
+} from 'lucide-react';
 
-const Sidebar = () => {
-  const { sidebarOpen } = useSelector((state) => state.ui);
-  const { user } = useSelector((state) => state.auth);
+const menuItems = [
+  {
+    title: 'Dashboard',
+    icon: LayoutDashboard,
+    path: '/admin/dashboard'
+  },
+  {
+    title: 'Home Collections',
+    icon: ClipboardList,
+    path: '/admin/home-collections'
+  },
+  {
+    title: 'User Management',
+    icon: Users,
+    path: '/admin/users'
+  },
+  {
+    title: 'Doctor Management',
+    icon: UserCog,
+    path: '/admin/doctors'
+  },
+  {
+    title: 'Test Management',
+    icon: FlaskConical,
+    path: '/admin/tests'
+  },
+  {
+    title: 'Package Management',
+    icon: Package,
+    path: '/admin/packages'
+  },
+  {
+    title: 'Order Management',
+    icon: ShoppingCart,
+    path: '/admin/orders'
+  },
+  {
+    title: 'Prescriptions',
+    icon: FileText,
+    path: '/admin/prescriptions'
+  },
+  {
+    title: 'Reports',
+    icon: BarChart2,
+    path: '/admin/reports'
+  },
+  {
+    title: 'Time Slots',
+    icon: Clock,
+    path: '/admin/timeslots'
+  },
+  {
+    title: 'Branches',
+    icon: Building2,
+    path: '/admin/branches'
+  },
+  {
+    title: 'Coupons',
+    icon: Tag,
+    path: '/admin/coupons'
+  },
+  {
+    title: 'State & Cities',
+    icon: MapPin,
+    path: '/admin/states'
+  },
+  {
+    title: 'Jobs',
+    icon: Briefcase,
+    children: [
+      { title: 'Manage Jobs', path: '/admin/jobs' },
+      { title: 'Applications', path: '/admin/job-applications' }
+    ]
+  },
+  {
+    title: 'Content',
+    icon: BookOpen,
+    children: [
+      { title: 'Blogs', path: '/admin/blogs' }
+    ]
+  },
+  {
+    title: 'Settings',
+    icon: Settings,
+    path: '/admin/settings'
+  }
+];
 
-  const menuItems = [
-    {
-      title: 'Dashboard',
-      icon: <HomeIcon className="h-5 w-5" />,
-      path: '/admin/dashboard'
-    },
-    {
-      title: 'Home Collection',
-      icon: <ClockIcon className="h-5 w-5" />,
-      path: '/admin/home-collections'
-    },
-    {
-      title: 'User Management',
-      icon: <UserGroupIcon className="h-5 w-5" />,
-      path: '/admin/users'
-    },
-    {
-      title: 'Doctor Management',
-      icon: <UserIcon className="h-5 w-5" />,
-      path: '/admin/doctors'
-    },
-    {
-      title: 'Test Management',
-      icon: <BeakerIcon className="h-5 w-5" />,
-      path: '/admin/tests'
-    },
-    {
-      title: 'Package Management',
-      icon: <CubeIcon className="h-5 w-5" />,
-      path: '/admin/packages'
-    },
-    {
-      title: 'Order Management',
-      icon: <ShoppingCartIcon className="h-5 w-5" />,
-      path: '/admin/orders'
-    },
-    {
-      title: 'Prescriptions',
-      icon: <DocumentTextIcon className="h-5 w-5" />,
-      path: '/admin/prescriptions'
-    },
-    {
-      title: 'Reports',
-      icon: <DocumentChartBarIcon className="h-5 w-5" />,
-      path: '/admin/reports'
-    },
-    {
-      title: 'Time Slots',
-      icon: <ClockIcon className="h-5 w-5" />,
-      path: '/admin/timeslots'
-    },
-    {
-      title: 'Branches',
-      icon: <BuildingOfficeIcon className="h-5 w-5" />,
-      path: '/admin/branches'
-    },
-    {
-      title: 'Coupons',
-      icon: <AdjustmentsHorizontalIcon className="h-5 w-5" />,
-      path: '/admin/coupons'
-    },
-    {
-      title: 'State & Cities',
-      icon: <AdjustmentsHorizontalIcon className="h-5 w-5" />,
-      path: '/admin/states'
-    },
-    {
-      title: 'Jobs',
-      icon: <DocumentTextIcon className="h-5 w-5" />,
-      children: [
-        { title: 'Manage Jobs', path: '/admin/jobs' },
-        { title: 'Job Applications', path: '/admin/job-applications' }
-      ]
-    },
-    {
-      title: 'Content Management',
-      icon: <BookOpenIcon className="h-5 w-5" />,
-      children: [
-        { title: 'About Us', path: '/admin/content/about' },
-        { title: 'Testimonials', path: '/admin/content/testimonials' },
-        { title: 'Blogs', path: '/admin/blogs' },
-        { title: 'Legal Pages', path: '/admin/content/legal' },
-        { title: 'Home Page', path: '/admin/content/home' }
-      ]
-    },
-    {
-      title: 'Analytics',
-      icon: <ChartBarIcon className="h-5 w-5" />,
-      path: '/admin/analytics'
-    },
-    {
-      title: 'Notifications',
-      icon: <BellIcon className="h-5 w-5" />,
-      path: '/admin/notifications'
-    },
-    {
-      title: 'Settings',
-      icon: <Cog6ToothIcon className="h-5 w-5" />,
-      path: '/admin/settings'
+const SidebarItem = ({ item, isCollapsed }) => {
+  const location = useLocation();
+  const [isExpanded, setIsExpanded] = useState(() => {
+    if (item.children) {
+      return item.children.some(child => location.pathname === child.path);
     }
-  ];
+    return false;
+  });
 
-  if (!sidebarOpen) {
+  const Icon = item.icon;
+  const isChildActive = item.children?.some(child => location.pathname === child.path);
+
+  if (item.children) {
     return (
-      <div className="fixed left-0 top-0 h-full w-16 bg-white dark:bg-gray-800 shadow-lg border-r border-gray-200 dark:border-gray-700 z-30">
-        <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-          <div className="h-8 w-8 bg-blue-600 rounded-lg flex items-center justify-center">
-            <span className="text-white font-bold text-sm">M</span>
-          </div>
-        </div>
-        <nav className="p-2 space-y-2">
-          {menuItems.slice(0, 8).map((item, index) => (
-            <NavLink
-              key={index}
-              to={item.path}
-              className={({ isActive }) =>
-                `flex items-center justify-center p-3 rounded-lg ${
-                  isActive
-                    ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400'
-                    : 'text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700'
-                }`
+      <div>
+        <button
+          onClick={() => setIsExpanded(!isExpanded)}
+          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 group
+            ${isChildActive
+              ? 'bg-blue-50 text-blue-700'
+              : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+            }`}
+          title={isCollapsed ? item.title : undefined}
+        >
+          <Icon className={`h-4.5 w-4.5 flex-shrink-0 ${isChildActive ? 'text-blue-600' : 'text-gray-500 group-hover:text-gray-700'}`} size={18} />
+          {!isCollapsed && (
+            <>
+              <span className="flex-1 text-left">{item.title}</span>
+              {isExpanded
+                ? <ChevronDown size={14} className="flex-shrink-0 text-gray-400" />
+                : <ChevronRight size={14} className="flex-shrink-0 text-gray-400" />
               }
-              title={item.title}
-            >
-              {item.icon}
-            </NavLink>
-          ))}
-        </nav>
+            </>
+          )}
+        </button>
+        {!isCollapsed && isExpanded && (
+          <div className="mt-1 ml-4 pl-4 border-l-2 border-gray-100 space-y-0.5">
+            {item.children.map((child, idx) => (
+              <NavLink
+                key={idx}
+                to={child.path}
+                className={({ isActive }) =>
+                  `block px-3 py-2 rounded-lg text-sm transition-all duration-150 ${
+                    isActive
+                      ? 'bg-blue-600 text-white font-medium shadow-sm'
+                      : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                  }`
+                }
+              >
+                {child.title}
+              </NavLink>
+            ))}
+          </div>
+        )}
       </div>
     );
   }
 
   return (
-    <div className="fixed left-0 top-0 h-full w-64 bg-white dark:bg-gray-800 shadow-lg border-r border-gray-200 dark:border-gray-700 z-30 overflow-y-auto">
-      <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-        <div className="flex items-center space-x-3">
-          <div className="h-10 w-10 bg-blue-600 rounded-lg flex items-center justify-center">
-            <span className="text-white font-bold text-xl">M</span>
-          </div>
-          <div>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">Medical Admin</h1>
-            <p className="text-sm text-gray-500">Dashboard v1.0</p>
-          </div>
-        </div>
-      </div>
+    <NavLink
+      to={item.path}
+      end={item.path === '/admin/dashboard'}
+      className={({ isActive }) =>
+        `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 group
+        ${isActive
+          ? 'bg-blue-600 text-white shadow-sm'
+          : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+        }`
+      }
+      title={isCollapsed ? item.title : undefined}
+    >
+      {({ isActive }) => (
+        <>
+          <Icon size={18} className={`flex-shrink-0 ${isActive ? 'text-white' : 'text-gray-500 group-hover:text-gray-700'}`} />
+          {!isCollapsed && <span>{item.title}</span>}
+        </>
+      )}
+    </NavLink>
+  );
+};
 
-      <div className="p-4">
-        <div className="mb-6">
-          <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
-            Main Menu
-          </h3>
-          <nav className="space-y-1">
-            {menuItems.map((item, index) => (
-              <div key={index}>
-                {item.children ? (
-                  <div className="mb-2">
-                    <div className="flex items-center space-x-3 p-3 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg cursor-pointer">
-                      {item.icon}
-                      <span className="font-medium">{item.title}</span>
-                    </div>
-                    <div className="ml-8 space-y-1">
-                      {item.children.map((child, childIndex) => (
-                        <NavLink
-                          key={childIndex}
-                          to={child.path}
-                          className={({ isActive }) =>
-                            `block p-2 text-sm rounded ${
-                              isActive
-                                ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400'
-                                : 'text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700'
-                            }`
-                          }
-                        >
-                          {child.title}
-                        </NavLink>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <NavLink
-                    to={item.path}
-                    className={({ isActive }) =>
-                      `flex items-center space-x-3 p-3 rounded-lg ${
-                        isActive
-                          ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400'
-                          : 'text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700'
-                      }`
-                    }
-                  >
-                    {item.icon}
-                    <span className="font-medium">{item.title}</span>
-                  </NavLink>
-                )}
+const Sidebar = () => {
+  const { sidebarOpen } = useSelector((state) => state.ui);
+  const dispatch = useDispatch();
+  // Use sidebarOpen as "expanded" — false = collapsed icon mode
+  const isCollapsed = !sidebarOpen;
+
+  return (
+    <>
+      {/* Sidebar */}
+      <aside
+        className={`fixed left-0 top-0 h-full bg-white border-r border-gray-200 z-30 flex flex-col transition-all duration-300 shadow-sm
+          ${isCollapsed ? 'w-16' : 'w-64'}`}
+      >
+        {/* Brand Header */}
+        <div className={`flex items-center h-16 border-b border-gray-100 flex-shrink-0 ${isCollapsed ? 'justify-center px-2' : 'px-4 gap-3'}`}>
+          <div className="h-8 w-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+            <span className="text-white font-bold text-sm">D</span>
+          </div>
+          {!isCollapsed && (
+            <div className="overflow-hidden">
+              <p className="text-sm font-bold text-gray-900 leading-tight truncate">Dupleix Admin</p>
+              <p className="text-xs text-gray-400 truncate">Management Panel</p>
+            </div>
+          )}
+        </div>
+
+        {/* Collapse Toggle */}
+        <button
+          onClick={() => dispatch(toggleSidebar())}
+          className={`absolute -right-3 top-[72px] h-6 w-6 bg-white border border-gray-200 rounded-full flex items-center justify-center shadow-sm hover:bg-gray-50 transition-colors z-40`}
+        >
+          {isCollapsed
+            ? <ChevronRight size={12} className="text-gray-500" />
+            : <ChevronDown size={12} className="text-gray-500 rotate-90" />
+          }
+        </button>
+
+        {/* Nav Items */}
+        <nav className="flex-1 overflow-y-auto py-4 px-2 space-y-0.5">
+          {!isCollapsed && (
+            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-3">Main Menu</p>
+          )}
+          {menuItems.map((item, index) => (
+            <SidebarItem key={index} item={item} isCollapsed={isCollapsed} />
+          ))}
+        </nav>
+
+        {/* Footer */}
+        {!isCollapsed && (
+          <div className="p-4 border-t border-gray-100 flex-shrink-0">
+            <div className="flex items-center gap-3 px-2 py-2 rounded-lg bg-gray-50">
+              <div className="h-7 w-7 bg-blue-100 rounded-full flex items-center justify-center">
+                <span className="text-blue-700 font-bold text-xs">A</span>
               </div>
-            ))}
-          </nav>
-        </div>
-
-        <div className="mt-8 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-          <h4 className="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-2">
-            Need Help?
-          </h4>
-          <p className="text-xs text-gray-600 dark:text-gray-400 mb-3">
-            Contact support for assistance with the admin panel.
-          </p>
-          <button className="text-xs bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded">
-            Contact Support
-          </button>
-        </div>
-      </div>
-    </div>
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-gray-800 truncate">Administrator</p>
+                <p className="text-xs text-gray-400 truncate">admin@dupleix.in</p>
+              </div>
+            </div>
+          </div>
+        )}
+      </aside>
+    </>
   );
 };
 

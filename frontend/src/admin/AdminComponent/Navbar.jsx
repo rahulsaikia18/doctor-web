@@ -8,26 +8,17 @@ import {
   UserCircleIcon, 
   Bars3Icon, 
   MagnifyingGlassIcon,
-  ArrowRightOnRectangleIcon,
-  SunIcon,
-  MoonIcon
+  ArrowRightOnRectangleIcon
 } from '@heroicons/react/24/outline';
 
 
 const Navbar = () => {
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
-  const { theme } = useSelector((state) => state.ui);
   const [showUserMenu, setShowUserMenu] = useState(false);
 
   const handleLogout = () => {
     dispatch(logout());
-  };
-
-  const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    dispatch(setTheme(newTheme));
-    document.documentElement.classList.toggle('dark');
   };
 
   return (
