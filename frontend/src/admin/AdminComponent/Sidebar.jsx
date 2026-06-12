@@ -106,11 +106,11 @@ const menuItems = [
       { title: 'Blogs', path: '/admin/blogs' }
     ]
   },
-  {
-    title: 'Settings',
-    icon: Settings,
-    path: '/admin/settings'
-  }
+  // {
+  //   title: 'Settings',
+  //   icon: Settings,
+  //   path: '/admin/settings'
+  // }
 ];
 
 const SidebarItem = ({ item, isCollapsed }) => {
@@ -250,7 +250,6 @@ const Sidebar = () => {
               </div>
               <div className="min-w-0">
                 <p className="text-xs font-semibold text-gray-800 truncate">Administrator</p>
-                <p className="text-xs text-gray-400 truncate">admin@dupleix.in</p>
               </div>
             </div>
           </div>
