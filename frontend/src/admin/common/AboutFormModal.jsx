@@ -201,10 +201,10 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white dark:bg-gray-800 rounded-xl w-full max-w-6xl max-h-[90vh] overflow-y-auto">
+      <div className="bg-white rounded-xl w-full max-w-6xl max-h-[90vh] overflow-y-auto">
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+            <h2 className="text-xl font-bold text-gray-900">
               {aboutContent ? 'Edit About Page' : 'Add About Page Content'}
             </h2>
             <button
@@ -212,7 +212,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                 resetForm();
                 onClose();
               }}
-              className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              className="text-gray-400 hover:text-gray-600"
               disabled={loading}
             >
               <XMarkIcon className="h-6 w-6" />
@@ -222,10 +222,10 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Hero Section */}
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Hero Section</h3>
+              <h3 className="text-lg font-semibold text-gray-900">Hero Section</h3>
               
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
                   Title *
                 </label>
                 <input
@@ -233,28 +233,28 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                   required
                   value={formData.title}
                   onChange={(e) => setFormData({...formData, title: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   placeholder="About Us"
                   disabled={loading}
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
                   Subtitle
                 </label>
                 <input
                   type="text"
                   value={formData.subtitle}
                   onChange={(e) => setFormData({...formData, subtitle: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   placeholder="Learn more about our journey"
                   disabled={loading}
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
                   Description *
                 </label>
                 <textarea
@@ -262,7 +262,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                   value={formData.description}
                   onChange={(e) => setFormData({...formData, description: e.target.value})}
                   rows="4"
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   placeholder="Write about your organization..."
                   disabled={loading}
                 />
@@ -272,31 +272,31 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
             {/* Mission & Vision */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-4">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Mission</h3>
+                <h3 className="text-lg font-semibold text-gray-900">Mission</h3>
                 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
                     Mission Title
                   </label>
                   <input
                     type="text"
                     value={formData.missionTitle}
                     onChange={(e) => setFormData({...formData, missionTitle: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     placeholder="Our Mission"
                     disabled={loading}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
                     Mission Description
                   </label>
                   <textarea
                     value={formData.missionDescription}
                     onChange={(e) => setFormData({...formData, missionDescription: e.target.value})}
                     rows="3"
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     placeholder="Describe your mission..."
                     disabled={loading}
                   />
@@ -304,31 +304,31 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
               </div>
 
               <div className="space-y-4">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Vision</h3>
+                <h3 className="text-lg font-semibold text-gray-900">Vision</h3>
                 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
                     Vision Title
                   </label>
                   <input
                     type="text"
                     value={formData.visionTitle}
                     onChange={(e) => setFormData({...formData, visionTitle: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     placeholder="Our Vision"
                     disabled={loading}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
                     Vision Description
                   </label>
                   <textarea
                     value={formData.visionDescription}
                     onChange={(e) => setFormData({...formData, visionDescription: e.target.value})}
                     rows="3"
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     placeholder="Describe your vision..."
                     disabled={loading}
                   />
@@ -338,13 +338,13 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
 
             {/* Images Upload */}
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Gallery Images</h3>
+              <h3 className="text-lg font-semibold text-gray-900">Gallery Images</h3>
               
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
                   Upload New Images
                 </label>
-                <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-4">
+                <div className="border-2 border-dashed border-gray-300 rounded-lg p-4">
                   <input
                     type="file"
                     id="about-images"
@@ -359,10 +359,10 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                     className="flex flex-col items-center justify-center cursor-pointer"
                   >
                     <PhotoIcon className="h-12 w-12 text-gray-400 mb-2" />
-                    <span className="text-sm text-gray-600 dark:text-gray-400">
+                    <span className="text-sm text-gray-600">
                       Click to upload images or drag and drop
                     </span>
-                    <span className="text-xs text-gray-500 dark:text-gray-500 mt-1">
+                    <span className="text-xs text-gray-500 mt-1">
                       PNG, JPG, GIF up to 5MB each
                     </span>
                   </label>
@@ -371,7 +371,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
 
               {newImages.length > 0 && (
                 <div>
-                  <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <h4 className="text-sm font-medium text-gray-700 mb-2">
                     New Images ({newImages.length})
                   </h4>
                   <div className="flex flex-wrap gap-2">
@@ -399,7 +399,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
 
             {/* Journey Timeline */}
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Our Journey</h3>
+              <h3 className="text-lg font-semibold text-gray-900">Our Journey</h3>
               
               <div className="space-y-3">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -407,7 +407,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                     type="text"
                     value={journeyItem.year}
                     onChange={(e) => setJourneyItem({...journeyItem, year: e.target.value})}
-                    className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                    className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     placeholder="Year (e.g., 2024)"
                     disabled={loading}
                   />
@@ -415,7 +415,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                     type="text"
                     value={journeyItem.title}
                     onChange={(e) => setJourneyItem({...journeyItem, title: e.target.value})}
-                    className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                    className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     placeholder="Milestone Title"
                     disabled={loading}
                   />
@@ -434,7 +434,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                   value={journeyItem.description}
                   onChange={(e) => setJourneyItem({...journeyItem, description: e.target.value})}
                   rows="2"
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   placeholder="Description (optional)"
                   disabled={loading}
                 />
@@ -442,20 +442,20 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
 
               {formData.journey.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <h4 className="text-sm font-medium text-gray-700">
                     Added Milestones ({formData.journey.length})
                   </h4>
                   {formData.journey.map((item, index) => (
-                    <div key={index} className="flex items-center justify-between bg-gray-50 dark:bg-gray-700 p-3 rounded">
+                    <div key={index} className="flex items-center justify-between bg-gray-50 p-3 rounded">
                       <div>
-                        <span className="font-medium text-gray-900 dark:text-white">{item.year}</span>
+                        <span className="font-medium text-gray-900">{item.year}</span>
                         <span className="mx-2">•</span>
-                        <span className="text-gray-700 dark:text-gray-300">{item.title}</span>
+                        <span className="text-gray-700">{item.title}</span>
                       </div>
                       <button
                         type="button"
                         onClick={() => removeJourneyItem(index)}
-                        className="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
+                        className="text-red-600 hover:text-red-800"
                         disabled={loading}
                       >
                         <TrashIcon className="h-5 w-5" />
@@ -468,7 +468,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
 
             {/* Why Choose Us */}
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Why Choose Us</h3>
+              <h3 className="text-lg font-semibold text-gray-900">Why Choose Us</h3>
               
               <div className="space-y-3">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -476,7 +476,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                     type="text"
                     value={whyChooseUsItem.title}
                     onChange={(e) => setWhyChooseUsItem({...whyChooseUsItem, title: e.target.value})}
-                    className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                    className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     placeholder="Feature Title"
                     disabled={loading}
                   />
@@ -484,7 +484,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                     type="text"
                     value={whyChooseUsItem.icon}
                     onChange={(e) => setWhyChooseUsItem({...whyChooseUsItem, icon: e.target.value})}
-                    className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                    className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     placeholder="Icon (emoji, e.g., ✅)"
                     disabled={loading}
                   />
@@ -503,7 +503,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                   value={whyChooseUsItem.description}
                   onChange={(e) => setWhyChooseUsItem({...whyChooseUsItem, description: e.target.value})}
                   rows="2"
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   placeholder="Feature Description"
                   disabled={loading}
                 />
@@ -511,22 +511,22 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
 
               {formData.whyChooseUs.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <h4 className="text-sm font-medium text-gray-700">
                     Added Features ({formData.whyChooseUs.length})
                   </h4>
                   {formData.whyChooseUs.map((item, index) => (
-                    <div key={index} className="flex items-center justify-between bg-gray-50 dark:bg-gray-700 p-3 rounded">
+                    <div key={index} className="flex items-center justify-between bg-gray-50 p-3 rounded">
                       <div className="flex items-center space-x-3">
                         {item.icon && <span className="text-lg">{item.icon}</span>}
                         <div>
-                          <div className="font-medium text-gray-900 dark:text-white">{item.title}</div>
-                          <div className="text-sm text-gray-600 dark:text-gray-400">{item.description}</div>
+                          <div className="font-medium text-gray-900">{item.title}</div>
+                          <div className="text-sm text-gray-600">{item.description}</div>
                         </div>
                       </div>
                       <button
                         type="button"
                         onClick={() => removeWhyChooseUsItem(index)}
-                        className="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
+                        className="text-red-600 hover:text-red-800"
                         disabled={loading}
                       >
                         <TrashIcon className="h-5 w-5" />
@@ -539,7 +539,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
 
             {/* Board of Directors */}
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Board of Directors</h3>
+              <h3 className="text-lg font-semibold text-gray-900">Board of Directors</h3>
               
               <div className="space-y-3">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -547,7 +547,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                     type="text"
                     value={boardMember.name}
                     onChange={(e) => setBoardMember({...boardMember, name: e.target.value})}
-                    className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                    className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     placeholder="Full Name"
                     disabled={loading}
                   />
@@ -555,7 +555,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                     type="text"
                     value={boardMember.position}
                     onChange={(e) => setBoardMember({...boardMember, position: e.target.value})}
-                    className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                    className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     placeholder="Position/Title"
                     disabled={loading}
                   />
@@ -565,21 +565,21 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                   value={boardMember.description}
                   onChange={(e) => setBoardMember({...boardMember, description: e.target.value})}
                   rows="2"
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   placeholder="Bio/Description"
                   disabled={loading}
                 />
                 
                 <div className="flex items-center space-x-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
                       Profile Image (Optional)
                     </label>
                     <input
                       type="file"
                       accept="image/*"
                       onChange={handleBoardMemberImage}
-                      className="block w-full text-sm text-gray-500 dark:text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-900 dark:file:text-blue-300"
+                      className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
                       disabled={loading}
                     />
                   </div>
@@ -598,11 +598,11 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
 
               {formData.boardOfDirectors.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <h4 className="text-sm font-medium text-gray-700">
                     Board Members ({formData.boardOfDirectors.length})
                   </h4>
                   {formData.boardOfDirectors.map((member, index) => (
-                    <div key={index} className="flex items-center justify-between bg-gray-50 dark:bg-gray-700 p-3 rounded">
+                    <div key={index} className="flex items-center justify-between bg-gray-50 p-3 rounded">
                       <div className="flex items-center space-x-3">
                         {member.image ? (
                           <img
@@ -618,14 +618,14 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                           </div>
                         )}
                         <div>
-                          <div className="font-medium text-gray-900 dark:text-white">{member.name}</div>
-                          <div className="text-sm text-gray-600 dark:text-gray-400">{member.position}</div>
+                          <div className="font-medium text-gray-900">{member.name}</div>
+                          <div className="text-sm text-gray-600">{member.position}</div>
                         </div>
                       </div>
                       <button
                         type="button"
                         onClick={() => removeBoardMember(index)}
-                        className="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
+                        className="text-red-600 hover:text-red-800"
                         disabled={loading}
                       >
                         <TrashIcon className="h-5 w-5" />
@@ -637,7 +637,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
             </div>
 
             {/* Status Toggle */}
-            <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
+            <div className="pt-4 border-t border-gray-200">
               <label className="flex items-center space-x-3">
                 <input
                   type="checkbox"
@@ -646,20 +646,20 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                   className="h-4 w-4 text-blue-600 rounded focus:ring-blue-500"
                   disabled={loading}
                 />
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                <span className="text-sm font-medium text-gray-700">
                   Page is active (visible to users)
                 </span>
               </label>
             </div>
 
-            <div className="pt-6 border-t border-gray-200 dark:border-gray-700 flex justify-end space-x-3">
+            <div className="pt-6 border-t border-gray-200 flex justify-end space-x-3">
               <button
                 type="button"
                 onClick={() => {
                   resetForm();
                   onClose();
                 }}
-                className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50"
+                className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50"
                 disabled={loading}
               >
                 Cancel

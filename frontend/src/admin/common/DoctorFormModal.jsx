@@ -161,15 +161,15 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
 
   return (
     <div className="fixed inset-0 backdrop-blur-lg bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white dark:bg-gray-800 rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+      <div className="bg-white rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+            <h2 className="text-xl font-bold text-gray-900">
               {mode === 'add' ? 'Add New Doctor' : 'Edit Doctor'}
             </h2>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              className="text-gray-400 hover:text-gray-600"
               disabled={loading}
             >
               <XMarkIcon className="h-6 w-6" />
@@ -180,7 +180,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Name */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
                   Doctor Name *
                 </label>
                 <input
@@ -188,7 +188,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({...formData, name: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   placeholder="Enter doctor name"
                   disabled={loading}
                 />
@@ -196,7 +196,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
 
               {/* Specialization */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
                   Specialization *
                 </label>
                 <input
@@ -204,7 +204,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                   required
                   value={formData.specialization}
                   onChange={(e) => setFormData({...formData, specialization: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   placeholder="Cardiology, Neurology, etc."
                   disabled={loading}
                 />
@@ -212,7 +212,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
 
               {/* Experience */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
                   Experience (Years) *
                 </label>
                 <input
@@ -222,7 +222,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                   step="1"
                   value={formData.experience}
                   onChange={(e) => setFormData({...formData, experience: parseInt(e.target.value) || ''})}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   placeholder="Years of experience"
                   disabled={loading}
                 />
@@ -230,7 +230,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
 
               {/* Consultation Fee */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
                   Consultation Fee (₹) *
                 </label>
                 <input
@@ -240,7 +240,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                   step="100"
                   value={formData.consultationFee}
                   onChange={(e) => setFormData({...formData, consultationFee: parseInt(e.target.value) || ''})}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   placeholder="Fee in INR"
                   disabled={loading}
                 />
@@ -248,13 +248,13 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
 
               {/* State */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
                   State
                 </label>
                 <select
                   value={formData.state}
                   onChange={(e) => setFormData({...formData, state: e.target.value, cities: []})}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   disabled={loading}
                 >
                   <option value="">Select State</option>
@@ -266,7 +266,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
 
               {/* Rating */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
                   Rating (0-5)
                 </label>
                 <input
@@ -276,7 +276,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                   step="0.1"
                   value={formData.rating}
                   onChange={(e) => setFormData({...formData, rating: parseFloat(e.target.value) || 0})}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   placeholder="0 to 5"
                   disabled={loading}
                 />
@@ -285,7 +285,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
 
             {/* Languages */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
                 Languages
               </label>
               <div className="flex gap-2 mb-2">
@@ -294,7 +294,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                   value={languageInput}
                   onChange={(e) => setLanguageInput(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addLanguage())}
-                  className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   placeholder="Add language (press Enter)"
                   disabled={loading}
                 />
@@ -309,7 +309,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
               </div>
               <div className="flex flex-wrap gap-2">
                 {formData.languages.map((lang, index) => (
-                  <span key={index} className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300">
+                  <span key={index} className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm bg-blue-100 text-blue-800">
                     {lang}
                     <button
                       type="button"
@@ -326,7 +326,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
 
             {/* Cities - Multi-checkbox from selected state */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
                 Cities {formData.state ? `(${availableCities.length} available)` : '— select a state first'}
               </label>
               {!formData.state ? (
@@ -370,7 +370,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
 
             {/* Image Upload */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
                 Doctor Image
               </label>
               <div className="flex items-center space-x-4">
@@ -394,7 +394,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                     </button>
                   </div>
                 ) : (
-                  <div className="h-32 w-32 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg flex items-center justify-center">
+                  <div className="h-32 w-32 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center">
                     <PhotoIcon className="h-12 w-12 text-gray-400" />
                   </div>
                 )}
@@ -409,12 +409,12 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                   />
                   <label
                     htmlFor="doctorImage"
-                    className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer inline-flex items-center space-x-2 disabled:opacity-50"
+                    className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer inline-flex items-center space-x-2 disabled:opacity-50"
                   >
                     <CloudArrowUpIcon className="h-5 w-5" />
                     <span>Upload Image</span>
                   </label>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+                  <p className="text-xs text-gray-500 mt-2">
                     Recommended: Square image, 500x500px, max 5MB
                   </p>
                 </div>
@@ -432,7 +432,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                   className="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
                   disabled={loading}
                 />
-                <label htmlFor="isAvailable" className="ml-2 text-sm text-gray-700 dark:text-gray-300">
+                <label htmlFor="isAvailable" className="ml-2 text-sm text-gray-700">
                   Available for Consultation
                 </label>
               </div>
@@ -445,17 +445,17 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                   className="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
                   disabled={loading}
                 />
-                <label htmlFor="isPopular" className="ml-2 text-sm text-gray-700 dark:text-gray-300">
+                <label htmlFor="isPopular" className="ml-2 text-sm text-gray-700">
                   Mark as Popular Doctor
                 </label>
               </div>
             </div>
 
-            <div className="pt-6 border-t border-gray-200 dark:border-gray-700 flex justify-end space-x-3">
+            <div className="pt-6 border-t border-gray-200 flex justify-end space-x-3">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50"
+                className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50"
                 disabled={loading}
               >
                 Cancel

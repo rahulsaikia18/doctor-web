@@ -249,8 +249,8 @@ const PackageManagement = () => {
 
   const getStatusColor = (isActive) => {
     return isActive
-      ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300"
-      : "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300";
+      ? "bg-green-100 text-green-800"
+      : "bg-red-100 text-red-800";
   };
 
   const calculateSavings = (originalPrice, packagePrice) => {
@@ -315,13 +315,13 @@ const PackageManagement = () => {
     return (
       <tr
         key={pkg._id}
-        className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+        className="hover:bg-gray-50 transition-colors"
       >
         <td className="px-6 py-4">
           <div className="flex items-center">
             <div className="relative">
               <div
-                className={`p-3 ${pkg.isActive ? "bg-blue-100 dark:bg-blue-900" : "bg-gray-100 dark:bg-gray-700"} rounded-lg`}
+                className={`p-3 ${pkg.isActive ? "bg-blue-100" : "bg-gray-100"} rounded-lg`}
               >
                 {pkg.image ? (
                   <img
@@ -330,7 +330,7 @@ const PackageManagement = () => {
                     className="h-10 w-10 object-cover rounded"
                   />
                 ) : (
-                  <CubeIcon className="h-6 w-6 text-blue-600 dark:text-blue-300" />
+                  <CubeIcon className="h-6 w-6 text-blue-600" />
                 )}
               </div>
               {pkg.isPopular && (
@@ -340,7 +340,7 @@ const PackageManagement = () => {
               )}
             </div>
             <div className="ml-4">
-              <div className="text-sm font-medium text-gray-900 dark:text-white">
+              <div className="text-sm font-medium text-gray-900">
                 {pkg.name}
                 {pkg.isPopular && (
                   <span className="ml-2 text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded-full">
@@ -348,28 +348,28 @@ const PackageManagement = () => {
                   </span>
                 )}
               </div>
-              <div className="text-xs text-gray-500 dark:text-gray-400">
+              <div className="text-xs text-gray-500">
                 {pkg.category || "Uncategorized"}
               </div>
             </div>
           </div>
         </td>
         <td className="px-6 py-4">
-          <div className="text-sm text-gray-900 dark:text-white line-clamp-2">
+          <div className="text-sm text-gray-900 line-clamp-2">
             {pkg.description}
           </div>
         </td>
         <td className="px-6 py-4 whitespace-nowrap">
           <div className="space-y-1">
-            <div className="text-sm font-medium text-gray-900 dark:text-white">
+            <div className="text-sm font-medium text-gray-900">
               {formatCurrency(pkg.price)}
             </div>
             {pkg.originalPrice && savings && (
               <div className="space-y-1">
-                <div className="text-xs text-gray-500 dark:text-gray-400 line-through">
+                <div className="text-xs text-gray-500 line-through">
                   {formatCurrency(pkg.originalPrice)}
                 </div>
-                <div className="text-xs text-green-600 dark:text-green-400">
+                <div className="text-xs text-green-600">
                   Save {formatCurrency(savings.savings)} ({savings.percentage}%)
                 </div>
               </div>
@@ -377,7 +377,7 @@ const PackageManagement = () => {
           </div>
         </td>
         <td className="px-6 py-4">
-          <div className="text-sm text-gray-900 dark:text-white">
+          <div className="text-sm text-gray-900">
             {pkg.testCount || pkg.tests?.length || 0} tests
           </div>
         </td>
@@ -394,8 +394,8 @@ const PackageManagement = () => {
               onClick={() => togglePopularStatus(pkg)}
               className={`p-1 rounded transition-colors ${
                 pkg.isPopular
-                  ? "text-yellow-600 hover:text-yellow-900 dark:text-yellow-400 dark:hover:text-yellow-300 hover:bg-yellow-50 dark:hover:bg-yellow-900/20"
-                  : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
+                  ? "text-yellow-600 hover:text-yellow-900 hover:bg-yellow-50"
+                  : "text-gray-400 hover:text-gray-600 hover:bg-gray-50"
               }`}
               title={pkg.isPopular ? "Remove from popular" : "Mark as popular"}
             >
@@ -403,14 +403,14 @@ const PackageManagement = () => {
             </button>
             <button
               onClick={() => handleEditClick(pkg)}
-              className="text-green-600 hover:text-green-900 dark:text-green-400 dark:hover:text-green-300 p-1 rounded hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors"
+              className="text-green-600 hover:text-green-900 p-1 rounded hover:bg-green-50 transition-colors"
               title="Edit Package"
             >
               <PencilIcon className="h-5 w-5" />
             </button>
             <button
               onClick={() => handleDeleteClick(pkg)}
-              className="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300 p-1 rounded hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+              className="text-red-600 hover:text-red-900 p-1 rounded hover:bg-red-50 transition-colors"
               title="Delete Package"
             >
               <TrashIcon className="h-5 w-5" />
@@ -424,7 +424,7 @@ const PackageManagement = () => {
   // ==================== FILTERS COMPONENT ====================
 
   const renderFilters = () => (
-    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+    <div className="bg-white rounded-xl p-6 border border-gray-200">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {/* Search */}
         <div className="relative">
@@ -434,7 +434,7 @@ const PackageManagement = () => {
             placeholder="Search packages..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-10 w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+            className="pl-10 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           />
         </div>
 
@@ -442,7 +442,7 @@ const PackageManagement = () => {
         <select
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
-          className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+          className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
         >
           <option value="all">All Categories</option>
           {categories.map((category) => (
@@ -456,7 +456,7 @@ const PackageManagement = () => {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+          className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
         >
           <option value="all">All Status</option>
           <option value="active">Active Only</option>
@@ -467,7 +467,7 @@ const PackageManagement = () => {
         <select
           value={popularFilter}
           onChange={(e) => setPopularFilter(e.target.value)}
-          className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+          className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
         >
           <option value="all">All Packages</option>
           <option value="popular">Popular Only</option>
@@ -484,10 +484,10 @@ const PackageManagement = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+          <h1 className="text-2xl font-bold text-gray-900">
             Package Management
           </h1>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-gray-600">
             Manage test packages and their details
           </p>
         </div>
@@ -502,7 +502,7 @@ const PackageManagement = () => {
           <button
             onClick={fetchPackages}
             disabled={loading}
-            className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center space-x-2 transition-colors disabled:opacity-50"
+            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center space-x-2 transition-colors disabled:opacity-50"
           >
             <ArrowPathIcon
               className={`h-5 w-5 ${loading ? "animate-spin" : ""}`}
@@ -523,15 +523,15 @@ const PackageManagement = () => {
       {renderFilters()}
 
       {/* Packages Table */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-            <thead className="bg-gray-50 dark:bg-gray-700">
+          <table className="min-w-full divide-y divide-gray-200">
+            <thead className="bg-gray-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button
                     onClick={() => handleSort("name")}
-                    className="flex items-center space-x-1 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Package Name</span>
                     {sortField === "name" &&
@@ -542,13 +542,13 @@ const PackageManagement = () => {
                       ))}
                   </button>
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Description
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button
                     onClick={() => handleSort("price")}
-                    className="flex items-center space-x-1 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Price</span>
                     {sortField === "price" &&
@@ -559,18 +559,18 @@ const PackageManagement = () => {
                       ))}
                   </button>
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Tests
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Status
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+            <tbody className="bg-white divide-y divide-gray-200">
               {loading ? (
                 <tr>
                   <td colSpan="6" className="px-6 py-8 text-center">
@@ -584,11 +584,11 @@ const PackageManagement = () => {
                   <td colSpan="6" className="px-6 py-8 text-center">
                     <div className="flex flex-col items-center justify-center">
                       <CubeIcon className="h-12 w-12 text-gray-400 mb-3" />
-                      <p className="text-gray-500 dark:text-gray-400">
+                      <p className="text-gray-500">
                         No packages found
                       </p>
                       {searchTerm && (
-                        <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
+                        <p className="text-sm text-gray-400 mt-1">
                           Try a different search term
                         </p>
                       )}
@@ -604,9 +604,9 @@ const PackageManagement = () => {
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="px-6 py-4 border-t border-gray-200 dark:border-gray-700">
+          <div className="px-6 py-4 border-t border-gray-200">
             <div className="flex items-center justify-between">
-              <div className="text-sm text-gray-700 dark:text-gray-400">
+              <div className="text-sm text-gray-700">
                 Showing{" "}
                 <span className="font-medium">
                   {(currentPage - 1) * itemsPerPage + 1}
@@ -623,7 +623,7 @@ const PackageManagement = () => {
                     setCurrentPage((prev) => Math.max(prev - 1, 1))
                   }
                   disabled={currentPage === 1}
-                  className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <ChevronLeftIcon className="h-5 w-5" />
                 </button>
@@ -635,7 +635,7 @@ const PackageManagement = () => {
                     setCurrentPage((prev) => Math.min(prev + 1, totalPages))
                   }
                   disabled={currentPage === totalPages}
-                  className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <ChevronRightIcon className="h-5 w-5" />
                 </button>

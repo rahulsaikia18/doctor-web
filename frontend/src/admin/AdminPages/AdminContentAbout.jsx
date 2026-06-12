@@ -228,10 +228,10 @@ const AdminContentAbout = () => {
   const renderImageGallery = () => {
     if (!aboutContent?.images || aboutContent.images.length === 0) {
       return (
-        <div className="text-center py-12 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg">
+        <div className="text-center py-12 border-2 border-dashed border-gray-300 rounded-lg">
           <PhotoIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-          <p className="text-gray-500 dark:text-gray-400">No images uploaded</p>
-          <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
+          <p className="text-gray-500">No images uploaded</p>
+          <p className="text-sm text-gray-400 mt-1">
             Add images in the edit mode
           </p>
         </div>
@@ -279,7 +279,7 @@ const AdminContentAbout = () => {
   const renderJourney = () => {
     if (!aboutContent?.journey || aboutContent.journey.length === 0) {
       return (
-        <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+        <div className="text-center py-8 text-gray-500">
           No journey milestones added
         </div>
       );
@@ -290,17 +290,17 @@ const AdminContentAbout = () => {
         {aboutContent.journey.map((item, index) => (
           <div key={index} className="flex items-start space-x-4">
             <div className="flex-shrink-0">
-              <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
-                <span className="text-blue-600 dark:text-blue-300 font-bold">
+              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                <span className="text-blue-600 font-bold">
                   {item.year}
                 </span>
               </div>
             </div>
             <div className="flex-1">
-              <h4 className="text-lg font-semibold text-gray-900 dark:text-white">
+              <h4 className="text-lg font-semibold text-gray-900">
                 {item.title}
               </h4>
-              <p className="text-gray-600 dark:text-gray-400 mt-1">
+              <p className="text-gray-600 mt-1">
                 {item.description}
               </p>
             </div>
@@ -313,7 +313,7 @@ const AdminContentAbout = () => {
   const renderWhyChooseUs = () => {
     if (!aboutContent?.whyChooseUs || aboutContent.whyChooseUs.length === 0) {
       return (
-        <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+        <div className="text-center py-8 text-gray-500">
           No features added
         </div>
       );
@@ -324,21 +324,21 @@ const AdminContentAbout = () => {
         {aboutContent.whyChooseUs.map((item, index) => (
           <div
             key={index}
-            className="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg"
+            className="bg-gray-50 p-6 rounded-lg"
           >
             <div className="flex items-center space-x-3 mb-4">
-              <div className="p-2 bg-blue-100 dark:bg-blue-900 rounded-lg">
+              <div className="p-2 bg-blue-100 rounded-lg">
                 {item.icon ? (
                   <span className="text-2xl">{item.icon}</span>
                 ) : (
-                  <CheckCircleIcon className="h-6 w-6 text-blue-600 dark:text-blue-300" />
+                  <CheckCircleIcon className="h-6 w-6 text-blue-600" />
                 )}
               </div>
-              <h4 className="text-lg font-semibold text-gray-900 dark:text-white">
+              <h4 className="text-lg font-semibold text-gray-900">
                 {item.title}
               </h4>
             </div>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-gray-600">
               {item.description}
             </p>
           </div>
@@ -353,7 +353,7 @@ const AdminContentAbout = () => {
       aboutContent.boardOfDirectors.length === 0
     ) {
       return (
-        <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+        <div className="text-center py-8 text-gray-500">
           No board members added
         </div>
       );
@@ -372,7 +372,7 @@ const AdminContentAbout = () => {
           return (
             <div
               key={index}
-              className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700"
+              className="bg-white rounded-lg overflow-hidden border border-gray-200"
             >
               <div className="p-6">
                 {imageUrl ? (
@@ -400,13 +400,13 @@ const AdminContentAbout = () => {
                     </span>
                   </div>
                 )}
-                <h4 className="text-xl font-bold text-gray-900 dark:text-white text-center">
+                <h4 className="text-xl font-bold text-gray-900 text-center">
                   {member.name || "Unnamed"}
                 </h4>
-                <p className="text-blue-600 dark:text-blue-400 text-center font-medium">
+                <p className="text-blue-600 text-center font-medium">
                   {member.position || member.designation || "Member"}
                 </p>
-                <p className="text-gray-600 dark:text-gray-400 text-center mt-3">
+                <p className="text-gray-600 text-center mt-3">
                   {member.description || "No description provided"}
                 </p>
               </div>
@@ -434,10 +434,10 @@ const AdminContentAbout = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+          <h1 className="text-2xl font-bold text-gray-900">
             About Page Content
           </h1>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-gray-600">
             Manage about page content and sections
           </p>
         </div>
@@ -471,7 +471,7 @@ const AdminContentAbout = () => {
           </button>
           <button
             onClick={fetchAboutContent}
-            className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center space-x-2 transition-colors"
+            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center space-x-2 transition-colors"
           >
             <ArrowPathIcon className="h-5 w-5" />
             <span>Refresh</span>
@@ -487,17 +487,17 @@ const AdminContentAbout = () => {
       </div>
 
       {/* Page Preview */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+            <h2 className="text-xl font-bold text-gray-900">
               About Page Preview
             </h2>
             <span
               className={`px-3 py-1 rounded-full text-sm font-medium ${
                 aboutContent?.isActive
-                  ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300"
-                  : "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300"
+                  ? "bg-green-100 text-green-800"
+                  : "bg-red-100 text-red-800"
               }`}
             >
               {aboutContent?.isActive ? "Live" : "Hidden"}
@@ -506,17 +506,17 @@ const AdminContentAbout = () => {
 
           {/* Hero Section */}
           <div className="mb-8">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">
               Hero Section
             </h3>
-            <div className="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+            <div className="bg-gray-50 p-6 rounded-lg">
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">
                 {aboutContent?.title || "About Us Title"}
               </h1>
-              <h2 className="text-xl text-gray-600 dark:text-gray-300 mb-4">
+              <h2 className="text-xl text-gray-600 mb-4">
                 {aboutContent?.subtitle || "About Us Subtitle"}
               </h2>
-              <p className="text-gray-700 dark:text-gray-300 whitespace-pre-wrap">
+              <p className="text-gray-700 whitespace-pre-wrap">
                 {aboutContent?.description || "About us description..."}
               </p>
             </div>
@@ -524,7 +524,7 @@ const AdminContentAbout = () => {
 
           {/* Images Gallery */}
           <div className="mb-8">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">
               Image Gallery
             </h3>
             {renderImageGallery()}
@@ -534,21 +534,21 @@ const AdminContentAbout = () => {
           {(aboutContent?.missionTitle || aboutContent?.visionTitle) && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
               {aboutContent.missionTitle && (
-                <div className="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                <div className="bg-gray-50 p-6 rounded-lg">
+                  <h3 className="text-xl font-semibold text-gray-900 mb-3">
                     {aboutContent.missionTitle}
                   </h3>
-                  <p className="text-gray-700 dark:text-gray-300">
+                  <p className="text-gray-700">
                     {aboutContent.missionDescription}
                   </p>
                 </div>
               )}
               {aboutContent.visionTitle && (
-                <div className="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                <div className="bg-gray-50 p-6 rounded-lg">
+                  <h3 className="text-xl font-semibold text-gray-900 mb-3">
                     {aboutContent.visionTitle}
                   </h3>
-                  <p className="text-gray-700 dark:text-gray-300">
+                  <p className="text-gray-700">
                     {aboutContent.visionDescription}
                   </p>
                 </div>
@@ -558,7 +558,7 @@ const AdminContentAbout = () => {
 
           {/* Our Journey */}
           <div className="mb-8">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">
               Our Journey
             </h3>
             {renderJourney()}
@@ -566,7 +566,7 @@ const AdminContentAbout = () => {
 
           {/* Why Choose Us */}
           <div className="mb-8">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">
               Why Choose Us
             </h3>
             {renderWhyChooseUs()}
@@ -574,7 +574,7 @@ const AdminContentAbout = () => {
 
           {/* Board of Directors */}
           <div>
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">
               Board of Directors
             </h3>
             {renderBoardOfDirectors()}

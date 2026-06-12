@@ -109,13 +109,13 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white dark:bg-gray-800 rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+      <div className="bg-white  rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white">Upload Report</h2>
+            <h2 className="text-xl font-bold text-gray-900 ">Upload Report</h2>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              className="text-gray-400 hover:text-gray-600 "
               disabled={loading}
             >
               <XMarkIcon className="h-6 w-6" />
@@ -125,7 +125,7 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Phone Number */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700  mb-2">
                 Phone Number (Auto-fills Order ID & Sends WhatsApp)
               </label>
               <input
@@ -133,7 +133,7 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
                 value={formData.phoneNumber}
                 onChange={(e) => setFormData({...formData, phoneNumber: e.target.value})}
                 onBlur={handlePhoneBlur}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                 placeholder="Enter phone number"
                 disabled={loading || fetchingOrder}
               />
@@ -141,7 +141,7 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
 
             {/* Order ID */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700  mb-2">
                 Order ID {!formData.phoneNumber && '*'}
                 {fetchingOrder && <span className="ml-2 text-xs text-blue-500">Fetching latest order...</span>}
               </label>
@@ -150,7 +150,7 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
                 required={!formData.phoneNumber}
                 value={formData.orderId}
                 onChange={(e) => setFormData({...formData, orderId: e.target.value})}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                 placeholder="Enter order ID"
                 disabled={loading || fetchingOrder}
               />
@@ -158,7 +158,7 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
 
             {/* Report Title */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700  mb-2">
                 Report Title *
               </label>
               <input
@@ -166,7 +166,7 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
                 required
                 value={formData.title}
                 onChange={(e) => setFormData({...formData, title: e.target.value})}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                 placeholder="Enter report title"
                 disabled={loading}
               />
@@ -174,14 +174,14 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
 
             {/* Description */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700  mb-2">
                 Description (Optional)
               </label>
               <textarea
                 value={formData.description}
                 onChange={(e) => setFormData({...formData, description: e.target.value})}
                 rows="3"
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                 placeholder="Enter report description"
                 disabled={loading}
               />
@@ -189,19 +189,19 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
 
             {/* File Upload */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700  mb-2">
                 Report File *
               </label>
               
-              <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 dark:border-gray-600 border-dashed rounded-lg hover:border-gray-400 dark:hover:border-gray-500 transition-colors">
+              <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300  border-dashed rounded-lg hover:border-gray-400  transition-colors">
                 <div className="space-y-1 text-center">
                   {file ? (
                     <div className="flex flex-col items-center">
                       <DocumentTextIcon className="h-12 w-12 text-green-500" />
-                      <p className="text-sm font-medium text-gray-900 dark:text-white mt-2">
+                      <p className="text-sm font-medium text-gray-900  mt-2">
                         {fileName}
                       </p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                      <p className="text-xs text-gray-500  mt-1">
                         {(file.size / 1024 / 1024).toFixed(2)} MB
                       </p>
                       <button
@@ -210,7 +210,7 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
                           setFile(null);
                           setFileName('');
                         }}
-                        className="mt-2 text-sm text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
+                        className="mt-2 text-sm text-red-600 hover:text-red-800  "
                       >
                         Remove File
                       </button>
@@ -218,10 +218,10 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
                   ) : (
                     <>
                       <CloudArrowUpIcon className="mx-auto h-12 w-12 text-gray-400" />
-                      <div className="flex text-sm text-gray-600 dark:text-gray-400">
+                      <div className="flex text-sm text-gray-600 ">
                         <label
                           htmlFor="file-upload"
-                          className="relative cursor-pointer bg-white dark:bg-gray-700 rounded-md font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300 focus-within:outline-none"
+                          className="relative cursor-pointer bg-white  rounded-md font-medium text-blue-600 hover:text-blue-500   focus-within:outline-none"
                         >
                           <span>Upload a file</span>
                           <input
@@ -236,7 +236,7 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
                         </label>
                         <p className="pl-1">or drag and drop</p>
                       </div>
-                      <p className="text-xs text-gray-500 dark:text-gray-400">
+                      <p className="text-xs text-gray-500 ">
                         PDF, JPG, PNG, GIF, DOC, DOCX, TXT up to 10MB
                       </p>
                     </>
@@ -246,33 +246,33 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
             </div>
 
             {/* Accepted Formats Info */}
-            <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
-              <h4 className="text-sm font-medium text-blue-700 dark:text-blue-300 mb-2">Accepted Formats:</h4>
+            <div className="bg-blue-50 /20 p-4 rounded-lg">
+              <h4 className="text-sm font-medium text-blue-700  mb-2">Accepted Formats:</h4>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
                 <div className="flex items-center space-x-1">
                   <span className="text-red-500">📄</span>
-                  <span className="text-gray-600 dark:text-gray-400">PDF (.pdf)</span>
+                  <span className="text-gray-600 ">PDF (.pdf)</span>
                 </div>
                 <div className="flex items-center space-x-1">
                   <span className="text-green-500">🖼️</span>
-                  <span className="text-gray-600 dark:text-gray-400">Images (.jpg, .png)</span>
+                  <span className="text-gray-600 ">Images (.jpg, .png)</span>
                 </div>
                 <div className="flex items-center space-x-1">
                   <span className="text-blue-500">📝</span>
-                  <span className="text-gray-600 dark:text-gray-400">Word (.doc, .docx)</span>
+                  <span className="text-gray-600 ">Word (.doc, .docx)</span>
                 </div>
                 <div className="flex items-center space-x-1">
                   <span className="text-gray-500">📋</span>
-                  <span className="text-gray-600 dark:text-gray-400">Text (.txt)</span>
+                  <span className="text-gray-600 ">Text (.txt)</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-6 border-t border-gray-200 dark:border-gray-700 flex justify-end space-x-3">
+            <div className="pt-6 border-t border-gray-200  flex justify-end space-x-3">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50"
+                className="px-4 py-2 border border-gray-300  rounded-lg hover:bg-gray-50  disabled:opacity-50"
                 disabled={loading}
               >
                 Cancel

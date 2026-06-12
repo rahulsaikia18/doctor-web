@@ -224,18 +224,18 @@ const TimeManagement = () => {
 
   const getStatusColor = (isAvailable) => {
     return isAvailable 
-      ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300' 
-      : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300';
+      ? 'bg-green-100 text-green-800' 
+      : 'bg-red-100 text-red-800';
   };
 
   const getSlotTypeColor = (slotType) => {
     const colors = {
-      morning: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300',
-      afternoon: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300',
-      evening: 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300',
-      night: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-300'
+      morning: 'bg-blue-100 text-blue-800',
+      afternoon: 'bg-yellow-100 text-yellow-800',
+      evening: 'bg-purple-100 text-purple-800',
+      night: 'bg-indigo-100 text-indigo-800'
     };
-    return colors[slotType] || 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300';
+    return colors[slotType] || 'bg-gray-100 text-gray-800';
   };
 
   // ==================== COMPUTED VALUES ====================
@@ -278,12 +278,12 @@ const TimeManagement = () => {
   // ==================== RENDER FUNCTIONS ====================
 
   const renderTableRow = (slot) => (
-    <tr key={slot._id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+    <tr key={slot._id} className="hover:bg-gray-50 transition-colors">
       <td className="px-6 py-4">
-        <div className="text-sm font-medium text-gray-900 dark:text-white">
+        <div className="text-sm font-medium text-gray-900">
           {formatDate(slot.date)}
         </div>
-        <div className="text-xs text-gray-500 dark:text-gray-400">
+        <div className="text-xs text-gray-500">
           {slot.dayOfWeek || new Date(slot.date).toLocaleDateString('en-IN', { weekday: 'long' })}
         </div>
       </td>
@@ -293,18 +293,18 @@ const TimeManagement = () => {
         </span>
       </td>
       <td className="px-6 py-4 whitespace-nowrap">
-        <div className="text-sm text-gray-900 dark:text-white">
+        <div className="text-sm text-gray-900">
           {formatTime(slot.startTime)} - {formatTime(slot.endTime)}
         </div>
-        <div className="text-xs text-gray-500 dark:text-gray-400">
+        <div className="text-xs text-gray-500">
           Duration: {slot.duration || '1h'}
         </div>
       </td>
       <td className="px-6 py-4">
-        <div className="text-sm text-gray-900 dark:text-white">
+        <div className="text-sm text-gray-900">
           {slot.bookings || 0} / {slot.maxBookings || 10}
         </div>
-        <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+        <div className="w-full bg-gray-200 rounded-full h-2">
           <div 
             className="bg-blue-600 h-2 rounded-full"
             style={{ 
@@ -324,8 +324,8 @@ const TimeManagement = () => {
             onClick={() => toggleAvailability(slot._id)}
             className={`p-1 rounded ${
               slot.isAvailable 
-                ? 'text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-900/20'
-                : 'text-green-600 hover:text-green-900 dark:text-green-400 dark:hover:text-green-300 hover:bg-green-50 dark:hover:bg-green-900/20'
+                ? 'text-red-600 hover:text-red-900 hover:bg-red-50'
+                : 'text-green-600 hover:text-green-900 hover:bg-green-50'
             } transition-colors`}
             title={slot.isAvailable ? 'Make Unavailable' : 'Make Available'}
           >
@@ -333,14 +333,14 @@ const TimeManagement = () => {
           </button>
           <button
             onClick={() => handleEditClick(slot)}
-            className="text-green-600 hover:text-green-900 dark:text-green-400 dark:hover:text-green-300 p-1 rounded hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors"
+            className="text-green-600 hover:text-green-900 p-1 rounded hover:bg-green-50 transition-colors"
             title="Edit Time Slot"
           >
             <PencilIcon className="h-5 w-5" />
           </button>
           <button
             onClick={() => handleDeleteClick(slot)}
-            className="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300 p-1 rounded hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+            className="text-red-600 hover:text-red-900 p-1 rounded hover:bg-red-50 transition-colors"
             title="Delete Time Slot"
           >
             <TrashIcon className="h-5 w-5" />
@@ -355,8 +355,8 @@ const TimeManagement = () => {
       <td colSpan="6" className="px-6 py-8 text-center">
         <div className="flex flex-col items-center justify-center">
           <ClockIcon className="h-12 w-12 text-gray-400 mb-3" />
-          <p className="text-gray-500 dark:text-gray-400">No time slots found</p>
-          <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
+          <p className="text-gray-500">No time slots found</p>
+          <p className="text-sm text-gray-400 mt-1">
             Add time slots to get started
           </p>
         </div>
@@ -381,8 +381,8 @@ const TimeManagement = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Time Slot Management</h1>
-          <p className="text-gray-600 dark:text-gray-400">Manage appointment time slots</p>
+          <h1 className="text-2xl font-bold text-gray-900">Time Slot Management</h1>
+          <p className="text-gray-600">Manage appointment time slots</p>
         </div>
         <div className="flex space-x-3 mt-4 md:mt-0">
           <button 
@@ -395,7 +395,7 @@ const TimeManagement = () => {
           <button 
             onClick={fetchTimeSlots}
             disabled={loading}
-            className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center space-x-2 transition-colors disabled:opacity-50"
+            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center space-x-2 transition-colors disabled:opacity-50"
           >
             <ArrowPathIcon className={`h-5 w-5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -411,30 +411,30 @@ const TimeManagement = () => {
       </div>
 
       {/* Filters and Search */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+      <div className="bg-white rounded-xl p-6 border border-gray-200">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {/* Date Search */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-gray-700 mb-2">
               Search by Date
             </label>
             <input
               type="date"
               value={searchDate}
               onChange={(e) => setSearchDate(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             />
           </div>
 
           {/* Slot Type Filter */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-gray-700 mb-2">
               Slot Type
             </label>
             <select
               value={slotTypeFilter}
               onChange={(e) => setSlotTypeFilter(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="all">All Types</option>
               {slotTypeOptions.map(type => (
@@ -447,13 +447,13 @@ const TimeManagement = () => {
 
           {/* Availability Filter */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-gray-700 mb-2">
               Availability
             </label>
             <select
               value={availabilityFilter}
               onChange={(e) => setAvailabilityFilter(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="all">All Slots</option>
               <option value="available">Available Only</option>
@@ -463,7 +463,7 @@ const TimeManagement = () => {
 
           {/* Sort Options */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-gray-700 mb-2">
               Sort By
             </label>
             <select
@@ -472,7 +472,7 @@ const TimeManagement = () => {
                 setSortField(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="date">Date</option>
               <option value="startTime">Time</option>
@@ -484,15 +484,15 @@ const TimeManagement = () => {
       </div>
 
       {/* Time Slots Table */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-            <thead className="bg-gray-50 dark:bg-gray-700">
+          <table className="min-w-full divide-y divide-gray-200">
+            <thead className="bg-gray-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('date')}
-                    className="flex items-center space-x-1 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Date</span>
                     {sortField === 'date' && (
@@ -502,10 +502,10 @@ const TimeManagement = () => {
                     )}
                   </button>
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('slotType')}
-                    className="flex items-center space-x-1 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Slot Type</span>
                     {sortField === 'slotType' && (
@@ -515,10 +515,10 @@ const TimeManagement = () => {
                     )}
                   </button>
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('startTime')}
-                    className="flex items-center space-x-1 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Time Range</span>
                     {sortField === 'startTime' && (
@@ -528,10 +528,10 @@ const TimeManagement = () => {
                     )}
                   </button>
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('bookings')}
-                    className="flex items-center space-x-1 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Bookings</span>
                     {sortField === 'bookings' && (
@@ -541,15 +541,15 @@ const TimeManagement = () => {
                     )}
                   </button>
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Status
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+            <tbody className="bg-white divide-y divide-gray-200">
               {loading ? (
                 <tr>
                   <td colSpan="6" className="px-6 py-8 text-center">
@@ -569,9 +569,9 @@ const TimeManagement = () => {
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="px-6 py-4 border-t border-gray-200 dark:border-gray-700">
+          <div className="px-6 py-4 border-t border-gray-200">
             <div className="flex items-center justify-between">
-              <div className="text-sm text-gray-700 dark:text-gray-400">
+              <div className="text-sm text-gray-700">
                 Showing <span className="font-medium">{(currentPage - 1) * itemsPerPage + 1}</span> to{' '}
                 <span className="font-medium">{Math.min(currentPage * itemsPerPage, totalTimeSlots)}</span> of{' '}
                 <span className="font-medium">{totalTimeSlots}</span> time slots
@@ -580,7 +580,7 @@ const TimeManagement = () => {
                 <button
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                   disabled={currentPage === 1}
-                  className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <ChevronLeftIcon className="h-5 w-5" />
                 </button>
@@ -590,7 +590,7 @@ const TimeManagement = () => {
                 <button
                   onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                   disabled={currentPage === totalPages}
-                  className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <ChevronRightIcon className="h-5 w-5" />
                 </button>

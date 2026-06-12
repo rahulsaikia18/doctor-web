@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import Home from "./pages/Home/Home";
 import Test from "./pages/TestAndPackages/Test";
 import Packs from "./pages/TestAndPackages/Packs";
@@ -48,13 +48,16 @@ import JobApplications from "./admin/AdminPages/JobApplications";
 import ManageBlogs from "./admin/AdminPages/ManageBlogs";
 import AdminSettings from "./admin/AdminPages/AdminSettings";
 
-function App() {
+function AppContent() {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith('/admin');
+
   return (
-    <BrowserRouter>
-    {/* <GlobalBannerModal/> */}
-    <AuthModal />
-    <FloatingSupport />
-    <PrescriptionModal />
+    <>
+      {/* <GlobalBannerModal/> */}
+      <AuthModal />
+      {!isAdminRoute && <FloatingSupport />}
+      <PrescriptionModal />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/tests" element={<Test />} />
@@ -70,7 +73,7 @@ function App() {
         <Route path="/package/:packageId/book" element={<PackageBooking />} />
         <Route path="/booking-success" element={<BookingSuccess />} />
         <Route path="/payment-success" element={<PaymentSuccess />} />
-        
+
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/profile" element={<Profile />} />
@@ -79,7 +82,8 @@ function App() {
           <Route path="/address" element={<Address />} />
           <Route path="/reports" element={<DownloadReports />} />
         </Route>
-         {/* Admin Dashboard Routes */}
+
+        {/* Admin Dashboard Routes */}
         <Route element={<Layout />}>
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/users" element={<UserManagement />} />
@@ -107,8 +111,17 @@ function App() {
           {/* <Route path="/admin/content/legal" element={<AdminContentLegal />} />
           <Route path="/admin/content/home" element={<AdminContentHome />} /> */}
         </Route>
+
         <Route path="*" element={<NotFound />} />
       </Routes>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
   );
 }

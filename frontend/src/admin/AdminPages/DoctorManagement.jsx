@@ -359,8 +359,8 @@ const DoctorManagement = () => {
    */
   const getStatusColor = (isAvailable) => {
     return isAvailable 
-      ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300' 
-      : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300';
+      ? 'bg-green-100 text-green-800' 
+      : 'bg-red-100 text-red-800';
   };
 
   /**
@@ -368,8 +368,8 @@ const DoctorManagement = () => {
    */
   const getPopularColor = (isPopular) => {
     return isPopular 
-      ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300' 
-      : 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300';
+      ? 'bg-yellow-100 text-yellow-800' 
+      : 'bg-gray-100 text-gray-800';
   };
 
   /**
@@ -436,7 +436,7 @@ const DoctorManagement = () => {
   const renderTableRow = (doctor) => (
     <tr 
       key={doctor._id} 
-      className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-150"
+      className="hover:bg-gray-50 transition-colors duration-150"
     >
       <td className="px-6 py-4">
         <div className="flex items-center">
@@ -464,17 +464,17 @@ const DoctorManagement = () => {
             )}
           </div>
           <div className="ml-4">
-            <div className="text-sm font-medium text-gray-900 dark:text-white">
+            <div className="text-sm font-medium text-gray-900">
               {doctor.name}
             </div>
             <div className="flex items-center mt-1">
               {renderStars(doctor.rating || 0)}
-              <span className="text-xs text-gray-500 dark:text-gray-400 ml-2">
+              <span className="text-xs text-gray-500 ml-2">
                 {doctor.rating?.toFixed(1) || '0.0'}
               </span>
             </div>
             {doctor.isPopular && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300 mt-1">
+              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-100 text-yellow-800 mt-1">
                 Popular
               </span>
             )}
@@ -482,11 +482,11 @@ const DoctorManagement = () => {
         </div>
       </td>
       <td className="px-6 py-4">
-        <div className="text-sm text-gray-900 dark:text-white">{doctor.specialization}</div>
+        <div className="text-sm text-gray-900">{doctor.specialization}</div>
         {doctor.languages && doctor.languages.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-1">
             {doctor.languages.slice(0, 2).map((lang, idx) => (
-              <span key={idx} className="text-xs px-2 py-0.5 bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300 rounded">
+              <span key={idx} className="text-xs px-2 py-0.5 bg-blue-100 text-blue-800 rounded">
                 {lang}
               </span>
             ))}
@@ -497,18 +497,18 @@ const DoctorManagement = () => {
         )}
       </td>
       <td className="px-6 py-4 whitespace-nowrap">
-        <div className="text-sm text-gray-900 dark:text-white">
+        <div className="text-sm text-gray-900">
           {doctor.experience} years
         </div>
-        <div className="text-xs text-gray-500 dark:text-gray-400">
+        <div className="text-xs text-gray-500">
           Experience
         </div>
       </td>
       <td className="px-6 py-4 whitespace-nowrap">
-        <div className="text-sm font-medium text-gray-900 dark:text-white">
+        <div className="text-sm font-medium text-gray-900">
           {formatCurrency(doctor.consultationFee)}
         </div>
-        <div className="text-xs text-gray-500 dark:text-gray-400">
+        <div className="text-xs text-gray-500">
           Consultation
         </div>
       </td>
@@ -521,21 +521,21 @@ const DoctorManagement = () => {
         <div className="flex items-center space-x-2">
           <button
             onClick={() => fetchDoctorDetails(doctor._id)}
-            className="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300 p-1 rounded hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+            className="text-blue-600 hover:text-blue-900 p-1 rounded hover:bg-blue-50 transition-colors"
             title="View Details"
           >
             <EyeIcon className="h-5 w-5" />
           </button>
           <button
             onClick={() => handleEditClick(doctor)}
-            className="text-green-600 hover:text-green-900 dark:text-green-400 dark:hover:text-green-300 p-1 rounded hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors"
+            className="text-green-600 hover:text-green-900 p-1 rounded hover:bg-green-50 transition-colors"
             title="Edit Doctor"
           >
             <PencilIcon className="h-5 w-5" />
           </button>
           <button
             onClick={() => handleDeleteClick(doctor)}
-            className="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300 p-1 rounded hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+            className="text-red-600 hover:text-red-900 p-1 rounded hover:bg-red-50 transition-colors"
             title="Delete Doctor"
           >
             <TrashIcon className="h-5 w-5" />
@@ -550,9 +550,9 @@ const DoctorManagement = () => {
       <td colSpan="6" className="px-6 py-8 text-center">
         <div className="flex flex-col items-center justify-center">
           <UserIcon className="h-12 w-12 text-gray-400 mb-3" />
-          <p className="text-gray-500 dark:text-gray-400">No doctors found</p>
+          <p className="text-gray-500">No doctors found</p>
           {searchTerm && (
-            <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
+            <p className="text-sm text-gray-400 mt-1">
               Try a different search term
             </p>
           )}
@@ -578,8 +578,8 @@ const DoctorManagement = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Doctor Management</h1>
-          <p className="text-gray-600 dark:text-gray-400">Manage all doctors and their details</p>
+          <h1 className="text-2xl font-bold text-gray-900">Doctor Management</h1>
+          <p className="text-gray-600">Manage all doctors and their details</p>
         </div>
         <div className="flex space-x-3 mt-4 md:mt-0">
           <button 
@@ -592,7 +592,7 @@ const DoctorManagement = () => {
           <button 
             onClick={fetchDoctors}
             disabled={loading}
-            className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center space-x-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center space-x-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <ArrowPathIcon className={`h-5 w-5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -608,7 +608,7 @@ const DoctorManagement = () => {
       </div>
 
       {/* Filters and Search */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+      <div className="bg-white rounded-xl p-6 border border-gray-200">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
           {/* Search */}
           <div className="relative">
@@ -618,7 +618,7 @@ const DoctorManagement = () => {
               placeholder="Search doctors..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+              className="pl-10 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             />
           </div>
 
@@ -626,7 +626,7 @@ const DoctorManagement = () => {
           <select
             value={specializationFilter}
             onChange={(e) => setSpecializationFilter(e.target.value)}
-            className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           >
             <option value="all">All Specializations</option>
             {specializations.map(spec => (
@@ -638,7 +638,7 @@ const DoctorManagement = () => {
           <select
             value={availabilityFilter}
             onChange={(e) => setAvailabilityFilter(e.target.value)}
-            className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           >
             <option value="all">All Availability</option>
             <option value="available">Available</option>
@@ -649,7 +649,7 @@ const DoctorManagement = () => {
           <select
             value={popularFilter}
             onChange={(e) => setPopularFilter(e.target.value)}
-            className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           >
             <option value="all">All Doctors</option>
             <option value="popular">Popular Only</option>
@@ -660,7 +660,7 @@ const DoctorManagement = () => {
           <select
             value={stateFilter}
             onChange={(e) => setStateFilter(e.target.value)}
-            className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           >
             <option value="all">All States</option>
             {states.map(state => (
@@ -671,15 +671,15 @@ const DoctorManagement = () => {
       </div>
 
       {/* Doctors Table */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-            <thead className="bg-gray-50 dark:bg-gray-700">
+          <table className="min-w-full divide-y divide-gray-200">
+            <thead className="bg-gray-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('name')}
-                    className="flex items-center space-x-1 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Doctor</span>
                     {sortField === 'name' && (
@@ -689,13 +689,13 @@ const DoctorManagement = () => {
                     )}
                   </button>
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Specialization
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('experience')}
-                    className="flex items-center space-x-1 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Experience</span>
                     {sortField === 'experience' && (
@@ -705,10 +705,10 @@ const DoctorManagement = () => {
                     )}
                   </button>
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('consultationFee')}
-                    className="flex items-center space-x-1 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Fee</span>
                     {sortField === 'consultationFee' && (
@@ -718,15 +718,15 @@ const DoctorManagement = () => {
                     )}
                   </button>
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Status
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+            <tbody className="bg-white divide-y divide-gray-200">
               {loading ? (
                 <tr>
                   <td colSpan="6" className="px-6 py-8 text-center">

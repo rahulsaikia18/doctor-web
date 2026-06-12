@@ -185,14 +185,14 @@ const PrescriptionManagement = () => {
 
   const getStatusColor = (status) => {
     const colors = {
-      new: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-300',
-      pending: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300',
-      processing: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300',
-      reviewed: 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300',
-      approved: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300',
-      rejected: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300'
+      new: 'bg-indigo-100 text-indigo-800',
+      pending: 'bg-yellow-100 text-yellow-800',
+      processing: 'bg-blue-100 text-blue-800',
+      reviewed: 'bg-purple-100 text-purple-800',
+      approved: 'bg-green-100 text-green-800',
+      rejected: 'bg-red-100 text-red-800'
     };
-    return colors[status] || 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300';
+    return colors[status] || 'bg-gray-100 text-gray-800';
   };
 
   const getStatusIcon = (status) => {
@@ -253,28 +253,28 @@ const PrescriptionManagement = () => {
     const StatusIcon = getStatusIcon(prescription.status);
     
     return (
-      <tr key={prescription._id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+      <tr key={prescription._id} className="hover:bg-gray-50 transition-colors">
         <td className="px-6 py-4">
-          <div className="text-sm font-medium text-gray-900 dark:text-white">
+          <div className="text-sm font-medium text-gray-900">
             {prescription.prescriptionId || `PR${prescription._id.slice(-8)}`}
           </div>
-          <div className="text-xs text-gray-500 dark:text-gray-400">
+          <div className="text-xs text-gray-500">
             {formatDate(prescription.createdAt)}
           </div>
         </td>
         <td className="px-6 py-4">
-          <div className="text-sm text-gray-900 dark:text-white">
+          <div className="text-sm text-gray-900">
             {prescription.user?.fullName || prescription.name || 'N/A'}
           </div>
-          <div className="text-xs text-gray-500 dark:text-gray-400">
+          <div className="text-xs text-gray-500">
             {prescription.user?.phoneNumber || prescription.phoneNumber || 'No phone'}
           </div>
         </td>
         <td className="px-6 py-4">
-          <div className="text-sm text-gray-900 dark:text-white">
+          <div className="text-sm text-gray-900">
             {prescription.doctorName || 'Not specified'}
           </div>
-          <div className="text-xs text-gray-500 dark:text-gray-400">
+          <div className="text-xs text-gray-500">
             {prescription.specialization || 'General'}
           </div>
         </td>
@@ -287,7 +287,7 @@ const PrescriptionManagement = () => {
           </div>
         </td>
         <td className="px-6 py-4 whitespace-nowrap">
-          <div className="text-sm text-gray-900 dark:text-white">
+          <div className="text-sm text-gray-900">
             {prescription.medications?.length || 0} medications
           </div>
         </td>
@@ -295,7 +295,7 @@ const PrescriptionManagement = () => {
           <div className="flex items-center space-x-2">
             <button
               onClick={() => handleViewPrescription(prescription)}
-              className="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300 p-1 rounded hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+              className="text-blue-600 hover:text-blue-900 p-1 rounded hover:bg-blue-50 transition-colors"
               title="View Details"
             >
               <EyeIcon className="h-5 w-5" />
@@ -311,9 +311,9 @@ const PrescriptionManagement = () => {
       <td colSpan="6" className="px-6 py-8 text-center">
         <div className="flex flex-col items-center justify-center">
           <DocumentTextIcon className="h-12 w-12 text-gray-400 mb-3" />
-          <p className="text-gray-500 dark:text-gray-400">No prescriptions found</p>
+          <p className="text-gray-500">No prescriptions found</p>
           {searchTerm && (
-            <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
+            <p className="text-sm text-gray-400 mt-1">
               Try a different search term
             </p>
           )}
@@ -339,14 +339,14 @@ const PrescriptionManagement = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Prescription Management</h1>
-          <p className="text-gray-600 dark:text-gray-400">Manage and review all prescriptions</p>
+          <h1 className="text-2xl font-bold text-gray-900">Prescription Management</h1>
+          <p className="text-gray-600">Manage and review all prescriptions</p>
         </div>
         <div className="flex space-x-3 mt-4 md:mt-0">
           <button 
             onClick={fetchPrescriptions}
             disabled={loading}
-            className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center space-x-2 transition-colors disabled:opacity-50"
+            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center space-x-2 transition-colors disabled:opacity-50"
           >
             <ArrowPathIcon className={`h-5 w-5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -362,7 +362,7 @@ const PrescriptionManagement = () => {
       </div>
 
       {/* Filters and Search */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+      <div className="bg-white rounded-xl p-6 border border-gray-200">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Search */}
           <div className="relative">
@@ -372,7 +372,7 @@ const PrescriptionManagement = () => {
               placeholder="Search prescriptions..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+              className="pl-10 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             />
           </div>
 
@@ -380,7 +380,7 @@ const PrescriptionManagement = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           >
             <option value="all">All Status</option>
             {statusOptions.map(status => (
@@ -394,7 +394,7 @@ const PrescriptionManagement = () => {
           <select
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value)}
-            className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           >
             <option value="all">All Time</option>
             <option value="today">Today</option>
@@ -405,15 +405,15 @@ const PrescriptionManagement = () => {
       </div>
 
       {/* Prescriptions Table */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-            <thead className="bg-gray-50 dark:bg-gray-700">
+          <table className="min-w-full divide-y divide-gray-200">
+            <thead className="bg-gray-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('createdAt')}
-                    className="flex items-center space-x-1 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Prescription ID & Date</span>
                     {sortField === 'createdAt' && (
@@ -423,24 +423,24 @@ const PrescriptionManagement = () => {
                     )}
                   </button>
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Patient
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Doctor
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Status
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Medications
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+            <tbody className="bg-white divide-y divide-gray-200">
               {loading ? (
                 <tr>
                   <td colSpan="6" className="px-6 py-8 text-center">
@@ -460,9 +460,9 @@ const PrescriptionManagement = () => {
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="px-6 py-4 border-t border-gray-200 dark:border-gray-700">
+          <div className="px-6 py-4 border-t border-gray-200">
             <div className="flex items-center justify-between">
-              <div className="text-sm text-gray-700 dark:text-gray-400">
+              <div className="text-sm text-gray-700">
                 Showing <span className="font-medium">{(currentPage - 1) * itemsPerPage + 1}</span> to{' '}
                 <span className="font-medium">{Math.min(currentPage * itemsPerPage, totalPrescriptions)}</span> of{' '}
                 <span className="font-medium">{totalPrescriptions}</span> prescriptions
@@ -471,7 +471,7 @@ const PrescriptionManagement = () => {
                 <button
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                   disabled={currentPage === 1}
-                  className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <ChevronLeftIcon className="h-5 w-5" />
                 </button>
@@ -481,7 +481,7 @@ const PrescriptionManagement = () => {
                 <button
                   onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                   disabled={currentPage === totalPages}
-                  className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <ChevronRightIcon className="h-5 w-5" />
                 </button>

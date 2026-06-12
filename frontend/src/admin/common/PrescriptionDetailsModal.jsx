@@ -51,18 +51,18 @@ const PrescriptionDetailsModal = ({
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white dark:bg-gray-800 rounded-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+      <div className="bg-white  rounded-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">Prescription Details</h2>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+              <h2 className="text-xl font-bold text-gray-900 ">Prescription Details</h2>
+              <p className="text-sm text-gray-600 ">
                 #{prescription.prescriptionId || `PR${prescription._id.slice(-8)}`}
               </p>
             </div>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              className="text-gray-400 hover:text-gray-600 "
             >
               <XMarkIcon className="h-6 w-6" />
             </button>
@@ -71,49 +71,49 @@ const PrescriptionDetailsModal = ({
           <div className="space-y-6">
             {/* Prescription Summary */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Patient Information</h3>
+              <div className="bg-gray-50  p-4 rounded-lg">
+                <h3 className="text-sm font-medium text-gray-500  mb-2">Patient Information</h3>
                 <div className="space-y-2">
                   <div className="flex items-center space-x-2">
                     <UserIcon className="h-4 w-4 text-gray-400" />
-                    <span className="text-sm text-gray-900 dark:text-white">{prescription.name || prescription.user?.fullName || 'N/A'}</span>
+                    <span className="text-sm text-gray-900 ">{prescription.name || prescription.user?.fullName || 'N/A'}</span>
                   </div>
                   <div className="flex items-center space-x-2">
                     <PhoneIcon className="h-4 w-4 text-gray-400" />
-                    <span className="text-sm text-gray-900 dark:text-white">{prescription.phoneNumber || prescription.user?.phoneNumber || 'N/A'}</span>
+                    <span className="text-sm text-gray-900 ">{prescription.phoneNumber || prescription.user?.phoneNumber || 'N/A'}</span>
                   </div>
                   {prescription.email && (
                     <div className="flex items-center space-x-2">
-                      <span className="text-sm text-gray-900 dark:text-white">{prescription.email}</span>
+                      <span className="text-sm text-gray-900 ">{prescription.email}</span>
                     </div>
                   )}
                   {prescription.city && (
                     <div className="flex items-center space-x-2">
-                      <span className="text-sm text-gray-900 dark:text-white">{prescription.city}</span>
+                      <span className="text-sm text-gray-900 ">{prescription.city}</span>
                     </div>
                   )}
                 </div>
               </div>
 
-              <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Prescription Details</h3>
+              <div className="bg-gray-50  p-4 rounded-lg">
+                <h3 className="text-sm font-medium text-gray-500  mb-2">Prescription Details</h3>
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-600 dark:text-gray-300">Date:</span>
-                    <span className="text-sm font-medium text-gray-900 dark:text-white">
+                    <span className="text-sm text-gray-600 ">Date:</span>
+                    <span className="text-sm font-medium text-gray-900 ">
                       {formatDate(prescription.createdAt)}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-600 dark:text-gray-300">Status:</span>
+                    <span className="text-sm text-gray-600 ">Status:</span>
                     <span className={`px-2 py-1 text-xs font-semibold rounded-full ${getStatusColor(prescription.status)}`}>
                       {prescription.status.charAt(0).toUpperCase() + prescription.status.slice(1)}
                     </span>
                   </div>
                   {prescription.validUntil && (
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-600 dark:text-gray-300">Valid Until:</span>
-                      <span className="text-sm font-medium text-gray-900 dark:text-white">
+                      <span className="text-sm text-gray-600 ">Valid Until:</span>
+                      <span className="text-sm font-medium text-gray-900 ">
                         {new Date(prescription.validUntil).toLocaleDateString()}
                       </span>
                     </div>
@@ -125,8 +125,8 @@ const PrescriptionDetailsModal = ({
             {/* Uploaded Prescription */}
             {prescription.prescriptionFile && (
               <div>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Uploaded Prescription Document</h3>
-                <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                <h3 className="text-lg font-semibold text-gray-900  mb-4">Uploaded Prescription Document</h3>
+                <div className="bg-gray-50  p-4 rounded-lg">
                   <div className="flex items-center space-x-4">
                     <a 
                       href={getFileUrl(prescription.prescriptionFile)} 
@@ -151,7 +151,7 @@ const PrescriptionDetailsModal = ({
                       <img 
                         src={getFileUrl(prescription.prescriptionFile)} 
                         alt="Prescription Preview" 
-                        className="max-w-full h-auto rounded shadow-sm border border-gray-200 dark:border-gray-600 hover:opacity-90 transition-opacity"
+                        className="max-w-full h-auto rounded shadow-sm border border-gray-200  hover:opacity-90 transition-opacity"
                         style={{ maxHeight: '300px' }}
                       />
                     </div>
@@ -163,18 +163,18 @@ const PrescriptionDetailsModal = ({
             {/* Diagnosis & Symptoms */}
             {(prescription.diagnosis || prescription.symptoms) && (
               <div>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Medical Information</h3>
+                <h3 className="text-lg font-semibold text-gray-900  mb-4">Medical Information</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {prescription.diagnosis && (
-                    <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                      <h4 className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Diagnosis</h4>
-                      <p className="text-sm text-gray-900 dark:text-white">{prescription.diagnosis}</p>
+                    <div className="bg-gray-50  p-4 rounded-lg">
+                      <h4 className="text-sm font-medium text-gray-500  mb-2">Diagnosis</h4>
+                      <p className="text-sm text-gray-900 ">{prescription.diagnosis}</p>
                     </div>
                   )}
                   {prescription.symptoms && (
-                    <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                      <h4 className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Symptoms</h4>
-                      <p className="text-sm text-gray-900 dark:text-white">{prescription.symptoms}</p>
+                    <div className="bg-gray-50  p-4 rounded-lg">
+                      <h4 className="text-sm font-medium text-gray-500  mb-2">Symptoms</h4>
+                      <p className="text-sm text-gray-900 ">{prescription.symptoms}</p>
                     </div>
                   )}
                 </div>
@@ -184,56 +184,56 @@ const PrescriptionDetailsModal = ({
             {/* Medications */}
             {prescription.medications && prescription.medications.length > 0 && (
               <div>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Medications</h3>
+                <h3 className="text-lg font-semibold text-gray-900  mb-4">Medications</h3>
                 <div className="overflow-x-auto">
-                  <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                    <thead className="bg-gray-50 dark:bg-gray-700">
+                  <table className="min-w-full divide-y divide-gray-200 ">
+                    <thead className="bg-gray-50 ">
                       <tr>
-                        <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                        <th className="px-4 py-3 text-left text-xs font-medium text-gray-500  uppercase tracking-wider">
                           Medication
                         </th>
-                        <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                        <th className="px-4 py-3 text-left text-xs font-medium text-gray-500  uppercase tracking-wider">
                           Dosage
                         </th>
-                        <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                        <th className="px-4 py-3 text-left text-xs font-medium text-gray-500  uppercase tracking-wider">
                           Frequency
                         </th>
-                        <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                        <th className="px-4 py-3 text-left text-xs font-medium text-gray-500  uppercase tracking-wider">
                           Duration
                         </th>
-                        <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                        <th className="px-4 py-3 text-left text-xs font-medium text-gray-500  uppercase tracking-wider">
                           Instructions
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                    <tbody className="bg-white  divide-y divide-gray-200 ">
                       {prescription.medications.map((med, index) => (
                         <tr key={index}>
                           <td className="px-4 py-3">
-                            <div className="text-sm font-medium text-gray-900 dark:text-white">
+                            <div className="text-sm font-medium text-gray-900 ">
                               {med.name}
                             </div>
-                            <div className="text-xs text-gray-500 dark:text-gray-400">
+                            <div className="text-xs text-gray-500 ">
                               {med.type}
                             </div>
                           </td>
                           <td className="px-4 py-3">
-                            <div className="text-sm text-gray-900 dark:text-white">
+                            <div className="text-sm text-gray-900 ">
                               {med.dosage}
                             </div>
                           </td>
                           <td className="px-4 py-3">
-                            <div className="text-sm text-gray-900 dark:text-white">
+                            <div className="text-sm text-gray-900 ">
                               {med.frequency}
                             </div>
                           </td>
                           <td className="px-4 py-3">
-                            <div className="text-sm text-gray-900 dark:text-white">
+                            <div className="text-sm text-gray-900 ">
                               {med.duration}
                             </div>
                           </td>
                           <td className="px-4 py-3">
-                            <div className="text-sm text-gray-900 dark:text-white">
+                            <div className="text-sm text-gray-900 ">
                               {med.instructions || 'As directed'}
                             </div>
                           </td>
@@ -248,9 +248,9 @@ const PrescriptionDetailsModal = ({
             {/* Instructions & Notes */}
             {prescription.instructions && (
               <div>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Doctor's Instructions</h3>
-                <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                  <p className="text-sm text-gray-900 dark:text-white whitespace-pre-wrap">
+                <h3 className="text-lg font-semibold text-gray-900  mb-4">Doctor's Instructions</h3>
+                <div className="bg-gray-50  p-4 rounded-lg">
+                  <p className="text-sm text-gray-900  whitespace-pre-wrap">
                     {prescription.instructions}
                   </p>
                 </div>
@@ -259,10 +259,10 @@ const PrescriptionDetailsModal = ({
 
             {/* Update Status */}
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Update Prescription Status</h3>
+              <h3 className="text-lg font-semibold text-gray-900  mb-4">Update Prescription Status</h3>
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-gray-700  mb-2">
                     Status
                   </label>
                   <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
@@ -276,15 +276,15 @@ const PrescriptionDetailsModal = ({
                           onClick={() => setStatus(option.value)}
                           className={`p-3 rounded-lg border flex flex-col items-center justify-center transition-colors ${
                             isSelected
-                              ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
-                              : 'border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'
+                              ? 'border-blue-500 bg-blue-50 /20'
+                              : 'border-gray-300  hover:bg-gray-50 '
                           }`}
                         >
                           <Icon className={`h-5 w-5 mb-1 ${
-                            isSelected ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400'
+                            isSelected ? 'text-blue-600 ' : 'text-gray-400'
                           }`} />
                           <span className={`text-xs font-medium ${
-                            isSelected ? 'text-blue-600 dark:text-blue-400' : 'text-gray-600 dark:text-gray-400'
+                            isSelected ? 'text-blue-600 ' : 'text-gray-600 '
                           }`}>
                             {option.label}
                           </span>
@@ -295,14 +295,14 @@ const PrescriptionDetailsModal = ({
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-gray-700  mb-2">
                     Notes (Optional)
                   </label>
                   <textarea
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     rows="3"
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                    className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                     placeholder="Add any notes or comments..."
                   />
                 </div>

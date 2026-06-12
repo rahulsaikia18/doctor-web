@@ -229,15 +229,15 @@ const PackageFormModal = ({
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white dark:bg-gray-800 rounded-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+      <div className="bg-white  rounded-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+            <h2 className="text-xl font-bold text-gray-900 ">
               {mode === "add" ? "Add New Package" : "Edit Package"}
             </h2>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              className="text-gray-400 hover:text-gray-600 "
               disabled={loading}
             >
               <XMarkIcon className="h-6 w-6" />
@@ -247,7 +247,7 @@ const PackageFormModal = ({
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Image Upload Section */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700  mb-2">
                 Package Image
               </label>
               <div className="flex items-center space-x-4">
@@ -284,11 +284,11 @@ const PackageFormModal = ({
                   />
                   <label
                     htmlFor="image-upload"
-                    className="cursor-pointer px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                    className="cursor-pointer px-4 py-2 bg-gray-100  text-gray-700  rounded-lg hover:bg-gray-200  transition-colors"
                   >
                     {imagePreview ? "Change Image" : "Upload Image"}
                   </label>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+                  <p className="text-xs text-gray-500  mt-2">
                     Recommended size: 400x300px
                   </p>
                 </div>
@@ -298,7 +298,7 @@ const PackageFormModal = ({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Name */}
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700  mb-2">
                   Package Name *
                 </label>
                 <input
@@ -308,7 +308,7 @@ const PackageFormModal = ({
                   onChange={(e) =>
                     setFormData({ ...formData, name: e.target.value })
                   }
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                   placeholder="Enter package name"
                   disabled={loading}
                 />
@@ -316,7 +316,7 @@ const PackageFormModal = ({
 
               {/* Category */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700  mb-2">
                   Category *
                 </label>
                 <input
@@ -326,7 +326,7 @@ const PackageFormModal = ({
                   onChange={(e) =>
                     setFormData({ ...formData, category: e.target.value })
                   }
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                   placeholder="Full Body, Diabetes, Cardiac, etc."
                   disabled={loading}
                 />
@@ -334,7 +334,7 @@ const PackageFormModal = ({
 
               {/* Suitable For */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700  mb-2">
                   Suitable For (comma-separated)
                 </label>
                 <input
@@ -343,7 +343,7 @@ const PackageFormModal = ({
                   onChange={(e) =>
                     setFormData({ ...formData, suitableFor: e.target.value })
                   }
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                   placeholder="Male, Female, Senior Citizen, etc."
                   disabled={loading}
                 />
@@ -351,7 +351,7 @@ const PackageFormModal = ({
 
               {/* Package Price */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700  mb-2">
                   Package Price (₹) *
                 </label>
                 <input
@@ -363,7 +363,7 @@ const PackageFormModal = ({
                   onChange={(e) =>
                     setFormData({ ...formData, price: e.target.value })
                   }
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                   placeholder="Package price in INR"
                   disabled={loading}
                 />
@@ -371,7 +371,7 @@ const PackageFormModal = ({
 
               {/* Original Price */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700  mb-2">
                   Original Price (₹)
                 </label>
                 <input
@@ -382,7 +382,7 @@ const PackageFormModal = ({
                   onChange={(e) =>
                     setFormData({ ...formData, originalPrice: e.target.value })
                   }
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                   placeholder="Original price (if different)"
                   disabled={loading}
                 />
@@ -390,7 +390,7 @@ const PackageFormModal = ({
 
               {/* Profiles Count */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700  mb-2">
                   Number of Profiles
                 </label>
                 <input
@@ -400,7 +400,7 @@ const PackageFormModal = ({
                   onChange={(e) =>
                     setFormData({ ...formData, profiles: e.target.value })
                   }
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                   placeholder="e.g., 12"
                   disabled={loading}
                 />
@@ -408,7 +408,7 @@ const PackageFormModal = ({
 
               {/* Test Count */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700  mb-2">
                   Number of Tests
                 </label>
                 <input
@@ -418,7 +418,7 @@ const PackageFormModal = ({
                   onChange={(e) =>
                     setFormData({ ...formData, testCount: e.target.value })
                   }
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                   placeholder="e.g., 15"
                   disabled={loading}
                 />
@@ -426,7 +426,7 @@ const PackageFormModal = ({
 
               {/* Parameter Count */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-700  mb-2">
                   Number of Parameters
                 </label>
                 <input
@@ -436,7 +436,7 @@ const PackageFormModal = ({
                   onChange={(e) =>
                     setFormData({ ...formData, parameterCount: e.target.value })
                   }
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                   placeholder="e.g., 87"
                   disabled={loading}
                 />
@@ -445,7 +445,7 @@ const PackageFormModal = ({
 
             {/* Description */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700  mb-2">
                 Description
               </label>
               <textarea
@@ -454,7 +454,7 @@ const PackageFormModal = ({
                   setFormData({ ...formData, description: e.target.value })
                 }
                 rows="3"
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                 placeholder="Enter package description"
                 disabled={loading}
               />
@@ -462,7 +462,7 @@ const PackageFormModal = ({
 
             {/* Test Selection */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700  mb-2">
                 Select Tests *
               </label>
 
@@ -472,7 +472,7 @@ const PackageFormModal = ({
                   type="text"
                   value={testSearch}
                   onChange={(e) => setTestSearch(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                   placeholder="Search tests..."
                   disabled={loading}
                 />
@@ -480,19 +480,19 @@ const PackageFormModal = ({
 
               {/* Selected Tests Summary */}
               {selectedTests.length > 0 && (
-                <div className="mb-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                <div className="mb-4 p-3 bg-blue-50 /20 rounded-lg">
                   <div className="flex justify-between items-center mb-2">
-                    <span className="text-sm font-medium text-blue-700 dark:text-blue-300">
+                    <span className="text-sm font-medium text-blue-700 ">
                       {selectedTests.length} tests selected
                     </span>
                     {savings.savings > 0 && (
-                      <span className="text-sm font-bold text-green-600 dark:text-green-400">
+                      <span className="text-sm font-bold text-green-600 ">
                         Save ₹{savings.savings.toFixed(0)} ({savings.percentage}
                         %)
                       </span>
                     )}
                   </div>
-                  <div className="text-xs text-blue-600 dark:text-blue-400">
+                  <div className="text-xs text-blue-600 ">
                     Total original price: ₹
                     {calculateTotalOriginalPrice().toFixed(0)}
                   </div>
@@ -500,13 +500,13 @@ const PackageFormModal = ({
               )}
 
               {/* Tests List */}
-              <div className="max-h-64 overflow-y-auto border border-gray-200 dark:border-gray-700 rounded-lg">
+              <div className="max-h-64 overflow-y-auto border border-gray-200  rounded-lg">
                 {filteredTests.length === 0 ? (
-                  <div className="p-4 text-center text-gray-500 dark:text-gray-400">
+                  <div className="p-4 text-center text-gray-500 ">
                     No tests found
                   </div>
                 ) : (
-                  <div className="divide-y divide-gray-200 dark:divide-gray-700">
+                  <div className="divide-y divide-gray-200 ">
                     {filteredTests.map((test) => {
                       const isSelected = selectedTests.some(
                         (t) => t._id === test._id,
@@ -514,16 +514,16 @@ const PackageFormModal = ({
                       return (
                         <div
                           key={test._id}
-                          className={`p-3 flex items-center justify-between cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 ${isSelected ? "bg-blue-50 dark:bg-blue-900/20" : ""}`}
+                          className={`p-3 flex items-center justify-between cursor-pointer hover:bg-gray-50  ${isSelected ? "bg-blue-50 /20" : ""}`}
                           onClick={() => toggleTestSelection(test)}
                         >
                           <div className="flex-1">
                             <div className="flex items-center justify-between">
                               <div>
-                                <div className="text-sm font-medium text-gray-900 dark:text-white">
+                                <div className="text-sm font-medium text-gray-900 ">
                                   {test.title}
                                 </div>
-                                <div className="text-xs text-gray-500 dark:text-gray-400">
+                                <div className="text-xs text-gray-500 ">
                                   {test.category} • ₹{test.price || 0}
                                 </div>
                               </div>
@@ -542,7 +542,7 @@ const PackageFormModal = ({
 
             {/* Benefits */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700  mb-2">
                 Benefits (comma-separated)
               </label>
               <textarea
@@ -551,7 +551,7 @@ const PackageFormModal = ({
                   setFormData({ ...formData, benefits: e.target.value })
                 }
                 rows="2"
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                 placeholder="Benefit 1, Benefit 2, Benefit 3"
                 disabled={loading}
               />
@@ -559,7 +559,7 @@ const PackageFormModal = ({
 
             {/* Conditions */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700  mb-2">
                 Conditions & Terms
               </label>
               <textarea
@@ -568,7 +568,7 @@ const PackageFormModal = ({
                   setFormData({ ...formData, conditions: e.target.value })
                 }
                 rows="3"
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                 placeholder="Terms and conditions"
                 disabled={loading}
               />
@@ -589,7 +589,7 @@ const PackageFormModal = ({
                 />
                 <label
                   htmlFor="isActive"
-                  className="ml-2 text-sm text-gray-700 dark:text-gray-300"
+                  className="ml-2 text-sm text-gray-700 "
                 >
                   Active Package
                 </label>
@@ -607,18 +607,18 @@ const PackageFormModal = ({
                 />
                 <label
                   htmlFor="isPopular"
-                  className="ml-2 text-sm text-gray-700 dark:text-gray-300"
+                  className="ml-2 text-sm text-gray-700 "
                 >
                   Mark as Popular
                 </label>
               </div>
             </div>
 
-            <div className="pt-6 border-t border-gray-200 dark:border-gray-700 flex justify-end space-x-3">
+            <div className="pt-6 border-t border-gray-200  flex justify-end space-x-3">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50"
+                className="px-4 py-2 border border-gray-300  rounded-lg hover:bg-gray-50  disabled:opacity-50"
                 disabled={loading}
               >
                 Cancel

@@ -245,10 +245,10 @@ const ReportManagement = () => {
 
   const getFileTypeColor = (fileUrl) => {
     const extension = fileUrl?.split('.').pop().toLowerCase();
-    if (extension === 'pdf') return 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300';
-    if (['jpg', 'jpeg', 'png', 'gif'].includes(extension)) return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300';
-    if (['doc', 'docx', 'txt'].includes(extension)) return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300';
-    return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300';
+    if (extension === 'pdf') return 'bg-red-100 text-red-800';
+    if (['jpg', 'jpeg', 'png', 'gif'].includes(extension)) return 'bg-green-100 text-green-800';
+    if (['doc', 'docx', 'txt'].includes(extension)) return 'bg-blue-100 text-blue-800';
+    return 'bg-gray-100 text-gray-800';
   };
 
   // ==================== COMPUTED VALUES ====================
@@ -291,35 +291,35 @@ const ReportManagement = () => {
   // ==================== RENDER FUNCTIONS ====================
 
   const renderTableRow = (report) => (
-    <tr key={report._id || report.fileUrl} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+    <tr key={report._id || report.fileUrl} className="hover:bg-gray-50 transition-colors">
       <td className="px-6 py-4">
         <div className="flex items-center">
-          <div className="p-3 bg-gray-100 dark:bg-gray-700 rounded-lg">
+          <div className="p-3 bg-gray-100 rounded-lg">
             <span className="text-lg">{getFileTypeIcon(report.fileUrl)}</span>
           </div>
           <div className="ml-4">
-            <div className="text-sm font-medium text-gray-900 dark:text-white">
+            <div className="text-sm font-medium text-gray-900">
               {report.title}
             </div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">
+            <div className="text-xs text-gray-500">
               {report.description || 'No description'}
             </div>
           </div>
         </div>
       </td>
       <td className="px-6 py-4">
-        <div className="text-sm text-gray-900 dark:text-white">
+        <div className="text-sm text-gray-900">
           {report.orderId}
         </div>
-        <div className="text-xs text-gray-500 dark:text-gray-400">
+        <div className="text-xs text-gray-500">
           Order
         </div>
       </td>
       <td className="px-6 py-4">
-        <div className="text-sm text-gray-900 dark:text-white">
+        <div className="text-sm text-gray-900">
           {report.patientName || 'N/A'}
         </div>
-        <div className="text-xs text-gray-500 dark:text-gray-400">
+        <div className="text-xs text-gray-500">
           Patient
         </div>
       </td>
@@ -329,10 +329,10 @@ const ReportManagement = () => {
         </span>
       </td>
       <td className="px-6 py-4 whitespace-nowrap">
-        <div className="text-sm text-gray-900 dark:text-white">
+        <div className="text-sm text-gray-900">
           {formatDate(report.uploadedAt)}
         </div>
-        <div className="text-xs text-gray-500 dark:text-gray-400">
+        <div className="text-xs text-gray-500">
           Uploaded by {report.uploadedBy?.name || 'Admin'}
         </div>
       </td>
@@ -340,14 +340,14 @@ const ReportManagement = () => {
         <div className="flex items-center space-x-2">
           <button
             onClick={() => handleDownloadReport(report.fileUrl, report.title)}
-            className="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300 p-1 rounded hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+            className="text-blue-600 hover:text-blue-900 p-1 rounded hover:bg-blue-50 transition-colors"
             title="Download Report"
           >
             <ArrowDownTrayIcon className="h-5 w-5" />
           </button>
           <button
             onClick={() => window.open(`${AppUrl}${report.fileUrl}`, '_blank')}
-            className="text-green-600 hover:text-green-900 dark:text-green-400 dark:hover:text-green-300 p-1 rounded hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors"
+            className="text-green-600 hover:text-green-900 p-1 rounded hover:bg-green-50 transition-colors"
             title="View Report"
           >
             <EyeIcon className="h-5 w-5" />
@@ -357,7 +357,7 @@ const ReportManagement = () => {
               setReportToDelete(report);
               setShowDeleteModal(true);
             }}
-            className="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300 p-1 rounded hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+            className="text-red-600 hover:text-red-900 p-1 rounded hover:bg-red-50 transition-colors"
             title="Delete Report"
           >
             <TrashIcon className="h-5 w-5" />
@@ -372,8 +372,8 @@ const ReportManagement = () => {
       <td colSpan="6" className="px-6 py-8 text-center">
         <div className="flex flex-col items-center justify-center">
           <DocumentArrowUpIcon className="h-12 w-12 text-gray-400 mb-3" />
-          <p className="text-gray-500 dark:text-gray-400">No reports found</p>
-          <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
+          <p className="text-gray-500">No reports found</p>
+          <p className="text-sm text-gray-400 mt-1">
             Upload reports to get started
           </p>
         </div>
@@ -398,8 +398,8 @@ const ReportManagement = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Report Management</h1>
-          <p className="text-gray-600 dark:text-gray-400">Manage and view all medical reports</p>
+          <h1 className="text-2xl font-bold text-gray-900">Report Management</h1>
+          <p className="text-gray-600">Manage and view all medical reports</p>
         </div>
         <div className="flex space-x-3 mt-4 md:mt-0">
           <button 
@@ -412,7 +412,7 @@ const ReportManagement = () => {
           <button 
             onClick={fetchReports}
             disabled={loading}
-            className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center space-x-2 transition-colors disabled:opacity-50"
+            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center space-x-2 transition-colors disabled:opacity-50"
           >
             <ArrowPathIcon className={`h-5 w-5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -428,7 +428,7 @@ const ReportManagement = () => {
       </div>
 
       {/* Filters and Search */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+      <div className="bg-white rounded-xl p-6 border border-gray-200">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Search */}
           <div className="relative">
@@ -438,7 +438,7 @@ const ReportManagement = () => {
               placeholder="Search reports..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+              className="pl-10 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             />
           </div>
 
@@ -446,7 +446,7 @@ const ReportManagement = () => {
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           >
             <option value="all">All File Types</option>
             <option value="pdf">PDF Only</option>
@@ -458,7 +458,7 @@ const ReportManagement = () => {
           <select
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value)}
-            className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           >
             <option value="all">All Time</option>
             <option value="today">Today</option>
@@ -469,15 +469,15 @@ const ReportManagement = () => {
       </div>
 
       {/* Reports Table */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-            <thead className="bg-gray-50 dark:bg-gray-700">
+          <table className="min-w-full divide-y divide-gray-200">
+            <thead className="bg-gray-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('title')}
-                    className="flex items-center space-x-1 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Report Title</span>
                     {sortField === 'title' && (
@@ -487,19 +487,19 @@ const ReportManagement = () => {
                     )}
                   </button>
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Order ID
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Patient
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   File Type
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('uploadedAt')}
-                    className="flex items-center space-x-1 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Upload Date</span>
                     {sortField === 'uploadedAt' && (
@@ -509,12 +509,12 @@ const ReportManagement = () => {
                     )}
                   </button>
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+            <tbody className="bg-white divide-y divide-gray-200">
               {loading ? (
                 <tr>
                   <td colSpan="6" className="px-6 py-8 text-center">
@@ -534,9 +534,9 @@ const ReportManagement = () => {
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="px-6 py-4 border-t border-gray-200 dark:border-gray-700">
+          <div className="px-6 py-4 border-t border-gray-200">
             <div className="flex items-center justify-between">
-              <div className="text-sm text-gray-700 dark:text-gray-400">
+              <div className="text-sm text-gray-700">
                 Showing <span className="font-medium">{(currentPage - 1) * itemsPerPage + 1}</span> to{' '}
                 <span className="font-medium">{Math.min(currentPage * itemsPerPage, totalReports)}</span> of{' '}
                 <span className="font-medium">{totalReports}</span> reports
@@ -545,7 +545,7 @@ const ReportManagement = () => {
                 <button
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                   disabled={currentPage === 1}
-                  className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <ChevronLeftIcon className="h-5 w-5" />
                 </button>
@@ -555,7 +555,7 @@ const ReportManagement = () => {
                 <button
                   onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                   disabled={currentPage === totalPages}
-                  className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <ChevronRightIcon className="h-5 w-5" />
                 </button>

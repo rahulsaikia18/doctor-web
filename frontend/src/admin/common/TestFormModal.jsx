@@ -308,15 +308,15 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 overflow-y-auto">
-      <div className="bg-white dark:bg-gray-800 rounded-xl w-full max-w-6xl max-h-[90vh] overflow-y-auto">
-        <div className="sticky top-0 bg-white dark:bg-gray-800 z-10 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-white  rounded-xl w-full max-w-6xl max-h-[90vh] overflow-y-auto">
+        <div className="sticky top-0 bg-white  z-10 border-b border-gray-200 ">
           <div className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                <h2 className="text-2xl font-bold text-gray-900 ">
                   {mode === "add" ? "Add New Test" : "Edit Test"}
                 </h2>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                <p className="text-sm text-gray-600  mt-1">
                   {mode === "add"
                     ? "Add a new diagnostic test to the system"
                     : "Update test details"}
@@ -324,7 +324,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
               </div>
               <button
                 onClick={onClose}
-                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+                className="text-gray-400 hover:text-gray-600  transition-colors"
                 disabled={loading}
               >
                 <XMarkIcon className="h-6 w-6" />
@@ -335,8 +335,8 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
 
         <form onSubmit={handleSubmit} className="p-6 space-y-6">
           {/* Basic Information Section */}
-          <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+          <div className="bg-gray-50  rounded-lg p-6">
+            <h3 className="text-lg font-semibold text-gray-900  mb-4 flex items-center gap-2">
               <BeakerIcon className="h-5 w-5" />
               Basic Information
             </h3>
@@ -346,7 +346,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
               <div className="space-y-6">
                 {/* Image Upload */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-gray-700  mb-2">
                     Test Image
                   </label>
                   <div className="mt-1">
@@ -354,10 +354,10 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                       <div
                         className={`w-48 h-48 mx-auto rounded-xl border-2 border-dashed flex flex-col items-center justify-center transition-all ${
                           errors.image
-                            ? "border-red-300 bg-red-50 dark:bg-red-900/20"
+                            ? "border-red-300 bg-red-50 /20"
                             : previewImage
                               ? "border-transparent"
-                              : "border-gray-300 dark:border-gray-600 hover:border-blue-500 bg-gray-50 dark:bg-gray-700"
+                              : "border-gray-300  hover:border-blue-500 bg-gray-50 "
                         }`}
                       >
                         {previewImage ? (
@@ -425,7 +425,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
 
                 {/* Title */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-gray-700  mb-2">
                     Test Title *
                   </label>
                   <input
@@ -435,10 +435,10 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                       setFormData({ ...formData, title: e.target.value });
                       setErrors({ ...errors, title: null });
                     }}
-                    className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white ${
+                    className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500   ${
                       errors.title
                         ? "border-red-300 focus:border-red-500 focus:ring-red-500"
-                        : "border-gray-300 dark:border-gray-600"
+                        : "border-gray-300 "
                     }`}
                     placeholder="Complete Blood Count (CBC)"
                     disabled={loading}
@@ -450,7 +450,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
 
                 {/* Category */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-gray-700  mb-2">
                     Category *
                   </label>
                   <div className="relative">
@@ -462,10 +462,10 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                         setFormData({ ...formData, category: e.target.value });
                         setErrors({ ...errors, category: null });
                       }}
-                      className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white ${
+                      className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500   ${
                         errors.category
                           ? "border-red-300 focus:border-red-500 focus:ring-red-500"
-                          : "border-gray-300 dark:border-gray-600"
+                          : "border-gray-300 "
                       }`}
                       placeholder="Blood Test, Thyroid Test, etc."
                       disabled={loading}
@@ -490,7 +490,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                           setFormData({ ...formData, category: cat });
                           setErrors({ ...errors, category: null });
                         }}
-                        className="px-2 py-1 text-xs bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 rounded transition-colors"
+                        className="px-2 py-1 text-xs bg-gray-100 hover:bg-gray-200   text-gray-700  rounded transition-colors"
                         disabled={loading}
                       >
                         {cat}
@@ -505,7 +505,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                 {/* Price Fields */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-gray-700  mb-2">
                       Price (₹) *
                     </label>
                     <div className="relative">
@@ -521,10 +521,10 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                           setFormData({ ...formData, price: e.target.value });
                           setErrors({ ...errors, price: null });
                         }}
-                        className={`pl-10 w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white ${
+                        className={`pl-10 w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500   ${
                           errors.price
                             ? "border-red-300 focus:border-red-500 focus:ring-red-500"
-                            : "border-gray-300 dark:border-gray-600"
+                            : "border-gray-300 "
                         }`}
                         placeholder="0.00"
                         disabled={loading}
@@ -538,7 +538,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-gray-700  mb-2">
                       Discounted Price (₹)
                     </label>
                     <div className="relative">
@@ -557,10 +557,10 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                           });
                           setErrors({ ...errors, discountedPrice: null });
                         }}
-                        className={`pl-10 w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white ${
+                        className={`pl-10 w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500   ${
                           errors.discountedPrice
                             ? "border-red-300 focus:border-red-500 focus:ring-red-500"
-                            : "border-gray-300 dark:border-gray-600"
+                            : "border-gray-300 "
                         }`}
                         placeholder="0.00 (optional)"
                         disabled={loading}
@@ -592,7 +592,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                 {/* Preparation Time & Sample Type */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-gray-700  mb-2">
                       Preparation Time (hours) *
                     </label>
                     <input
@@ -607,10 +607,10 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                         });
                         setErrors({ ...errors, preparationTime: null });
                       }}
-                      className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white ${
+                      className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500   ${
                         errors.preparationTime
                           ? "border-red-300 focus:border-red-500 focus:ring-red-500"
-                          : "border-gray-300 dark:border-gray-600"
+                          : "border-gray-300 "
                       }`}
                       placeholder="24"
                       disabled={loading}
@@ -623,7 +623,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-gray-700  mb-2">
                       Sample Type
                     </label>
                     <select
@@ -631,7 +631,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                       onChange={(e) =>
                         setFormData({ ...formData, sampleType: e.target.value })
                       }
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                      className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                       disabled={loading}
                     >
                       {sampleTypes.map((type, index) => (
@@ -646,7 +646,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                 {/* Report Time & Number of Parameters */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-gray-700  mb-2">
                       Report Time
                     </label>
                     <select
@@ -654,7 +654,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                       onChange={(e) =>
                         setFormData({ ...formData, reportTime: e.target.value })
                       }
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                      className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                       disabled={loading}
                     >
                       {reportTimes.map((time, index) => (
@@ -666,7 +666,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-gray-700  mb-2">
                       Number of Parameters
                     </label>
                     <input
@@ -679,7 +679,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                           numberOfParameters: e.target.value,
                         })
                       }
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                      className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                       placeholder="Number of test parameters"
                       disabled={loading}
                     />
@@ -701,7 +701,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                     />
                     <label
                       htmlFor="isActive"
-                      className="ml-2 text-sm text-gray-700 dark:text-gray-300"
+                      className="ml-2 text-sm text-gray-700 "
                     >
                       Active Test
                     </label>
@@ -723,7 +723,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                     />
                     <label
                       htmlFor="isPopular"
-                      className="ml-2 text-sm text-gray-700 dark:text-gray-300 flex items-center gap-1"
+                      className="ml-2 text-sm text-gray-700  flex items-center gap-1"
                     >
                       <StarIcon className="h-4 w-4" />
                       Mark as Popular
@@ -735,8 +735,8 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
           </div>
 
           {/* Description Section */}
-          <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+          <div className="bg-gray-50  rounded-lg p-6">
+            <h3 className="text-lg font-semibold text-gray-900  mb-4">
               Description
             </h3>
             <textarea
@@ -745,7 +745,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                 setFormData({ ...formData, description: e.target.value })
               }
               rows="4"
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+              className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
               placeholder="Describe the test, its purpose, and benefits..."
               disabled={loading}
             />
@@ -755,9 +755,9 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
           </div>
 
           {/* Parameters Section */}
-          <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-6">
+          <div className="bg-gray-50  rounded-lg p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+              <h3 className="text-lg font-semibold text-gray-900 ">
                 Test Parameters
               </h3>
               <button
@@ -770,7 +770,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
               </button>
             </div>
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700  mb-2">
                 Parameters JSON
               </label>
               <textarea
@@ -780,10 +780,10 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                   setErrors({ ...errors, parameters: null });
                 }}
                 rows="8"
-                className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white font-mono text-sm ${
+                className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500   font-mono text-sm ${
                   errors.parameters
                     ? "border-red-300 focus:border-red-500 focus:ring-red-500"
-                    : "border-gray-300 dark:border-gray-600"
+                    : "border-gray-300 "
                 }`}
                 placeholder='[
   {
@@ -808,8 +808,8 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
           {/* Additional Information Section */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Inclusions */}
-            <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+            <div className="bg-gray-50  rounded-lg p-6">
+              <h3 className="text-lg font-semibold text-gray-900  mb-4 flex items-center gap-2">
                 <InformationCircleIcon className="h-5 w-5" />
                 Inclusions
               </h3>
@@ -819,7 +819,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                   setFormData({ ...formData, inclusions: e.target.value })
                 }
                 rows="4"
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                 placeholder="Item 1, Item 2, Item 3"
                 disabled={loading}
               />
@@ -829,8 +829,8 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
             </div>
 
             {/* Exclusions */}
-            <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+            <div className="bg-gray-50  rounded-lg p-6">
+              <h3 className="text-lg font-semibold text-gray-900  mb-4 flex items-center gap-2">
                 <InformationCircleIcon className="h-5 w-5" />
                 Exclusions
               </h3>
@@ -840,7 +840,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                   setFormData({ ...formData, exclusions: e.target.value })
                 }
                 rows="4"
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                 placeholder="Item 1, Item 2, Item 3"
                 disabled={loading}
               />
@@ -850,8 +850,8 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
             </div>
 
             {/* Instructions */}
-            <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+            <div className="bg-gray-50  rounded-lg p-6">
+              <h3 className="text-lg font-semibold text-gray-900  mb-4 flex items-center gap-2">
                 <QuestionMarkCircleIcon className="h-5 w-5" />
                 Patient Instructions
               </h3>
@@ -861,7 +861,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                   setFormData({ ...formData, instructions: e.target.value })
                 }
                 rows="4"
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                 placeholder="Instruction 1
 Instruction 2
 Instruction 3"
@@ -874,11 +874,11 @@ Instruction 3"
           </div>
 
           {/* Form Actions */}
-          <div className="pt-6 border-t border-gray-200 dark:border-gray-700 flex justify-end space-x-4">
+          <div className="pt-6 border-t border-gray-200  flex justify-end space-x-4">
             <button
               type="button"
               onClick={onClose}
-              className="px-6 py-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 transition-colors font-medium"
+              className="px-6 py-3 border border-gray-300  rounded-lg hover:bg-gray-50  disabled:opacity-50 transition-colors font-medium"
               disabled={loading}
             >
               Cancel

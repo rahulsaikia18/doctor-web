@@ -171,9 +171,9 @@ const AdminDashboard = () => {
       {/* Charts Section */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Revenue Chart */}
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+        <div className="bg-white rounded-xl p-6 border border-gray-200">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Revenue Overview</h3>
+            <h3 className="text-lg font-semibold text-gray-900">Revenue Overview</h3>
             <select
               value={timeRange}
               onChange={(e) => setTimeRange(e.target.value)}
@@ -193,8 +193,8 @@ const AdminDashboard = () => {
         </div>
 
         {/* Order Status Chart */}
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Order Status Distribution</h3>
+        <div className="bg-white rounded-xl p-6 border border-gray-200">
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Order Status Distribution</h3>
           <div className="h-64">
             <Pie
               data={orderStatusData}
@@ -205,8 +205,8 @@ const AdminDashboard = () => {
       </div>
 
       {/* Top Tests */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Top Performing Tests</h3>
+      <div className="bg-white rounded-xl p-6 border border-gray-200">
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">Top Performing Tests</h3>
         <div className="h-64">
           <Bar
             data={topTestsData}
@@ -221,8 +221,8 @@ const AdminDashboard = () => {
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Quick Actions</h3>
+      <div className="bg-white rounded-xl p-6 border border-gray-200">
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <button className="flex flex-col items-center p-4 bg-blue-50 hover:bg-blue-100 rounded-lg transition">
             <BeakerIcon className="h-8 w-8 text-blue-600 mb-2" />

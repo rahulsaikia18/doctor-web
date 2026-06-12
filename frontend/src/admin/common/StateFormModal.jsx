@@ -94,15 +94,15 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white dark:bg-gray-800 rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+      <div className="bg-white  rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+            <h2 className="text-xl font-bold text-gray-900 ">
               {mode === 'add' ? 'Add New State' : 'Edit State'}
             </h2>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              className="text-gray-400 hover:text-gray-600 "
               disabled={loading}
             >
               <XMarkIcon className="h-6 w-6" />
@@ -112,7 +112,7 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* State Name */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700  mb-2">
                 State Name *
               </label>
               <input
@@ -120,7 +120,7 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
                 required
                 value={formData.name}
                 onChange={(e) => setFormData({...formData, name: e.target.value})}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                 placeholder="Enter state name"
                 disabled={loading}
               />
@@ -128,7 +128,7 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
 
             {/* Cities Management */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700  mb-2">
                 Cities *
               </label>
               
@@ -139,7 +139,7 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
                   value={cityInput}
                   onChange={(e) => setCityInput(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addCity())}
-                  className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="flex-1 px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
                   placeholder="Add city (press Enter)"
                   disabled={loading}
                 />
@@ -157,14 +157,14 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
               {/* Cities List */}
               <div className="space-y-2 max-h-64 overflow-y-auto">
                 {formData.cities.length === 0 ? (
-                  <div className="text-center py-4 text-gray-500 dark:text-gray-400">
+                  <div className="text-center py-4 text-gray-500 ">
                     No cities added yet
                   </div>
                 ) : (
                   formData.cities.map((city, index) => (
                     <div 
                       key={index} 
-                      className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg"
+                      className="flex items-center justify-between p-3 bg-gray-50  rounded-lg"
                     >
                       <div className="flex items-center space-x-3">
                         <button
@@ -173,7 +173,7 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
                           className={`w-8 h-5 flex items-center rounded-full p-1 ${
                             city.isActive 
                               ? 'bg-green-500 justify-end' 
-                              : 'bg-gray-300 dark:bg-gray-600 justify-start'
+                              : 'bg-gray-300  justify-start'
                           }`}
                           disabled={loading}
                         >
@@ -181,15 +181,15 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
                         </button>
                         <span className={`text-sm font-medium ${
                           city.isActive 
-                            ? 'text-gray-900 dark:text-white' 
-                            : 'text-gray-500 dark:text-gray-400'
+                            ? 'text-gray-900 ' 
+                            : 'text-gray-500 '
                         }`}>
                           {city.name}
                         </span>
                         <span className={`text-xs px-2 py-1 rounded ${
                           city.isActive 
-                            ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300' 
-                            : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300'
+                            ? 'bg-green-100 text-green-800  ' 
+                            : 'bg-red-100 text-red-800  '
                         }`}>
                           {city.isActive ? 'Active' : 'Inactive'}
                         </span>
@@ -218,16 +218,16 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
                 className="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
                 disabled={loading}
               />
-              <label htmlFor="isActive" className="ml-2 text-sm text-gray-700 dark:text-gray-300">
+              <label htmlFor="isActive" className="ml-2 text-sm text-gray-700 ">
                 Active State
               </label>
             </div>
 
-            <div className="pt-6 border-t border-gray-200 dark:border-gray-700 flex justify-end space-x-3">
+            <div className="pt-6 border-t border-gray-200  flex justify-end space-x-3">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50"
+                className="px-4 py-2 border border-gray-300  rounded-lg hover:bg-gray-50  disabled:opacity-50"
                 disabled={loading}
               >
                 Cancel
