@@ -11,7 +11,7 @@ import {
   Home
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import userApi from '../../services/userApi';
+import userApi from '../services/userApi';
 import toast from 'react-hot-toast';
 
 function Dashboard() {

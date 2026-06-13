@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
-import userApi from '../../services/userApi';
-import { AppUrl } from '../../lib/AppUrl';
+import userApi from '../services/userApi';
+import { AppUrl } from '../lib/AppUrl';
 import { 
   Download, 
   FileText, 
