@@ -115,7 +115,8 @@ router.get('/timeslots', adminController.getTimeSlots);
 // Dashboard
 router.get('/dashboard', adminController.getDashboardStats);
 
-// Report Upload
+// Reports
+router.get('/reports', adminController.getReports);
 router.post('/reports/upload', upload.single('report'), adminController.uploadReport);
 
 // Coupon Management

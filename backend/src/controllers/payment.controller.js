@@ -1,12 +1,13 @@
 // src/controllers/payment.controller.js
 const Order = require('../models/order.model');
 const User = require('../models/user.model');
+const Coupon = require('../models/coupon.model');
 const crypto = require('crypto');
 const cashfreeService = require('../services/cashfree.service');
 
 exports.createOrder = async (req, res) => {
   try {
-    const { items, address, schedule, member } = req.body;
+    const { items, address, schedule, member, couponCode } = req.body;
     
     // Validate items
     if (!items || !Array.isArray(items) || items.length === 0) {
@@ -37,6 +38,26 @@ exports.createOrder = async (req, res) => {
       }
       totalAmount += item.price * (item.quantity || 1);
     }
+
+    let discount = 0;
+    let appliedCoupon = null;
+
+    if (couponCode) {
+      const coupon = await Coupon.findOne({ code: couponCode.toUpperCase(), isActive: true });
+      if (coupon) {
+        let isValid = true;
+        if (coupon.validUntil && new Date() > new Date(coupon.validUntil)) isValid = false;
+        if (coupon.maxUses && coupon.usedCount >= coupon.maxUses) isValid = false;
+        if (coupon.minOrderAmount && totalAmount < coupon.minOrderAmount) isValid = false;
+
+        if (isValid) {
+          discount = Math.round((totalAmount * coupon.discountPercentage) / 100);
+          appliedCoupon = coupon;
+        }
+      }
+    }
+
+    let finalAmount = Math.max(0, totalAmount - discount);
     
     // Generate Order ID
     const orderId = `ORD_${Date.now()}_${req.user.id.substring(req.user.id.length - 4)}`;
@@ -47,9 +68,9 @@ exports.createOrder = async (req, res) => {
       user: req.user.id,
       items,
       totalAmount,
-      discount: 0,
+      discount,
       tax: 0,
-      finalAmount: totalAmount,
+      finalAmount,
       address: address || {},
       schedule,
       member,
@@ -61,13 +82,18 @@ exports.createOrder = async (req, res) => {
     });
     
     await order.save();
+
+    if (appliedCoupon) {
+      appliedCoupon.usedCount += 1;
+      await appliedCoupon.save();
+    }
     
     let cashfreeOrder = null;
     
     try {
       // Create Cashfree order
       const orderDataForCf = {
-        order_amount: totalAmount,
+        order_amount: finalAmount,
         order_currency: 'INR',
         order_id: order.orderId,
         customer_details: {

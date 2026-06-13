@@ -20,7 +20,7 @@ const Topbar = () => {
     { id: 1, name: 'Home', icon: Home, path: '/dashboard' },
     { id: 2, name: 'Profile', icon: User, path: '/profile' },
     { id: 3, name: 'Orders', icon: ShoppingBag, path: '/orders' },
-    { id: 4, name: 'Members', icon: Users, path: '/members' },
+    { id: 4, name: 'Patients', icon: Users, path: '/members' },
     { id: 5, name: 'Address', icon: MapPin, path: '/address' },
     { id: 6, name: 'Reports', icon: Download, path: '/reports' },
   ];

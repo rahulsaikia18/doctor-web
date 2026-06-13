@@ -16,6 +16,7 @@ import Address from "./UserPages/Addrss";
 import Prescription from "./pages/UploadPrescription/Prescription";
 import AuthModal from "./components/AuthModal";
 import FloatingSupport from "./components/FloatingSupport";
+import ProtectedRoute from "./components/ProtectedRoute";
 import Layout from "./admin/AdminComponent/Layout";
 import AdminDashboard from "./admin/AdminPages/AdminDashboard";
 import UserManagement from "./admin/AdminPages/UserManagement";
@@ -75,7 +76,7 @@ function AppContent() {
         <Route path="/booking-success" element={<BookingSuccess />} />
         <Route path="/payment-success" element={<PaymentSuccess />} />
 
-        <Route element={<DashboardLayout />}>
+        <Route element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/orders" element={<Orders />} />

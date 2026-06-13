@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   ShoppingBag, 
   MapPin, 
@@ -11,51 +11,86 @@ import {
   Home
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import userApi from '../../services/userApi';
+import toast from 'react-hot-toast';
 
 function Dashboard() {
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(true);
+  const [dashboardStats, setDashboardStats] = useState({
+    totalOrders: 0,
+    totalAddresses: 0,
+    totalMembers: 0,
+    totalReports: 0
+  });
+  
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        setLoading(true);
+        const response = await userApi.getDashboardStats();
+        if (response.success && response.stats) {
+          setDashboardStats({
+            totalOrders: response.stats.totalOrders || 0,
+            totalAddresses: response.stats.totalAddresses || 0,
+            totalMembers: response.stats.totalMembers || 0,
+            totalReports: response.stats.totalReports || 0
+          });
+        }
+      } catch (error) {
+        toast.error('Failed to fetch dashboard stats');
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchStats();
+  }, []);
   
   // Sample data
   const stats = [
     {
       id: 1,
       title: 'Total Orders',
-      value: '0',
+      value: dashboardStats.totalOrders,
       icon: ShoppingBag,
       bgColor: 'bg-yellow-500',
       textColor: 'text-gray-900',
       borderColor: 'border-yellow-400',
-      description: 'Pending orders'
+      description: 'Total orders placed',
+      onClick: () => navigate('/orders')
     },
     {
       id: 2,
       title: 'Total Address',
-      value: '0',
+      value: dashboardStats.totalAddresses,
       icon: MapPin,
       bgColor: 'bg-blue-900',
       textColor: 'text-white',
       borderColor: 'border-blue-700',
-      description: 'Saved addresses'
+      description: 'Saved addresses',
+      onClick: () => navigate('/address')
     },
     {
       id: 3,
-      title: 'Total Patient',
-      value: '0',
+      title: 'Patients',
+      value: dashboardStats.totalMembers,
       icon: Users,
       bgColor: 'bg-blue-900',
       textColor: 'text-white',
       borderColor: 'border-blue-700',
-      description: 'Registered patients'
+      description: 'Registered patients',
+      onClick: () => navigate('/members')
     },
     {
       id: 4,
       title: 'Reports',
-      value: '0',
+      value: dashboardStats.totalReports,
       icon: Download,
       bgColor: 'bg-blue-900',
       textColor: 'text-white',
       borderColor: 'border-blue-700',
-      description: 'Downloaded reports'
+      description: 'Downloaded reports',
+      onClick: () => navigate('/reports')
     }
   ];
 
@@ -95,6 +130,14 @@ function Dashboard() {
     }
   ];
 
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+      </div>
+    );
+  }
+
   return (
     <div className="p-4 lg:p-6">
       {/* Page Header */}
@@ -110,13 +153,14 @@ function Dashboard() {
           return (
             <div
               key={stat.id}
+              onClick={stat.onClick}
               className={`
                 ${stat.bgColor} ${stat.textColor}
                 rounded-xl p-6
                 border ${stat.borderColor}
                 shadow-lg
                 transform transition-transform duration-200
-                hover:scale-[1.02]
+                hover:scale-[1.02] cursor-pointer
               `}
             >
               <div className="flex items-center justify-between mb-4">
@@ -182,11 +226,13 @@ function Dashboard() {
       </div>
 
       {/* Empty State Message */}
-      <div className="mt-8 text-center p-6">
-        <p className="text-gray-600">
-          Start by placing your first order or adding patients to see more data here.
-        </p>
-      </div>
+      {dashboardStats.totalOrders === 0 && dashboardStats.totalMembers === 0 && (
+        <div className="mt-8 text-center p-6">
+          <p className="text-gray-600">
+            Start by placing your first order or adding patients to see more data here.
+          </p>
+        </div>
+      )}
     </div>
   );
 }

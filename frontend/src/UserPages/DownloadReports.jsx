@@ -1,4 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
+import userApi from '../../services/userApi';
+import { AppUrl } from '../../lib/AppUrl';
 import { 
   Download, 
   FileText, 
@@ -21,93 +24,57 @@ import {
 } from 'lucide-react';
 
 function DownloadReports() {
-  // State for reports list
-  const [reports, setReports] = useState([
-    {
-      id: 1,
-      title: 'Blood Test Report',
-      description: 'Complete blood count with lipid profile',
-      doctor: 'Dr. Sarah Johnson',
-      date: '2024-01-15',
-      fileType: 'pdf',
-      fileSize: '2.4 MB',
-      status: 'Completed',
-      category: 'Blood Tests',
-      downloadCount: 3,
-      thumbnail: '📊'
-    },
-    {
-      id: 2,
-      title: 'CT Scan Report',
-      description: 'Chest CT scan with contrast',
-      doctor: 'Dr. Michael Chen',
-      date: '2024-01-14',
-      fileType: 'image',
-      fileSize: '8.7 MB',
-      status: 'Completed',
-      category: 'Imaging',
-      downloadCount: 1,
-      thumbnail: '🖼️'
-    },
-    {
-      id: 3,
-      title: 'Annual Health Checkup',
-      description: 'Comprehensive annual health screening',
-      doctor: 'Dr. Emily Wilson',
-      date: '2024-01-10',
-      fileType: 'pdf',
-      fileSize: '5.2 MB',
-      status: 'Completed',
-      category: 'General',
-      downloadCount: 2,
-      thumbnail: '📋'
-    },
-    {
-      id: 4,
-      title: 'COVID-19 Test Result',
-      description: 'RT-PCR test report',
-      doctor: 'Dr. Robert Kim',
-      date: '2024-01-08',
-      fileType: 'pdf',
-      fileSize: '1.1 MB',
-      status: 'Pending',
-      category: 'Viral Tests',
-      downloadCount: 0,
-      thumbnail: '🦠'
-    },
-    {
-      id: 5,
-      title: 'X-Ray Report',
-      description: 'Chest X-ray with findings',
-      doctor: 'Dr. Lisa Patel',
-      date: '2024-01-05',
-      fileType: 'image',
-      fileSize: '4.3 MB',
-      status: 'Completed',
-      category: 'Imaging',
-      downloadCount: 1,
-      thumbnail: '🩻'
-    },
-    {
-      id: 6,
-      title: 'Vitamin Deficiency Panel',
-      description: 'Vitamin D, B12, and iron levels',
-      doctor: 'Dr. James Wilson',
-      date: '2024-01-03',
-      fileType: 'pdf',
-      fileSize: '1.8 MB',
-      status: 'Completed',
-      category: 'Blood Tests',
-      downloadCount: 4,
-      thumbnail: '💊'
-    }
-  ]);
-
+  const [reports, setReports] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterCategory, setFilterCategory] = useState('all');
   const [filterStatus, setFilterStatus] = useState('all');
   const [selectedReport, setSelectedReport] = useState(null);
   const [showPreviewModal, setShowPreviewModal] = useState(false);
+
+  useEffect(() => {
+    fetchReports();
+  }, []);
+
+  const fetchReports = async () => {
+    try {
+      setLoading(true);
+      const response = await userApi.getReports();
+      if (response.success && response.reports) {
+        // Map backend report data to frontend format
+        const mappedReports = response.reports.map(report => {
+          const extension = report.fileUrl?.split('.').pop().toLowerCase() || 'pdf';
+          let category = 'General';
+          if (['jpg', 'jpeg', 'png', 'gif'].includes(extension)) category = 'Imaging';
+          else if (extension === 'pdf') category = 'Blood Tests';
+          
+          return {
+            id: report._id || Math.random().toString(),
+            _id: report._id,
+            orderId: report.orderId,
+            title: report.title || 'Medical Report',
+            description: report.description || 'Report details',
+            doctor: 'Doctor', // Not directly available on report
+            date: report.uploadedAt,
+            fileType: extension,
+            fileSize: 'N/A',
+            status: 'Completed',
+            category: category,
+            downloadCount: 0, // Mocked for now
+            thumbnail: ['jpg', 'jpeg', 'png', 'gif'].includes(extension) ? '🖼️' : '📄',
+            fileUrl: report.fileUrl
+          };
+        });
+        setReports(mappedReports);
+      } else {
+        toast.error('Failed to load reports');
+      }
+    } catch (error) {
+      toast.error('Error fetching reports');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   // Categories
   const categories = [
@@ -152,14 +119,29 @@ function DownloadReports() {
   };
 
   // Handle download
-  const handleDownload = (report) => {
-    // Simulate download
-    setReports(prev => prev.map(r => 
-      r.id === report.id ? { ...r, downloadCount: r.downloadCount + 1 } : r
-    ));
-    
-    alert(`Downloading: ${report.title}`);
-    // In real implementation, this would trigger actual file download
+  const handleDownload = async (report) => {
+    try {
+      if (report.orderId && report._id) {
+        const response = await userApi.downloadReport(report.orderId, report._id);
+        const url = window.URL.createObjectURL(new Blob([response]));
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', report.title || 'report.pdf');
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.URL.revokeObjectURL(url);
+      } else if (report.fileUrl) {
+        window.open(`${AppUrl}${report.fileUrl}`, '_blank');
+      }
+      toast.success('Download started');
+      
+      setReports(prev => prev.map(r => 
+        r.id === report.id ? { ...r, downloadCount: r.downloadCount + 1 } : r
+      ));
+    } catch (error) {
+      toast.error('Failed to download report');
+    }
   };
 
   // Handle preview

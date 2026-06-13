@@ -829,7 +829,8 @@ exports.getDashboardStats = async (req, res) => {
       pendingOrders,
       completedOrders,
       totalReports,
-      totalMembers
+      totalMembers,
+      totalAddresses
     ] = await Promise.all([
       Order.countDocuments({ user: userId }),
       Order.countDocuments({ user: userId, status: 'pending' }),
@@ -840,7 +841,10 @@ exports.getDashboardStats = async (req, res) => {
         { $group: { _id: null, total: { $sum: "$reportCount" } } }
       ]),
       User.findById(userId).select('members').then(user => 
-        user ? user.members.filter(m => m.isActive !== false).length : 0
+        user && user.members ? user.members.filter(m => m.isActive !== false).length : 0
+      ),
+      User.findById(userId).select('addresses').then(user => 
+        user && user.addresses ? user.addresses.length : 0
       )
     ]);
     
@@ -858,6 +862,7 @@ exports.getDashboardStats = async (req, res) => {
         completedOrders,
         totalReports: totalReports[0]?.total || 0,
         totalMembers,
+        totalAddresses,
         recentOrders
       }
     });

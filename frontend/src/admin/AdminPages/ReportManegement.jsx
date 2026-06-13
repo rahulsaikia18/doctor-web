@@ -63,35 +63,19 @@ const ReportManagement = () => {
   const fetchReports = async () => {
     try {
       setLoading(true);
-      // Since there's no direct report endpoint, we need to get reports from orders
-      const response = await api.get('/admin/orders', {
+      const response = await api.get('/admin/reports', {
         params: {
           page: currentPage,
-          limit: itemsPerPage,
-          status: 'completed' // Only completed orders have reports
+          limit: itemsPerPage
         }
       });
       
       if (response.data.success) {
-        // Extract reports from orders
-        const allReports = [];
-        response.data.orders.forEach(order => {
-          if (order.reports && order.reports.length > 0) {
-            order.reports.forEach(report => {
-              allReports.push({
-                ...report,
-                orderId: order.orderId,
-                patientName: order.user?.fullName,
-                orderDate: order.createdAt
-              });
-            });
-          }
-        });
-        
+        const allReports = response.data.reports || [];
         setReports(allReports);
         setFilteredReports(allReports);
-        setTotalReports(allReports.length);
-        setTotalPages(Math.ceil(allReports.length / itemsPerPage));
+        setTotalReports(response.data.total || allReports.length);
+        setTotalPages(response.data.totalPages || Math.ceil(allReports.length / itemsPerPage));
       } else {
         toast.error('Failed to fetch reports');
       }

@@ -2520,6 +2520,54 @@ exports.getLatestOrderByPhone = async (req, res) => {
 };
 
 // ==================== REPORT UPLOAD ====================
+// Get all reports from orders
+exports.getReports = async (req, res) => {
+  try {
+    const { page = 1, limit = 15 } = req.query;
+    const Order = require('../models/order.model');
+    
+    // Find all orders that have at least one report
+    const orders = await Order.find({ 'reports.0': { $exists: true } })
+      .populate('user', 'name fullName email')
+      .sort({ createdAt: -1 });
+
+    // Flatten reports
+    const allReports = [];
+    orders.forEach(order => {
+      if (order.reports && order.reports.length > 0) {
+        order.reports.forEach(report => {
+          allReports.push({
+            ...report.toObject(),
+            orderId: order.orderId,
+            patientName: order.user?.fullName || order.user?.name || 'Unknown',
+            orderDate: order.createdAt
+          });
+        });
+      }
+    });
+
+    // Pagination for reports
+    const startIndex = (page - 1) * limit;
+    const endIndex = page * limit;
+    const paginatedReports = allReports.slice(startIndex, endIndex);
+
+    res.status(200).json({
+      success: true,
+      count: paginatedReports.length,
+      total: allReports.length,
+      totalPages: Math.ceil(allReports.length / limit),
+      currentPage: parseInt(page),
+      reports: paginatedReports
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error fetching reports',
+      error: error.message
+    });
+  }
+};
+
 exports.uploadReport = async (req, res) => {
   try {
     const { orderId, title, description, phoneNumber } = req.body;
