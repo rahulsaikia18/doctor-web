@@ -22,6 +22,10 @@ function Footer() {
 
   const cities = ['Varanasi', 'Kolkata', 'Gurgaon'];
 
+  const seoTests = [
+    "Adenosine Deaminase (ADA)", "SGPT / ALT", "Albumin", "Alkaline Phosphatase (ALP)", "Amylase", "SGOT / AST", "Bilirubin Total (Direct & Indirect)", "Bilirubin Total", "Blood Urea Nitrogen (BUN)", "Calcium", "Creatine Phosphokinase (CPK)", "Creatinine", "Sodium, Potassium, Chloride", "Estimated Glomerulus Filtration Rate", "Gamma-Glutamyl Transferase (GGT)", "Glucose Challenge Test (GCT)", "Fasting Plasma Glucose", "Creatine Kinase MB", "Glucose Post Prandial", "Glucose Random", "Glucose Tolerance Test (GTT-2)", "HbA1C (Glycosylated Hemoglobin)", "Iron Studies", "Lactate Dehydrogenase (LDH)", "Lipase", "Microalbuminuria, Spot Urine", "Phosphorus", "Blood Urea Nitrogen (BUN), Urea", "Potassium", "Protein / Creatinine Ratio", "Sodium", "Sodium", "Total Cholesterol", "Uric Acid", "Alpha-Fetoprotein (AFP)", "Anti Cyclic Citrullinated PeptideAntibodies (Anti CCP)", "Progesterone", "Prolactin (PRL)", "Prostate Specific Antigen (PSA) Total", "Parathyroid Hormone (PTH)", "QUADRUPLE MARKER TEST", "Testosterone Total", "Thyroid Profile", "Anti Mullerian Hormone (AMH)", "TSH 3rd Generation", "Vitamin B12", "Vitamin D 25 - Hydroxy", "LF, FSH", "Anti Thyroid Peroxidase Antibodies (TPO)", "CA 125", "Carcinoembryonic Antigen (CEA)", "Serum Cortisol", "DOUBLE MARKER", "Vitamin Check", "Estradiol (E2)", "Ferritin", "Folic Acid", "Follicle-Simulating Hormone (FSH)", "Thyroid Profile Free", "FT4, TSH 3rd Gen", "FT4 (Free Thyroxine 4)", "Homocysteine", "LH + FSH + PRL", "IgE Total", "Insulin Fasting", "Luteinizing Hormone (LH)", "APTT", "BT, CT Time", "Prothrombin Time", "D-Dimer(Quantitative)", "Cerebrospinal Fluid (CSF) Analysis", "Pleural Fluid Analysis", "Semen Analysis", "Stool Occult Blood", "Stool Routine & Microscopic Examination", "Urine Pregnancy Test (UPT)", "Urine Routine & Microscopy", "Fine Needle Aspiration Cytology (FNAC)", "PAP (Papanicolaou) Smear", "Liquid Based Cytology (LBC),Sure path Cytology", "Cytology For Malignant Cells", "HLA B27, Flowcytometry", "Absolute Eosinophil Count (AEC)", "Blood Grouping, Rh (D) Typing", "Haemogram with PS", "Complete Blood Count (CBC)", "Erythrocyte Sedimentation Rate (ESR)", "Haemoglobin (Hb)", "Indirect Coombs Test (ICT) Serum", "Malaria Antigen detection, Rapid", "Malaria Parasite (MP) Smear", "Peripheral Blood Smear Examination", "Platelet Count", "Reticulocyte Count", "TLC, DLC (Differential Leucocyte Count)", "Hemoglobin Variant (Hb Electrophoresis)", "CBC, ESR", "TLC (Total Leucocyte Count)", "DLC (Differential Leucocyte Count)", "Histopathology: Large Tissue Biopsy", "Histopathology:Medium tissue biopsy", "Histopathology: Small Tissue Biopsy", "Return Of Paraffin Block / Slide", "COVID-19 Virus Qualitative RT PCR", "Hepatitis B (HBV) Viral Load By Real Time PCR", "Hepatitis C (HCV) Viral Load By Real Time PCR", "Acid Fast Bacilli (AFB) Smear", "Gram Stain", "Mantoux / Tuberculin Sensitivity Test", "Culture -Aerobic Paediatric Blood-Bactec", "Culture, Sputum", "Culture, Urine", "Culture, Aerobic Blood -Bactec", "Genexpert Ultra MTB/RIF", "Culture, Semen", "Culture Aerobic, Pus", "Ante Natal Profile Basic", "Diabescreen", "Fever Panel- 1", "Renal Profile", "Lipid Profile Direct", "Healthkind Advance", "Healthkind Platinum", "Liver & Kidney Profile", "Liver Function Extended Panel", "Basic Liver Panel", "Lipid Profile", "Fever Panel", "Fever Panel Basic", "Kidney Profile (KFT)", "ANC Panel", "Pre Operative Panel", "Vitamin D Panel", "LBC + HPV", "Fertikind Complete", "Healthkind Complete", "Lipid Screen", "Healthkind Lite", "Healthkind Active", "Fever Screen", "Ante Natal Profile 1", "Healthkind Total", "Healthkind Screen", "Fertikind Total", "Liver Function Test (LFT)", "Surgical Profile", "Anti Streptolysin O (ASO), Quantitative", "C-Reactive Protein (CRP), Quantitative", "Dengue Duo Rapid Test"
+  ];
+
   // Show/hide back to top button based on scroll position
   useEffect(() => {
     const handleScroll = () => {
@@ -38,6 +42,21 @@ function Footer() {
 
   return (
     <footer className="bg-gray-900 text-white relative">
+      {/* SEO Popular Health Tests */}
+      <div className="border-b border-gray-800 bg-gray-900">
+        <div className="container mx-auto px-4 py-8">
+          <h4 className="text-sm font-bold tracking-wider uppercase mb-4 text-gray-300">Popular Health Tests</h4>
+          <div className="flex flex-wrap gap-x-2 gap-y-1 text-xs text-gray-500 leading-relaxed">
+            {seoTests.map((test, index) => (
+              <React.Fragment key={index}>
+                <a href={`/tests?search=${encodeURIComponent(test)}`} className="hover:text-blue-400 transition-colors whitespace-nowrap">{test}</a>
+                {index < seoTests.length - 1 && <span className="text-gray-700">|</span>}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* Main Footer Content */}
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
