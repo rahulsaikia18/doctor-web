@@ -187,7 +187,7 @@ export default function TestDetails() {
 
             {/* Sticky Sidebar */}
             <div className="lg:col-span-1">
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sticky top-6">
+              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sticky top-32">
                 <div className="mb-4">
                   {test.discountPercentage > 0 && (
                     <div className="flex items-center gap-2 mb-1">

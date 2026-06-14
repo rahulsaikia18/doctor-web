@@ -189,7 +189,7 @@ export default function PackageDetails() {
 
             {/* Sticky Sidebar */}
             <div className="lg:col-span-1">
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sticky top-6">
+              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sticky top-32">
                 <div className="mb-5">
                   {discount > 0 && (
                     <div className="flex items-center gap-2 mb-1">

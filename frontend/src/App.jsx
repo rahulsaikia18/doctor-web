@@ -53,6 +53,7 @@ import OrganManagement from "./admin/AdminPages/OrganManagement";
 import TestDetails from "./pages/TestAndPackages/TestDetails";
 import SeoTestInfo from "./pages/SeoTestInfo";
 import PackageDetails from "./pages/TestAndPackages/PackageDetails";
+import ScrollToTop from "./components/ScrollToTop";
 
 function AppContent() {
   const location = useLocation();
@@ -60,6 +61,7 @@ function AppContent() {
 
   return (
     <>
+      <ScrollToTop />
       {/* <GlobalBannerModal/> */}
       <AuthModal />
       {!isAdminRoute && <FloatingSupport />}
