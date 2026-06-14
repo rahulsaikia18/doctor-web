@@ -35,6 +35,7 @@ router.get("/packages/:id", publicController.getPackageById);
 
 // Testimonials
 router.get('/testimonials', publicController.getAllTestimonials);
+router.post('/testimonials', publicController.createTestimonial);
 
 // About Page
 router.get("/about", publicController.getAboutContent);

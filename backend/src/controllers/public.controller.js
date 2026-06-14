@@ -436,29 +436,7 @@ exports.getTestById = async (req, res) => {
 
 // Helper functions
 function getDefaultTestIcon(category) {
-  const categoryIcons = {
-    'blood': 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/heart.png',
-    'thyroid': 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/thyroid.png',
-    'liver': 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/Liver.png',
-    'kidney': 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/Kidney.png',
-    'heart': 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/heart.png',
-    'bone': 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/bone.png',
-    'diabetes': 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/diabetes.png',
-    'hormone': 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/thyroid.png',
-    'vitamin': 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/heart.png',
-    'all': 'https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/uploads/conditions_organs/All-icon.png'
-  };
-  
-  if (!category) return categoryIcons.all;
-  
-  const normalizedCategory = category.toLowerCase();
-  for (const [key, icon] of Object.entries(categoryIcons)) {
-    if (normalizedCategory.includes(key)) {
-      return icon;
-    }
-  }
-  
-  return categoryIcons.all;
+  return null;
 }
 
 function getCategoryColor(category) {
@@ -505,7 +483,7 @@ exports.getPopularPackages = async (req, res) => {
     // Format packages for frontend
     const formattedPackages = packages.map(pkg => {
       // Create absolute image URL
-      let imageUrl = `/images/default-package.jpg`; // Default as absolute URL
+      let imageUrl = null; 
       if (pkg.image) {
         if (pkg.image.startsWith('http')) {
           imageUrl = pkg.image; // Already absolute URL
@@ -584,7 +562,7 @@ exports.getPackages = async (req, res) => {
     // Format packages for frontend
     const formattedPackages = packages.map(pkg => {
       // Create absolute image URL
-      let imageUrl = `/images/default-package.jpg`; // Default as absolute URL
+      let imageUrl = null; 
       if (pkg.image) {
         if (pkg.image.startsWith('http')) {
           imageUrl = pkg.image; // Already absolute URL
@@ -630,6 +608,43 @@ exports.getPackages = async (req, res) => {
     res.status(500).json({
       success: false,
       message: 'Error fetching packages',
+      error: error.message
+    });
+  }
+};
+
+// Create new testimonial (public feedback)
+exports.createTestimonial = async (req, res) => {
+  try {
+    const { name, rating, comment, designation } = req.body;
+    
+    if (!name || !rating || !comment) {
+      return res.status(400).json({
+        success: false,
+        message: 'Name, rating, and comment are required fields'
+      });
+    }
+
+    const newTestimonial = await Testimonial.create({
+      name,
+      rating: Number(rating),
+      comment,
+      designation: designation || 'Customer',
+      isActive: true, // Make it active by default as requested
+      verified: false,
+      featured: false
+    });
+
+    res.status(201).json({
+      success: true,
+      message: 'Feedback submitted successfully',
+      testimonial: newTestimonial
+    });
+  } catch (error) {
+    console.error('Error creating testimonial:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Error submitting feedback',
       error: error.message
     });
   }

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Star, Quote, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
+import { Star, Quote, ChevronLeft, ChevronRight, Loader2, X, Send } from "lucide-react";
 import api from "../../services/api";
 
 function Testimonial() {
@@ -8,6 +8,13 @@ function Testimonial() {
   const [testimonials, setTestimonials] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  // Modal State
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [submitLoading, setSubmitLoading] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState(null);
+  const [formData, setFormData] = useState({ name: '', designation: '', rating: 5, comment: '' });
 
   // Format date for display
   const formatDateForDisplay = (dateString) => {
@@ -137,6 +144,34 @@ function Testimonial() {
       setTestimonials([]);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleFeedbackSubmit = async (e) => {
+    e.preventDefault();
+    if (!formData.name || !formData.comment) {
+      setSubmitError("Name and comment are required");
+      return;
+    }
+    setSubmitLoading(true);
+    setSubmitError(null);
+    try {
+      const response = await api.post("/public/testimonials", formData);
+      if (response.data.success) {
+        setSubmitSuccess(true);
+        setTimeout(() => {
+          setIsModalOpen(false);
+          setSubmitSuccess(false);
+          setFormData({ name: '', designation: '', rating: 5, comment: '' });
+          fetchTestimonials();
+        }, 2000);
+      } else {
+        setSubmitError(response.data.message || "Failed to submit feedback");
+      }
+    } catch (err) {
+      setSubmitError(err.response?.data?.message || err.message || "Error submitting feedback");
+    } finally {
+      setSubmitLoading(false);
     }
   };
 
@@ -284,14 +319,20 @@ function Testimonial() {
             Hear from our satisfied customers who trust us for their healthcare
             needs
           </p>
-          {testimonials.length > 0 && (
-            <div className="mt-2 text-sm text-gray-500">
-              {testimonials.length} Happy Patients
-            </div>
-          )}
-        </div>
+            {testimonials.length > 0 && (
+              <div className="mt-2 text-sm text-gray-500">
+                {testimonials.length} Happy Patients
+              </div>
+            )}
+            <button
+              onClick={() => setIsModalOpen(true)}
+              className="mt-6 px-6 py-2.5 bg-blue-600 text-white font-semibold rounded-full shadow-lg hover:bg-blue-700 hover:-translate-y-1 transition-all"
+            >
+              Leave Feedback
+            </button>
+          </div>
 
-        {/* Horizontal Scrolling Container */}
+          {/* Horizontal Scrolling Container */}
         <div className="relative">
           {/* Navigation Buttons - Only show if we have more than 1 testimonial */}
           {testimonials.length > 1 && (
@@ -415,10 +456,120 @@ function Testimonial() {
             ))}
           </div>
         )}
-      </div>
+        </div>
 
-      {/* Custom CSS */}
-      <style>{`
+        {/* Feedback Modal */}
+        {isModalOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+            <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden relative">
+              <div className="p-6">
+                <button
+                  onClick={() => setIsModalOpen(false)}
+                  className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
+                >
+                  <X className="h-6 w-6" />
+                </button>
+                
+                <div className="text-center mb-6">
+                  <div className="inline-flex items-center justify-center w-12 h-12 bg-blue-100 rounded-full mb-3">
+                    <Star className="h-6 w-6 text-blue-600" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900">Share Your Experience</h3>
+                  <p className="text-sm text-gray-500 mt-1">We value your feedback and use it to improve.</p>
+                </div>
+
+                {submitSuccess ? (
+                  <div className="text-center py-8">
+                    <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                      <Star className="h-8 w-8 text-green-500 fill-current" />
+                    </div>
+                    <h4 className="text-xl font-bold text-gray-900 mb-2">Thank You!</h4>
+                    <p className="text-gray-600">Your feedback has been submitted successfully.</p>
+                  </div>
+                ) : (
+                  <form onSubmit={handleFeedbackSubmit} className="space-y-4">
+                    {submitError && (
+                      <div className="p-3 bg-red-50 text-red-600 text-sm rounded-xl border border-red-100">
+                        {submitError}
+                      </div>
+                    )}
+                    
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-1">Your Name *</label>
+                      <input
+                        type="text"
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                        placeholder="John Doe"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-1">Designation (Optional)</label>
+                      <input
+                        type="text"
+                        value={formData.designation}
+                        onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                        placeholder="e.g. Verified Patient"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-1">Rating *</label>
+                      <div className="flex gap-2">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <button
+                            key={star}
+                            type="button"
+                            onClick={() => setFormData({ ...formData, rating: star })}
+                            className="focus:outline-none"
+                          >
+                            <Star
+                              className={`h-8 w-8 transition-colors ${
+                                star <= formData.rating ? 'text-yellow-400 fill-current' : 'text-gray-200'
+                              }`}
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-1">Your Feedback *</label>
+                      <textarea
+                        value={formData.comment}
+                        onChange={(e) => setFormData({ ...formData, comment: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all min-h-[100px] resize-y"
+                        placeholder="Tell us about your experience..."
+                        required
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={submitLoading}
+                      className="w-full py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                    >
+                      {submitLoading ? (
+                        <Loader2 className="h-5 w-5 animate-spin" />
+                      ) : (
+                        <>
+                          <Send className="h-5 w-5" /> Submit Feedback
+                        </>
+                      )}
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Custom CSS */}
+        <style>{`
         .scrollbar-hide {
           -ms-overflow-style: none;
           scrollbar-width: none;
