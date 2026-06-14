@@ -106,7 +106,7 @@ export default function Test() {
                   >
                     <div className="w-10 h-10 rounded-full overflow-hidden bg-gray-100 flex items-center justify-center border border-gray-200">
                       {organ.image
-                        ? <img src={`${AppUrl}/uploads/${organ.image}`} alt={organ.name} className="w-full h-full object-cover" />
+                        ? <img src={organ.image} alt={organ.name} className="w-full h-full object-cover" />
                         : <FlaskConical className="h-5 w-5 text-gray-400" />
                       }
                     </div>

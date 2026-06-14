@@ -39,7 +39,7 @@ const OrganManagement = () => {
     if (organ) {
       setSelectedOrgan(organ);
       setFormData({ name: organ.name, isActive: organ.isActive, image: null });
-      setImagePreview(organ.image ? `${AppUrl}/uploads/${organ.image}` : null);
+      setImagePreview(organ.image || null); // backend now returns full URL
     } else {
       setSelectedOrgan(null);
       setFormData({ name: '', isActive: true, image: null });
@@ -140,7 +140,7 @@ const OrganManagement = () => {
                 <tr key={organ._id} className="hover:bg-gray-50/50 transition-colors">
                   <td className="px-6 py-4">
                     {organ.image ? (
-                      <img src={`${AppUrl}/uploads/${organ.image}`} alt={organ.name} className="h-10 w-10 rounded-lg object-cover border border-gray-200" />
+                      <img src={organ.image} alt={organ.name} className="h-10 w-10 rounded-lg object-cover border border-gray-200" />
                     ) : (
                       <div className="h-10 w-10 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400">
                         <PhotoIcon className="h-6 w-6" />

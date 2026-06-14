@@ -19,7 +19,8 @@ const directories = [
   "reports",
   "testimonials",
   "cvs",
-  "blogs"
+  "blogs",
+  "organs"
 ];
 directories.forEach((dir) => {
   const dirPath = path.join(uploadDir, dir);
@@ -60,6 +61,8 @@ const storage = multer.diskStorage({
       folder = "cvs";
     } else if (req.baseUrl.includes("/blogs") || file.fieldname === "blogImage") {
       folder = "blogs";
+    } else if (req.baseUrl.includes("/organs") || file.fieldname === "organImage") {
+      folder = "organs";
     }
 
     const dir = path.join(uploadDir, folder);

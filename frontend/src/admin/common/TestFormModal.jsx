@@ -773,7 +773,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                         : 'border-gray-200 bg-white text-gray-600 hover:border-blue-300'
                     }`}
                   >
-                    {organ.image && <img src={`${AppUrl}/uploads/${organ.image}`} alt={organ.name} className="h-5 w-5 rounded object-cover" />}
+                    {organ.image && <img src={organ.image} alt={organ.name} className="h-5 w-5 rounded object-cover" />}
                     {organ.name}
                     {formData.organs.includes(organ._id) && <span className="text-blue-500 text-xs">✓</span>}
                   </button>

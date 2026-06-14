@@ -654,7 +654,7 @@ const PackageFormModal = ({
                           : 'border-gray-200 bg-white text-gray-600 hover:border-blue-300'
                       }`}
                     >
-                      {organ.image && <img src={`${AppUrl}/uploads/${organ.image}`} alt={organ.name} className="h-4 w-4 rounded object-cover" />}
+                      {organ.image && <img src={organ.image} alt={organ.name} className="h-4 w-4 rounded object-cover" />}
                       {organ.name}
                       {formData.organs.includes(organ._id) && <CheckIcon className="h-3.5 w-3.5 text-blue-500" />}
                     </button>
