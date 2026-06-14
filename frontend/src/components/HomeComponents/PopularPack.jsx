@@ -74,9 +74,9 @@ function PopularPack() {
     return cartItems.some(i => i.id === id && i.type === "package");
   };
 
-  const handleBookNow = (link) => {
+  const handleDetails = (link) => {
     const packageId = link?.split('/').pop();
-    if (packageId) navigate(`/package/${packageId}/book`);
+    if (packageId) navigate(`/package/${packageId}`);
   };
 
   // Skeleton loader
@@ -194,7 +194,7 @@ function PopularPack() {
                 <div className="p-5 flex flex-col flex-1">
                   <h3
                     className="font-bold text-gray-900 text-base mb-3 line-clamp-2 leading-snug hover:text-blue-600 cursor-pointer transition-colors"
-                    onClick={() => handleBookNow(pkg.link)}
+                    onClick={() => handleDetails(pkg.link || pkg._id || pkg.id)}
                   >
                     {pkg.title || pkg.name}
                   </h3>
@@ -218,7 +218,7 @@ function PopularPack() {
                   {/* Buttons */}
                   <div className="grid grid-cols-2 gap-2">
                     <button
-                      onClick={() => handleBookNow(pkg.link)}
+                      onClick={() => handleDetails(pkg.link || pkg._id || pkg.id)}
                       className="py-2.5 border-2 border-blue-500 text-blue-600 rounded-xl font-semibold text-sm hover:bg-blue-50 transition-colors"
                     >
                       Details
