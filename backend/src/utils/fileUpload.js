@@ -36,32 +36,32 @@ const storage = multer.diskStorage({
     // Determine folder based on fieldname and route
     if (
       file.fieldname === "doctorImage" ||
-      (req.baseUrl.includes("/doctors") && file.fieldname === "image")
+      (req.originalUrl.includes("/doctors") && file.fieldname === "image")
     ) {
       folder = "doctors";
-    } else if (req.baseUrl.includes("/about") && file.fieldname === "images") {
+    } else if (req.originalUrl.includes("/about") && file.fieldname === "images") {
       folder = "about";
     } else if (file.fieldname === "prescription") {
       folder = "prescriptions";
     } else if (
       file.fieldname === "image" &&
-      req.baseUrl.includes("/packages")
+      req.originalUrl.includes("/packages")
     ) {
       folder = "packages";
-    } else if (file.fieldname === "image" && req.baseUrl.includes("/tests")) {
+    } else if (file.fieldname === "image" && req.originalUrl.includes("/tests")) {
       folder = "tests";
     } else if (file.fieldname === "report") {
       folder = "reports";
     } else if (
       file.fieldname === "testimonialImage" ||
-      (req.baseUrl.includes("/testimonials") && file.fieldname === "image")
+      (req.originalUrl.includes("/testimonials") && file.fieldname === "image")
     ) {
       folder = "testimonials";
     } else if (file.fieldname === "cv") {
       folder = "cvs";
-    } else if (req.baseUrl.includes("/blogs") || file.fieldname === "blogImage") {
+    } else if (req.originalUrl.includes("/blogs") || file.fieldname === "blogImage") {
       folder = "blogs";
-    } else if (req.baseUrl.includes("/organs") || file.fieldname === "organImage") {
+    } else if (req.originalUrl.includes("/organs") || file.fieldname === "organImage") {
       folder = "organs";
     }
 
