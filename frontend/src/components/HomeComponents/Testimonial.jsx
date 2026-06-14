@@ -67,7 +67,7 @@ function Testimonial() {
       console.log("Fetching testimonials from API...");
 
       // Your current endpoint - based on your backend code
-      const response = await api.get("/testimonials");
+      const response = await api.get("/public/testimonials");
 
       console.log("API Response:", response.data);
 
