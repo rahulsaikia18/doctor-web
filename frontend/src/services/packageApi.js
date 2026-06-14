@@ -7,7 +7,7 @@ const packageApi = {
   // Fetch popular packages
   getPopularPackages: async (limit = 10) => {
     try {
-      const response = await axios.get(`${API_BASE_URL}/packages/popular`, {
+      const response = await axios.get(`${API_BASE_URL}/public/packages/popular`, {
         params: { limit }
       });
       if (response.data && response.data.packages) {
@@ -29,7 +29,7 @@ const packageApi = {
   // Fetch all packages with filters
   getAllPackages: async (params = {}) => {
     try {
-      const response = await axios.get(`${API_BASE_URL}/packages`, { params });
+      const response = await axios.get(`${API_BASE_URL}/public/packages`, { params });
       if (response.data && response.data.packages) {
         response.data.packages = response.data.packages.map(pkg => {
           const getFullUrl = (url) => url?.startsWith('http') ? url : (url ? `${AppUrl}${url.startsWith('/') ? '' : '/'}${url}` : null);
@@ -49,7 +49,7 @@ const packageApi = {
   // Fetch package by ID
   getPackageById: async (id) => {
     try {
-      const response = await axios.get(`${API_BASE_URL}/packages/${id}`);
+      const response = await axios.get(`${API_BASE_URL}/public/packages/${id}`);
       return response.data;
     } catch (error) {
       console.error('Error fetching package:', error);
@@ -61,7 +61,7 @@ const packageApi = {
   getCategories: async () => {
     try {
       // This would need a separate endpoint or you can extract from packages
-      const response = await axios.get(`${API_BASE_URL}/packages`);
+      const response = await axios.get(`${API_BASE_URL}/public/packages`);
       const packages = response.data.packages || [];
       const categories = [...new Set(packages.map(p => p.category).filter(Boolean))];
       return categories;

@@ -24,7 +24,6 @@ const Doctors = () => {
   const [addedIds, setAddedIds] = useState(new Set());
 
   // Filters
-  const [searchTerm, setSearchTerm] = useState('');
   const [selectedSpecialization, setSelectedSpecialization] = useState('All Doctors');
   const [selectedState, setSelectedState] = useState('all');
   const [selectedCity, setSelectedCity] = useState('all');
@@ -47,7 +46,6 @@ const Doctors = () => {
       setLoading(true); setError(null);
       const params = {
         page: currentPage, limit: itemsPerPage,
-        search: searchTerm || undefined,
         specialization: selectedSpecialization !== 'All Doctors' ? selectedSpecialization : undefined,
         state: selectedState !== 'all' ? selectedState : undefined,
         city: selectedCity !== 'all' ? selectedCity : undefined,
@@ -62,7 +60,7 @@ const Doctors = () => {
       } else { setError('Failed to fetch doctors'); }
     } catch { setError('Unable to load doctors. Please try again.'); }
     finally { setLoading(false); }
-  }, [currentPage, searchTerm, selectedSpecialization, selectedState, selectedCity, sortBy]);
+  }, [currentPage, selectedSpecialization, selectedState, selectedCity, sortBy]);
 
   const fetchSpecializations = async () => {
     try {
@@ -129,76 +127,14 @@ const Doctors = () => {
 
   return (
     <Layout>
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/20 to-indigo-50/20">
+      <div className="min-h-screen bg-slate-50">
 
         {/* Hero Banner */}
-        <div className="relative bg-gradient-to-r from-blue-800 via-indigo-700 to-purple-800 pt-10 pb-16 overflow-hidden">
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute top-0 right-40 w-96 h-96 bg-white rounded-full blur-3xl" />
-            <div className="absolute bottom-0 left-20 w-64 h-64 bg-blue-300 rounded-full blur-3xl" />
-            <div className="absolute top-20 left-1/2 w-48 h-48 bg-purple-300 rounded-full blur-3xl" />
-          </div>
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Breadcrumb */}
-            <nav className="flex items-center gap-2 text-blue-200 text-sm mb-6">
-              <button onClick={() => window.history.back()} className="hover:text-white flex items-center gap-1">
-                <Home className="h-3.5 w-3.5" /> Home
-              </button>
-              <ChevronRight className="h-3.5 w-3.5" />
-              <span className="text-white font-semibold">Our Doctors</span>
-            </nav>
-
-            <div className="flex flex-col lg:flex-row lg:items-center gap-8">
-              <div className="flex-1">
-                <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-1.5 text-blue-100 text-sm font-semibold mb-4">
-                  <Stethoscope className="h-4 w-4" /> Verified Medical Professionals
-                </div>
-                <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4 leading-tight">
-                  Find &amp; Consult<br />
-                  <span className="text-blue-300">Expert Doctors</span>
-                </h1>
-                <p className="text-blue-100 text-lg max-w-2xl mb-8">
-                  Book appointments with verified, experienced doctors. Get quality medical consultations from the comfort of your home or visit our centers.
-                </p>
-
-                {/* Search Bar */}
-                <div className="flex flex-col sm:flex-row gap-3 max-w-2xl">
-                  <div className="relative flex-1">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
-                    <input
-                      type="text"
-                      placeholder="Search doctors by name or specialization..."
-                      value={searchTerm}
-                      onChange={e => setSearchTerm(e.target.value)}
-                      onKeyDown={e => e.key === 'Enter' && fetchDoctors()}
-                      className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white shadow-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-gray-400 font-medium"
-                    />
-                  </div>
-                  <button
-                    onClick={fetchDoctors}
-                    className="px-6 py-3.5 bg-blue-500 hover:bg-blue-400 text-white font-bold rounded-2xl shadow-lg transition-colors"
-                  >
-                    Search
-                  </button>
-                </div>
-              </div>
-
-              {/* Stats */}
-              <div className="grid grid-cols-2 gap-4 lg:w-64">
-                {[
-                  { value: `${totalDoctors}+`, label: 'Expert Doctors', icon: Users },
-                  { value: '15+', label: 'Specializations', icon: Award },
-                  { value: '24/7', label: 'Available', icon: Clock },
-                  { value: 'NABL', label: 'Accredited', icon: Shield },
-                ].map(({ value, label, icon: Icon }) => (
-                  <div key={label} className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 text-center">
-                    <Icon className="h-5 w-5 text-blue-300 mx-auto mb-1" />
-                    <p className="text-2xl font-extrabold text-white">{value}</p>
-                    <p className="text-blue-200 text-xs font-semibold">{label}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+        <div className="bg-white pt-10 pb-16 border-b border-gray-100">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 className="text-4xl md:text-5xl font-extrabold text-[#00008B] mb-4">
+              Our Doctors
+            </h1>
           </div>
         </div>
 
@@ -328,7 +264,7 @@ const Doctors = () => {
               <h3 className="text-2xl font-bold text-gray-400 mb-2">No doctors found</h3>
               <p className="text-gray-400 mb-6">Try adjusting your filters or search terms</p>
               <button
-                onClick={() => { setSearchTerm(''); setSelectedSpecialization('All Doctors'); setSelectedState('all'); setSelectedCity('all'); setShowOnlineOnly(false); setShowAvailableOnly(false); fetchDoctors(); }}
+                onClick={() => { setSelectedSpecialization('All Doctors'); setSelectedState('all'); setSelectedCity('all'); setShowOnlineOnly(false); setShowAvailableOnly(false); fetchDoctors(); }}
                 className="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 shadow-lg"
               >
                 Reset Filters

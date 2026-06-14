@@ -12,7 +12,6 @@ export default function Test() {
   const [tests, setTests] = useState([]);
   const [categories, setCategories] = useState([]);
   const [filter, setFilter] = useState("all");
-  const [searchTerm, setSearchTerm] = useState("");
   const [selectedSort, setSelectedSort] = useState("popular");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -25,15 +24,12 @@ export default function Test() {
 
   useEffect(() => { fetchTests(); }, [filter, selectedSort]);
 
-  useEffect(() => {
-    const t = setTimeout(() => fetchTests(), 350);
-    return () => clearTimeout(t);
-  }, [searchTerm]);
+
 
   const fetchTests = async () => {
     try {
       setLoading(true); setError(null);
-      const params = { category: filter === "all" ? undefined : filter, search: searchTerm || undefined, sort: selectedSort, limit: 50 };
+      const params = { category: filter === "all" ? undefined : filter, sort: selectedSort, limit: 50 };
       const response = await testApi.public.getAllTests(params);
       if (response.success) {
         setTests(response.tests || []);
@@ -60,33 +56,17 @@ export default function Test() {
 
   return (
     <Layout>
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-cyan-50/30 to-blue-50/30">
+      <div className="min-h-screen bg-slate-50">
         {/* Hero */}
-        <div className="relative bg-gradient-to-r from-cyan-700 via-blue-600 to-blue-700 pt-32 pb-16 overflow-hidden">
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute top-0 right-32 w-80 h-80 bg-cyan-300 rounded-full blur-3xl" />
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-300 rounded-full blur-3xl" />
-          </div>
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav className="flex items-center gap-2 text-cyan-200 text-sm mb-6">
-              <button onClick={() => navigate("/")} className="hover:text-white flex items-center gap-1"><Home className="h-3.5 w-3.5" /> Home</button>
-              <ChevronRight className="h-3.5 w-3.5" />
-              <span className="text-white font-semibold">Diagnostic Tests</span>
-            </nav>
-            <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">Diagnostic Tests</h1>
-            <p className="text-cyan-100 text-lg max-w-2xl mb-8">Book reliable diagnostic tests with accurate results from NABL-accredited labs.</p>
-            {/* Search + Sort Row */}
-            <div className="flex flex-col sm:flex-row gap-3 max-w-2xl">
-              <div className="relative flex-1">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
-                <input type="text" placeholder="Search tests, symptoms..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white shadow-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-cyan-400 placeholder-gray-400 font-medium" />
-              </div>
-              <select value={selectedSort} onChange={e => setSelectedSort(e.target.value)}
-                className="px-4 py-3.5 rounded-2xl bg-white shadow-xl text-gray-700 font-semibold focus:outline-none cursor-pointer">
-                {sortOptions.map(o => <option key={o.id} value={o.id}>{o.label}</option>)}
-              </select>
-            </div>
+        <div className="bg-white pt-10 pb-16 border-b border-gray-100">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+            <h1 className="text-4xl md:text-5xl font-extrabold text-[#00008B] mb-6">Diagnostic Tests</h1>
+            
+            {/* Sort Dropdown */}
+            <select value={selectedSort} onChange={e => setSelectedSort(e.target.value)}
+              className="px-4 py-2 rounded-xl bg-gray-50 border border-gray-200 text-gray-700 font-semibold focus:outline-none cursor-pointer">
+              {sortOptions.map(o => <option key={o.id} value={o.id}>{o.label}</option>)}
+            </select>
           </div>
         </div>
 
@@ -125,7 +105,7 @@ export default function Test() {
             <div className="text-center py-24">
               <FlaskConical className="h-20 w-20 text-gray-300 mx-auto mb-4" />
               <h3 className="text-2xl font-bold text-gray-400 mb-2">No tests found</h3>
-              <button onClick={() => { setFilter("all"); setSearchTerm(""); }} className="mt-4 px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700">View All</button>
+              <button onClick={() => { setFilter("all"); }} className="mt-4 px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700">View All</button>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">

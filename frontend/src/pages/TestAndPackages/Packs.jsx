@@ -24,7 +24,6 @@ const categories = [
 export default function Packs() {
   const [packages, setPackages] = useState([]);
   const [filter, setFilter] = useState("all");
-  const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [addedIds, setAddedIds] = useState(new Set());
@@ -72,42 +71,18 @@ export default function Packs() {
 
   const filtered = packages.filter(p => {
     const matchCat = filter === "all" || p.category === filter;
-    const matchSearch = !searchTerm || p.name.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchCat && matchSearch;
+    return matchCat;
   });
 
   return (
     <Layout>
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/30">
+      <div className="min-h-screen bg-slate-50">
         {/* Hero Banner */}
-        <div className="relative bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 pt-32 pb-16 overflow-hidden">
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute top-10 right-20 w-64 h-64 bg-white rounded-full blur-3xl" />
-            <div className="absolute bottom-0 left-10 w-96 h-96 bg-indigo-300 rounded-full blur-3xl" />
-          </div>
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav className="flex items-center gap-2 text-blue-200 text-sm mb-6">
-              <button onClick={() => navigate("/")} className="hover:text-white flex items-center gap-1"><Home className="h-3.5 w-3.5" /> Home</button>
-              <ChevronRight className="h-3.5 w-3.5" />
-              <span className="text-white font-semibold">Health Packages</span>
-            </nav>
-            <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4 leading-tight">
+        <div className="bg-white pt-10 pb-16 border-b border-gray-100">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 className="text-4xl md:text-5xl font-extrabold text-[#00008B] mb-4">
               Health Packages
             </h1>
-            <p className="text-blue-100 text-lg max-w-2xl mb-8">
-              Comprehensive health checkup packages from NABL-accredited labs — designed for every need and budget.
-            </p>
-            {/* Search */}
-            <div className="relative max-w-xl">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
-              <input
-                type="text"
-                placeholder="Search packages..."
-                value={searchTerm}
-                onChange={e => setSearchTerm(e.target.value)}
-                className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white shadow-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-gray-400 font-medium"
-              />
-            </div>
           </div>
         </div>
 
@@ -146,7 +121,7 @@ export default function Packs() {
             <div className="text-center py-24">
               <Package className="h-20 w-20 text-gray-300 mx-auto mb-4" />
               <h3 className="text-2xl font-bold text-gray-400 mb-2">No packages found</h3>
-              <button onClick={() => { setFilter("all"); setSearchTerm(""); }} className="mt-4 px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700">View All</button>
+              <button onClick={() => { setFilter("all"); }} className="mt-4 px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700">View All</button>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
