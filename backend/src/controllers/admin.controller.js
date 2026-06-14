@@ -1016,6 +1016,10 @@ exports.addTest = async (req, res) => {
       testData.parameters = [];
     }
 
+    if (testData.organs) {
+      testData.organs = safeParseArray(testData.organs);
+    }
+
     // Create new test
     const test = new Test(testData);
     await test.save();
@@ -1320,6 +1324,10 @@ exports.updateTest = async (req, res) => {
       } else {
         updateData.parameters = [];
       }
+    }
+    
+    if (updateData.organs !== undefined) {
+      updateData.organs = safeParseArray(updateData.organs);
     }
 
     if (updateData.title && updateData.title !== existingTest.title) {

@@ -142,10 +142,15 @@ exports.getAllTests = async (req, res) => {
       search,
       sort = 'popular', 
       minPrice,
-      maxPrice 
+      maxPrice,
+      organId
     } = req.query;
     
     const filter = { isActive: true };
+    
+    if (organId) {
+      filter.organs = organId;
+    }
     
     // Category filter
     if (category && category !== 'all') {
@@ -299,7 +304,8 @@ exports.getAllTests = async (req, res) => {
         search: search || '',
         sort,
         minPrice: minPrice || '',
-        maxPrice: maxPrice || ''
+        maxPrice: maxPrice || '',
+        organId: organId || ''
       }
     });
     
@@ -539,11 +545,15 @@ exports.getPopularPackages = async (req, res) => {
 // Get all packages
 exports.getPackages = async (req, res) => {
   try {
-    const { category, page = 1, limit = 10 } = req.query;
+    const { category, organId, page = 1, limit = 10 } = req.query;
     const filter = { isActive: true };
     
     if (category && category !== 'all') {
       filter.category = category;
+    }
+
+    if (organId) {
+      filter.organs = organId;
     }
     
     const skip = (page - 1) * limit;

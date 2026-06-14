@@ -1,6 +1,8 @@
 // src/components/admin/PackageFormModal.jsx (Updated)
 import React, { useState, useEffect } from "react";
 import { XMarkIcon, CheckIcon, PhotoIcon, TrashIcon } from "@heroicons/react/24/outline";
+import api from "../../services/api";
+import { AppUrl } from "../../lib/AppUrl";
 
 const PackageFormModal = ({
   isOpen,
@@ -26,6 +28,7 @@ const PackageFormModal = ({
     testCount: "",
     parameterCount: "",
     suitableFor: "",
+    organs: [],
   });
 
   const [selectedTests, setSelectedTests] = useState([]);
@@ -33,6 +36,22 @@ const PackageFormModal = ({
   const [loading, setLoading] = useState(false);
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState("");
+  const [allOrgans, setAllOrgans] = useState([]);
+
+  useEffect(() => {
+    api.get('/admin/organs').then(r => {
+      if (r.data.success) setAllOrgans(r.data.organs.filter(o => o.isActive));
+    }).catch(() => {});
+  }, []);
+
+  const toggleOrgan = (organId) => {
+    setFormData(prev => ({
+      ...prev,
+      organs: prev.organs.includes(organId)
+        ? prev.organs.filter(id => id !== organId)
+        : [...prev.organs, organId]
+    }));
+  };
 
   useEffect(() => {
     if (pkg && mode === "edit") {
@@ -52,6 +71,7 @@ const PackageFormModal = ({
         testCount: pkg.testCount || "",
         parameterCount: pkg.parameterCount || "",
         suitableFor: pkg.suitableFor ? pkg.suitableFor.join(", ") : "",
+        organs: pkg.organs?.map(o => o._id || o) || [],
       });
       setSelectedTests(pkg.tests || []);
       setImagePreview(pkg.image || "");
@@ -77,6 +97,7 @@ const PackageFormModal = ({
       testCount: "",
       parameterCount: "",
       suitableFor: "",
+      organs: [],
     });
     setSelectedTests([]);
     setTestSearch("");
@@ -185,6 +206,9 @@ const PackageFormModal = ({
         }))
       )
     );
+
+    // ---------- ORGANS ----------
+    submitData.append("organs", JSON.stringify(formData.organs || []));
 
     // ---------- IMAGE ----------
     if (imageFile) {
@@ -613,6 +637,31 @@ const PackageFormModal = ({
                 </label>
               </div>
             </div>
+
+            {/* Body Organs */}
+            {allOrgans.length > 0 && (
+              <div className="bg-gray-50 rounded-lg p-4">
+                <h4 className="text-sm font-semibold text-gray-700 mb-3">Body Organs</h4>
+                <div className="flex flex-wrap gap-2">
+                  {allOrgans.map(organ => (
+                    <button
+                      key={organ._id}
+                      type="button"
+                      onClick={() => toggleOrgan(organ._id)}
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-2 text-sm font-medium transition-all ${
+                        formData.organs.includes(organ._id)
+                          ? 'border-blue-500 bg-blue-50 text-blue-700'
+                          : 'border-gray-200 bg-white text-gray-600 hover:border-blue-300'
+                      }`}
+                    >
+                      {organ.image && <img src={`${AppUrl}/uploads/${organ.image}`} alt={organ.name} className="h-4 w-4 rounded object-cover" />}
+                      {organ.name}
+                      {formData.organs.includes(organ._id) && <CheckIcon className="h-3.5 w-3.5 text-blue-500" />}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="pt-6 border-t border-gray-200  flex justify-end space-x-3">
               <button

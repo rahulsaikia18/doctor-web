@@ -4,7 +4,14 @@ const router = express.Router();
 const adminController = require('../controllers/admin.controller');
 const jobController = require('../controllers/job.controller');
 const blogController = require('../controllers/blog.controller');
+const organController = require('../controllers/organ.controller');
 const upload = require('../utils/fileUpload');
+
+// Organ Management
+router.get('/organs', organController.getAllOrgansAdmin);
+router.post('/organs', upload.single('image'), organController.addOrgan);
+router.put('/organs/:id', upload.single('image'), organController.updateOrgan);
+router.delete('/organs/:id', organController.deleteOrgan);
 
 // User Management
 router.get('/users', adminController.getUsers);

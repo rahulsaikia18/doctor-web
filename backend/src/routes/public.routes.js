@@ -22,6 +22,9 @@ router.get("/doctors/:id", publicController.getDoctorById);
 // router.get('/tests/:id', publicController.getTestById);
 router.get("/tests/popular", publicController.getPopularTests);
 
+// Organs
+router.get('/organs', organController.getAllOrgansPublic);
+
 // Get all tests with filters (for Test.jsx page)
 router.get("/tests/all", publicController.getAllTests);
 

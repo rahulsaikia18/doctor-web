@@ -9,6 +9,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { StarIcon } from "@heroicons/react/24/solid";
 import { AppUrl } from '../../lib/AppUrl';
+import api from '../../services/api';
 
 const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
   const [formData, setFormData] = useState({
@@ -27,12 +28,29 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
     instructions: "",
     numberOfParameters: "",
     parameters: "[]",
+    organs: [],
     // image: null,
   });
 
   const [previewImage, setPreviewImage] = useState(null);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
+  const [allOrgans, setAllOrgans] = useState([]);
+
+  useEffect(() => {
+    api.get('/admin/organs').then(r => {
+      if (r.data.success) setAllOrgans(r.data.organs.filter(o => o.isActive));
+    }).catch(() => {});
+  }, []);
+
+  const toggleOrgan = (organId) => {
+    setFormData(prev => ({
+      ...prev,
+      organs: prev.organs.includes(organId)
+        ? prev.organs.filter(id => id !== organId)
+        : [...prev.organs, organId]
+    }));
+  };
 
   // Common categories for suggestions
   const commonCategories = [
@@ -97,6 +115,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
         instructions: test.instructions || "",
         numberOfParameters: test.numberOfParameters?.toString() || "",
         parameters: parameters,
+        organs: test.organs?.map(o => o._id || o) || [],
         image: null,
       });
 
@@ -130,6 +149,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
       instructions: "",
       numberOfParameters: "",
       parameters: "[]",
+      organs: [],
       image: null,
     });
     setPreviewImage(null);
@@ -257,6 +277,8 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
             formDataToSend.append(key, "");
           }
           // If image is undefined/null/empty object, don't append anything
+        } else if (key === "organs") {
+          formDataToSend.append(key, JSON.stringify(formData.organs || []));
         } else if (key === "parameters" && formData[key]) {
           try {
             const parsedParams = JSON.parse(formData[key]);
@@ -730,9 +752,35 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                     </label>
                   </div>
                 </div>
+                </div>
               </div>
             </div>
-          </div>
+
+          {/* Body Organs Section */}
+          {allOrgans.length > 0 && (
+            <div className="bg-gray-50 rounded-lg p-6">
+              <h3 className="text-lg font-semibold text-gray-900 mb-1">Body Organs</h3>
+              <p className="text-sm text-gray-500 mb-3">Select which organs this test relates to</p>
+              <div className="flex flex-wrap gap-2">
+                {allOrgans.map(organ => (
+                  <button
+                    key={organ._id}
+                    type="button"
+                    onClick={() => toggleOrgan(organ._id)}
+                    className={`flex items-center gap-2 px-3 py-2 rounded-lg border-2 text-sm font-medium transition-all ${
+                      formData.organs.includes(organ._id)
+                        ? 'border-blue-500 bg-blue-50 text-blue-700'
+                        : 'border-gray-200 bg-white text-gray-600 hover:border-blue-300'
+                    }`}
+                  >
+                    {organ.image && <img src={`${AppUrl}/uploads/${organ.image}`} alt={organ.name} className="h-5 w-5 rounded object-cover" />}
+                    {organ.name}
+                    {formData.organs.includes(organ._id) && <span className="text-blue-500 text-xs">✓</span>}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Description Section */}
           <div className="bg-gray-50  rounded-lg p-6">

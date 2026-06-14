@@ -49,7 +49,10 @@ const menuItems = [
   {
     title: 'Test Management',
     icon: FlaskConical,
-    path: '/admin/tests'
+    children: [
+      { title: 'All Tests', path: '/admin/tests' },
+      { title: 'Body Organs', path: '/admin/organs' }
+    ]
   },
   {
     title: 'Package Management',

@@ -49,6 +49,9 @@ import JobApplications from "./admin/AdminPages/JobApplications";
 import ManageBlogs from "./admin/AdminPages/ManageBlogs";
 import AdminSettings from "./admin/AdminPages/AdminSettings";
 import AdminProfile from "./admin/AdminPages/AdminProfile";
+import OrganManagement from "./admin/AdminPages/OrganManagement";
+import TestDetails from "./pages/TestAndPackages/TestDetails";
+import PackageDetails from "./pages/TestAndPackages/PackageDetails";
 
 function AppContent() {
   const location = useLocation();
@@ -75,6 +78,8 @@ function AppContent() {
         <Route path="/package/:packageId/book" element={<PackageBooking />} />
         <Route path="/booking-success" element={<BookingSuccess />} />
         <Route path="/payment-success" element={<PaymentSuccess />} />
+        <Route path="/tests/:id" element={<TestDetails />} />
+        <Route path="/package/:id" element={<PackageDetails />} />
 
         <Route element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>}>
           <Route path="/dashboard" element={<Dashboard />} />
@@ -111,6 +116,7 @@ function AppContent() {
           {/* Content Management Sub-routes */}
           <Route path="/admin/content/about" element={<AdminContentAbout />} />
           <Route path="/admin/content/testimonials" element={<AdminContentTestimonials />} />
+          <Route path="/admin/organs" element={<OrganManagement />} />
           {/* <Route path="/admin/content/legal" element={<AdminContentLegal />} />
           <Route path="/admin/content/home" element={<AdminContentHome />} /> */}
         </Route>

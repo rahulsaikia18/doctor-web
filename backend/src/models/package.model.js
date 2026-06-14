@@ -55,7 +55,11 @@ const packageSchema = new mongoose.Schema({
   discountPercentage: {
     type: Number,
     default: 0
-  }
+  },
+  organs: [{
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Organ'
+  }]
 }, {
   timestamps: true
 });

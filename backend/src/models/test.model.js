@@ -88,7 +88,11 @@ const testSchema = new mongoose.Schema({
   },
   preparationInstructions: {
     type: String
-  }
+  },
+  organs: [{
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Organ'
+  }]
 }, {
   timestamps: true,
   toJSON: { virtuals: true },
