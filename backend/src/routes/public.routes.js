@@ -4,6 +4,7 @@ const router = express.Router();
 const publicController = require("../controllers/public.controller");
 const jobController = require("../controllers/job.controller");
 const blogController = require("../controllers/blog.controller");
+const organController = require("../controllers/organ.controller");
 const upload = require("../utils/fileUpload");
 
 // States and Cities
