@@ -49,7 +49,7 @@ function Footer() {
           <div className="flex flex-wrap gap-x-2 gap-y-1 text-xs text-gray-500 leading-relaxed">
             {seoTests.map((test, index) => (
               <React.Fragment key={index}>
-                <a href={`/tests?search=${encodeURIComponent(test)}`} className="hover:text-blue-400 transition-colors whitespace-nowrap">{test}</a>
+                <a href={`/health-info/${encodeURIComponent(test)}`} className="hover:text-blue-400 transition-colors whitespace-nowrap">{test}</a>
                 {index < seoTests.length - 1 && <span className="text-gray-700">|</span>}
               </React.Fragment>
             ))}

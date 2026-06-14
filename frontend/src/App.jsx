@@ -51,6 +51,7 @@ import AdminSettings from "./admin/AdminPages/AdminSettings";
 import AdminProfile from "./admin/AdminPages/AdminProfile";
 import OrganManagement from "./admin/AdminPages/OrganManagement";
 import TestDetails from "./pages/TestAndPackages/TestDetails";
+import SeoTestInfo from "./pages/SeoTestInfo";
 import PackageDetails from "./pages/TestAndPackages/PackageDetails";
 
 function AppContent() {
@@ -79,6 +80,7 @@ function AppContent() {
         <Route path="/booking-success" element={<BookingSuccess />} />
         <Route path="/payment-success" element={<PaymentSuccess />} />
         <Route path="/tests/:id" element={<TestDetails />} />
+        <Route path="/health-info/:testName" element={<SeoTestInfo />} />
         <Route path="/package/:id" element={<PackageDetails />} />
 
         <Route element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>}>
