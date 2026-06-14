@@ -186,19 +186,15 @@ export default function Packs() {
                       {pkg.mrp > pkg.price && <p className="text-green-600 text-sm font-semibold">Save ₹{(pkg.mrp - pkg.price).toLocaleString("en-IN")}</p>}
                     </div>
 
-                    {/* Buttons - 3 buttons */}
-                    <div className="grid grid-cols-3 gap-2">
+                    {/* Buttons - 2 buttons */}
+                    <div className="grid grid-cols-2 gap-2">
                       <button onClick={() => navigate(`/package/${pkg.id}`)}
-                        className="py-2.5 border-2 border-gray-300 text-gray-600 rounded-xl font-semibold text-xs hover:border-blue-400 hover:text-blue-600 transition-colors">
+                        className="py-2.5 border-2 border-blue-500 text-blue-600 rounded-xl font-semibold text-xs hover:bg-blue-50 transition-colors">
                         Details
-                      </button>
-                      <button onClick={() => navigate(`/package/${pkg.id}/book`)}
-                        className="py-2.5 border-2 border-blue-600 text-blue-600 rounded-xl font-semibold text-xs hover:bg-blue-50 transition-colors">
-                        Book
                       </button>
                       <button onClick={() => handleAddToCart(pkg)}
                         className={`py-2.5 rounded-xl font-semibold text-xs flex items-center justify-center gap-1 transition-all ${isInCart(pkg.id) || addedIds.has(pkg.id) ? "bg-green-500 text-white" : "bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-500/30"}`}>
-                        {addedIds.has(pkg.id) ? <CheckCircle className="h-4 w-4" /> : isInCart(pkg.id) ? <CheckCircle className="h-4 w-4" /> : <ShoppingCart className="h-4 w-4" />}
+                        {addedIds.has(pkg.id) ? <><CheckCircle className="h-4 w-4" /> Added!</> : isInCart(pkg.id) ? <><CheckCircle className="h-4 w-4" /> In Cart</> : <><ShoppingCart className="h-4 w-4" /> Add</>}
                       </button>
                     </div>
                   </div>

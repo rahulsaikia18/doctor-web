@@ -49,7 +49,7 @@ export default function PackageDetails() {
     setTimeout(() => setAdded(false), 2000);
   };
 
-  const handleBook = () => navigate(`/package/${id}/book`);
+
 
   if (loading) return (
     <Layout>
@@ -201,14 +201,9 @@ export default function PackageDetails() {
                   {savings > 0 && <p className="text-green-600 text-sm font-semibold mt-1">You save ₹{savings.toLocaleString("en-IN")}</p>}
                 </div>
 
-                <button onClick={handleBook}
-                  className="w-full py-3.5 rounded-xl font-bold text-base flex items-center justify-center gap-2 bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-500/30 transition-all mb-3">
-                  Book Now
-                </button>
-
                 <button onClick={handleAddToCart}
-                  className={`w-full py-3 rounded-xl font-semibold text-base flex items-center justify-center gap-2 transition-all border-2 ${added || isInCart ? "bg-green-500 text-white border-green-500" : "border-blue-200 text-blue-600 hover:bg-blue-50"}`}>
-                  {added ? <><CheckCircle className="h-5 w-5" /> Added!</> : isInCart ? <><CheckCircle className="h-5 w-5" /> In Cart</> : <><ShoppingCart className="h-5 w-5" /> Add to Cart</>}
+                  className={`w-full py-3.5 rounded-xl font-bold text-base flex items-center justify-center gap-2 transition-all ${added || isInCart ? "bg-green-500 text-white" : "bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-500/30 hover:shadow-xl"}`}>
+                  {added ? <><CheckCircle className="h-5 w-5" /> Added to Cart!</> : isInCart ? <><CheckCircle className="h-5 w-5" /> In Cart</> : <><ShoppingCart className="h-5 w-5" /> Add to Cart</>}
                 </button>
 
                 <div className="space-y-3 pt-5 border-t border-gray-100 mt-5">
