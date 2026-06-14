@@ -219,9 +219,9 @@ function PopularPack() {
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       onClick={() => handleBookNow(pkg.link)}
-                      className="py-2.5 border-2 border-blue-600 text-blue-600 rounded-xl font-semibold text-sm hover:bg-blue-50 transition-colors"
+                      className="py-2.5 border-2 border-blue-500 text-blue-600 rounded-xl font-semibold text-sm hover:bg-blue-50 transition-colors"
                     >
-                      Book Now
+                      Details
                     </button>
                     <button
                       onClick={() => handleAddToCart(pkg)}
