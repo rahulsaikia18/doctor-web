@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Layout from "../../Layout/Layout";
+import { useSearchParams } from "react-router-dom";
 import { useSelector, useDispatch } from 'react-redux';
 import api from '../../services/api';
 import { AppUrl } from '../../lib/AppUrl';
@@ -24,10 +25,18 @@ const Doctors = () => {
   const [addedIds, setAddedIds] = useState(new Set());
 
   // Filters
+  const [searchParams] = useSearchParams();
+  const urlSearch = searchParams.get('search') || '';
+
   const [selectedSpecialization, setSelectedSpecialization] = useState('All Doctors');
   const [selectedState, setSelectedState] = useState('all');
   const [selectedCity, setSelectedCity] = useState('all');
   const [sortBy, setSortBy] = useState('rating');
+  const [searchQuery, setSearchQuery] = useState(urlSearch);
+
+  useEffect(() => {
+    setSearchQuery(searchParams.get('search') || '');
+  }, [searchParams]);
   const [showOnlineOnly, setShowOnlineOnly] = useState(false);
   const [showAvailableOnly, setShowAvailableOnly] = useState(false);
 
@@ -49,6 +58,7 @@ const Doctors = () => {
         specialization: selectedSpecialization !== 'All Doctors' ? selectedSpecialization : undefined,
         state: selectedState !== 'all' ? selectedState : undefined,
         city: selectedCity !== 'all' ? selectedCity : undefined,
+        search: searchQuery || undefined,
         sortBy,
       };
       const response = await api.get('/public/doctors', { params });
@@ -60,37 +70,50 @@ const Doctors = () => {
       } else { setError('Failed to fetch doctors'); }
     } catch { setError('Unable to load doctors. Please try again.'); }
     finally { setLoading(false); }
-  }, [currentPage, selectedSpecialization, selectedState, selectedCity, sortBy]);
+  }, [currentPage, selectedSpecialization, selectedState, selectedCity, sortBy, searchQuery]);
 
-  const fetchSpecializations = async () => {
+  const fetchFilterOptions = async () => {
     try {
-      const response = await api.get('/public/doctors');
+      const response = await api.get('/public/doctors', { params: { limit: 1000 } });
       if (response.data.success) {
         const docs = response.data.doctors || [];
-        const unique = [...new Set(docs.map(d => d.specialization).filter(Boolean))];
-        setSpecializations(['All Doctors', ...unique]);
+        
+        const uniqueSpecs = [...new Set(docs.map(d => d.specialization).filter(Boolean))];
+        setSpecializations(['All Doctors', ...uniqueSpecs]);
+        
+        const stateMap = new Map();
+        docs.forEach(d => {
+          if (d.state && d.state._id) {
+            if (!stateMap.has(d.state._id)) {
+              stateMap.set(d.state._id, { _id: d.state._id, name: d.state.name, cities: new Set() });
+            }
+            const stateEntry = stateMap.get(d.state._id);
+            if (d.cities && Array.isArray(d.cities)) {
+              d.cities.forEach(c => stateEntry.cities.add(c));
+            }
+          }
+        });
+        
+        const extractedStates = Array.from(stateMap.values()).map(s => ({
+          _id: s._id,
+          name: s.name,
+          cities: Array.from(s.cities).map(c => ({ _id: c, name: c }))
+        }));
+        setStates(extractedStates);
       }
     } catch {}
   };
 
-  const fetchStates = async () => {
-    try {
-      const r = await api.get('/public/states');
-      if (r.data.success) setStates(r.data.states || []);
-    } catch {}
-  };
-
-  const fetchCities = async () => {
+  useEffect(() => { fetchFilterOptions(); }, []);
+  useEffect(() => { fetchDoctors(); }, [fetchDoctors]);
+  useEffect(() => {
     if (selectedState !== 'all') {
-      try {
-        const r = await api.get(`/public/cities/${selectedState}`);
-        if (r.data.success) setCities(r.data.cities || []);
-      } catch {}
-    } else { setCities([]); }
-  };
-
-  useEffect(() => { fetchDoctors(); fetchSpecializations(); fetchStates(); }, []);
-  useEffect(() => { fetchCities(); }, [selectedState]);
+      const stateObj = states.find(s => s._id === selectedState);
+      setCities(stateObj ? stateObj.cities : []);
+    } else {
+      setCities([]);
+    }
+  }, [selectedState, states]);
   useEffect(() => {
     let filtered = [...doctors];
     if (showOnlineOnly) filtered = filtered.filter(d => d.onlineAvailable);

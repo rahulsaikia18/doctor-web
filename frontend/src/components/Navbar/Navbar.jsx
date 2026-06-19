@@ -21,6 +21,7 @@ import { logout, openAuthModal } from "../../redux/slices/authSlice";
 import { togglePrescriptionModal } from "../../redux/slices/uiSlice";
 import toast from "react-hot-toast";
 import logo from "../../assets/logo.jpg";
+import api from "../../services/api";
 
 const WhatsAppIcon = ({ className }) => (
   <svg className={className} fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -31,7 +32,7 @@ const WhatsAppIcon = ({ className }) => (
 function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
-  const [selectedLocation, setSelectedLocation] = useState("Assam");
+  const [selectedLocation, setSelectedLocation] = useState("all");
   const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const [language, setLanguage] = useState("English");
   const [scrolled, setScrolled] = useState(false);
@@ -41,6 +42,25 @@ function Navbar() {
 
   const { isAuthenticated, user } = useSelector((state) => state.auth);
   const cartCount = useSelector(s => s.cart?.items?.reduce((sum, i) => sum + i.quantity, 0) || 0);
+
+  const [states, setStates] = useState([]);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    api.get('/public/states').then(r => {
+      if (r.data?.success) {
+        setStates(r.data.states || []);
+      }
+    }).catch(console.error);
+  }, []);
+
+  const handleGlobalSearch = (e) => {
+    if (e.key === 'Enter' && searchQuery.trim()) {
+      // Navigate to doctors page with search query
+      navigate(`/doctors?search=${encodeURIComponent(searchQuery.trim())}`);
+      setIsMobileSearchOpen(false);
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -161,6 +181,9 @@ function Navbar() {
               </div>
               <input
                 type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={handleGlobalSearch}
                 placeholder="Search tests, doctors, packages..."
                 className="w-full pl-11 pr-32 py-2.5 rounded-full bg-white/60 backdrop-blur-md border border-white/40 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 focus:bg-white/90 transition-all shadow-inner placeholder-gray-500"
               />
@@ -170,9 +193,8 @@ function Navbar() {
                   onChange={(e) => setSelectedLocation(e.target.value)}
                   className="h-full py-0 pl-3 pr-8 border-l border-gray-300/50 bg-transparent text-sm text-gray-700 focus:outline-none font-semibold appearance-none cursor-pointer hover:text-blue-700"
                 >
-                  <option value="Assam">Assam</option>
-                  <option value="Bihar">Bihar</option>
-                  <option value="West Bengal">West Bengal</option>
+                  <option value="all">All States</option>
+                  {states.map(s => <option key={s._id} value={s.name}>{s.name}</option>)}
                 </select>
                 <ChevronDown className="h-4 w-4 text-gray-500 absolute right-3 pointer-events-none" />
               </div>
@@ -313,6 +335,9 @@ function Navbar() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500" />
               <input
                 type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={handleGlobalSearch}
                 placeholder="Search tests, doctors..."
                 className="w-full pl-10 pr-12 py-3 bg-white/70 backdrop-blur-md border border-white/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:bg-white transition-all shadow-sm placeholder-gray-500"
                 autoFocus={isMobileSearchOpen}

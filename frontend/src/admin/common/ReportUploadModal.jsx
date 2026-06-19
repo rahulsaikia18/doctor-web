@@ -67,13 +67,8 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
     e.preventDefault();
     
     // Validation
-    if (!formData.orderId.trim() && !formData.phoneNumber.trim()) {
-      alert('Either Order ID or Phone Number is required');
-      return;
-    }
-    
-    if (!formData.title.trim()) {
-      alert('Report title is required');
+    if (!formData.phoneNumber.trim()) {
+      alert('Phone Number is required');
       return;
     }
     
@@ -126,10 +121,11 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
             {/* Phone Number */}
             <div>
               <label className="block text-sm font-medium text-gray-700  mb-2">
-                Phone Number (Auto-fills Order ID & Sends WhatsApp)
+                Phone Number * (Auto-fills Order ID & Sends WhatsApp)
               </label>
               <input
                 type="text"
+                required
                 value={formData.phoneNumber}
                 onChange={(e) => setFormData({...formData, phoneNumber: e.target.value})}
                 onBlur={handlePhoneBlur}
@@ -142,12 +138,11 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
             {/* Order ID */}
             <div>
               <label className="block text-sm font-medium text-gray-700  mb-2">
-                Order ID {!formData.phoneNumber && '*'}
+                Order ID (Optional)
                 {fetchingOrder && <span className="ml-2 text-xs text-blue-500">Fetching latest order...</span>}
               </label>
               <input
                 type="text"
-                required={!formData.phoneNumber}
                 value={formData.orderId}
                 onChange={(e) => setFormData({...formData, orderId: e.target.value})}
                 className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "
@@ -159,11 +154,10 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
             {/* Report Title */}
             <div>
               <label className="block text-sm font-medium text-gray-700  mb-2">
-                Report Title *
+                Report Title (Optional)
               </label>
               <input
                 type="text"
-                required
                 value={formData.title}
                 onChange={(e) => setFormData({...formData, title: e.target.value})}
                 className="w-full px-3 py-2 border border-gray-300  rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500  "

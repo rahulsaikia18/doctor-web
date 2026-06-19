@@ -52,11 +52,6 @@ const JobApplicationOffcanvas = ({ isOpen, onClose, job }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!cvFile) {
-      toast.error("Please upload your CV");
-      return;
-    }
-
     setLoading(true);
     try {
       const data = new FormData();
@@ -160,8 +155,7 @@ const JobApplicationOffcanvas = ({ isOpen, onClose, job }) => {
               <input
                 type="number"
                 name="totalExperience"
-                placeholder="Total Experience (in Years) *"
-                required
+                placeholder="Total Experience (in Years)"
                 min="0"
                 step="0.1"
                 value={formData.totalExperience}
@@ -174,8 +168,7 @@ const JobApplicationOffcanvas = ({ isOpen, onClose, job }) => {
               <input
                 type="text"
                 name="currentOrganization"
-                placeholder="Current Organization *"
-                required
+                placeholder="Current Organization"
                 value={formData.currentOrganization}
                 onChange={handleChange}
                 className="w-full border border-gray-300 rounded p-3 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
@@ -186,8 +179,7 @@ const JobApplicationOffcanvas = ({ isOpen, onClose, job }) => {
               <input
                 type="text"
                 name="currentDesignation"
-                placeholder="Current Designation *"
-                required
+                placeholder="Current Designation"
                 value={formData.currentDesignation}
                 onChange={handleChange}
                 className="w-full border border-gray-300 rounded p-3 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
@@ -198,8 +190,7 @@ const JobApplicationOffcanvas = ({ isOpen, onClose, job }) => {
               <input
                 type="number"
                 name="noticePeriod"
-                placeholder="Notice Period (in Months) *"
-                required
+                placeholder="Notice Period (in Months)"
                 min="0"
                 value={formData.noticePeriod}
                 onChange={handleChange}
@@ -223,13 +214,12 @@ const JobApplicationOffcanvas = ({ isOpen, onClose, job }) => {
                 type="file"
                 name="cv"
                 accept=".pdf,.doc,.docx"
-                required
                 onChange={handleFileChange}
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
               />
               <Upload className="w-8 h-8 text-gray-400 mb-2" />
               <p className="text-sm text-gray-500 text-center">
-                Upload CV (Doc, Docx and PDF format only) *
+                Upload CV (Doc, Docx and PDF format only)
               </p>
               {cvFile && (
                 <p className="text-xs text-blue-600 mt-2 truncate w-full text-center px-4">

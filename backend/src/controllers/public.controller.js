@@ -774,11 +774,20 @@ exports.search = async (req, res) => {
 // Get all doctors
 exports.getDoctors = async (req, res) => {
   try {
-    const { state, specialization, page = 1, limit = 10 } = req.query;
+    const { state, city, specialization, page = 1, limit = 10, search } = req.query;
     const filter = { isAvailable: true };
     
     if (state) filter.state = state;
+    if (city) filter.cities = city;
     if (specialization) filter.specialization = specialization;
+    
+    if (search && search.trim() !== '') {
+      filter.$or = [
+        { name: { $regex: search, $options: 'i' } },
+        { specialization: { $regex: search, $options: 'i' } },
+        { 'languages': { $regex: search, $options: 'i' } }
+      ];
+    }
     
     const skip = (page - 1) * limit;
     

@@ -2625,16 +2625,28 @@ exports.uploadReport = async (req, res) => {
     if (!savedToOrder && phoneNumber) {
       const User = require('../models/user.model');
       const Order = require('../models/order.model');
-      const user = await User.findOne({ phoneNumber });
-      if (user) {
-        const order = await Order.findOne({ user: user._id }).sort({ createdAt: -1 });
-        if (order) {
-          report.title = title || `Report ${order.reports.length + 1}`;
-          order.reports.push(report);
-          await order.save();
-          savedToOrder = true;
-        }
+      
+      let user = await User.findOne({ phoneNumber });
+      if (!user) {
+        user = new User({ phoneNumber, fullName: 'Guest User' });
+        await user.save();
       }
+
+      let order = await Order.findOne({ user: user._id }).sort({ createdAt: -1 });
+      if (!order) {
+        order = new Order({
+          user: user._id,
+          totalAmount: 0,
+          finalAmount: 0,
+          status: 'completed',
+          items: []
+        });
+      }
+
+      report.title = title || `Report ${order.reports.length + 1}`;
+      order.reports.push(report);
+      await order.save();
+      savedToOrder = true;
     }
 
     // Send WhatsApp Message via Twilio if phone number is provided
