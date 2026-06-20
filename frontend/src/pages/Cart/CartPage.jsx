@@ -95,7 +95,13 @@ export default function CartPage() {
     try {
       const token = localStorage.getItem('token');
       const orderData = {
-        items: items.map(i => ({ itemType: i.type, itemId: i.id, name: i.name, price: i.price, quantity: i.quantity })),
+        items: items.map(i => ({
+          itemType: i.type,
+          itemId: i.id,
+          name: i.name,
+          price: Number(String(i.price || 0).replace(/[^0-9.-]+/g, '')) || 0,
+          quantity: i.quantity
+        })),
         totalAmount: total,
         discount: discountAmt,
         finalAmount: finalTotal,
@@ -106,14 +112,23 @@ export default function CartPage() {
         schedule: { date: checkoutForm.date, timeSlot: checkoutForm.timeSlot, type: checkoutForm.collectionType },
       };
       const res = await axios.post(`${AppUrl}/api/payment/create-order`, orderData, { headers: { Authorization: `Bearer ${token}` } });
-      
+
       const order = res.data.order;
       const cashfreeData = res.data.cashfreeOrder;
-      
-      dispatch(clearCart());
-      setShowCheckout(false);
-      
+      const cashfreeError = res.data.cashfreeError;
+
+      if (cashfreeError) {
+        // Payment gateway failed — order is saved, but we couldn't open Cashfree
+        // Show error and let user know order is recorded
+        toast.error(`⚠️ Payment gateway error: ${cashfreeError}`, { duration: 8000 });
+        console.error('Cashfree error from backend:', cashfreeError);
+        // Do NOT clear cart or navigate away — let user retry or contact support
+        return;
+      }
+
       if (cashfreeData) {
+        dispatch(clearCart());
+        setShowCheckout(false);
         await loadCashfreeScript();
         // TODO: For PRODUCTION, change mode: "sandbox" to mode: "production"
         const cashfree = new window.Cashfree({ mode: "sandbox" });
@@ -123,11 +138,14 @@ export default function CartPage() {
           redirectTarget: "_self",
           returnUrl: returnUrl,
           onFailure: (error) => {
-            alert("Payment failed: " + (error.message || "Unknown error"));
+            toast.error("Payment failed: " + (error.message || "Unknown error"));
             console.error(error);
           },
         });
       } else {
+        // No cashfreeOrder and no cashfreeError: shouldn't happen, but handle gracefully
+        dispatch(clearCart());
+        setShowCheckout(false);
         toast.success('🎉 Order placed successfully!');
         navigate('/dashboard');
       }

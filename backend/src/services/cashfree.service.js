@@ -16,8 +16,15 @@ const cashfree = axios.create({
 });
 
 exports.createOrder = async (orderData) => {
-  const response = await cashfree.post('/orders', orderData);
-  return response.data;
+  try {
+    const response = await cashfree.post('/orders', orderData);
+    return response.data;
+  } catch (error) {
+    if (error.response && error.response.data) {
+      throw new Error(`Cashfree API Error: ${error.response.data.message || 'Payment initiation failed'}`);
+    }
+    throw error;
+  }
 };
 
 exports.getOrder = async (orderId) => {

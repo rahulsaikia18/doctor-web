@@ -30,13 +30,16 @@ exports.createOrder = async (req, res) => {
     // Calculate total amount with validation
     let totalAmount = 0;
     for (const item of items) {
-      if (!item.price || item.price <= 0) {
+      // Sanitize price — strip any currency symbols/commas in case frontend sends formatted string
+      const priceNum = Number(String(item.price || 0).replace(/[^0-9.-]+/g, '')) || 0;
+      item.price = priceNum; // normalize in-place
+      if (!priceNum || priceNum <= 0) {
         return res.status(400).json({
           success: false,
-          message: 'Invalid item price'
+          message: `Invalid price for item: ${item.name || item.itemId}`
         });
       }
-      totalAmount += item.price * (item.quantity || 1);
+      totalAmount += priceNum * (item.quantity || 1);
     }
 
     let discount = 0;
@@ -94,7 +97,8 @@ exports.createOrder = async (req, res) => {
     }
     
     let cashfreeOrder = null;
-    
+    let cashfreeError = null;
+
     try {
       // Create Cashfree order
       const orderDataForCf = {
@@ -103,29 +107,33 @@ exports.createOrder = async (req, res) => {
         order_id: order.orderId,
         customer_details: {
           customer_id: req.user.id.toString(),
-          customer_name: req.body.customerName || address.addressLine1 || req.user.name || 'Customer',
+          customer_name: req.body.customerName || address?.addressLine1 || req.user.name || 'Customer',
           customer_email: req.user.email || 'customer@example.com',
-          customer_phone: req.body.customerPhone || address.phoneNumber || req.user.phoneNumber || '9999999999'
+          customer_phone: req.body.customerPhone || address?.phoneNumber || req.user.phoneNumber || '9999999999'
         },
         order_meta: {
           return_url: `${process.env.CORS_ORIGIN || 'http://localhost:5173'}/payment-success?order_id=${order.orderId}`
         }
       };
-      
+
       cashfreeOrder = await cashfreeService.createOrder(orderDataForCf);
-      
+
       // Update order with Cashfree order ID
       order.payment.cashfreeOrderId = cashfreeOrder.order_id;
       order.payment.paymentSessionId = cashfreeOrder.payment_session_id;
       order.payment.method = 'cashfree';
       await order.save();
+
     } catch (cfError) {
-      console.warn('Cashfree API error, proceeding without payment session:', cfError.message);
+      // Log the Cashfree error but don't fail the whole request.
+      // The order is saved; payment gateway just couldn't be initiated.
+      cashfreeError = cfError.message || 'Payment gateway unavailable';
+      console.error('Cashfree API error:', cashfreeError);
     }
-    
+
     // Generate audit log
     console.log(`Order created: ${order.orderId} for user: ${req.user.id}`);
-    
+
     const responsePayload = {
       success: true,
       message: 'Order created successfully',
@@ -143,6 +151,11 @@ exports.createOrder = async (req, res) => {
         orderId: cashfreeOrder.order_id,
         paymentSessionId: cashfreeOrder.payment_session_id
       };
+    }
+
+    // Surface the cashfree error to the frontend so it can show it
+    if (cashfreeError) {
+      responsePayload.cashfreeError = cashfreeError;
     }
 
     res.status(200).json(responsePayload);
