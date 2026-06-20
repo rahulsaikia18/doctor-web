@@ -310,6 +310,57 @@ export default function CartPage() {
               </div>
             </div>
           </div>
+
+          {/* ─── Why Choose Us ─── */}
+          <div className="mt-10 mb-4 bg-white rounded-2xl border border-gray-100 shadow-sm px-6 py-8">
+            <h2 className="text-center text-xl font-bold text-gray-800 mb-8">Why Choose Dupleix Diagnostic Center?</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
+              {/* Card 1 */}
+              <div className="flex flex-col items-center text-center gap-3">
+                <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                    <circle cx="11" cy="11" r="7" /><line x1="16.5" y1="16.5" x2="21" y2="21" strokeLinecap="round" />
+                    <path d="M11 8v3m0 0v3m0-3h3m-3 0H8" strokeLinecap="round" />
+                  </svg>
+                </div>
+                <p className="text-sm font-semibold text-gray-700 leading-snug">100% Honest Pricing</p>
+              </div>
+              {/* Card 2 */}
+              <div className="flex flex-col items-center text-center gap-3">
+                <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M9 22V12h6v10" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+                <p className="text-sm font-semibold text-gray-700 leading-snug">India's Widest Home Collection Network</p>
+              </div>
+              {/* Card 3 */}
+              <div className="flex flex-col items-center text-center gap-3">
+                <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                    <path d="M9 12l2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+                <p className="text-sm font-semibold text-gray-700 leading-snug">100% Report Accuracy Guaranteed</p>
+              </div>
+              {/* Card 4 */}
+              <div className="flex flex-col items-center text-center gap-3">
+                <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                    <path d="M17 20h5v-2a4 4 0 00-3-3.87" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M9 20H4v-2a4 4 0 013-3.87" strokeLinecap="round" strokeLinejoin="round" />
+                    <circle cx="12" cy="7" r="4" />
+                    <path d="M15.73 13a4 4 0 010 7.15" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M8.27 13a4 4 0 000 7.15" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+                <p className="text-sm font-semibold text-gray-700 leading-snug">1+ Lakh Patients Served with Family‑Like Care</p>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
 
