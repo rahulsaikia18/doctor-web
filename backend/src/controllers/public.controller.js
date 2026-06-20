@@ -6,6 +6,7 @@ const Package = require('../models/package.model');
 const Testimonial = require('../models/testimonial.model');
 const Prescription = require('../models/prescription.model');
 const About = require('../models/about.model');
+const Branch = require('../models/branch.model');
 
 // Get active about page content (for website)
 exports.getAboutContent = async (req, res) => {
@@ -999,22 +1000,20 @@ exports.getAboutContent = async (req, res) => {
   }
 };
 
-// Get branches (placeholder - create Branch model later)
+// Get active branches created through the admin panel
 exports.getBranches = async (req, res) => {
   try {
-    const branches = [
-      {
-        name: 'Main Branch',
-        location: 'Mumbai',
-        phone: '+91 9876543210'
-      }
-    ];
+    const branches = await Branch.find({ isActive: true })
+      .sort({ createdAt: -1 })
+      .lean();
     
     res.status(200).json({
       success: true,
+      count: branches.length,
       branches
     });
   } catch (error) {
+    console.error('Error fetching branches:', error);
     res.status(500).json({
       success: false,
       message: 'Error fetching branches',
