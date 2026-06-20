@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Layout from "../../Layout/Layout";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from 'react-redux';
 import api from '../../services/api';
 import { AppUrl } from '../../lib/AppUrl';
@@ -49,6 +49,17 @@ const Doctors = () => {
   const dispatch = useDispatch();
   const { isAuthenticated } = useSelector(s => s.auth);
   const cartItems = useSelector(s => s.cart.items);
+  const navigate = useNavigate();
+
+  const handleBookNow = (doctor) => {
+    if (!isAuthenticated) {
+      dispatch(openAuthModal());
+      return;
+    }
+    // Add to cart and redirect to checkout
+    handleAddToCart(doctor);
+    navigate('/cart');
+  };
 
   const fetchDoctors = useCallback(async () => {
     try {
@@ -410,7 +421,7 @@ const Doctors = () => {
                           {/* Action Buttons */}
                           <div className="grid grid-cols-2 gap-2">
                             <button
-                              onClick={() => alert(`Booking appointment with ${doctor.name}`)}
+                              onClick={() => handleBookNow(doctor)}
                               disabled={!doctor.isAvailable}
                               className={`py-2.5 rounded-xl font-semibold text-sm transition-all ${
                                 doctor.isAvailable
