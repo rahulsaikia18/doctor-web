@@ -179,7 +179,7 @@ export default function Test() {
                     <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full w-fit mb-2">{test.category || "General"}</span>
                     <h3 className="font-bold text-gray-900 text-base mb-2 line-clamp-2 leading-snug flex-1">{test.name}</h3>
                     <div className="flex items-center gap-3 text-xs text-gray-500 mb-3">
-                      <span className="flex items-center gap-1"><FlaskConical className="h-3 w-3" />{test.parameters || 1} Params</span>
+                      <span className="flex items-center gap-1"><FlaskConical className="h-3 w-3" />{Array.isArray(test.parameters) ? test.parameters.length : (test.parameters || 1)} Params</span>
                       <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{test.reportTime || "24h"}</span>
                     </div>
                     <div className="mb-3">

@@ -248,8 +248,8 @@ function PopularPack() {
 
                   {/* Stats */}
                   <div className="flex gap-2 mb-4 flex-wrap">
-                    {pkg.tests && <span className="px-2.5 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full">{pkg.tests}</span>}
-                    {pkg.parameters && <span className="px-2.5 py-1 bg-indigo-50 text-indigo-700 text-xs font-semibold rounded-full">{pkg.parameters}</span>}
+                    {pkg.tests && <span className="px-2.5 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full">{Array.isArray(pkg.tests) ? pkg.tests.length : pkg.tests} Tests</span>}
+                    {pkg.parameters && <span className="px-2.5 py-1 bg-indigo-50 text-indigo-700 text-xs font-semibold rounded-full">{Array.isArray(pkg.parameters) ? pkg.parameters.length : pkg.parameters} Params</span>}
                     {pkg.gender && <span className="px-2.5 py-1 bg-purple-50 text-purple-700 text-xs font-semibold rounded-full">{pkg.gender}</span>}
                   </div>
 

@@ -270,7 +270,7 @@ function BookTest() {
                   </h3>
 
                   <div className="flex items-center gap-3 text-xs text-gray-500 mb-3">
-                    <span className="flex items-center gap-1"><Activity className="h-3 w-3" />{test.parameters || 1} params</span>
+                    <span className="flex items-center gap-1"><Activity className="h-3 w-3" />{Array.isArray(test.parameters) ? test.parameters.length : (test.parameters || 1)} params</span>
                     <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{test.reportTime || '24h'}</span>
                   </div>
 
