@@ -177,7 +177,7 @@ function Footer() {
             {/* Certifications */}
             <div className="flex items-center space-x-6">
               <div className="text-xs text-gray-400">
-                <span className="font-medium">Certifications:</span> NABL | ISO 9001 | CAP
+                <span className="font-medium">Certifications:</span> NABL | ISO 9001 
               </div>
             </div>
 
