@@ -1,15 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { Phone, Mail, MapPin, Facebook, Twitter, Linkedin, Instagram, Youtube, ChevronUp } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 function Footer() {
   const currentYear = new Date().getFullYear();
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   const quickLinks = [
-    'Get in Touch',
-    'Terms of Use',
-    'Disclaimer',
-    'Privacy Policy',
+    { name: 'Get in Touch', url: '/contact-us' },
+    { name: 'Terms of Use', url: '/terms-of-use' },
+    { name: 'Disclaimer', url: '/terms-of-use' },
+    { name: 'Privacy Policy', url: '/privacy-policy' },
   ];
 
   const socialMedia = [
@@ -83,12 +84,12 @@ function Footer() {
             <ul className="space-y-3">
               {quickLinks.map((link, index) => (
                 <li key={index}>
-                  <a 
-                    href="#" 
+                  <Link 
+                    to={link.url} 
                     className="text-gray-400 hover:text-white transition-colors text-sm"
                   >
-                    {link}
-                  </a>
+                    {link.name}
+                  </Link>
                 </li>
               ))}
             </ul>

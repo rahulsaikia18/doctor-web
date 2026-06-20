@@ -11,6 +11,9 @@ import Orders from "./UserPages/Orders";
 import Members from "./UserPages/Members";
 import DownloadReports from "./UserPages/DownloadReports";
 import Addrss from "./UserPages/Addrss";
+import ContactUs from "./pages/ContactUs/ContactUs";
+import Terms from "./pages/PrivacyAndTerms/Terms";
+import Privacy from "./pages/PrivacyAndTerms/Privacy";
 import DashboardLayout from "./DashboardLayout";
 import Address from "./UserPages/Addrss";
 import Prescription from "./pages/UploadPrescription/Prescription";
@@ -73,6 +76,9 @@ function AppContent() {
         <Route path="/doctors" element={<Doctors />} />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/cart" element={<CartPage />} />
+        <Route path="/contact-us" element={<ContactUs />} />
+        <Route path="/terms-of-use" element={<Terms />} />
+        <Route path="/privacy-policy" element={<Privacy />} />
         <Route path="/branches" element={<Branches />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="/blogs" element={<Blogs />} />
