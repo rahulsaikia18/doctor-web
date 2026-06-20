@@ -11,21 +11,21 @@ const FloatingSupport = () => {
       name: 'WhatsApp',
       icon: <i className="fab fa-whatsapp text-2xl"></i>,
       color: 'bg-green-500 hover:bg-green-600',
-      href: 'https://wa.me/', // Replace with actual WhatsApp number
+      href: 'https://wa.me/919051489197', // Replace with actual WhatsApp number
       textColor: 'text-white'
     },
     {
       name: 'Instagram',
       icon: <i className="fab fa-instagram text-2xl"></i>,
       color: 'bg-pink-500 hover:bg-pink-600',
-      href: 'https://instagram.com/', // Replace with actual profile
+      href: 'https://www.instagram.com/dupleixdiagnostics?utm_source=qr', // Replace with actual profile
       textColor: 'text-white'
     },
     {
       name: 'Facebook',
       icon: <i className="fab fa-facebook-f text-2xl"></i>,
       color: 'bg-blue-600 hover:bg-blue-700',
-      href: 'https://facebook.com/', // Replace with actual page
+      href: 'https://www.facebook.com/share/18gxfBKyCc/?mibextid=wwXIfr', // Replace with actual page
       textColor: 'text-white'
     },
     {

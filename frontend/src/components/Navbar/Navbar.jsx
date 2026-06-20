@@ -143,11 +143,11 @@ function Navbar() {
   }, [isMobileMenuOpen]);
 
   const handleCall = () => {
-    window.open("tel:+1234567890");
+    window.open("tel:+919051489197");
   };
 
   const handleSupport = () => {
-    window.open("https://wa.me/1234567890", "_blank");
+    window.open("https://wa.me/919051489197", "_blank");
   };
 
   const toggleLanguage = () => {
@@ -216,7 +216,7 @@ function Navbar() {
             </span>
             <span className="flex items-center space-x-2">
               <Phone className="h-4 w-4 text-blue-600" />
-              <span className="font-medium">Emergency: +91-234-567-890</span>
+              <span className="font-medium">Emergency: +91 90514 89197</span>
             </span>
           </div>
           <div className="flex items-center space-x-6">

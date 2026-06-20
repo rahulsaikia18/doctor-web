@@ -13,10 +13,10 @@ function Footer() {
   ];
 
   const socialMedia = [
-    { icon: <Facebook className="h-5 w-5" />, name: 'Facebook', url: '#' },
+    { icon: <Facebook className="h-5 w-5" />, name: 'Facebook', url: 'https://www.facebook.com/share/18gxfBKyCc/?mibextid=wwXIfr' },
     { icon: <Twitter className="h-5 w-5" />, name: 'Twitter', url: '#' },
     { icon: <Linkedin className="h-5 w-5" />, name: 'LinkedIn', url: '#' },
-    { icon: <Instagram className="h-5 w-5" />, name: 'Instagram', url: '#' },
+    { icon: <Instagram className="h-5 w-5" />, name: 'Instagram', url: 'https://www.instagram.com/dupleixdiagnostics?utm_source=qr' },
     { icon: <Youtube className="h-5 w-5" />, name: 'YouTube', url: '#' }
   ];
 
@@ -102,7 +102,7 @@ function Footer() {
                 <Phone className="h-5 w-5 text-blue-400 mt-0.5" />
                 <div>
                   <div className="font-medium">Call Us</div>
-                  <div className="text-gray-400 text-sm">11111 11111</div>
+                  <div className="text-gray-400 text-sm">+91 90514 89197</div>
                 </div>
               </div>
               
