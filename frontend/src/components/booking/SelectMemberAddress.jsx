@@ -54,7 +54,7 @@ function SelectMemberAddress({ onNext, onBack, selectedMember, setSelectedMember
       
       {/* Members */}
       <div className="mb-8">
-        <div className="flex justify-between items-center mb-4">
+        <div className="flex justify-between items-Centre mb-4">
           <h3 className="text-lg font-semibold">Select Member</h3>
           <button onClick={() => setShowAddMember(true)} className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
             + Add Member
@@ -62,7 +62,7 @@ function SelectMemberAddress({ onNext, onBack, selectedMember, setSelectedMember
         </div>
         <div className="space-y-3">
           {members.map(member => (
-            <label key={member._id} className="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+            <label key={member._id} className="flex items-Centre p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
               <input type="radio" name="member" checked={selectedMember?._id === member._id} onChange={() => setSelectedMember(member)} className="mr-3" />
               <div>
                 <p className="font-medium">{member.fullName}</p>
@@ -75,7 +75,7 @@ function SelectMemberAddress({ onNext, onBack, selectedMember, setSelectedMember
 
       {/* Addresses */}
       <div className="mb-8">
-        <div className="flex justify-between items-center mb-4">
+        <div className="flex justify-between items-Centre mb-4">
           <h3 className="text-lg font-semibold">Select Address</h3>
           <button onClick={() => setShowAddAddress(true)} className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
             + Add Address
@@ -83,7 +83,7 @@ function SelectMemberAddress({ onNext, onBack, selectedMember, setSelectedMember
         </div>
         <div className="space-y-3">
           {addresses.map(address => (
-            <label key={address._id} className="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+            <label key={address._id} className="flex items-Centre p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
               <input type="radio" name="address" checked={selectedAddress?._id === address._id} onChange={() => setSelectedAddress(address)} className="mr-3" />
               <div>
                 <p className="font-medium">{address.addressLine1}, {address.addressLine2}</p>

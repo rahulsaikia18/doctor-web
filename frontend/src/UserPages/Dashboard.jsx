@@ -132,7 +132,7 @@ function Dashboard() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[400px]">
+      <div className="flex items-Centre justify-Centre min-h-[400px]">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
       </div>
     );
@@ -163,7 +163,7 @@ function Dashboard() {
                 hover:scale-[1.02] cursor-pointer
               `}
             >
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex items-Centre justify-between mb-4">
                 <div className={`p-3 rounded-lg ${
                   stat.id === 1 
                     ? 'bg-yellow-400/20' 
@@ -172,7 +172,7 @@ function Dashboard() {
                   <Icon size={24} className={stat.id === 1 ? 'text-yellow-800' : 'text-white'} />
                 </div>
                 <div className="text-right">
-                  <div className="flex items-center space-x-1">
+                  <div className="flex items-Centre space-x-1">
                     <TrendingUp size={16} className={stat.id === 1 ? 'text-yellow-800' : 'text-white/80'} />
                     <span className={`text-sm ${stat.id === 1 ? 'text-yellow-800' : 'text-white/80'}`}>0%</span>
                   </div>
@@ -209,7 +209,7 @@ function Dashboard() {
                   ${action.bgColor} ${action.textColor}
                   rounded-lg p-4
                   border border-gray-300
-                  flex flex-col items-center justify-center
+                  flex flex-col items-Centre justify-Centre
                   transition-all duration-200
                   transform hover:scale-[1.02]
                   min-h-[120px]
@@ -218,7 +218,7 @@ function Dashboard() {
                 <div className="mb-3">
                   <Icon size={28} />
                 </div>
-                <span className="font-medium text-center">{action.title}</span>
+                <span className="font-medium text-Centre">{action.title}</span>
               </button>
             );
           })}
@@ -227,7 +227,7 @@ function Dashboard() {
 
       {/* Empty State Message */}
       {dashboardStats.totalOrders === 0 && dashboardStats.totalMembers === 0 && (
-        <div className="mt-8 text-center p-6">
+        <div className="mt-8 text-Centre p-6">
           <p className="text-gray-600">
             Start by placing your first order or adding patients to see more data here.
           </p>

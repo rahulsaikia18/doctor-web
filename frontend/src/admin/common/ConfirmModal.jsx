@@ -23,11 +23,11 @@ const ConfirmModal = ({
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-Centre justify-Centre p-4 z-50">
       <div className="bg-white rounded-xl w-full max-w-md">
         <div className="p-6">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center space-x-3">
+          <div className="flex items-Centre justify-between mb-4">
+            <div className="flex items-Centre space-x-3">
               <div className="p-2 bg-red-100 rounded-lg">
                 <Icon className="h-6 w-6 text-red-600" />
               </div>

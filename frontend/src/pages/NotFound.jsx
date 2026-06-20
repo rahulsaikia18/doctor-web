@@ -35,7 +35,7 @@ const NotFound = () => {
 
   return (
     <Layout>
-      <div className="min-h-[80vh] flex items-center justify-center p-4 relative overflow-hidden">
+      <div className="min-h-[80vh] flex items-Centre justify-Centre p-4 relative overflow-hidden">
         {/* Background Particles */}
         <div className="absolute inset-0">
           {particles.map(particle => (
@@ -58,7 +58,7 @@ const NotFound = () => {
         <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-purple-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse delay-1000"></div>
 
         <div className="relative z-10 max-w-4xl w-full">
-          <div className={`text-center transition-all duration-1000 transform ${isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
+          <div className={`text-Centre transition-all duration-1000 transform ${isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
             
             {/* Animated 404 Number */}
             <div className="relative mb-8">
@@ -95,7 +95,7 @@ const NotFound = () => {
 
             {/* Animated Search Icon */}
             <div className="mb-8 animate-pulse">
-              <div className="inline-flex items-center justify-center w-20 h-20 bg-blue-50 rounded-full">
+              <div className="inline-flex items-Centre justify-Centre w-20 h-20 bg-blue-50 rounded-full">
                 <div className="relative">
                   <div className="w-12 h-12 border-4 border-blue-600 rounded-full"></div>
                   <div className="absolute -bottom-2 -right-2 w-4 h-8 bg-blue-600 transform rotate-45"></div>
@@ -104,7 +104,7 @@ const NotFound = () => {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style={{ animationDelay: '0.9s' }}>
+            <div className="flex flex-col sm:flex-row gap-4 justify-Centre animate-fade-in-up" style={{ animationDelay: '0.9s' }}>
               <Link
                 to="/"
                 className="group relative px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 overflow-hidden"
@@ -126,16 +126,16 @@ const NotFound = () => {
             {/* Additional Help */}
             <div className="mt-12 pt-8 border-t border-gray-200 animate-fade-in-up" style={{ animationDelay: '1.2s' }}>
               <p className="text-gray-600 mb-4">You can also:</p>
-              <div className="flex flex-wrap justify-center gap-6">
-                <Link to="/tests" className="flex items-center space-x-2 text-blue-600 hover:text-blue-800 transition-colors">
+              <div className="flex flex-wrap justify-Centre gap-6">
+                <Link to="/tests" className="flex items-Centre space-x-2 text-blue-600 hover:text-blue-800 transition-colors">
                   <span className="text-2xl">🧪</span>
                   <span>Browse Tests</span>
                 </Link>
-                <Link to="/doctors" className="flex items-center space-x-2 text-blue-600 hover:text-blue-800 transition-colors">
+                <Link to="/doctors" className="flex items-Centre space-x-2 text-blue-600 hover:text-blue-800 transition-colors">
                   <span className="text-2xl">👨‍⚕️</span>
                   <span>Find Doctors</span>
                 </Link>
-                <Link to="/contact" className="flex items-center space-x-2 text-blue-600 hover:text-blue-800 transition-colors">
+                <Link to="/contact" className="flex items-Centre space-x-2 text-blue-600 hover:text-blue-800 transition-colors">
                   <span className="text-2xl">📞</span>
                   <span>Contact Support</span>
                 </Link>

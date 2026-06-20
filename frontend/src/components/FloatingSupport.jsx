@@ -51,7 +51,7 @@ const FloatingSupport = () => {
             href={option.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`flex items-center justify-center w-12 h-12 rounded-full shadow-lg ${option.color} ${option.textColor} transition-transform hover:scale-110`}
+            className={`flex items-Centre justify-Centre w-12 h-12 rounded-full shadow-lg ${option.color} ${option.textColor} transition-transform hover:scale-110`}
             title={option.name}
           >
             {option.icon}
@@ -62,14 +62,14 @@ const FloatingSupport = () => {
       {/* Main Toggle Button */}
       <button
         onClick={toggleOpen}
-        className={`pointer-events-auto flex items-center justify-center h-14 rounded-full shadow-2xl bg-blue-600 hover:bg-blue-700 text-white transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-blue-300 ${
+        className={`pointer-events-auto flex items-Centre justify-Centre h-14 rounded-full shadow-2xl bg-blue-600 hover:bg-blue-700 text-white transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-blue-300 ${
           isOpen ? 'w-14' : 'px-5'
         }`}
       >
         {isOpen ? (
           <X className="w-6 h-6 flex-shrink-0" />
         ) : (
-          <div className="flex items-center space-x-2">
+          <div className="flex items-Centre space-x-2">
             <MessageCircle className="w-6 h-6 flex-shrink-0" />
             <span className="font-semibold whitespace-nowrap text-sm md:text-base">Support</span>
           </div>

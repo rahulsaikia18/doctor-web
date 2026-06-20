@@ -439,7 +439,7 @@ const DoctorManagement = () => {
       className="hover:bg-gray-50 transition-colors duration-150"
     >
       <td className="px-6 py-4">
-        <div className="flex items-center">
+        <div className="flex items-Centre">
           <div className="h-12 w-12 flex-shrink-0 rounded-lg overflow-hidden bg-gray-200">
             {doctor.image ? (
               <img 
@@ -449,7 +449,7 @@ const DoctorManagement = () => {
                 onError={(e) => {
                   e.target.onerror = null;
                   e.target.parentElement.innerHTML = `
-                    <div class="h-full w-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center">
+                    <div class="h-full w-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-Centre justify-Centre">
                       <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                       </svg>
@@ -458,7 +458,7 @@ const DoctorManagement = () => {
                 }}
               />
             ) : (
-              <div className="h-full w-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center">
+              <div className="h-full w-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-Centre justify-Centre">
                 <UserIcon className="h-6 w-6 text-white" />
               </div>
             )}
@@ -467,14 +467,14 @@ const DoctorManagement = () => {
             <div className="text-sm font-medium text-gray-900">
               {doctor.name}
             </div>
-            <div className="flex items-center mt-1">
+            <div className="flex items-Centre mt-1">
               {renderStars(doctor.rating || 0)}
               <span className="text-xs text-gray-500 ml-2">
                 {doctor.rating?.toFixed(1) || '0.0'}
               </span>
             </div>
             {doctor.isPopular && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-100 text-yellow-800 mt-1">
+              <span className="inline-flex items-Centre px-2 py-0.5 rounded text-xs font-medium bg-yellow-100 text-yellow-800 mt-1">
                 Popular
               </span>
             )}
@@ -518,7 +518,7 @@ const DoctorManagement = () => {
         </span>
       </td>
       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-        <div className="flex items-center space-x-2">
+        <div className="flex items-Centre space-x-2">
           <button
             onClick={() => fetchDoctorDetails(doctor._id)}
             className="text-blue-600 hover:text-blue-900 p-1 rounded hover:bg-blue-50 transition-colors"
@@ -547,8 +547,8 @@ const DoctorManagement = () => {
 
   const renderEmptyState = () => (
     <tr>
-      <td colSpan="6" className="px-6 py-8 text-center">
-        <div className="flex flex-col items-center justify-center">
+      <td colSpan="6" className="px-6 py-8 text-Centre">
+        <div className="flex flex-col items-Centre justify-Centre">
           <UserIcon className="h-12 w-12 text-gray-400 mb-3" />
           <p className="text-gray-500">No doctors found</p>
           {searchTerm && (
@@ -565,7 +565,7 @@ const DoctorManagement = () => {
 
   if (loading && !doctors.length) {
     return (
-      <div className="flex items-center justify-center h-64">
+      <div className="flex items-Centre justify-Centre h-64">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
       </div>
     );
@@ -576,7 +576,7 @@ const DoctorManagement = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between">
+      <div className="flex flex-col md:flex-row md:items-Centre justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Doctor Management</h1>
           <p className="text-gray-600">Manage all doctors and their details</p>
@@ -584,7 +584,7 @@ const DoctorManagement = () => {
         <div className="flex space-x-3 mt-4 md:mt-0">
           <button 
             onClick={handleAddClick}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium flex items-center space-x-2 transition-colors"
+            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium flex items-Centre space-x-2 transition-colors"
           >
             <UserPlusIcon className="h-5 w-5" />
             <span>Add Doctor</span>
@@ -592,7 +592,7 @@ const DoctorManagement = () => {
           <button 
             onClick={fetchDoctors}
             disabled={loading}
-            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center space-x-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-Centre space-x-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <ArrowPathIcon className={`h-5 w-5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -679,7 +679,7 @@ const DoctorManagement = () => {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('name')}
-                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
+                    className="flex items-Centre space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Doctor</span>
                     {sortField === 'name' && (
@@ -695,7 +695,7 @@ const DoctorManagement = () => {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('experience')}
-                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
+                    className="flex items-Centre space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Experience</span>
                     {sortField === 'experience' && (
@@ -708,7 +708,7 @@ const DoctorManagement = () => {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('consultationFee')}
-                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
+                    className="flex items-Centre space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Fee</span>
                     {sortField === 'consultationFee' && (
@@ -729,8 +729,8 @@ const DoctorManagement = () => {
             <tbody className="bg-white divide-y divide-gray-200">
               {loading ? (
                 <tr>
-                  <td colSpan="6" className="px-6 py-8 text-center">
-                    <div className="flex justify-center">
+                  <td colSpan="6" className="px-6 py-8 text-Centre">
+                    <div className="flex justify-Centre">
                       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
                     </div>
                   </td>

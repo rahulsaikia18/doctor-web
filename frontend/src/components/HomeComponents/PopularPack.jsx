@@ -84,7 +84,7 @@ function PopularPack() {
     return (
       <section className="py-16 bg-gradient-to-b from-white to-blue-50/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
+          <div className="text-Centre mb-10">
             <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Best Sellers</span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2">Popular Health Packages</h2>
           </div>
@@ -108,7 +108,7 @@ function PopularPack() {
   if (error || packages.length === 0) {
     return (
       <section className="py-16 bg-gradient-to-b from-white to-blue-50/50">
-        <div className="max-w-7xl mx-auto px-4 text-center">
+        <div className="max-w-7xl mx-auto px-4 text-Centre">
           <Package className="h-16 w-16 text-gray-300 mx-auto mb-4" />
           <h2 className="text-3xl font-extrabold text-gray-900 mb-2">Popular Health Packages</h2>
           <p className="text-gray-500 mb-4">{error || "No packages available at the moment."}</p>
@@ -132,11 +132,11 @@ function PopularPack() {
             <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mt-1">Popular Health Packages</h2>
             <p className="text-gray-500 mt-2 max-w-xl">Comprehensive health checkup packages from NABL-accredited labs — designed for every need.</p>
           </div>
-          <div className="flex items-center gap-3">
-            <button onClick={scrollLeft} className="w-11 h-11 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-blue-50 hover:border-blue-300 transition-all shadow-sm" aria-label="Scroll left">
+          <div className="flex items-Centre gap-3">
+            <button onClick={scrollLeft} className="w-11 h-11 rounded-full bg-white border border-gray-200 flex items-Centre justify-Centre hover:bg-blue-50 hover:border-blue-300 transition-all shadow-sm" aria-label="Scroll left">
               <ChevronLeft className="h-5 w-5 text-gray-600" />
             </button>
-            <button onClick={scrollRight} className="w-11 h-11 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-blue-50 hover:border-blue-300 transition-all shadow-sm" aria-label="Scroll right">
+            <button onClick={scrollRight} className="w-11 h-11 rounded-full bg-white border border-gray-200 flex items-Centre justify-Centre hover:bg-blue-50 hover:border-blue-300 transition-all shadow-sm" aria-label="Scroll right">
               <ChevronRight className="h-5 w-5 text-gray-600" />
             </button>
             <button onClick={() => navigate('/packages')} className="px-5 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-xl hover:bg-blue-700 transition-colors shadow-md shadow-blue-500/20">
@@ -174,7 +174,7 @@ function PopularPack() {
                       }}
                     />
                   ) : null}
-                  <div className="w-full h-full items-center justify-center" style={{ display: pkg.image ? 'none' : 'flex' }}>
+                  <div className="w-full h-full items-Centre justify-Centre" style={{ display: pkg.image ? 'none' : 'flex' }}>
                     <Package className="h-16 w-16 text-blue-300" />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
@@ -185,7 +185,7 @@ function PopularPack() {
                       </span>
                     </div>
                   )}
-                  <button className="absolute top-3 right-3 w-8 h-8 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-md transition-all opacity-0 group-hover:opacity-100">
+                  <button className="absolute top-3 right-3 w-8 h-8 bg-white/90 hover:bg-white rounded-full flex items-Centre justify-Centre shadow-md transition-all opacity-0 group-hover:opacity-100">
                     <Heart className="h-4 w-4 text-gray-500" />
                   </button>
                 </div>
@@ -225,7 +225,7 @@ function PopularPack() {
                     </button>
                     <button
                       onClick={() => handleAddToCart(pkg)}
-                      className={`py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-1.5 transition-all ${
+                      className={`py-2.5 rounded-xl font-semibold text-sm flex items-Centre justify-Centre gap-1.5 transition-all ${
                         justAdded || inCart
                           ? "bg-green-500 text-white"
                           : "bg-blue-600 text-white hover:bg-blue-700 shadow-md shadow-blue-500/25"

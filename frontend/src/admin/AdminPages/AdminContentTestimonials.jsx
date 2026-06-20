@@ -304,7 +304,7 @@ const AdminContentTestimonials = () => {
   const renderTableRow = (testimonial) => (
     <tr key={testimonial._id} className="hover:bg-gray-50 transition-colors">
       <td className="px-6 py-4">
-        <div className="flex items-center">
+        <div className="flex items-Centre">
           {testimonial.image ? (
             <img
               src={`${AppUrl}${testimonial.image}`}
@@ -312,7 +312,7 @@ const AdminContentTestimonials = () => {
               className="h-12 w-12 rounded-full object-cover"
             />
           ) : (
-            <div className="h-12 w-12 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center">
+            <div className="h-12 w-12 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-Centre justify-Centre">
               <span className="text-white font-bold text-lg">
                 {testimonial.name.charAt(0)}
               </span>
@@ -334,7 +334,7 @@ const AdminContentTestimonials = () => {
         </div>
       </td>
       <td className="px-6 py-4 whitespace-nowrap">
-        <div className="flex items-center">
+        <div className="flex items-Centre">
           {renderStars(testimonial.rating)}
           <span className="ml-2 text-sm font-medium text-gray-900">
             {testimonial.rating}.0
@@ -352,7 +352,7 @@ const AdminContentTestimonials = () => {
         </span>
       </td>
       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-        <div className="flex items-center space-x-2">
+        <div className="flex items-Centre space-x-2">
           <button
             onClick={() => handleToggleStatus(testimonial._id)}
             className={`p-1 rounded ${
@@ -391,8 +391,8 @@ const AdminContentTestimonials = () => {
 
   const renderEmptyState = () => (
     <tr>
-      <td colSpan="6" className="px-6 py-8 text-center">
-        <div className="flex flex-col items-center justify-center">
+      <td colSpan="6" className="px-6 py-8 text-Centre">
+        <div className="flex flex-col items-Centre justify-Centre">
           <ChatBubbleLeftRightIcon className="h-12 w-12 text-gray-400 mb-3" />
           <p className="text-gray-500">No testimonials found</p>
           {searchTerm && (
@@ -409,7 +409,7 @@ const AdminContentTestimonials = () => {
 
   if (loading && !testimonials.length) {
     return (
-      <div className="flex items-center justify-center h-64">
+      <div className="flex items-Centre justify-Centre h-64">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
       </div>
     );
@@ -420,7 +420,7 @@ const AdminContentTestimonials = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between">
+      <div className="flex flex-col md:flex-row md:items-Centre justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Testimonials Management</h1>
           <p className="text-gray-600">Manage customer testimonials and reviews</p>
@@ -428,7 +428,7 @@ const AdminContentTestimonials = () => {
         <div className="flex space-x-3 mt-4 md:mt-0">
           <button 
             onClick={() => setShowAddModal(true)}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium flex items-center space-x-2 transition-colors"
+            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium flex items-Centre space-x-2 transition-colors"
           >
             <PlusIcon className="h-5 w-5" />
             <span>Add Testimonial</span>
@@ -436,7 +436,7 @@ const AdminContentTestimonials = () => {
           <button 
             onClick={fetchTestimonials}
             disabled={loading}
-            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center space-x-2 transition-colors disabled:opacity-50"
+            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-Centre space-x-2 transition-colors disabled:opacity-50"
           >
             <ArrowPathIcon className={`h-5 w-5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -502,7 +502,7 @@ const AdminContentTestimonials = () => {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('name')}
-                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
+                    className="flex items-Centre space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Customer</span>
                     {sortField === 'name' && (
@@ -518,7 +518,7 @@ const AdminContentTestimonials = () => {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('rating')}
-                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
+                    className="flex items-Centre space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Rating</span>
                     {sortField === 'rating' && (
@@ -531,7 +531,7 @@ const AdminContentTestimonials = () => {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('createdAt')}
-                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
+                    className="flex items-Centre space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Date Added</span>
                     {sortField === 'createdAt' && (
@@ -552,8 +552,8 @@ const AdminContentTestimonials = () => {
             <tbody className="bg-white divide-y divide-gray-200">
               {loading ? (
                 <tr>
-                  <td colSpan="6" className="px-6 py-8 text-center">
-                    <div className="flex justify-center">
+                  <td colSpan="6" className="px-6 py-8 text-Centre">
+                    <div className="flex justify-Centre">
                       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
                     </div>
                   </td>
@@ -570,13 +570,13 @@ const AdminContentTestimonials = () => {
         {/* Pagination */}
         {totalPages > 1 && (
           <div className="px-6 py-4 border-t border-gray-200">
-            <div className="flex items-center justify-between">
+            <div className="flex items-Centre justify-between">
               <div className="text-sm text-gray-700">
                 Showing <span className="font-medium">{(currentPage - 1) * itemsPerPage + 1}</span> to{' '}
                 <span className="font-medium">{Math.min(currentPage * itemsPerPage, totalTestimonials)}</span> of{' '}
                 <span className="font-medium">{totalTestimonials}</span> testimonials
               </div>
-              <div className="flex items-center space-x-2">
+              <div className="flex items-Centre space-x-2">
                 <button
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                   disabled={currentPage === 1}

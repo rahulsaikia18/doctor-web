@@ -37,7 +37,7 @@ const JobApplications = () => {
 
   return (
     <div className="p-6">
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex justify-between items-Centre mb-6">
         <h1 className="text-2xl font-bold text-gray-800">Job Applications</h1>
       </div>
 
@@ -80,7 +80,7 @@ const JobApplications = () => {
                       <div className="text-xs text-gray-500">at {app.currentOrganization}</div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      <div className="flex items-center">
+                      <div className="flex items-Centre">
                         <Calendar className="w-4 h-4 mr-1 text-gray-400" />
                         {formatDate(app.createdAt)}
                       </div>
@@ -90,7 +90,7 @@ const JobApplications = () => {
                         href={`${AppUrl}${app.cvUrl}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
+                        className="inline-flex items-Centre px-3 py-1.5 border border-transparent text-xs font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
                       >
                         <Download className="w-4 h-4 mr-1" />
                         Download
@@ -100,7 +100,7 @@ const JobApplications = () => {
                 ))}
                 {applications.length === 0 && (
                   <tr>
-                    <td colSpan="6" className="px-6 py-8 text-center text-gray-500">
+                    <td colSpan="6" className="px-6 py-8 text-Centre text-gray-500">
                       <FileText className="w-12 h-12 mx-auto text-gray-300 mb-3" />
                       <p>No job applications received yet.</p>
                     </td>

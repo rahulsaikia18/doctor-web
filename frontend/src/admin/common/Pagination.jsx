@@ -26,13 +26,13 @@ const Pagination = ({
 
   return (
     <div className="px-6 py-4 border-t border-gray-200">
-      <div className="flex items-center justify-between">
+      <div className="flex items-Centre justify-between">
         <div className="text-sm text-gray-700">
           Showing <span className="font-medium">{startItem}</span> to{' '}
           <span className="font-medium">{endItem}</span> of{' '}
           <span className="font-medium">{totalItems}</span> doctors
         </div>
-        <div className="flex items-center space-x-2">
+        <div className="flex items-Centre space-x-2">
           <button
             onClick={handlePrevious}
             disabled={currentPage === 1}

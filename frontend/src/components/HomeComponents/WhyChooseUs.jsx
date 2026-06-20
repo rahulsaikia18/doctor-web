@@ -86,9 +86,9 @@ function WhyChooseUs() {
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Header */}
-        <div className="text-center mb-10">
+        <div className="text-Centre mb-10">
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
-            Why Choose <span className="text-blue-900">Dupleix Diagnostic Center</span>
+            Why Choose <span className="text-blue-900">Dupleix Diagnostic Centre</span>
           </h2>
           <p className="text-gray-600 text-sm max-w-2xl mx-auto">
             Delivering excellence in diagnostic healthcare services nationwide
@@ -105,7 +105,7 @@ function WhyChooseUs() {
               <div className="p-4 h-full flex flex-col">
                 {/* Icon with gray low opacity background */}
                 <div className="mb-3">
-                  <div className="w-12 h-12 rounded-lg bg-gray-100/50 flex items-center justify-center group-hover:bg-blue-50/50 transition-colors duration-300">
+                  <div className="w-12 h-12 rounded-lg bg-gray-100/50 flex items-Centre justify-Centre group-hover:bg-blue-50/50 transition-colors duration-300">
                     <div className="relative">
                       {feature.icon}
                       <div className="absolute -inset-2 bg-blue-900/5 rounded-full"></div>
@@ -125,7 +125,7 @@ function WhyChooseUs() {
 
                 {/* Bottom indicator */}
                 <div className="mt-3 pt-3 border-t border-gray-100 group-hover:border-blue-900/20 transition-colors duration-300">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-Centre justify-between">
                     <div className="text-xs font-medium text-blue-900/60">
                       0{feature.id}
                     </div>

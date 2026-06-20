@@ -134,7 +134,7 @@ function Payment({
           </div>
         </div>
         {/* Payment button */}
-        <div className="flex flex-col items-center justify-center">
+        <div className="flex flex-col items-Centre justify-Centre">
           <button
             onClick={handlePay}
             className="w-full py-4 bg-green-600 text-white text-xl font-bold rounded-lg hover:bg-green-700"

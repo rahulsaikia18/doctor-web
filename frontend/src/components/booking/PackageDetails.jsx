@@ -13,15 +13,15 @@ function PackageDetails({ packageData, onNext }) {
         <p className="text-gray-600 mb-4">{packageData.description}</p>
         
         <div className="grid grid-cols-3 gap-4 mb-4">
-          <div className="text-center p-3 bg-blue-50 rounded-lg">
+          <div className="text-Centre p-3 bg-blue-50 rounded-lg">
             <div className="text-2xl font-bold text-blue-700">{packageData.profiles || 0}</div>
             <div className="text-xs text-gray-600">Profiles</div>
           </div>
-          <div className="text-center p-3 bg-green-50 rounded-lg">
+          <div className="text-Centre p-3 bg-green-50 rounded-lg">
             <div className="text-2xl font-bold text-green-700">{packageData.testCount || 0}</div>
             <div className="text-xs text-gray-600">Tests</div>
           </div>
-          <div className="text-center p-3 bg-purple-50 rounded-lg">
+          <div className="text-Centre p-3 bg-purple-50 rounded-lg">
             <div className="text-2xl font-bold text-purple-700">{packageData.parameterCount || 0}</div>
             <div className="text-xs text-gray-600">Parameters</div>
           </div>

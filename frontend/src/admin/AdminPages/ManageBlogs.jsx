@@ -135,11 +135,11 @@ const ManageBlogs = () => {
 
   return (
     <div className="p-6">
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex justify-between items-Centre mb-6">
         <h1 className="text-2xl font-bold text-gray-800">Manage Blogs</h1>
         <button
           onClick={openModal}
-          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md flex items-center shadow-sm transition-colors"
+          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md flex items-Centre shadow-sm transition-colors"
         >
           <Plus className="w-5 h-5 mr-2" />
           Add Blog
@@ -147,7 +147,7 @@ const ManageBlogs = () => {
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-20">
+        <div className="flex justify-Centre py-20">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
         </div>
       ) : (
@@ -191,8 +191,8 @@ const ManageBlogs = () => {
               ))}
               {blogs.length === 0 && (
                 <tr>
-                  <td colSpan="5" className="px-6 py-12 text-center text-gray-500">
-                    <div className="flex flex-col items-center">
+                  <td colSpan="5" className="px-6 py-12 text-Centre text-gray-500">
+                    <div className="flex flex-col items-Centre">
                       <ImageIcon className="w-12 h-12 text-gray-300 mb-3" />
                       <p>No blogs published yet.</p>
                     </div>
@@ -206,9 +206,9 @@ const ManageBlogs = () => {
 
       {/* Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-opacity">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-Centre justify-Centre z-50 p-4 transition-opacity">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col transform transition-all">
-            <div className="flex justify-between items-center p-6 border-b bg-gray-50/80">
+            <div className="flex justify-between items-Centre p-6 border-b bg-gray-50/80">
               <h2 className="text-xl font-bold text-gray-900">{editingBlog ? 'Edit Blog' : 'Add New Blog'}</h2>
               <button onClick={() => setIsModalOpen(false)} className="text-gray-500 hover:text-gray-900 transition-colors bg-white hover:bg-gray-100 p-2 rounded-full shadow-sm">
                 <X className="w-5 h-5" />
@@ -218,12 +218,12 @@ const ManageBlogs = () => {
             <form onSubmit={handleSubmit} className="p-6 space-y-6 overflow-y-auto flex-1">
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">Cover Image {editingBlog ? '' : '*'}</label>
-                <div className="flex items-center space-x-6">
+                <div className="flex items-Centre space-x-6">
                   <div className="shrink-0">
                     {imagePreview ? (
                       <img src={imagePreview} alt="Preview" className="h-32 w-48 object-cover rounded-lg shadow-sm border border-gray-200" />
                     ) : (
-                      <div className="h-32 w-48 bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg flex flex-col items-center justify-center text-gray-400">
+                      <div className="h-32 w-48 bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg flex flex-col items-Centre justify-Centre text-gray-400">
                         <ImageIcon className="w-8 h-8 mb-2 text-gray-400" />
                         <span className="text-xs">No image</span>
                       </div>
@@ -246,7 +246,7 @@ const ManageBlogs = () => {
                 <textarea name="description" required rows="10" value={formData.description} onChange={handleChange} className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow shadow-sm" placeholder="Write your blog content here. Line breaks will be preserved..."></textarea>
               </div>
 
-              <div className="flex items-center bg-gray-50 p-4 rounded-lg border border-gray-200">
+              <div className="flex items-Centre bg-gray-50 p-4 rounded-lg border border-gray-200">
                 <input type="checkbox" name="isActive" id="isActive" checked={formData.isActive} onChange={handleChange} className="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded transition-colors cursor-pointer" />
                 <label htmlFor="isActive" className="ml-3 block text-sm font-medium text-gray-900 cursor-pointer">Publish Immediately (Visible on Blogs Page)</label>
               </div>

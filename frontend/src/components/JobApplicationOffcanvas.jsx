@@ -103,7 +103,7 @@ const JobApplicationOffcanvas = ({ isOpen, onClose, job }) => {
       
       {/* Sliding Form */}
       <div className={`fixed inset-y-0 right-0 max-w-md w-full h-full bg-white shadow-[0_0_50px_rgba(0,0,0,0.15)] z-[9999] transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col ${isOpen ? "translate-x-0" : "translate-x-full"}`}>
-        <div className="flex justify-between items-center p-6 border-b border-gray-100">
+        <div className="flex justify-between items-Centre p-6 border-b border-gray-100">
           <h2 className="text-xl font-bold text-gray-900">Apply Now</h2>
           <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
             <X className="w-6 h-6" />
@@ -209,7 +209,7 @@ const JobApplicationOffcanvas = ({ isOpen, onClose, job }) => {
               ></textarea>
             </div>
 
-            <div className="border border-gray-300 rounded p-6 flex flex-col items-center justify-center relative cursor-pointer hover:bg-gray-50">
+            <div className="border border-gray-300 rounded p-6 flex flex-col items-Centre justify-Centre relative cursor-pointer hover:bg-gray-50">
               <input
                 type="file"
                 name="cv"
@@ -218,11 +218,11 @@ const JobApplicationOffcanvas = ({ isOpen, onClose, job }) => {
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
               />
               <Upload className="w-8 h-8 text-gray-400 mb-2" />
-              <p className="text-sm text-gray-500 text-center">
+              <p className="text-sm text-gray-500 text-Centre">
                 Upload CV (Doc, Docx and PDF format only)
               </p>
               {cvFile && (
-                <p className="text-xs text-blue-600 mt-2 truncate w-full text-center px-4">
+                <p className="text-xs text-blue-600 mt-2 truncate w-full text-Centre px-4">
                   {cvFile.name}
                 </p>
               )}

@@ -4,8 +4,8 @@ import toast from 'react-hot-toast';
 
 const SettingsSection = ({ title, icon: Icon, children }) => (
   <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-    <div className="flex items-center gap-3 px-6 py-4 border-b border-gray-100 bg-gray-50">
-      <div className="h-8 w-8 rounded-lg bg-blue-100 flex items-center justify-center">
+    <div className="flex items-Centre gap-3 px-6 py-4 border-b border-gray-100 bg-gray-50">
+      <div className="h-8 w-8 rounded-lg bg-blue-100 flex items-Centre justify-Centre">
         <Icon size={16} className="text-blue-600" />
       </div>
       <h2 className="text-sm font-semibold text-gray-800">{title}</h2>
@@ -74,7 +74,7 @@ const AdminSettings = () => {
   return (
     <div className="space-y-6 max-w-3xl">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-Centre justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Settings</h1>
           <p className="text-sm text-gray-500 mt-1">Manage your admin panel preferences and configuration</p>
@@ -82,7 +82,7 @@ const AdminSettings = () => {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 disabled:opacity-60 transition-colors shadow-sm"
+          className="flex items-Centre gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 disabled:opacity-60 transition-colors shadow-sm"
         >
           {saving ? <RefreshCw size={14} className="animate-spin" /> : <Save size={14} />}
           {saving ? 'Saving...' : 'Save Changes'}

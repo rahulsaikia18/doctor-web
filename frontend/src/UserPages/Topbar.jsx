@@ -36,7 +36,7 @@ const Topbar = () => {
       {/* Desktop Navigation Bar */}
       <div className="hidden lg:block bg-white border-b border-gray-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center space-x-1 py-2">
+          <div className="flex items-Centre space-x-1 py-2">
             {menuItems.map((item) => {
               const Icon = item.icon;
               const isActive = location.pathname === item.path;
@@ -46,7 +46,7 @@ const Topbar = () => {
                   key={item.id}
                   to={item.path}
                   className={({ isActive }) => `
-                    flex items-center px-3 py-2 rounded-md
+                    flex items-Centre px-3 py-2 rounded-md
                     transition-all duration-150 text-sm
                     ${isActive
                       ? 'bg-blue-600 text-white'
@@ -68,7 +68,7 @@ const Topbar = () => {
               <button
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                 className={`
-                  flex items-center px-3 py-2 rounded-md
+                  flex items-Centre px-3 py-2 rounded-md
                   transition-all duration-150 text-sm
                   ${isDropdownOpen || dropdownItems.some(item => location.pathname === item.path)
                     ? 'bg-gray-100 text-gray-900'
@@ -97,7 +97,7 @@ const Topbar = () => {
                           key={item.id}
                           to={item.path}
                           className={`
-                            flex items-center px-4 py-2 rounded
+                            flex items-Centre px-4 py-2 rounded
                             transition-colors duration-150 text-sm
                             ${isActive
                               ? 'bg-blue-50 text-blue-600'
@@ -122,7 +122,7 @@ const Topbar = () => {
       {/* Mobile Navigation */}
       <div className="lg:hidden bg-white border-b border-gray-200">
         <div className="px-4 py-2">
-          <div className="flex items-center justify-between">
+          <div className="flex items-Centre justify-between">
             <div className="text-sm font-medium text-gray-700">
               Dashboard Navigation
             </div>

@@ -23,7 +23,7 @@ function Layout({ children }) {
 
       {/* Footer - You'll need to import your Footer component */}
       {/* <Footer /> */}
-      <div className="bg-gray-900 text-white p-4 text-center">
+      <div className="bg-gray-900 text-white p-4 text-Centre">
         <Footer />
       </div>
 

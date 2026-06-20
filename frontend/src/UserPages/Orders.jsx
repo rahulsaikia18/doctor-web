@@ -91,7 +91,7 @@ function Orders() {
     const Icon = config.icon;
 
     return (
-      <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${config.color}`}>
+      <span className={`inline-flex items-Centre px-3 py-1 rounded-full text-sm font-medium ${config.color}`}>
         <Icon size={14} className="mr-1" />
         {status}
       </span>
@@ -101,7 +101,7 @@ function Orders() {
   // Payment method badge
   const PaymentBadge = ({ method }) => {
     return (
-      <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-100 text-purple-800">
+      <span className="inline-flex items-Centre px-3 py-1 rounded-full text-sm font-medium bg-purple-100 text-purple-800">
         <CreditCard size={14} className="mr-1" />
         {method}
       </span>
@@ -112,12 +112,12 @@ function Orders() {
     <div className="p-4 lg:p-6">
       {/* Page Header */}
       <div className="mb-8">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex flex-col md:flex-row md:items-Centre justify-between gap-4">
           <div>
             <h1 className="text-2xl lg:text-3xl font-bold text-gray-800">Orders</h1>
             <p className="text-gray-600 mt-2">View and manage all your orders</p>
           </div>
-          <button className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+          <button className="flex items-Centre px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
             <Plus size={20} className="mr-2" />
             Place New Order
           </button>
@@ -142,8 +142,8 @@ function Orders() {
           </div>
 
           {/* Status Filter */}
-          <div className="flex items-center space-x-4">
-            <div className="flex items-center">
+          <div className="flex items-Centre space-x-4">
+            <div className="flex items-Centre">
               <Filter size={20} className="text-gray-500 mr-2" />
               <select
                 value={filterStatus}
@@ -164,15 +164,15 @@ function Orders() {
       {/* Empty State */}
       {orders.length === 0 ? (
         <div className="bg-white rounded-xl p-8 shadow-lg border border-gray-200">
-          <div className="text-center py-12">
-            <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gray-100 flex items-center justify-center">
+          <div className="text-Centre py-12">
+            <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gray-100 flex items-Centre justify-Centre">
               <ShoppingBag size={48} className="text-gray-400" />
             </div>
             <h3 className="text-xl font-bold text-gray-800 mb-2">No Orders Yet</h3>
             <p className="text-gray-600 mb-6 max-w-md mx-auto">
               You haven't placed any orders yet. Start by placing your first order to see it here.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <div className="flex flex-col sm:flex-row gap-3 justify-Centre">
               <button className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
                 Place Your First Order
               </button>
@@ -187,7 +187,7 @@ function Orders() {
           {/* Stats Overview */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
             <div className="bg-white p-4 rounded-xl shadow border border-gray-200">
-              <div className="flex items-center justify-between">
+              <div className="flex items-Centre justify-between">
                 <div>
                   <p className="text-sm text-gray-600">Total Orders</p>
                   <p className="text-2xl font-bold text-gray-800">{orders.length}</p>
@@ -196,7 +196,7 @@ function Orders() {
               </div>
             </div>
             <div className="bg-white p-4 rounded-xl shadow border border-gray-200">
-              <div className="flex items-center justify-between">
+              <div className="flex items-Centre justify-between">
                 <div>
                   <p className="text-sm text-gray-600">Pending</p>
                   <p className="text-2xl font-bold text-yellow-600">
@@ -207,7 +207,7 @@ function Orders() {
               </div>
             </div>
             <div className="bg-white p-4 rounded-xl shadow border border-gray-200">
-              <div className="flex items-center justify-between">
+              <div className="flex items-Centre justify-between">
                 <div>
                   <p className="text-sm text-gray-600">Processing</p>
                   <p className="text-2xl font-bold text-blue-600">
@@ -218,7 +218,7 @@ function Orders() {
               </div>
             </div>
             <div className="bg-white p-4 rounded-xl shadow border border-gray-200">
-              <div className="flex items-center justify-between">
+              <div className="flex items-Centre justify-between">
                 <div>
                   <p className="text-sm text-gray-600">Delivered</p>
                   <p className="text-2xl font-bold text-green-600">
@@ -259,7 +259,7 @@ function Orders() {
                       <td className="px-6 py-4">
                         <div>
                           <p className="font-medium text-gray-900">{order.id}</p>
-                          <div className="flex items-center text-sm text-gray-500 mt-1">
+                          <div className="flex items-Centre text-sm text-gray-500 mt-1">
                             <Calendar size={14} className="mr-1" />
                             {new Date(order.date).toLocaleDateString('en-US', {
                               weekday: 'short',
@@ -282,15 +282,15 @@ function Orders() {
                       </td>
                       <td className="px-6 py-4">
                         <div>
-                          <div className="flex items-center">
+                          <div className="flex items-Centre">
                             <User size={14} className="mr-2 text-gray-400" />
                             <p className="font-medium text-gray-900">{order.patientName}</p>
                           </div>
-                          <div className="flex items-center mt-2 text-sm text-gray-500">
+                          <div className="flex items-Centre mt-2 text-sm text-gray-500">
                             <Mail size={14} className="mr-2" />
                             {order.email}
                           </div>
-                          <div className="flex items-center mt-1 text-sm text-gray-500">
+                          <div className="flex items-Centre mt-1 text-sm text-gray-500">
                             <Phone size={14} className="mr-2" />
                             {order.phone}
                           </div>
@@ -312,7 +312,7 @@ function Orders() {
                         <StatusBadge status={order.status} />
                       </td>
                       <td className="px-6 py-4">
-                        <div className="flex items-center space-x-2">
+                        <div className="flex items-Centre space-x-2">
                           <button className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="View Details">
                             <Eye size={18} />
                           </button>
@@ -332,12 +332,12 @@ function Orders() {
           </div>
 
           {/* Summary */}
-          <div className="mt-6 flex justify-between items-center">
+          <div className="mt-6 flex justify-between items-Centre">
             <p className="text-gray-600">
               Showing {filteredOrders.length} of {orders.length} orders
             </p>
-            <div className="flex items-center space-x-4">
-              <button className="flex items-center px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+            <div className="flex items-Centre space-x-4">
+              <button className="flex items-Centre px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
                 <FileText size={18} className="mr-2" />
                 Export Orders
               </button>

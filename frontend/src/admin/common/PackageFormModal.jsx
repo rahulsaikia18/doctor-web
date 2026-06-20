@@ -252,10 +252,10 @@ const PackageFormModal = ({
   const savings = calculateSavings();
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-Centre justify-Centre p-4 z-50">
       <div className="bg-white  rounded-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
         <div className="p-6">
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex items-Centre justify-between mb-6">
             <h2 className="text-xl font-bold text-gray-900 ">
               {mode === "add" ? "Add New Package" : "Edit Package"}
             </h2>
@@ -274,7 +274,7 @@ const PackageFormModal = ({
               <label className="block text-sm font-medium text-gray-700  mb-2">
                 Package Image
               </label>
-              <div className="flex items-center space-x-4">
+              <div className="flex items-Centre space-x-4">
                 <div className="relative">
                   {imagePreview ? (
                     <div className="relative">
@@ -292,7 +292,7 @@ const PackageFormModal = ({
                       </button>
                     </div>
                   ) : (
-                    <div className="h-32 w-32 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center">
+                    <div className="h-32 w-32 border-2 border-dashed border-gray-300 rounded-lg flex items-Centre justify-Centre">
                       <PhotoIcon className="h-12 w-12 text-gray-400" />
                     </div>
                   )}
@@ -505,7 +505,7 @@ const PackageFormModal = ({
               {/* Selected Tests Summary */}
               {selectedTests.length > 0 && (
                 <div className="mb-4 p-3 bg-blue-50 /20 rounded-lg">
-                  <div className="flex justify-between items-center mb-2">
+                  <div className="flex justify-between items-Centre mb-2">
                     <span className="text-sm font-medium text-blue-700 ">
                       {selectedTests.length} tests selected
                     </span>
@@ -526,7 +526,7 @@ const PackageFormModal = ({
               {/* Tests List */}
               <div className="max-h-64 overflow-y-auto border border-gray-200  rounded-lg">
                 {filteredTests.length === 0 ? (
-                  <div className="p-4 text-center text-gray-500 ">
+                  <div className="p-4 text-Centre text-gray-500 ">
                     No tests found
                   </div>
                 ) : (
@@ -538,11 +538,11 @@ const PackageFormModal = ({
                       return (
                         <div
                           key={test._id}
-                          className={`p-3 flex items-center justify-between cursor-pointer hover:bg-gray-50  ${isSelected ? "bg-blue-50 /20" : ""}`}
+                          className={`p-3 flex items-Centre justify-between cursor-pointer hover:bg-gray-50  ${isSelected ? "bg-blue-50 /20" : ""}`}
                           onClick={() => toggleTestSelection(test)}
                         >
                           <div className="flex-1">
-                            <div className="flex items-center justify-between">
+                            <div className="flex items-Centre justify-between">
                               <div>
                                 <div className="text-sm font-medium text-gray-900 ">
                                   {test.title}
@@ -600,7 +600,7 @@ const PackageFormModal = ({
 
             {/* Status Checkboxes */}
             <div className="flex space-x-6">
-              <div className="flex items-center">
+              <div className="flex items-Centre">
                 <input
                   type="checkbox"
                   id="isActive"
@@ -618,7 +618,7 @@ const PackageFormModal = ({
                   Active Package
                 </label>
               </div>
-              <div className="flex items-center">
+              <div className="flex items-Centre">
                 <input
                   type="checkbox"
                   id="isPopular"
@@ -648,7 +648,7 @@ const PackageFormModal = ({
                       key={organ._id}
                       type="button"
                       onClick={() => toggleOrgan(organ._id)}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-2 text-sm font-medium transition-all ${
+                      className={`flex items-Centre gap-1.5 px-3 py-1.5 rounded-lg border-2 text-sm font-medium transition-all ${
                         formData.organs.includes(organ._id)
                           ? 'border-blue-500 bg-blue-50 text-blue-700'
                           : 'border-gray-200 bg-white text-gray-600 hover:border-blue-300'
@@ -674,7 +674,7 @@ const PackageFormModal = ({
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium disabled:opacity-50 flex items-center space-x-2"
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium disabled:opacity-50 flex items-Centre space-x-2"
                 disabled={loading}
               >
                 {loading && (

@@ -24,8 +24,8 @@ const Navbar = () => {
   return (
     <header className="bg-white shadow-sm border-b border-gray-200">
       <div className="px-6 py-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-4">
+        <div className="flex items-Centre justify-between">
+          <div className="flex items-Centre space-x-4">
             <button
               onClick={() => dispatch(toggleSidebar())}
               className="p-2 rounded-lg text-gray-500 hover:bg-gray-100"
@@ -34,7 +34,7 @@ const Navbar = () => {
             </button>
             
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-Centre pointer-events-none">
               <MagnifyingGlassIcon className="h-5 w-5 text-gray-400" />
               </div>
               <input
@@ -45,15 +45,15 @@ const Navbar = () => {
             </div>
           </div>
 
-          <div className="flex items-center space-x-4">
+          <div className="flex items-Centre space-x-4">
 
             <div className="relative">
               <button
                 onClick={() => setShowUserMenu(!showUserMenu)}
-                className="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-100 transition-colors"
+                className="flex items-Centre space-x-2 p-2 rounded-lg hover:bg-gray-100 transition-colors"
               >
                 <UserCircleIcon className="h-8 w-8 text-gray-500" />
-                <div className="text-left hidden md:flex md:items-center md:space-x-3">
+                <div className="text-left hidden md:flex md:items-Centre md:space-x-3">
                   <div>
                     <p className="text-sm font-medium text-gray-900">
                       {user?.fullName || 'Admin'}
@@ -83,7 +83,7 @@ const Navbar = () => {
                     </button>
                     <button
                       onClick={handleLogout}
-                      className="w-full text-left px-3 py-2 text-sm text-red-600 hover:bg-gray-100 rounded flex items-center space-x-2"
+                      className="w-full text-left px-3 py-2 text-sm text-red-600 hover:bg-gray-100 rounded flex items-Centre space-x-2"
                     >
                      <ArrowRightOnRectangleIcon className="h-4 w-4" />
                       <span>Logout</span>

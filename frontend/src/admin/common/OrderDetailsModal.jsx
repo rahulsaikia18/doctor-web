@@ -42,10 +42,10 @@ const OrderDetailsModal = ({
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-Centre justify-Centre p-4 z-50">
       <div className="bg-white rounded-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
         <div className="p-6">
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex items-Centre justify-between mb-6">
             <div>
               <h2 className="text-xl font-bold text-gray-900">Order Details</h2>
               <p className="text-sm text-gray-600">#{order.orderId}</p>
@@ -64,19 +64,19 @@ const OrderDetailsModal = ({
               <div className="bg-gray-50 p-4 rounded-lg">
                 <h3 className="text-sm font-medium text-gray-500 mb-2">Order Information</h3>
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-Centre justify-between">
                     <span className="text-sm text-gray-600">Date:</span>
                     <span className="text-sm font-medium text-gray-900">
                       {formatDate(order.createdAt)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-Centre justify-between">
                     <span className="text-sm text-gray-600">Status:</span>
                     <span className={`px-2 py-1 text-xs font-semibold rounded-full ${getStatusColor(order.status)}`}>
                       {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-Centre justify-between">
                     <span className="text-sm text-gray-600">Payment:</span>
                     <span className={`px-2 py-1 text-xs font-semibold rounded-full ${
                       order.payment?.status === 'completed' 
@@ -92,11 +92,11 @@ const OrderDetailsModal = ({
               <div className="bg-gray-50 p-4 rounded-lg">
                 <h3 className="text-sm font-medium text-gray-500 mb-2">Customer Information</h3>
                 <div className="space-y-2">
-                  <div className="flex items-center space-x-2">
+                  <div className="flex items-Centre space-x-2">
                     <UserIcon className="h-4 w-4 text-gray-400" />
                     <span className="text-sm text-gray-900">{order.user?.fullName || 'N/A'}</span>
                   </div>
-                  <div className="flex items-center space-x-2">
+                  <div className="flex items-Centre space-x-2">
                     <PhoneIcon className="h-4 w-4 text-gray-400" />
                     <span className="text-sm text-gray-900">{order.user?.phoneNumber || 'N/A'}</span>
                   </div>
@@ -106,21 +106,21 @@ const OrderDetailsModal = ({
               <div className="bg-gray-50 p-4 rounded-lg">
                 <h3 className="text-sm font-medium text-gray-500 mb-2">Amount Details</h3>
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-Centre justify-between">
                     <span className="text-sm text-gray-600">Subtotal:</span>
                     <span className="text-sm font-medium text-gray-900">
                       {formatCurrency(order.subtotalAmount)}
                     </span>
                   </div>
                   {order.discountAmount > 0 && (
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-Centre justify-between">
                       <span className="text-sm text-gray-600">Discount:</span>
                       <span className="text-sm font-medium text-green-600">
                         -{formatCurrency(order.discountAmount)}
                       </span>
                     </div>
                   )}
-                  <div className="flex items-center justify-between border-t pt-2">
+                  <div className="flex items-Centre justify-between border-t pt-2">
                     <span className="text-sm font-medium text-gray-600">Total:</span>
                     <span className="text-sm font-bold text-gray-900">
                       {formatCurrency(order.finalAmount)}
@@ -215,7 +215,7 @@ const OrderDetailsModal = ({
             {/* Status Update */}
             <div>
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Update Order Status</h3>
-              <div className="flex items-center space-x-4">
+              <div className="flex items-Centre space-x-4">
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value)}
@@ -230,7 +230,7 @@ const OrderDetailsModal = ({
                 <button
                   onClick={handleStatusUpdate}
                   disabled={status === order.status}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
+                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-Centre space-x-2"
                 >
                   <CheckCircleIcon className="h-4 w-4" />
                   <span>Update Status</span>

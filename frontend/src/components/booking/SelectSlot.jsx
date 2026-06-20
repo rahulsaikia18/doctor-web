@@ -111,9 +111,9 @@ function SelectSlot({ onNext, onBack, selectedSlot, setSelectedSlot, packageId }
 
       {/* Slots Display */}
       {loading ? (
-        <p className="text-center py-4">Loading slots...</p>
+        <p className="text-Centre py-4">Loading slots...</p>
       ) : error && !usingDummy ? (
-        <p className="text-center text-red-600 py-4">{error}</p>
+        <p className="text-Centre text-red-600 py-4">{error}</p>
       ) : (
         <div className="mb-6 space-y-6">
           {/* Morning Shift */}
@@ -125,7 +125,7 @@ function SelectSlot({ onNext, onBack, selectedSlot, setSelectedSlot, packageId }
                   <button
                     key={slot}
                     onClick={() => setSelectedSlot({ date: selectedDate, time: slot })}
-                    className={`p-3 border rounded-lg text-center transition-colors
+                    className={`p-3 border rounded-lg text-Centre transition-colors
                       ${isSlotSelected(selectedDate, slot)
                         ? 'bg-blue-600 text-white border-blue-600'
                         : 'hover:bg-gray-50'}`}
@@ -146,7 +146,7 @@ function SelectSlot({ onNext, onBack, selectedSlot, setSelectedSlot, packageId }
                   <button
                     key={slot}
                     onClick={() => setSelectedSlot({ date: selectedDate, time: slot })}
-                    className={`p-3 border rounded-lg text-center transition-colors
+                    className={`p-3 border rounded-lg text-Centre transition-colors
                       ${isSlotSelected(selectedDate, slot)
                         ? 'bg-blue-600 text-white border-blue-600'
                         : 'hover:bg-gray-50'}`}
@@ -167,7 +167,7 @@ function SelectSlot({ onNext, onBack, selectedSlot, setSelectedSlot, packageId }
                   <button
                     key={slot}
                     onClick={() => setSelectedSlot({ date: selectedDate, time: slot })}
-                    className={`p-3 border rounded-lg text-center transition-colors
+                    className={`p-3 border rounded-lg text-Centre transition-colors
                       ${isSlotSelected(selectedDate, slot)
                         ? 'bg-blue-600 text-white border-blue-600'
                         : 'hover:bg-gray-50'}`}
@@ -181,7 +181,7 @@ function SelectSlot({ onNext, onBack, selectedSlot, setSelectedSlot, packageId }
 
           {/* If no slots at all (shouldn't happen because dummy ensures some) */}
           {Object.values(slotsByShift).every(arr => arr.length === 0) && (
-            <p className="text-center text-gray-500 py-4">No slots available</p>
+            <p className="text-Centre text-gray-500 py-4">No slots available</p>
           )}
         </div>
       )}

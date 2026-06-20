@@ -154,7 +154,7 @@ const Doctors = () => {
 
         {/* Hero Banner */}
         <div className="bg-white pt-10 pb-16 border-b border-gray-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-Centre">
             <h1 className="text-4xl md:text-5xl font-extrabold text-[#00008B] mb-4">
               Our Doctors
             </h1>
@@ -232,26 +232,26 @@ const Doctors = () => {
             </div>
 
             {/* Toggle Filters */}
-            <div className="flex flex-wrap items-center gap-4 mt-5 pt-5 border-t border-gray-100">
-              <label className="flex items-center gap-3 cursor-pointer group">
+            <div className="flex flex-wrap items-Centre gap-4 mt-5 pt-5 border-t border-gray-100">
+              <label className="flex items-Centre gap-3 cursor-pointer group">
                 <div
                   onClick={() => setShowOnlineOnly(!showOnlineOnly)}
                   className={`relative w-11 h-6 rounded-full transition-colors cursor-pointer ${showOnlineOnly ? 'bg-blue-600' : 'bg-gray-200'}`}
                 >
                   <div className={`absolute top-1 w-4 h-4 rounded-full bg-white shadow transition-transform ${showOnlineOnly ? 'translate-x-6' : 'translate-x-1'}`} />
                 </div>
-                <span className="text-sm font-semibold text-gray-700 flex items-center gap-1.5">
+                <span className="text-sm font-semibold text-gray-700 flex items-Centre gap-1.5">
                   <Video className="h-4 w-4 text-blue-600" /> Online Consultation
                 </span>
               </label>
-              <label className="flex items-center gap-3 cursor-pointer group">
+              <label className="flex items-Centre gap-3 cursor-pointer group">
                 <div
                   onClick={() => setShowAvailableOnly(!showAvailableOnly)}
                   className={`relative w-11 h-6 rounded-full transition-colors cursor-pointer ${showAvailableOnly ? 'bg-green-600' : 'bg-gray-200'}`}
                 >
                   <div className={`absolute top-1 w-4 h-4 rounded-full bg-white shadow transition-transform ${showAvailableOnly ? 'translate-x-6' : 'translate-x-1'}`} />
                 </div>
-                <span className="text-sm font-semibold text-gray-700 flex items-center gap-1.5">
+                <span className="text-sm font-semibold text-gray-700 flex items-Centre gap-1.5">
                   <CheckCircle className="h-4 w-4 text-green-600" /> Available Now
                 </span>
               </label>
@@ -267,14 +267,14 @@ const Doctors = () => {
 
           {/* Results */}
           {loading && doctors.length === 0 ? (
-            <div className="flex items-center justify-center py-32">
-              <div className="text-center">
+            <div className="flex items-Centre justify-Centre py-32">
+              <div className="text-Centre">
                 <Loader2 className="h-14 w-14 text-blue-600 animate-spin mx-auto mb-4" />
                 <p className="text-gray-500 font-medium">Loading doctors...</p>
               </div>
             </div>
           ) : error ? (
-            <div className="text-center py-32">
+            <div className="text-Centre py-32">
               <AlertCircle className="h-14 w-14 text-red-400 mx-auto mb-4" />
               <p className="text-red-500 font-semibold text-lg mb-4">{error}</p>
               <button onClick={fetchDoctors} className="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 shadow-lg">
@@ -282,7 +282,7 @@ const Doctors = () => {
               </button>
             </div>
           ) : filteredDoctors.length === 0 ? (
-            <div className="text-center py-32 bg-white rounded-2xl border border-gray-100 shadow-sm">
+            <div className="text-Centre py-32 bg-white rounded-2xl border border-gray-100 shadow-sm">
               <User className="h-20 w-20 text-gray-200 mx-auto mb-4" />
               <h3 className="text-2xl font-bold text-gray-400 mb-2">No doctors found</h3>
               <p className="text-gray-400 mb-6">Try adjusting your filters or search terms</p>
@@ -321,7 +321,7 @@ const Doctors = () => {
                           />
                         ) : null}
                         <div
-                          className="w-full h-full items-center justify-center bg-gradient-to-br from-blue-200 to-indigo-200"
+                          className="w-full h-full items-Centre justify-Centre bg-gradient-to-br from-blue-200 to-indigo-200"
                           style={{ display: doctor.image ? 'none' : 'flex' }}
                         >
                           <User className="h-20 w-20 text-blue-400" />
@@ -331,12 +331,12 @@ const Doctors = () => {
                         {/* Status badges */}
                         <div className="absolute top-3 left-3 flex flex-col gap-1.5">
                           {doctor.isAvailable && (
-                            <span className="inline-flex items-center gap-1 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
+                            <span className="inline-flex items-Centre gap-1 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
                               <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" /> Available
                             </span>
                           )}
                           {doctor.onlineAvailable && (
-                            <span className="inline-flex items-center gap-1 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
+                            <span className="inline-flex items-Centre gap-1 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
                               <Video className="h-2.5 w-2.5" /> Online
                             </span>
                           )}
@@ -344,7 +344,7 @@ const Doctors = () => {
 
                         {doctor.isPopular && (
                           <div className="absolute top-3 right-3">
-                            <span className="bg-amber-400 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow flex items-center gap-1">
+                            <span className="bg-amber-400 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow flex items-Centre gap-1">
                               <Star className="h-2.5 w-2.5 fill-white" /> Popular
                             </span>
                           </div>
@@ -352,7 +352,7 @@ const Doctors = () => {
 
                         {doctor.isVerified && (
                           <div className="absolute bottom-3 right-3">
-                            <span className="bg-white/90 backdrop-blur-sm text-green-700 text-[10px] font-bold px-2 py-0.5 rounded-full shadow flex items-center gap-1">
+                            <span className="bg-white/90 backdrop-blur-sm text-green-700 text-[10px] font-bold px-2 py-0.5 rounded-full shadow flex items-Centre gap-1">
                               <CheckCircle2 className="h-3 w-3" /> Verified
                             </span>
                           </div>
@@ -365,14 +365,14 @@ const Doctors = () => {
                         <p className="text-blue-600 font-semibold text-sm mb-2">{doctor.specialization}</p>
 
                         {/* Rating + Experience */}
-                        <div className="flex items-center gap-3 mb-3">
-                          <div className="flex items-center gap-1">
+                        <div className="flex items-Centre gap-3 mb-3">
+                          <div className="flex items-Centre gap-1">
                             {renderStars(doctor.rating)}
                             <span className="text-xs font-bold text-gray-700 ml-1">{doctor.rating?.toFixed(1) || '0.0'}</span>
                             <span className="text-xs text-gray-400">({doctor.reviews || 0})</span>
                           </div>
                           <span className="text-gray-300">|</span>
-                          <span className="text-xs text-gray-500 flex items-center gap-1">
+                          <span className="text-xs text-gray-500 flex items-Centre gap-1">
                             <Clock className="h-3 w-3" /> {doctor.experience || 0} yrs
                           </span>
                         </div>
@@ -393,7 +393,7 @@ const Doctors = () => {
 
                         {/* Fee */}
                         <div className="mt-auto pt-3 border-t border-gray-100">
-                          <div className="flex items-center justify-between mb-3">
+                          <div className="flex items-Centre justify-between mb-3">
                             <div>
                               <p className="text-xs text-gray-500 font-medium">Consultation Fee</p>
                               <p className="text-xl font-extrabold text-blue-600">
@@ -422,7 +422,7 @@ const Doctors = () => {
                             </button>
                             <button
                               onClick={() => handleAddToCart(doctor)}
-                              className={`py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-1.5 transition-all ${
+                              className={`py-2.5 rounded-xl font-semibold text-sm flex items-Centre justify-Centre gap-1.5 transition-all ${
                                 justAdded || inCart
                                   ? 'bg-green-500 text-white'
                                   : 'bg-blue-600 text-white hover:bg-blue-700 shadow-md shadow-blue-500/25'
@@ -446,8 +446,8 @@ const Doctors = () => {
 
               {/* Pagination */}
               {totalPages > 1 && (
-                <div className="flex justify-center mt-10">
-                  <div className="flex items-center gap-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-2">
+                <div className="flex justify-Centre mt-10">
+                  <div className="flex items-Centre gap-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-2">
                     <button
                       onClick={() => handlePageChange(currentPage - 1)}
                       disabled={currentPage === 1}
@@ -484,8 +484,8 @@ const Doctors = () => {
 
           {/* Trust Badges */}
           <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="flex items-center gap-4 p-5 bg-blue-50 border border-blue-100 rounded-2xl">
-              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+            <div className="flex items-Centre gap-4 p-5 bg-blue-50 border border-blue-100 rounded-2xl">
+              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-Centre justify-Centre flex-shrink-0">
                 <Shield className="h-6 w-6 text-blue-600" />
               </div>
               <div>
@@ -493,8 +493,8 @@ const Doctors = () => {
                 <p className="text-sm text-gray-500">Credentials checked &amp; approved</p>
               </div>
             </div>
-            <div className="flex items-center gap-4 p-5 bg-green-50 border border-green-100 rounded-2xl">
-              <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+            <div className="flex items-Centre gap-4 p-5 bg-green-50 border border-green-100 rounded-2xl">
+              <div className="w-12 h-12 bg-green-100 rounded-xl flex items-Centre justify-Centre flex-shrink-0">
                 <Phone className="h-6 w-6 text-green-600" />
               </div>
               <div>
@@ -502,8 +502,8 @@ const Doctors = () => {
                 <p className="text-sm text-gray-500">Doctor visits available</p>
               </div>
             </div>
-            <div className="flex items-center gap-4 p-5 bg-amber-50 border border-amber-100 rounded-2xl">
-              <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center flex-shrink-0">
+            <div className="flex items-Centre gap-4 p-5 bg-amber-50 border border-amber-100 rounded-2xl">
+              <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-Centre justify-Centre flex-shrink-0">
                 <Star className="h-6 w-6 text-amber-600" />
               </div>
               <div>

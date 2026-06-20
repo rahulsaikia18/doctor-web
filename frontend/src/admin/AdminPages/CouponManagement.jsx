@@ -58,12 +58,12 @@ export default function CouponManagement() {
 
   return (
     <div className="p-6 max-w-5xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-Centre justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2"><Tag className="h-6 w-6 text-blue-600" /> Coupon Management</h1>
+          <h1 className="text-2xl font-bold text-gray-900 flex items-Centre gap-2"><Tag className="h-6 w-6 text-blue-600" /> Coupon Management</h1>
           <p className="text-gray-500 text-sm mt-1">Create and manage discount coupons</p>
         </div>
-        <button onClick={() => { setForm(emptyForm); setEditId(null); setShowForm(true); }} className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors shadow-md">
+        <button onClick={() => { setForm(emptyForm); setEditId(null); setShowForm(true); }} className="flex items-Centre gap-2 px-4 py-2 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors shadow-md">
           <Plus className="h-4 w-4" /> New Coupon
         </button>
       </div>
@@ -87,9 +87,9 @@ export default function CouponManagement() {
       {/* Table */}
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
         {loading ? (
-          <div className="flex items-center justify-center py-16"><Loader2 className="h-8 w-8 text-blue-600 animate-spin" /></div>
+          <div className="flex items-Centre justify-Centre py-16"><Loader2 className="h-8 w-8 text-blue-600 animate-spin" /></div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-16"><Tag className="h-12 w-12 text-gray-300 mx-auto mb-3" /><p className="text-gray-400 font-medium">No coupons found</p></div>
+          <div className="text-Centre py-16"><Tag className="h-12 w-12 text-gray-300 mx-auto mb-3" /><p className="text-gray-400 font-medium">No coupons found</p></div>
         ) : (
           <table className="w-full">
             <thead className="bg-gray-50 border-b border-gray-100">
@@ -104,9 +104,9 @@ export default function CouponManagement() {
                   <td className="px-4 py-3 text-sm text-gray-600">{c.maxUses ? `${c.usedCount}/${c.maxUses}` : 'Unlimited'}</td>
                   <td className="px-4 py-3 text-sm text-gray-600">{c.minOrderAmount ? `₹${c.minOrderAmount}` : '—'}</td>
                   <td className="px-4 py-3">
-                    {isExpired(c) ? <span className="flex items-center gap-1 text-orange-500 text-xs font-bold"><XCircle className="h-3.5 w-3.5" />Expired</span>
-                      : c.isActive ? <span className="flex items-center gap-1 text-green-600 text-xs font-bold"><CheckCircle className="h-3.5 w-3.5" />Active</span>
-                      : <span className="flex items-center gap-1 text-gray-400 text-xs font-bold"><XCircle className="h-3.5 w-3.5" />Inactive</span>}
+                    {isExpired(c) ? <span className="flex items-Centre gap-1 text-orange-500 text-xs font-bold"><XCircle className="h-3.5 w-3.5" />Expired</span>
+                      : c.isActive ? <span className="flex items-Centre gap-1 text-green-600 text-xs font-bold"><CheckCircle className="h-3.5 w-3.5" />Active</span>
+                      : <span className="flex items-Centre gap-1 text-gray-400 text-xs font-bold"><XCircle className="h-3.5 w-3.5" />Inactive</span>}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex gap-2">
@@ -123,9 +123,9 @@ export default function CouponManagement() {
 
       {/* Form Modal */}
       {showForm && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={e => e.target === e.currentTarget && setShowForm(false)}>
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-Centre justify-Centre p-4" onClick={e => e.target === e.currentTarget && setShowForm(false)}>
           <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md">
-            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-t-3xl px-6 py-4 flex justify-between items-center">
+            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-t-3xl px-6 py-4 flex justify-between items-Centre">
               <h2 className="text-white font-bold text-lg">{editId ? 'Edit' : 'Create'} Coupon</h2>
               <button onClick={() => setShowForm(false)} className="text-white/80 hover:text-white"><XCircle className="h-5 w-5" /></button>
             </div>
@@ -155,12 +155,12 @@ export default function CouponManagement() {
                   <label className="block text-sm font-semibold text-gray-700 mb-1">Description</label>
                   <input value={form.description} onChange={e => setForm(p => ({ ...p, description: e.target.value }))} placeholder="Optional description" className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30" />
                 </div>
-                <div className="col-span-2 flex items-center gap-3">
+                <div className="col-span-2 flex items-Centre gap-3">
                   <input type="checkbox" id="active" checked={form.isActive} onChange={e => setForm(p => ({ ...p, isActive: e.target.checked }))} className="w-4 h-4 accent-blue-600" />
                   <label htmlFor="active" className="text-sm font-semibold text-gray-700">Active (visible to users)</label>
                 </div>
               </div>
-              <button type="submit" disabled={saving} className="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-60">
+              <button type="submit" disabled={saving} className="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold rounded-xl flex items-Centre justify-Centre gap-2 hover:opacity-90 transition-opacity disabled:opacity-60">
                 {saving ? <><Loader2 className="h-4 w-4 animate-spin" /> Saving...</> : <><CheckCircle className="h-4 w-4" /> {editId ? 'Update' : 'Create'} Coupon</>}
               </button>
             </form>

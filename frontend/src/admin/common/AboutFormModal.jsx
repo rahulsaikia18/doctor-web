@@ -200,10 +200,10 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-Centre justify-Centre p-4 z-50">
       <div className="bg-white rounded-xl w-full max-w-6xl max-h-[90vh] overflow-y-auto">
         <div className="p-6">
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex items-Centre justify-between mb-6">
             <h2 className="text-xl font-bold text-gray-900">
               {aboutContent ? 'Edit About Page' : 'Add About Page Content'}
             </h2>
@@ -356,7 +356,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                   />
                   <label
                     htmlFor="about-images"
-                    className="flex flex-col items-center justify-center cursor-pointer"
+                    className="flex flex-col items-Centre justify-Centre cursor-pointer"
                   >
                     <PhotoIcon className="h-12 w-12 text-gray-400 mb-2" />
                     <span className="text-sm text-gray-600">
@@ -422,7 +422,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                   <button
                     type="button"
                     onClick={addJourneyItem}
-                    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 flex items-center justify-center space-x-2"
+                    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 flex items-Centre justify-Centre space-x-2"
                     disabled={loading}
                   >
                     <PlusIcon className="h-5 w-5" />
@@ -446,7 +446,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                     Added Milestones ({formData.journey.length})
                   </h4>
                   {formData.journey.map((item, index) => (
-                    <div key={index} className="flex items-center justify-between bg-gray-50 p-3 rounded">
+                    <div key={index} className="flex items-Centre justify-between bg-gray-50 p-3 rounded">
                       <div>
                         <span className="font-medium text-gray-900">{item.year}</span>
                         <span className="mx-2">•</span>
@@ -491,7 +491,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                   <button
                     type="button"
                     onClick={addWhyChooseUsItem}
-                    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 flex items-center justify-center space-x-2"
+                    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 flex items-Centre justify-Centre space-x-2"
                     disabled={loading}
                   >
                     <PlusIcon className="h-5 w-5" />
@@ -515,8 +515,8 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                     Added Features ({formData.whyChooseUs.length})
                   </h4>
                   {formData.whyChooseUs.map((item, index) => (
-                    <div key={index} className="flex items-center justify-between bg-gray-50 p-3 rounded">
-                      <div className="flex items-center space-x-3">
+                    <div key={index} className="flex items-Centre justify-between bg-gray-50 p-3 rounded">
+                      <div className="flex items-Centre space-x-3">
                         {item.icon && <span className="text-lg">{item.icon}</span>}
                         <div>
                           <div className="font-medium text-gray-900">{item.title}</div>
@@ -570,7 +570,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                   disabled={loading}
                 />
                 
-                <div className="flex items-center space-x-4">
+                <div className="flex items-Centre space-x-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Profile Image (Optional)
@@ -587,7 +587,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                   <button
                     type="button"
                     onClick={addBoardMember}
-                    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 flex items-center space-x-2 mt-6"
+                    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 flex items-Centre space-x-2 mt-6"
                     disabled={loading}
                   >
                     <PlusIcon className="h-5 w-5" />
@@ -602,8 +602,8 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                     Board Members ({formData.boardOfDirectors.length})
                   </h4>
                   {formData.boardOfDirectors.map((member, index) => (
-                    <div key={index} className="flex items-center justify-between bg-gray-50 p-3 rounded">
-                      <div className="flex items-center space-x-3">
+                    <div key={index} className="flex items-Centre justify-between bg-gray-50 p-3 rounded">
+                      <div className="flex items-Centre space-x-3">
                         {member.image ? (
                           <img
                             src={member.image}
@@ -611,7 +611,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                             className="h-10 w-10 rounded-full object-cover"
                           />
                         ) : (
-                          <div className="h-10 w-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center">
+                          <div className="h-10 w-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-Centre justify-Centre">
                             <span className="text-white font-bold">
                               {member.name?.charAt(0) || '?'}
                             </span>
@@ -638,7 +638,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
 
             {/* Status Toggle */}
             <div className="pt-4 border-t border-gray-200">
-              <label className="flex items-center space-x-3">
+              <label className="flex items-Centre space-x-3">
                 <input
                   type="checkbox"
                   checked={formData.isActive}
@@ -666,7 +666,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium disabled:opacity-50 flex items-center space-x-2"
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium disabled:opacity-50 flex items-Centre space-x-2"
                 disabled={loading}
               >
                 {loading && (

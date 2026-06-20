@@ -122,11 +122,11 @@ const ManageJobs = () => {
 
   return (
     <div className="p-6">
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex justify-between items-Centre mb-6">
         <h1 className="text-2xl font-bold text-gray-800">Manage Jobs</h1>
         <button
           onClick={openModal}
-          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md flex items-center"
+          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md flex items-Centre"
         >
           <Plus className="w-5 h-5 mr-2" />
           Add Job
@@ -172,7 +172,7 @@ const ManageJobs = () => {
               ))}
               {jobs.length === 0 && (
                 <tr>
-                  <td colSpan="6" className="px-6 py-4 text-center text-gray-500">No jobs found</td>
+                  <td colSpan="6" className="px-6 py-4 text-Centre text-gray-500">No jobs found</td>
                 </tr>
               )}
             </tbody>
@@ -182,9 +182,9 @@ const ManageJobs = () => {
 
       {/* Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-Centre justify-Centre z-50 p-4">
           <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-            <div className="flex justify-between items-center p-6 border-b sticky top-0 bg-white">
+            <div className="flex justify-between items-Centre p-6 border-b sticky top-0 bg-white">
               <h2 className="text-xl font-bold">{editingJob ? 'Edit Job' : 'Add New Job'}</h2>
               <button onClick={() => setIsModalOpen(false)} className="text-gray-500 hover:text-gray-700">
                 <X className="w-6 h-6" />
@@ -212,7 +212,7 @@ const ManageJobs = () => {
                   <label className="block text-sm font-medium text-gray-700 mb-1">Vacancies *</label>
                   <input type="number" name="vacancies" required min="1" value={formData.vacancies} onChange={handleChange} className="w-full border border-gray-300 rounded p-2 focus:ring-blue-500 focus:border-blue-500" />
                 </div>
-                <div className="flex items-center mt-6">
+                <div className="flex items-Centre mt-6">
                   <input type="checkbox" name="isActive" id="isActive" checked={formData.isActive} onChange={handleChange} className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
                   <label htmlFor="isActive" className="ml-2 block text-sm text-gray-900">Active (Visible on Careers Page)</label>
                 </div>

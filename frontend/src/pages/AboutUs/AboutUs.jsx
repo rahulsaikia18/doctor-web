@@ -8,7 +8,7 @@ import {
 
 const stats = [
   { value: "25+", label: "Years of Excellence", icon: Award, color: "blue" },
-  { value: "500+", label: "Collection Centers", icon: Building2, color: "green" },
+  { value: "500+", label: "Collection Centres", icon: Building2, color: "green" },
   { value: "5M+", label: "Tests Conducted", icon: Microscope, color: "purple" },
   { value: "99.9%", label: "Accuracy Rate", icon: Target, color: "amber" },
 ];
@@ -54,7 +54,7 @@ const milestones = [
   { year: "2005", title: "Expansion", description: "Launched our pioneering franchise model to reach smaller cities and towns.", icon: Globe },
   { year: "2012", title: "Technology", description: "Implemented a fully integrated LIMS system across all our network labs.", icon: Zap },
   { year: "2018", title: "Digital First", description: "Launched our online booking & digital report delivery platform.", icon: Clock },
-  { year: "2021", title: "Pan-India", description: "Reached 500+ collection centers serving millions of patients across India.", icon: Building2 },
+  { year: "2021", title: "Pan-India", description: "Reached 500+ collection Centres serving millions of patients across India.", icon: Building2 },
   { year: "2023", title: "AI Diagnostics", description: "Launched AI-assisted diagnostics for faster, smarter health insights.", icon: Microscope },
 ];
 
@@ -120,35 +120,35 @@ const AboutUs = () => {
             <div className="absolute bottom-0 left-10 w-80 h-80 bg-indigo-400 rounded-full blur-3xl" />
           </div>
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav className="flex items-center gap-2 text-blue-200 text-sm mb-8">
-              <span className="hover:text-white flex items-center gap-1 cursor-pointer" onClick={() => window.history.back()}>
+            <nav className="flex items-Centre gap-2 text-blue-200 text-sm mb-8">
+              <span className="hover:text-white flex items-Centre gap-1 cursor-pointer" onClick={() => window.history.back()}>
                 <Home className="h-3.5 w-3.5" /> Home
               </span>
               <ChevronRight className="h-3.5 w-3.5" />
               <span className="text-white font-semibold">About Us</span>
             </nav>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-Centre">
               <div>
-                <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 text-blue-100 text-sm font-semibold mb-6">
+                <div className="inline-flex items-Centre gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 text-blue-100 text-sm font-semibold mb-6">
                   <Shield className="h-4 w-4 text-blue-300" /> NABL Accredited · ISO Certified · Since 1996
                 </div>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 leading-tight">
                   Dupleix<br />
-                  <span className="text-blue-300">Diagnostic Center</span>
+                  <span className="text-blue-300">Diagnostic Centre</span>
                 </h1>
                 <p className="text-xl text-blue-100 italic font-medium mb-4">"Bharosa sahi jaanch ka"</p>
                 <p className="text-blue-100 text-lg leading-relaxed mb-8">
                   Making superior quality diagnostic services accessible across the length and breadth of the country through innovative means — empowering millions to take charge of their health.
                 </p>
                 <div className="flex flex-wrap gap-3">
-                  <span className="flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 text-white text-sm font-semibold">
+                  <span className="flex items-Centre gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 text-white text-sm font-semibold">
                     <CheckCircle className="h-4 w-4 text-green-400" /> NABL Accredited Labs
                   </span>
-                  <span className="flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 text-white text-sm font-semibold">
+                  <span className="flex items-Centre gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 text-white text-sm font-semibold">
                     <CheckCircle className="h-4 w-4 text-green-400" /> ISO Certified
                   </span>
-                  <span className="flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 text-white text-sm font-semibold">
+                  <span className="flex items-Centre gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 text-white text-sm font-semibold">
                     <CheckCircle className="h-4 w-4 text-green-400" /> Free Home Collection
                   </span>
                 </div>
@@ -157,7 +157,7 @@ const AboutUs = () => {
               <div>
                 <img
                   src="https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/aboutbanner.png"
-                  alt="Dupleix Diagnostic Center"
+                  alt="Dupleix Diagnostic Centre"
                   className="rounded-3xl shadow-2xl w-full h-auto ring-4 ring-white/10"
                   loading="lazy"
                   onError={e => { e.target.style.display = 'none'; }}
@@ -174,8 +174,8 @@ const AboutUs = () => {
               {stats.map(({ value, label, icon: Icon, color }) => {
                 const c = colorMap[color];
                 return (
-                  <div key={label} className={`${c.bg} ${c.border} border rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition-shadow`}>
-                    <div className={`w-12 h-12 ${c.icon} rounded-xl flex items-center justify-center mx-auto mb-3`}>
+                  <div key={label} className={`${c.bg} ${c.border} border rounded-2xl p-5 text-Centre shadow-sm hover:shadow-md transition-shadow`}>
+                    <div className={`w-12 h-12 ${c.icon} rounded-xl flex items-Centre justify-Centre mx-auto mb-3`}>
                       <Icon className={`h-6 w-6 ${c.text}`} />
                     </div>
                     <p className={`text-3xl font-extrabold ${c.text}`}>{value}</p>
@@ -191,7 +191,7 @@ const AboutUs = () => {
 
           {/* Mission Section */}
           <section className="py-20">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-Centre">
               <div>
                 <img
                   src="https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/mp.png"
@@ -215,7 +215,7 @@ const AboutUs = () => {
                       key={pillar.title}
                       className="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
                     >
-                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${pillar.color} flex items-center justify-center mb-3 text-2xl shadow-md`}>
+                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${pillar.color} flex items-Centre justify-Centre mb-3 text-2xl shadow-md`}>
                         {pillar.icon}
                       </div>
                       <h3 className="font-bold text-gray-900 text-sm mb-1">{pillar.title}</h3>
@@ -229,7 +229,7 @@ const AboutUs = () => {
 
           {/* Why Choose Us */}
           <section className="py-16">
-            <div className="text-center mb-12">
+            <div className="text-Centre mb-12">
               <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Our Advantage</span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2 mb-4">
                 Why Choose Dupleix Diagnostic
@@ -243,7 +243,7 @@ const AboutUs = () => {
                 const c = colorMap[color];
                 return (
                   <div key={title} className={`${c.bg} border ${c.border} rounded-2xl p-6 hover:shadow-lg transition-shadow group`}>
-                    <div className={`w-12 h-12 ${c.icon} rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                    <div className={`w-12 h-12 ${c.icon} rounded-xl flex items-Centre justify-Centre mb-4 group-hover:scale-110 transition-transform`}>
                       <Icon className={`h-6 w-6 ${c.text}`} />
                     </div>
                     <h3 className="font-bold text-gray-900 text-lg mb-2">{title}</h3>
@@ -256,7 +256,7 @@ const AboutUs = () => {
 
           {/* Board of Directors */}
           <section className="py-16">
-            <div className="text-center mb-12">
+            <div className="text-Centre mb-12">
               <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Leadership</span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2 mb-4">Board of Directors</h2>
               <p className="text-gray-500 max-w-2xl mx-auto">
@@ -295,7 +295,7 @@ const AboutUs = () => {
 
           {/* Journey Timeline */}
           <section className="py-16">
-            <div className="text-center mb-12">
+            <div className="text-Centre mb-12">
               <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Our Story</span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2 mb-4">Our Journey</h2>
               <p className="text-gray-500 max-w-2xl mx-auto">
@@ -304,7 +304,7 @@ const AboutUs = () => {
             </div>
 
             <div className="relative">
-              {/* Center line */}
+              {/* Centre line */}
               <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-200 via-blue-400 to-blue-200" />
 
               <div className="space-y-10">
@@ -312,10 +312,10 @@ const AboutUs = () => {
                   const Icon = milestone.icon;
                   const isLeft = index % 2 === 0;
                   return (
-                    <div key={milestone.year} className={`relative flex flex-col md:flex-row items-center ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
+                    <div key={milestone.year} className={`relative flex flex-col md:flex-row items-Centre ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
                       {/* Dot */}
                       <div className="absolute left-1/2 -translate-x-1/2 z-10 hidden md:flex">
-                        <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center shadow-lg ring-4 ring-white">
+                        <div className="w-12 h-12 bg-blue-600 rounded-full flex items-Centre justify-Centre shadow-lg ring-4 ring-white">
                           <Icon className="h-5 w-5 text-white" />
                         </div>
                       </div>
@@ -323,9 +323,9 @@ const AboutUs = () => {
                       {/* Card */}
                       <div className={`md:w-5/12 ${isLeft ? 'md:pr-16' : 'md:pl-16'}`}>
                         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-lg transition-shadow group">
-                          <div className="flex items-center gap-3 mb-3">
+                          <div className="flex items-Centre gap-3 mb-3">
                             <span className="text-3xl font-extrabold text-blue-600">{milestone.year}</span>
-                            <div className="md:hidden w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
+                            <div className="md:hidden w-10 h-10 bg-blue-100 rounded-xl flex items-Centre justify-Centre">
                               <Icon className="h-5 w-5 text-blue-600" />
                             </div>
                             <h3 className="text-xl font-bold text-gray-900">{milestone.title}</h3>
@@ -349,13 +349,13 @@ const AboutUs = () => {
             <div className="absolute top-10 right-20 w-64 h-64 bg-white rounded-full blur-3xl" />
             <div className="absolute bottom-0 left-10 w-48 h-48 bg-blue-300 rounded-full blur-3xl" />
           </div>
-          <div className="relative max-w-3xl mx-auto px-4 text-center">
+          <div className="relative max-w-3xl mx-auto px-4 text-Centre">
             <div className="text-6xl mb-6">🔬</div>
             <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-6">
               Continuing Our Legacy of Trust
             </h2>
             <p className="text-blue-100 text-lg leading-relaxed mb-8">
-              At Dupleix Diagnostic Center, we believe that accurate diagnostics form the foundation of good healthcare. With every test we conduct, we uphold our promise of reliability, accessibility, and excellence.
+              At Dupleix Diagnostic Centre, we believe that accurate diagnostics form the foundation of good healthcare. With every test we conduct, we uphold our promise of reliability, accessibility, and excellence.
             </p>
             <blockquote className="text-blue-200 text-xl italic font-medium">
               "Your health is our priority. Your trust is our commitment."

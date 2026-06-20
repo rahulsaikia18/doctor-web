@@ -279,7 +279,7 @@ const PrescriptionManagement = () => {
           </div>
         </td>
         <td className="px-6 py-4">
-          <div className="flex items-center space-x-2">
+          <div className="flex items-Centre space-x-2">
             <StatusIcon className="h-4 w-4" />
             <span className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusColor(prescription.status)}`}>
               {prescription.status.charAt(0).toUpperCase() + prescription.status.slice(1)}
@@ -292,7 +292,7 @@ const PrescriptionManagement = () => {
           </div>
         </td>
         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-          <div className="flex items-center space-x-2">
+          <div className="flex items-Centre space-x-2">
             <button
               onClick={() => handleViewPrescription(prescription)}
               className="text-blue-600 hover:text-blue-900 p-1 rounded hover:bg-blue-50 transition-colors"
@@ -308,8 +308,8 @@ const PrescriptionManagement = () => {
 
   const renderEmptyState = () => (
     <tr>
-      <td colSpan="6" className="px-6 py-8 text-center">
-        <div className="flex flex-col items-center justify-center">
+      <td colSpan="6" className="px-6 py-8 text-Centre">
+        <div className="flex flex-col items-Centre justify-Centre">
           <DocumentTextIcon className="h-12 w-12 text-gray-400 mb-3" />
           <p className="text-gray-500">No prescriptions found</p>
           {searchTerm && (
@@ -326,7 +326,7 @@ const PrescriptionManagement = () => {
 
   if (loading && !prescriptions.length) {
     return (
-      <div className="flex items-center justify-center h-64">
+      <div className="flex items-Centre justify-Centre h-64">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
       </div>
     );
@@ -337,7 +337,7 @@ const PrescriptionManagement = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between">
+      <div className="flex flex-col md:flex-row md:items-Centre justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Prescription Management</h1>
           <p className="text-gray-600">Manage and review all prescriptions</p>
@@ -346,7 +346,7 @@ const PrescriptionManagement = () => {
           <button 
             onClick={fetchPrescriptions}
             disabled={loading}
-            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center space-x-2 transition-colors disabled:opacity-50"
+            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-Centre space-x-2 transition-colors disabled:opacity-50"
           >
             <ArrowPathIcon className={`h-5 w-5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -413,7 +413,7 @@ const PrescriptionManagement = () => {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('createdAt')}
-                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
+                    className="flex items-Centre space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Prescription ID & Date</span>
                     {sortField === 'createdAt' && (
@@ -443,8 +443,8 @@ const PrescriptionManagement = () => {
             <tbody className="bg-white divide-y divide-gray-200">
               {loading ? (
                 <tr>
-                  <td colSpan="6" className="px-6 py-8 text-center">
-                    <div className="flex justify-center">
+                  <td colSpan="6" className="px-6 py-8 text-Centre">
+                    <div className="flex justify-Centre">
                       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
                     </div>
                   </td>
@@ -461,13 +461,13 @@ const PrescriptionManagement = () => {
         {/* Pagination */}
         {totalPages > 1 && (
           <div className="px-6 py-4 border-t border-gray-200">
-            <div className="flex items-center justify-between">
+            <div className="flex items-Centre justify-between">
               <div className="text-sm text-gray-700">
                 Showing <span className="font-medium">{(currentPage - 1) * itemsPerPage + 1}</span> to{' '}
                 <span className="font-medium">{Math.min(currentPage * itemsPerPage, totalPrescriptions)}</span> of{' '}
                 <span className="font-medium">{totalPrescriptions}</span> prescriptions
               </div>
-              <div className="flex items-center space-x-2">
+              <div className="flex items-Centre space-x-2">
                 <button
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                   disabled={currentPage === 1}

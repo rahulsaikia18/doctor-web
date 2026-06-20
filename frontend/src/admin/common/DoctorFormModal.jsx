@@ -160,10 +160,10 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 backdrop-blur-lg bg-opacity-50 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 backdrop-blur-lg bg-opacity-50 flex items-Centre justify-Centre p-4 z-50">
       <div className="bg-white rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         <div className="p-6">
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex items-Centre justify-between mb-6">
             <h2 className="text-xl font-bold text-gray-900">
               {mode === 'add' ? 'Add New Doctor' : 'Edit Doctor'}
             </h2>
@@ -309,7 +309,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
               </div>
               <div className="flex flex-wrap gap-2">
                 {formData.languages.map((lang, index) => (
-                  <span key={index} className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm bg-blue-100 text-blue-800">
+                  <span key={index} className="inline-flex items-Centre gap-1 px-3 py-1 rounded-full text-sm bg-blue-100 text-blue-800">
                     {lang}
                     <button
                       type="button"
@@ -340,7 +340,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                       const cityName = typeof city === 'string' ? city : city.name;
                       const isChecked = formData.cities.includes(cityName);
                       return (
-                        <label key={idx} className="flex items-center gap-2 cursor-pointer hover:bg-white rounded-md p-1.5 transition-colors">
+                        <label key={idx} className="flex items-Centre gap-2 cursor-pointer hover:bg-white rounded-md p-1.5 transition-colors">
                           <input
                             type="checkbox"
                             checked={isChecked}
@@ -359,7 +359,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                     })}
                   </div>
                   {formData.cities.length > 0 && (
-                    <div className="mt-2 pt-2 border-t border-gray-200 flex items-center justify-between">
+                    <div className="mt-2 pt-2 border-t border-gray-200 flex items-Centre justify-between">
                       <span className="text-xs text-blue-600 font-medium">{formData.cities.length} city/cities selected</span>
                       <button type="button" onClick={() => setFormData({...formData, cities: []})} className="text-xs text-red-500 hover:text-red-700">Clear all</button>
                     </div>
@@ -373,7 +373,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Doctor Image
               </label>
-              <div className="flex items-center space-x-4">
+              <div className="flex items-Centre space-x-4">
                 {imagePreview ? (
                   <div className="relative">
                     <img 
@@ -394,7 +394,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                     </button>
                   </div>
                 ) : (
-                  <div className="h-32 w-32 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center">
+                  <div className="h-32 w-32 border-2 border-dashed border-gray-300 rounded-lg flex items-Centre justify-Centre">
                     <PhotoIcon className="h-12 w-12 text-gray-400" />
                   </div>
                 )}
@@ -409,7 +409,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                   />
                   <label
                     htmlFor="doctorImage"
-                    className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer inline-flex items-center space-x-2 disabled:opacity-50"
+                    className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer inline-flex items-Centre space-x-2 disabled:opacity-50"
                   >
                     <CloudArrowUpIcon className="h-5 w-5" />
                     <span>Upload Image</span>
@@ -423,7 +423,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
 
             {/* Checkboxes */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="flex items-center">
+              <div className="flex items-Centre">
                 <input
                   type="checkbox"
                   id="isAvailable"
@@ -436,7 +436,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                   Available for Consultation
                 </label>
               </div>
-              <div className="flex items-center">
+              <div className="flex items-Centre">
                 <input
                   type="checkbox"
                   id="isPopular"
@@ -462,7 +462,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium disabled:opacity-50 flex items-center space-x-2"
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium disabled:opacity-50 flex items-Centre space-x-2"
                 disabled={loading}
               >
                 {loading && (

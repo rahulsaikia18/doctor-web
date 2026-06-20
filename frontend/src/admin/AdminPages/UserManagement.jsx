@@ -287,7 +287,7 @@ const UserManagement = () => {
 
   if (loading && !users.length) {
     return (
-      <div className="flex items-center justify-center h-64">
+      <div className="flex items-Centre justify-Centre h-64">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
       </div>
     );
@@ -296,19 +296,19 @@ const UserManagement = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between">
+      <div className="flex flex-col md:flex-row md:items-Centre justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 ">User Management</h1>
           <p className="text-gray-600 ">Manage all registered users and administrators</p>
         </div>
         <div className="flex space-x-3 mt-4 md:mt-0">
-          <button className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium flex items-center space-x-2">
+          <button className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium flex items-Centre space-x-2">
             <UserPlusIcon className="h-5 w-5" />
             <span>Add User</span>
           </button>
           <button 
             onClick={fetchUsers}
-            className="px-4 py-2 border border-gray-300  rounded-lg hover:bg-gray-50  flex items-center space-x-2"
+            className="px-4 py-2 border border-gray-300  rounded-lg hover:bg-gray-50  flex items-Centre space-x-2"
           >
             <ArrowPathIcon className="h-5 w-5" />
             <span>Refresh</span>
@@ -320,7 +320,7 @@ const UserManagement = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {statCards.map((stat, index) => (
           <div key={index} className="bg-white  rounded-xl p-6 border border-gray-200  shadow-sm">
-            <div className="flex items-center justify-between">
+            <div className="flex items-Centre justify-between">
               <div>
                 <p className="text-sm text-gray-600 ">{stat.title}</p>
                 <p className="text-2xl font-bold text-gray-900  mt-2">{stat.value.toLocaleString()}</p>
@@ -401,7 +401,7 @@ const UserManagement = () => {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500  uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('fullName')}
-                    className="flex items-center space-x-1 hover:text-gray-700 "
+                    className="flex items-Centre space-x-1 hover:text-gray-700 "
                   >
                     <span>User</span>
                     {sortField === 'fullName' && (
@@ -417,7 +417,7 @@ const UserManagement = () => {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500  uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('createdAt')}
-                    className="flex items-center space-x-1 hover:text-gray-700 "
+                    className="flex items-Centre space-x-1 hover:text-gray-700 "
                   >
                     <span>Registration</span>
                     {sortField === 'createdAt' && (
@@ -441,8 +441,8 @@ const UserManagement = () => {
             <tbody className="bg-white  divide-y divide-gray-200 ">
               {filteredUsers.length === 0 ? (
                 <tr>
-                  <td colSpan="6" className="px-6 py-8 text-center">
-                    <div className="flex flex-col items-center justify-center">
+                  <td colSpan="6" className="px-6 py-8 text-Centre">
+                    <div className="flex flex-col items-Centre justify-Centre">
                       <UserGroupIcon className="h-12 w-12 text-gray-400 mb-3" />
                       <p className="text-gray-500 ">No users found</p>
                       {searchTerm && (
@@ -460,8 +460,8 @@ const UserManagement = () => {
                     className="hover:bg-gray-50  transition-colors duration-150"
                   >
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center">
-                        <div className="h-10 w-10 flex-shrink-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-center justify-center">
+                      <div className="flex items-Centre">
+                        <div className="h-10 w-10 flex-shrink-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-Centre justify-Centre">
                           <span className="text-white font-bold text-sm">
                             {getInitials(user.fullName)}
                           </span>
@@ -478,12 +478,12 @@ const UserManagement = () => {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="space-y-1">
-                        <div className="flex items-center text-sm text-gray-900 ">
+                        <div className="flex items-Centre text-sm text-gray-900 ">
                           <PhoneIcon className="h-4 w-4 mr-2 text-gray-400" />
                           {user.phoneNumber}
                         </div>
                         {user.email && (
-                          <div className="flex items-center text-sm text-gray-500 ">
+                          <div className="flex items-Centre text-sm text-gray-500 ">
                             <EnvelopeIcon className="h-4 w-4 mr-2" />
                             {user.email}
                           </div>
@@ -514,7 +514,7 @@ const UserManagement = () => {
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                      <div className="flex items-center space-x-2">
+                      <div className="flex items-Centre space-x-2">
                         <button
                           onClick={() => fetchUserDetails(user._id)}
                           className="text-blue-600 hover:text-blue-900   p-1 rounded hover:bg-blue-50 /20"
@@ -559,13 +559,13 @@ const UserManagement = () => {
         {/* Pagination */}
         {totalPages > 1 && (
           <div className="px-6 py-4 border-t border-gray-200 ">
-            <div className="flex items-center justify-between">
+            <div className="flex items-Centre justify-between">
               <div className="text-sm text-gray-700 ">
                 Showing <span className="font-medium">{(currentPage - 1) * itemsPerPage + 1}</span> to{' '}
                 <span className="font-medium">{Math.min(currentPage * itemsPerPage, totalUsers)}</span> of{' '}
                 <span className="font-medium">{totalUsers}</span> users
               </div>
-              <div className="flex items-center space-x-2">
+              <div className="flex items-Centre space-x-2">
                 <button
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                   disabled={currentPage === 1}
@@ -591,10 +591,10 @@ const UserManagement = () => {
 
       {/* User Details Modal */}
       {showUserDetails && selectedUser && (
-        <div className="fixed inset-0 backdrop-blur-lg bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div className="fixed inset-0 backdrop-blur-lg bg-opacity-50 flex items-Centre justify-Centre p-4 z-50">
           <div className="bg-white  rounded-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
             <div className="p-6">
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex items-Centre justify-between mb-6">
                 <h2 className="text-xl font-bold text-gray-900 ">User Details</h2>
                 <button
                   onClick={() => setShowUserDetails(false)}
@@ -689,7 +689,7 @@ const UserManagement = () => {
                     <h3 className="text-lg font-semibold text-gray-900  mb-4">Recent Orders</h3>
                     <div className="space-y-3">
                       {selectedUser.orders.slice(0, 5).map((order, index) => (
-                        <div key={index} className="flex items-center justify-between border-b border-gray-200  pb-3">
+                        <div key={index} className="flex items-Centre justify-between border-b border-gray-200  pb-3">
                           <div>
                             <p className="font-medium text-gray-900 ">{order.orderId}</p>
                             <p className="text-sm text-gray-600 ">
@@ -715,8 +715,8 @@ const UserManagement = () => {
                     <h3 className="text-lg font-semibold text-gray-900  mb-4">Recent Prescriptions</h3>
                     <div className="space-y-3">
                       {selectedUser.prescriptions.slice(0, 5).map((prescription, index) => (
-                        <div key={index} className="flex items-center justify-between border-b border-gray-200  pb-3">
-                          <div className="flex items-center">
+                        <div key={index} className="flex items-Centre justify-between border-b border-gray-200  pb-3">
+                          <div className="flex items-Centre">
                             <DocumentTextIcon className="h-5 w-5 text-gray-400 mr-3" />
                             <div>
                               <p className="font-medium text-gray-900 ">Prescription #{index + 1}</p>
@@ -760,7 +760,7 @@ const UserManagement = () => {
 
       {/* Edit User Modal */}
       {showEditModal && selectedUser && (
-        <div className="fixed inset-0 backdrop-blur-md bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div className="fixed inset-0 backdrop-blur-md bg-opacity-50 flex items-Centre justify-Centre p-4 z-50">
           <div className="bg-white  rounded-xl w-full max-w-md">
             <div className="p-6">
               <h2 className="text-xl font-bold text-gray-900  mb-6">Edit User</h2>
@@ -843,18 +843,18 @@ const UserManagement = () => {
 
       {/* Delete Confirmation Modal */}
       {showDeleteModal && userToDelete && (
-        <div className="fixed inset-0 backdrop-blur-md bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div className="fixed inset-0 backdrop-blur-md bg-opacity-50 flex items-Centre justify-Centre p-4 z-50">
           <div className="bg-white  rounded-xl w-full max-w-md">
             <div className="p-6">
-              <div className="flex items-center justify-center mb-4">
+              <div className="flex items-Centre justify-Centre mb-4">
                 <ExclamationTriangleIcon className="h-12 w-12 text-red-500" />
               </div>
               
-              <h2 className="text-xl font-bold text-gray-900  text-center mb-2">
+              <h2 className="text-xl font-bold text-gray-900  text-Centre mb-2">
                 Deactivate User
               </h2>
               
-              <p className="text-gray-600  text-center mb-6">
+              <p className="text-gray-600  text-Centre mb-6">
                 Are you sure you want to deactivate {userToDelete.fullName || 'this user'}? 
                 This action cannot be undone.
               </p>
@@ -865,7 +865,7 @@ const UserManagement = () => {
                 </p>
               </div>
 
-              <div className="flex justify-center space-x-3">
+              <div className="flex justify-Centre space-x-3">
                 <button
                   onClick={() => setShowDeleteModal(false)}
                   className="px-4 py-2 border border-gray-300  rounded-lg hover:bg-gray-50 "

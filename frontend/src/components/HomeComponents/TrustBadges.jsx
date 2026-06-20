@@ -33,7 +33,7 @@ function TrustBadges() {
       <div className="relative z-10 max-w-7xl mx-auto px-4">
 
         {/* Heading */}
-        <div className="text-center mb-14">
+        <div className="text-Centre mb-14">
           <span className="inline-block text-xs font-bold tracking-[0.25em] uppercase text-blue-600 mb-3">
             Our Credentials
           </span>
@@ -43,7 +43,7 @@ function TrustBadges() {
           <p className="text-gray-500 max-w-md mx-auto text-sm md:text-base">
             Accredited by leading national and international bodies ensuring the highest quality standards.
           </p>
-          <div className="flex items-center justify-center mt-5 gap-2">
+          <div className="flex items-Centre justify-Centre mt-5 gap-2">
             <div className="h-px w-12 bg-blue-300 rounded-full" />
             <div className="h-1.5 w-8 bg-blue-500 rounded-full" />
             <div className="h-px w-12 bg-blue-300 rounded-full" />
@@ -65,7 +65,7 @@ function TrustBadges() {
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 relative z-0"
                   />
                 </div>
-                <div className="mt-4 text-center">
+                <div className="mt-4 text-Centre">
                   <p className="font-bold text-gray-800 text-sm tracking-wide">{cert.title}</p>
                   <p className="text-gray-400 text-xs mt-1">{cert.desc}</p>
                 </div>
@@ -102,7 +102,7 @@ function TrustBadges() {
           flex-shrink: 0;
           display: flex;
           flex-direction: column;
-          align-items: center;
+          align-items: Centre;
           width: 220px;
         }
 
@@ -124,8 +124,8 @@ function TrustBadges() {
           overflow: hidden;
           position: relative;
           display: flex;
-          align-items: center;
-          justify-content: center;
+          align-items: Centre;
+          justify-content: Centre;
           cursor: pointer;
           transition: all 0.5s ease;
         }

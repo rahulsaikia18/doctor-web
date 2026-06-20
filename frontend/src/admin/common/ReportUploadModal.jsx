@@ -103,10 +103,10 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-Centre justify-Centre p-4 z-50">
       <div className="bg-white  rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         <div className="p-6">
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex items-Centre justify-between mb-6">
             <h2 className="text-xl font-bold text-gray-900 ">Upload Report</h2>
             <button
               onClick={onClose}
@@ -187,10 +187,10 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
                 Report File *
               </label>
               
-              <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300  border-dashed rounded-lg hover:border-gray-400  transition-colors">
-                <div className="space-y-1 text-center">
+              <div className="mt-1 flex justify-Centre px-6 pt-5 pb-6 border-2 border-gray-300  border-dashed rounded-lg hover:border-gray-400  transition-colors">
+                <div className="space-y-1 text-Centre">
                   {file ? (
-                    <div className="flex flex-col items-center">
+                    <div className="flex flex-col items-Centre">
                       <DocumentTextIcon className="h-12 w-12 text-green-500" />
                       <p className="text-sm font-medium text-gray-900  mt-2">
                         {fileName}
@@ -243,19 +243,19 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
             <div className="bg-blue-50 /20 p-4 rounded-lg">
               <h4 className="text-sm font-medium text-blue-700  mb-2">Accepted Formats:</h4>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
-                <div className="flex items-center space-x-1">
+                <div className="flex items-Centre space-x-1">
                   <span className="text-red-500">📄</span>
                   <span className="text-gray-600 ">PDF (.pdf)</span>
                 </div>
-                <div className="flex items-center space-x-1">
+                <div className="flex items-Centre space-x-1">
                   <span className="text-green-500">🖼️</span>
                   <span className="text-gray-600 ">Images (.jpg, .png)</span>
                 </div>
-                <div className="flex items-center space-x-1">
+                <div className="flex items-Centre space-x-1">
                   <span className="text-blue-500">📝</span>
                   <span className="text-gray-600 ">Word (.doc, .docx)</span>
                 </div>
-                <div className="flex items-center space-x-1">
+                <div className="flex items-Centre space-x-1">
                   <span className="text-gray-500">📋</span>
                   <span className="text-gray-600 ">Text (.txt)</span>
                 </div>
@@ -273,7 +273,7 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium disabled:opacity-50 flex items-center space-x-2"
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium disabled:opacity-50 flex items-Centre space-x-2"
                 disabled={loading}
               >
                 {loading && (

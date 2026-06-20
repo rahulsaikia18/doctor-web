@@ -65,21 +65,21 @@ export default function PrescriptionModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 overflow-y-auto" onClick={e => e.target === e.currentTarget && close()}>
+    <div className="fixed inset-0 z-[9999] flex items-Centre justify-Centre p-4 overflow-y-auto" onClick={e => e.target === e.currentTarget && close()}>
       {/* Dimmed Backdrop */}
       <div className="fixed inset-0 bg-black/40 backdrop-blur-sm transition-opacity" onClick={close} />
 
       {/* Modal Content - Pure White Theme */}
       <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden animate-[fadeInScale_0.3s_ease-out] z-10 my-8">
         {/* Header */}
-        <div className="bg-white border-b border-gray-100 px-6 py-5 flex items-center justify-between">
-          <div className="flex items-center gap-4">
+        <div className="bg-white border-b border-gray-100 px-6 py-5 flex items-Centre justify-between">
+          <div className="flex items-Centre gap-4">
             <div className="relative shrink-0">
               <img src={logo} alt="Dupleix Diagnostic" className="h-12 w-12 object-contain rounded-xl shadow-sm border border-gray-100 p-1 bg-white" />
             </div>
             <div>
               <h2 className="text-gray-900 font-extrabold text-xl leading-tight">Upload Prescription</h2>
-              <p className="text-gray-500 text-sm font-medium">Dupleix Diagnostic Center</p>
+              <p className="text-gray-500 text-sm font-medium">Dupleix Diagnostic Centre</p>
             </div>
           </div>
           <button onClick={close} className="p-2.5 rounded-full bg-gray-50 hover:bg-gray-100 text-gray-500 hover:text-gray-700 transition-colors border border-gray-100 shrink-0">
@@ -89,8 +89,8 @@ export default function PrescriptionModal() {
 
         <div className="p-6">
           {success ? (
-            <div className="text-center py-8">
-              <div className="w-20 h-20 bg-green-50 border border-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="text-Centre py-8">
+              <div className="w-20 h-20 bg-green-50 border border-green-100 rounded-full flex items-Centre justify-Centre mx-auto mb-4">
                 <CheckCircle className="h-10 w-10 text-green-500" />
               </div>
               <h3 className="text-gray-900 font-bold text-xl mb-2">Prescription Uploaded!</h3>
@@ -111,11 +111,11 @@ export default function PrescriptionModal() {
               >
                 <input id="prescUpload" type="file" className="hidden" accept="image/*,.pdf" onChange={e => handleFile(e.target.files[0])} />
                 {file ? (
-                  <div className="flex items-center gap-4 p-5">
+                  <div className="flex items-Centre gap-4 p-5">
                     {preview ? (
                       <img src={preview} alt="preview" className="h-16 w-16 object-cover rounded-xl border border-gray-200 shadow-sm" />
                     ) : (
-                      <div className="h-16 w-16 bg-white rounded-xl shadow-sm border border-gray-200 flex items-center justify-center">
+                      <div className="h-16 w-16 bg-white rounded-xl shadow-sm border border-gray-200 flex items-Centre justify-Centre">
                         <FileText className="h-8 w-8 text-blue-500" />
                       </div>
                     )}
@@ -126,8 +126,8 @@ export default function PrescriptionModal() {
                     <CheckCircle className="h-6 w-6 text-green-500 shrink-0" />
                   </div>
                 ) : (
-                  <div className="flex flex-col items-center justify-center py-8 px-4 text-center">
-                    <div className="w-14 h-14 bg-white shadow-sm border border-gray-200 rounded-2xl flex items-center justify-center mb-3">
+                  <div className="flex flex-col items-Centre justify-Centre py-8 px-4 text-Centre">
+                    <div className="w-14 h-14 bg-white shadow-sm border border-gray-200 rounded-2xl flex items-Centre justify-Centre mb-3">
                       <Upload className="h-6 w-6 text-blue-600" />
                     </div>
                     <p className="text-gray-700 font-semibold mb-1">Drop prescription here</p>
@@ -181,7 +181,7 @@ export default function PrescriptionModal() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-[#1e4066] hover:bg-[#153050] disabled:opacity-60 text-white font-bold rounded-xl shadow-lg shadow-[#1e4066]/20 transition-all flex items-center justify-center gap-2 mt-2"
+                className="w-full py-3.5 bg-[#1e4066] hover:bg-[#153050] disabled:opacity-60 text-white font-bold rounded-xl shadow-lg shadow-[#1e4066]/20 transition-all flex items-Centre justify-Centre gap-2 mt-2"
               >
                 {loading ? (
                   <><Loader2 className="h-5 w-5 animate-spin" /> Uploading...</>
@@ -189,7 +189,7 @@ export default function PrescriptionModal() {
                   <><Upload className="h-5 w-5" /> Upload Prescription</>
                 )}
               </button>
-              <p className="text-center text-gray-500 text-xs font-medium">We'll contact you within 1 hour to confirm your booking.</p>
+              <p className="text-Centre text-gray-500 text-xs font-medium">We'll contact you within 1 hour to confirm your booking.</p>
             </form>
           )}
         </div>

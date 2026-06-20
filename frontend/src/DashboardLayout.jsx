@@ -14,7 +14,7 @@ function DashboardLayout() {
         <Outlet />
       </main>
 
-      <div className="bg-gray-900 text-white p-4 text-center">
+      <div className="bg-gray-900 text-white p-4 text-Centre">
         <Footer />
       </div>
     </div>

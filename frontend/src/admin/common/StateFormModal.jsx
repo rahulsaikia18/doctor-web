@@ -93,10 +93,10 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-Centre justify-Centre p-4 z-50">
       <div className="bg-white  rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         <div className="p-6">
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex items-Centre justify-between mb-6">
             <h2 className="text-xl font-bold text-gray-900 ">
               {mode === 'add' ? 'Add New State' : 'Edit State'}
             </h2>
@@ -146,7 +146,7 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
                 <button
                   type="button"
                   onClick={addCity}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 flex items-center space-x-2"
+                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 flex items-Centre space-x-2"
                   disabled={loading}
                 >
                   <PlusIcon className="h-5 w-5" />
@@ -157,20 +157,20 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
               {/* Cities List */}
               <div className="space-y-2 max-h-64 overflow-y-auto">
                 {formData.cities.length === 0 ? (
-                  <div className="text-center py-4 text-gray-500 ">
+                  <div className="text-Centre py-4 text-gray-500 ">
                     No cities added yet
                   </div>
                 ) : (
                   formData.cities.map((city, index) => (
                     <div 
                       key={index} 
-                      className="flex items-center justify-between p-3 bg-gray-50  rounded-lg"
+                      className="flex items-Centre justify-between p-3 bg-gray-50  rounded-lg"
                     >
-                      <div className="flex items-center space-x-3">
+                      <div className="flex items-Centre space-x-3">
                         <button
                           type="button"
                           onClick={() => toggleCityStatus(city.name)}
-                          className={`w-8 h-5 flex items-center rounded-full p-1 ${
+                          className={`w-8 h-5 flex items-Centre rounded-full p-1 ${
                             city.isActive 
                               ? 'bg-green-500 justify-end' 
                               : 'bg-gray-300  justify-start'
@@ -209,7 +209,7 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
             </div>
 
             {/* Status */}
-            <div className="flex items-center">
+            <div className="flex items-Centre">
               <input
                 type="checkbox"
                 id="isActive"
@@ -234,7 +234,7 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium disabled:opacity-50 flex items-center space-x-2"
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium disabled:opacity-50 flex items-Centre space-x-2"
                 disabled={loading}
               >
                 {loading && (
