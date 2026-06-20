@@ -39,14 +39,14 @@ function WhyChooseUs() {
     {
       id: 5,
       icon: <Users className="h-7 w-7 text-blue-900" />,
-      title: "2 Lakh+ Satisfied Customers",
+      title: "3 Lakh+ Satisfied Customers",
       description: "Making superior quality diagnostics services",
     },
     {
       id: 6,
       icon: <Building className="h-7 w-7 text-blue-900" />,
       title: "2+ Labs",
-      description: "Large Network Labs in all of CHINSURAH cities",
+      description: "Large network of labs in West Bengal",
     },
     {
       id: 7,

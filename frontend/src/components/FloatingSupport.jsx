@@ -32,7 +32,7 @@ const FloatingSupport = () => {
       name: 'Mail',
       icon: <i className="fas fa-envelope text-xl"></i>,
       color: 'bg-red-500 hover:bg-red-600',
-      href: 'mailto:support@example.com', // Replace with actual email
+      href: 'mailto:dupleixdiagnostics@gmail.com',
       textColor: 'text-white'
     }
   ];

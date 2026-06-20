@@ -51,7 +51,7 @@ const AdminSettings = () => {
     // Site
     maintenanceMode: false,
     siteName: 'Dupleix Diagnostics',
-    supportEmail: 'support@dupleixdiagnostics.online',
+    supportEmail: 'dupleixdiagnostics@gmail.com',
     supportPhone: '+91-234-567-890',
 
     // Payments

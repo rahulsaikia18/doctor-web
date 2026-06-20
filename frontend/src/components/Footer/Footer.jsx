@@ -110,7 +110,12 @@ function Footer() {
                 <Mail className="h-5 w-5 text-blue-400 mt-0.5" />
                 <div>
                   <div className="font-medium">Mail Us</div>
-                  <div className="text-gray-400 text-sm">example@gmail.com</div>
+                  <a
+                    href="mailto:dupleixdiagnostics@gmail.com"
+                    className="text-gray-400 text-sm hover:text-white transition-colors"
+                  >
+                    dupleixdiagnostics@gmail.com
+                  </a>
                 </div>
               </div>
 
