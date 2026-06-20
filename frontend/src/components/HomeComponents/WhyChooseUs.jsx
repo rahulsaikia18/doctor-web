@@ -39,23 +39,17 @@ function WhyChooseUs() {
     {
       id: 5,
       icon: <Users className="h-7 w-7 text-blue-900" />,
-      title: "1 Crore+ Satisfied Customers",
+      title: "2 Lakh+ Satisfied Customers",
       description: "Making superior quality diagnostics services",
     },
     {
       id: 6,
       icon: <Building className="h-7 w-7 text-blue-900" />,
-      title: "100+ Labs",
-      description: "Large Network Labs in all major cities",
+      title: "2+ Labs",
+      description: "Large Network Labs in all of CHINSURAH cities",
     },
     {
       id: 7,
-      icon: <MapPin className="h-7 w-7 text-blue-900" />,
-      title: "3000+ Collection centers",
-      description: "Expanding Our reach and counting",
-    },
-    {
-      id: 8,
       icon: <Microscope className="h-7 w-7 text-blue-900" />,
       title: "Scientific Orientation",
       description: "MD Doctors & State-of-the-Art Machines",

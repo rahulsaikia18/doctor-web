@@ -7,9 +7,9 @@ import {
 } from "lucide-react";
 
 const stats = [
-  { value: "25+", label: "Years of Excellence", icon: Award, color: "blue" },
-  { value: "500+", label: "Collection centers", icon: Building2, color: "green" },
-  { value: "5M+", label: "Tests Conducted", icon: Microscope, color: "purple" },
+  { value: "30+", label: "Years of Excellence", icon: Award, color: "blue" },
+  { value: "2+", label: "Collection centers", icon: Building2, color: "green" },
+  { value: "1M+", label: "Tests Conducted", icon: Microscope, color: "purple" },
   { value: "99.9%", label: "Accuracy Rate", icon: Target, color: "amber" },
 ];
 
@@ -92,7 +92,7 @@ const whyChooseUs = [
   {
     icon: Star,
     title: "Trusted by Millions",
-    description: "Trusted by 5M+ patients across India with an average rating of 4.8 stars.",
+    description: "Trusted by 5M+ patients across CHINSURAH with an average rating of 4.8 stars.",
     color: "indigo",
   },
 ];
