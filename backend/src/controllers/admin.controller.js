@@ -2397,7 +2397,25 @@ exports.getOrders = async (req, res) => {
       .skip(skip)
       .limit(parseInt(limit));
 
-    const total = await Order.countDocuments(filter);
+    const [total, pendingOrders, successfulPaymentStats] = await Promise.all([
+      Order.countDocuments(filter),
+      Order.countDocuments({ ...filter, status: "pending" }),
+      Order.aggregate([
+        { $match: { ...filter, "payment.status": "completed" } },
+        {
+          $group: {
+            _id: null,
+            totalRevenue: { $sum: "$finalAmount" },
+            successfulPayments: { $sum: 1 },
+          },
+        },
+      ]),
+    ]);
+
+    const paymentStats = successfulPaymentStats[0] || {
+      totalRevenue: 0,
+      successfulPayments: 0,
+    };
 
     res.status(200).json({
       success: true,
@@ -2405,6 +2423,11 @@ exports.getOrders = async (req, res) => {
       total,
       totalPages: Math.ceil(total / limit),
       currentPage: parseInt(page),
+      stats: {
+        pendingOrders,
+        totalRevenue: paymentStats.totalRevenue,
+        successfulPayments: paymentStats.successfulPayments,
+      },
       orders,
     });
   } catch (error) {
@@ -2482,7 +2505,7 @@ exports.getDashboardStats = async (req, res) => {
 
     // ── Total revenue (completed payments) ───────────────────────
     const revenue = await Order.aggregate([
-      { $match: { "status": { $ne: "cancelled" } } },
+      { $match: { "payment.status": "completed" } },
       { $group: { _id: null, total: { $sum: "$finalAmount" } } },
     ]);
 
@@ -2495,7 +2518,7 @@ exports.getDashboardStats = async (req, res) => {
       {
         $match: {
           createdAt: { $gte: sevenDaysAgo },
-          "status": { $ne: "cancelled" },
+          "payment.status": "completed",
         },
       },
       {

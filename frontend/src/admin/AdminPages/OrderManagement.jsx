@@ -73,13 +73,12 @@ const OrderManagement = () => {
         setTotalOrders(response.data.total);
         setTotalPages(response.data.totalPages);
 
-        // Calculate stats from fetched orders (or use separate stats endpoint)
+        // Revenue stats come from all matching orders, not only the current page.
         const total = response.data.total;
-        const pending = response.data.orders.filter(o => o.status === 'pending').length;
-        const revenue = response.data.orders
-          .filter(o => o.status !== 'cancelled')
-          .reduce((sum, o) => sum + (o.finalAmount || 0), 0);
-        const avg = total > 0 ? revenue / total : 0;
+        const pending = response.data.stats?.pendingOrders || 0;
+        const revenue = response.data.stats?.totalRevenue || 0;
+        const successfulPayments = response.data.stats?.successfulPayments || 0;
+        const avg = successfulPayments > 0 ? revenue / successfulPayments : 0;
 
         setStats({
           totalOrders: total,
