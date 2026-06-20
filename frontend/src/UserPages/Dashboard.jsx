@@ -1,29 +1,31 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  ShoppingBag, 
-  MapPin, 
-  Users, 
+import {
+  ShoppingBag,
   Download,
   TrendingUp,
   Plus,
   FileDown,
-  UserPlus,
-  Home
+  User,
+  ClipboardList,
+  ArrowRight,
+  Activity,
+  Calendar,
+  Star,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import userApi from '../services/userApi';
 import toast from 'react-hot-toast';
 
 function Dashboard() {
   const navigate = useNavigate();
+  const { user } = useSelector((s) => s.auth);
   const [loading, setLoading] = useState(true);
   const [dashboardStats, setDashboardStats] = useState({
     totalOrders: 0,
-    totalAddresses: 0,
-    totalMembers: 0,
-    totalReports: 0
+    totalReports: 0,
   });
-  
+
   useEffect(() => {
     const fetchStats = async () => {
       try {
@@ -32,12 +34,10 @@ function Dashboard() {
         if (response.success && response.stats) {
           setDashboardStats({
             totalOrders: response.stats.totalOrders || 0,
-            totalAddresses: response.stats.totalAddresses || 0,
-            totalMembers: response.stats.totalMembers || 0,
-            totalReports: response.stats.totalReports || 0
+            totalReports: response.stats.totalReports || 0,
           });
         }
-      } catch (error) {
+      } catch {
         toast.error('Failed to fetch dashboard stats');
       } finally {
         setLoading(false);
@@ -45,194 +45,175 @@ function Dashboard() {
     };
     fetchStats();
   }, []);
-  
-  // Sample data
+
   const stats = [
     {
       id: 1,
       title: 'Total Orders',
       value: dashboardStats.totalOrders,
       icon: ShoppingBag,
-      bgColor: 'bg-yellow-500',
-      textColor: 'text-gray-900',
-      borderColor: 'border-yellow-400',
-      description: 'Total orders placed',
-      onClick: () => navigate('/orders')
+      gradient: 'from-blue-500 to-indigo-600',
+      lightBg: 'bg-blue-50',
+      lightText: 'text-blue-600',
+      description: 'Orders placed so far',
+      onClick: () => navigate('/orders'),
     },
     {
       id: 2,
-      title: 'Total Address',
-      value: dashboardStats.totalAddresses,
-      icon: MapPin,
-      bgColor: 'bg-blue-900',
-      textColor: 'text-white',
-      borderColor: 'border-blue-700',
-      description: 'Saved addresses',
-      onClick: () => navigate('/address')
-    },
-    {
-      id: 3,
-      title: 'Patients',
-      value: dashboardStats.totalMembers,
-      icon: Users,
-      bgColor: 'bg-blue-900',
-      textColor: 'text-white',
-      borderColor: 'border-blue-700',
-      description: 'Registered patients',
-      onClick: () => navigate('/members')
-    },
-    {
-      id: 4,
-      title: 'Reports',
+      title: 'My Reports',
       value: dashboardStats.totalReports,
       icon: Download,
-      bgColor: 'bg-blue-900',
-      textColor: 'text-white',
-      borderColor: 'border-blue-700',
-      description: 'Downloaded reports',
-      onClick: () => navigate('/reports')
-    }
+      gradient: 'from-emerald-500 to-teal-600',
+      lightBg: 'bg-emerald-50',
+      lightText: 'text-emerald-600',
+      description: 'Reports available',
+      onClick: () => navigate('/reports'),
+    },
   ];
 
-  // Quick Actions with navigation
   const quickActions = [
     {
       id: 1,
-      title: 'Place New Order',
+      title: 'Book a Test',
+      subtitle: 'Browse 100+ diagnostic tests',
       icon: Plus,
-      bgColor: 'bg-blue-600 hover:bg-blue-700',
-      textColor: 'text-white',
-      onClick: () => navigate('/orders')
+      gradient: 'from-blue-600 to-indigo-600',
+      onClick: () => navigate('/'),
     },
     {
       id: 2,
-      title: 'Download Report',
-      icon: FileDown,
-      bgColor: 'bg-gray-100 hover:bg-gray-200',
-      textColor: 'text-gray-800',
-      onClick: () => navigate('/reports')
+      title: 'Order History',
+      subtitle: 'View all your past orders',
+      icon: ClipboardList,
+      gradient: 'from-purple-600 to-pink-600',
+      onClick: () => navigate('/orders'),
     },
     {
       id: 3,
-      title: 'Add Patient',
-      icon: UserPlus,
-      bgColor: 'bg-gray-100 hover:bg-gray-200',
-      textColor: 'text-gray-800',
-      onClick: () => navigate('/members')
+      title: 'Download Reports',
+      subtitle: 'Access your test reports',
+      icon: FileDown,
+      gradient: 'from-emerald-600 to-teal-600',
+      onClick: () => navigate('/reports'),
     },
     {
       id: 4,
-      title: 'Add Address',
-      icon: Home,
-      bgColor: 'bg-gray-100 hover:bg-gray-200',
-      textColor: 'text-gray-800',
-      onClick: () => navigate('/address')
-    }
+      title: 'My Profile',
+      subtitle: 'Update your information',
+      icon: User,
+      gradient: 'from-orange-500 to-amber-500',
+      onClick: () => navigate('/profile'),
+    },
   ];
 
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div className="text-center">
+          <div className="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-gray-500 text-sm">Loading your dashboard…</p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="p-4 lg:p-6">
-      {/* Page Header */}
-      <div className="mb-8">
-        <h1 className="text-2xl lg:text-3xl font-bold text-gray-800">Dashboard Overview</h1>
-        <p className="text-gray-600 mt-2">Welcome to your dashboard</p>
+    <div className="space-y-8">
+      {/* Welcome Banner */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#0f1c3f] via-[#1a3166] to-[#1e4080] rounded-2xl p-6 lg:p-8 text-white shadow-xl">
+        <div className="absolute top-0 right-0 w-48 h-48 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-1/3 w-32 h-32 bg-white/5 rounded-full translate-y-1/2" />
+        <div className="relative">
+          <div className="flex items-center gap-2 mb-1">
+            <Star size={16} className="text-yellow-400 fill-yellow-400" />
+            <span className="text-blue-200 text-sm font-medium">Welcome back</span>
+          </div>
+          <h1 className="text-2xl lg:text-3xl font-bold mb-1">
+            {user?.fullName || user?.name || 'Hello, User'} 👋
+          </h1>
+          <p className="text-blue-200 text-sm mb-5">
+            Here's a quick overview of your health diagnostics.
+          </p>
+          <button
+            onClick={() => navigate('/')}
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-blue-700 font-semibold rounded-xl text-sm hover:bg-blue-50 transition shadow-lg"
+          >
+            <Plus size={16} />
+            Place New Order
+            <ArrowRight size={14} />
+          </button>
+        </div>
       </div>
 
-      {/* Stats Grid - Only 4 boxes as requested */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+      {/* Stats */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {stats.map((stat) => {
           const Icon = stat.icon;
           return (
             <div
               key={stat.id}
               onClick={stat.onClick}
-              className={`
-                ${stat.bgColor} ${stat.textColor}
-                rounded-xl p-6
-                border ${stat.borderColor}
-                shadow-lg
-                transform transition-transform duration-200
-                hover:scale-[1.02] cursor-pointer
-              `}
+              className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md cursor-pointer transition-all duration-200 hover:-translate-y-0.5 group"
             >
               <div className="flex items-center justify-between mb-4">
-                <div className={`p-3 rounded-lg ${
-                  stat.id === 1 
-                    ? 'bg-yellow-400/20' 
-                    : 'bg-white/10'
-                }`}>
-                  <Icon size={24} className={stat.id === 1 ? 'text-yellow-800' : 'text-white'} />
+                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center shadow-md`}>
+                  <Icon size={22} className="text-white" />
                 </div>
-                <div className="text-right">
-                  <div className="flex items-center space-x-1">
-                    <TrendingUp size={16} className={stat.id === 1 ? 'text-yellow-800' : 'text-white/80'} />
-                    <span className={`text-sm ${stat.id === 1 ? 'text-yellow-800' : 'text-white/80'}`}>0%</span>
-                  </div>
+                <div className="flex items-center gap-1 text-green-600 text-sm font-medium">
+                  <TrendingUp size={14} />
+                  <span>Active</span>
                 </div>
               </div>
-              
-              <div>
-                <h3 className="text-lg font-semibold mb-1">{stat.title}</h3>
-                <div className="flex items-end justify-between">
-                  <div>
-                    <p className="text-3xl font-bold">{stat.value}</p>
-                    <p className={`text-sm mt-2 ${stat.id === 1 ? 'text-yellow-900/80' : 'text-white/80'}`}>
-                      {stat.description}
-                    </p>
-                  </div>
-                </div>
+              <p className="text-3xl font-extrabold text-gray-900 mb-1">{stat.value}</p>
+              <p className="text-sm font-semibold text-gray-700">{stat.title}</p>
+              <p className="text-xs text-gray-400 mt-0.5">{stat.description}</p>
+              <div className={`mt-4 flex items-center gap-1 text-xs font-semibold ${stat.lightText} group-hover:gap-2 transition-all`}>
+                <span>View details</span>
+                <ArrowRight size={12} />
               </div>
             </div>
           );
         })}
       </div>
 
-      {/* Quick Actions Section */}
-      <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-200">
-        <h2 className="text-xl font-bold text-gray-800 mb-6">Quick Actions</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Quick Actions */}
+      <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+        <div className="flex items-center gap-2 mb-5">
+          <Activity size={18} className="text-blue-600" />
+          <h2 className="text-lg font-bold text-gray-800">Quick Actions</h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {quickActions.map((action) => {
             const Icon = action.icon;
             return (
               <button
                 key={action.id}
                 onClick={action.onClick}
-                className={`
-                  ${action.bgColor} ${action.textColor}
-                  rounded-lg p-4
-                  border border-gray-300
-                  flex flex-col items-center justify-center
-                  transition-all duration-200
-                  transform hover:scale-[1.02]
-                  min-h-[120px]
-                `}
+                className="group text-left p-4 rounded-xl border-2 border-gray-100 hover:border-blue-200 hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
               >
-                <div className="mb-3">
-                  <Icon size={28} />
+                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${action.gradient} flex items-center justify-center shadow mb-3`}>
+                  <Icon size={18} className="text-white" />
                 </div>
-                <span className="font-medium text-center">{action.title}</span>
+                <p className="font-semibold text-gray-800 text-sm mb-0.5">{action.title}</p>
+                <p className="text-xs text-gray-400">{action.subtitle}</p>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Empty State Message */}
-      {dashboardStats.totalOrders === 0 && dashboardStats.totalMembers === 0 && (
-        <div className="mt-8 text-center p-6">
-          <p className="text-gray-600">
-            Start by placing your first order or adding patients to see more data here.
+      {/* Info card */}
+      <div className="bg-blue-50 border border-blue-100 rounded-2xl p-5 flex items-start gap-4">
+        <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center flex-shrink-0">
+          <Calendar size={18} className="text-white" />
+        </div>
+        <div>
+          <p className="font-semibold text-blue-800 text-sm">Home Sample Collection Available</p>
+          <p className="text-blue-600 text-xs mt-0.5">
+            We collect samples at your doorstep. Book a test and select "Home Collection" during checkout.
           </p>
         </div>
-      )}
+      </div>
     </div>
   );
 }

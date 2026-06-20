@@ -752,7 +752,7 @@ exports.getReports = async (req, res) => {
     reports.sort((a, b) => new Date(b.uploadedAt) - new Date(a.uploadedAt));
     
     const totalReports = await Order.aggregate([
-      { $match: { user: mongoose.Types.ObjectId(req.user.id) } },
+      { $match: { user: new mongoose.Types.ObjectId(req.user.id) } },
       { $project: { reportCount: { $size: "$reports" } } },
       { $group: { _id: null, total: { $sum: "$reportCount" } } }
     ]);
