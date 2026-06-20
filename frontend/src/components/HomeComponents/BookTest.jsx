@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Stethoscope, Clock, Shield, ChevronLeft, ChevronRight, Activity, Loader2, ShoppingCart, CheckCircle, FlaskConical } from 'lucide-react';
 import { testApi } from '../../services/testApi';
+import api from '../../services/api';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { addToCart } from '../../redux/slices/cartSlice';
@@ -14,18 +15,31 @@ function BookTest() {
   const [tests, setTests] = useState([]);
   const [error, setError] = useState(null);
   const [addedIds, setAddedIds] = useState(new Set());
+  const [organs, setOrgans] = useState([]);
+  const [selectedOrgan, setSelectedOrgan] = useState(null);
   const scrollContainerRef = useRef(null);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { isAuthenticated } = useSelector(s => s.auth);
   const cartItems = useSelector(s => s.cart.items);
 
-  useEffect(() => { fetchPopularTests(); }, []);
+  useEffect(() => {
+    api.get("/public/organs").then(r => {
+      if (r.data.success) setOrgans(r.data.organs);
+    }).catch(() => {});
+  }, []);
+
+  useEffect(() => { fetchPopularTests(); }, [selectedOrgan]);
 
   const fetchPopularTests = async () => {
     try {
       setLoading(true); setError(null);
-      const response = await testApi.public.getPopularTests(12);
+      let response;
+      if (selectedOrgan) {
+        response = await testApi.public.getAllTests({ organId: selectedOrgan, sort: 'popular', limit: 12 });
+      } else {
+        response = await testApi.public.getPopularTests(12);
+      }
       if (response.success) setTests(response.tests);
       else setError('Failed to load popular tests');
     } catch (err) {
@@ -147,6 +161,39 @@ function BookTest() {
             </button>
           </div>
         </div>
+
+        {/* Body Organs Filter */}
+        {organs.length > 0 && (
+          <div className="mb-8">
+            <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">Filter by Body Organ</p>
+            <div className="flex gap-3 overflow-x-auto pb-2" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+              <button
+                onClick={() => setSelectedOrgan(null)}
+                className={`flex flex-col items-center gap-1.5 min-w-[64px] p-2 rounded-xl border-2 transition-all ${!selectedOrgan ? "border-cyan-500 bg-cyan-50" : "border-gray-100 bg-white hover:border-cyan-300"}`}
+              >
+                <div className="w-10 h-10 rounded-full bg-cyan-100 flex items-center justify-center">
+                  <FlaskConical className="h-5 w-5 text-cyan-600" />
+                </div>
+                <span className="text-xs font-semibold text-gray-700">All</span>
+              </button>
+              {organs.map(organ => (
+                <button
+                  key={organ._id}
+                  onClick={() => setSelectedOrgan(selectedOrgan === organ._id ? null : organ._id)}
+                  className={`flex flex-col items-center gap-1.5 min-w-[64px] p-2 rounded-xl border-2 transition-all ${selectedOrgan === organ._id ? "border-cyan-500 bg-cyan-50" : "border-gray-100 bg-white hover:border-cyan-300"}`}
+                >
+                  <div className="w-10 h-10 rounded-full overflow-hidden bg-gray-100 flex items-center justify-center border border-gray-200">
+                    {organ.image
+                      ? <img src={organ.image} alt={organ.name} className="w-full h-full object-cover" />
+                      : <FlaskConical className="h-5 w-5 text-gray-400" />
+                    }
+                  </div>
+                  <span className="text-xs font-semibold text-gray-700 text-center leading-tight" style={{maxWidth: 60}}>{organ.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Features strip */}
         <div className="flex flex-wrap gap-4 mb-8">
