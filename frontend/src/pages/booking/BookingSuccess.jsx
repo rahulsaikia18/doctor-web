@@ -5,7 +5,7 @@ import Layout from '../../Layout/Layout';
 function BookingSuccess() {
   return (
     <Layout>
-      <div className="max-w-2xl mx-auto py-16 text-Centre">
+      <div className="max-w-2xl mx-auto py-16 text-center">
         <div className="mb-8">
           <svg className="w-24 h-24 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />

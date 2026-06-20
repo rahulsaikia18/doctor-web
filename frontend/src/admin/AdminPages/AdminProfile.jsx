@@ -114,7 +114,7 @@ const AdminProfile = () => {
 
   if (loading) {
     return (
-      <div className="flex justify-Centre items-Centre h-64">
+      <div className="flex justify-center items-center h-64">
         <Loader2 className="h-10 w-10 text-blue-600 animate-spin" />
       </div>
     );
@@ -122,7 +122,7 @@ const AdminProfile = () => {
 
   if (error) {
     return (
-      <div className="text-Centre text-red-600 p-8">
+      <div className="text-center text-red-600 p-8">
         <p>{error}</p>
         <button
           onClick={fetchProfile}
@@ -148,8 +148,8 @@ const AdminProfile = () => {
         {/* Left Column - User Avatar & Basic Info */}
         <div className="lg:col-span-1 space-y-6">
           <div className="bg-white rounded-xl p-6 border border-gray-200">
-            <div className="flex flex-col items-Centre mb-6">
-              <div className="w-28 h-28 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-Centre justify-Centre mb-4 shadow-lg">
+            <div className="flex flex-col items-center mb-6">
+              <div className="w-28 h-28 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center mb-4 shadow-lg">
                 <User size={40} className="text-white" />
               </div>
               {!isEditing ? (
@@ -159,10 +159,10 @@ const AdminProfile = () => {
                   type="text"
                   value={editData?.fullName || ''}
                   onChange={(e) => handleInputChange('fullName', e.target.value)}
-                  className="text-xl font-bold text-Centre bg-gray-50 border border-gray-300 rounded-lg px-3 py-2 w-full mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="text-xl font-bold text-center bg-gray-50 border border-gray-300 rounded-lg px-3 py-2 w-full mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               )}
-              <div className="flex items-Centre text-blue-600 mb-4 bg-blue-50 px-3 py-1 rounded-full">
+              <div className="flex items-center text-blue-600 mb-4 bg-blue-50 px-3 py-1 rounded-full">
                 <Shield size={14} className="mr-1.5" />
                 <span className="text-xs font-semibold uppercase tracking-wider">Super Admin</span>
               </div>
@@ -173,7 +173,7 @@ const AdminProfile = () => {
               {!isEditing ? (
                 <button
                   onClick={handleEditClick}
-                  className="w-full flex items-Centre justify-Centre py-2.5 px-4 bg-gray-900 text-white font-medium rounded-lg hover:bg-gray-800 transition-colors"
+                  className="w-full flex items-center justify-center py-2.5 px-4 bg-gray-900 text-white font-medium rounded-lg hover:bg-gray-800 transition-colors"
                 >
                   <Edit2 size={16} className="mr-2" />
                   Edit Details
@@ -183,7 +183,7 @@ const AdminProfile = () => {
                   <button
                     onClick={handleSaveClick}
                     disabled={saving}
-                    className="w-full flex items-Centre justify-Centre py-2.5 px-4 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-60"
+                    className="w-full flex items-center justify-center py-2.5 px-4 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-60"
                   >
                     {saving ? <Loader2 size={16} className="mr-2 animate-spin" /> : <Save size={16} className="mr-2" />}
                     {saving ? 'Saving...' : 'Save Changes'}
@@ -191,7 +191,7 @@ const AdminProfile = () => {
                   <button
                     onClick={handleCancelClick}
                     disabled={saving}
-                    className="w-full flex items-Centre justify-Centre py-2.5 px-4 bg-gray-100 text-gray-700 font-medium rounded-lg hover:bg-gray-200 transition-colors disabled:opacity-60"
+                    className="w-full flex items-center justify-center py-2.5 px-4 bg-gray-100 text-gray-700 font-medium rounded-lg hover:bg-gray-200 transition-colors disabled:opacity-60"
                   >
                     <X size={16} className="mr-2" />
                     Cancel
@@ -201,7 +201,7 @@ const AdminProfile = () => {
             </div>
 
             <div className="bg-green-50 rounded-lg p-4 border border-green-100">
-              <div className="flex items-Centre mb-1">
+              <div className="flex items-center mb-1">
                 <CheckCircle size={16} className="text-green-600 mr-2" />
                 <h3 className="font-semibold text-green-900 text-sm">Account Status</h3>
               </div>
@@ -221,7 +221,7 @@ const AdminProfile = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Phone Number - Read Only */}
                 <div className="space-y-1.5">
-                  <label className="flex items-Centre text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  <label className="flex items-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
                     <Phone size={14} className="mr-1.5" />
                     Registered Phone
                   </label>
@@ -232,7 +232,7 @@ const AdminProfile = () => {
 
                 {/* Email Address */}
                 <div className="space-y-1.5">
-                  <label className="flex items-Centre text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  <label className="flex items-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
                     <Mail size={14} className="mr-1.5" />
                     Email Address
                   </label>
@@ -253,7 +253,7 @@ const AdminProfile = () => {
 
                 {/* Date of Birth */}
                 <div className="space-y-1.5">
-                  <label className="flex items-Centre text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  <label className="flex items-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
                     <Calendar size={14} className="mr-1.5" />
                     Date of Birth
                   </label>
@@ -273,7 +273,7 @@ const AdminProfile = () => {
 
                 {/* Gender */}
                 <div className="space-y-1.5">
-                  <label className="flex items-Centre text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  <label className="flex items-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
                     <User size={14} className="mr-1.5" />
                     Gender
                   </label>

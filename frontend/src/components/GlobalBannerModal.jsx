@@ -31,8 +31,8 @@ const overlayStyle = {
   backdropFilter: "blur(15px)",      // 🔥 Yaha blur add karo
   WebkitBackdropFilter: "blur(15px)", // Safari support
   display: "flex",
-  justifyContent: "Centre",
-  alignItems: "Centre",
+  justifyContent: "center",
+  alignItems: "center",
   zIndex: 9999,
 };
 

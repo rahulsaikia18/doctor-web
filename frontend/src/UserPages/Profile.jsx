@@ -127,7 +127,7 @@ function Profile() {
 
   if (loading) {
     return (
-      <div className="flex justify-Centre items-Centre h-64">
+      <div className="flex justify-center items-center h-64">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
       </div>
     );
@@ -135,7 +135,7 @@ function Profile() {
 
   if (error) {
     return (
-      <div className="text-Centre text-red-600 p-8">
+      <div className="text-center text-red-600 p-8">
         <p>{error}</p>
         <button
           onClick={fetchProfile}
@@ -160,8 +160,8 @@ function Profile() {
         <div className="lg:col-span-1">
           <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-200">
             {/* User Avatar */}
-            <div className="flex flex-col items-Centre mb-6">
-              <div className="w-32 h-32 rounded-full bg-gradient-to-r from-blue-600 to-blue-400 flex items-Centre justify-Centre mb-4">
+            <div className="flex flex-col items-center mb-6">
+              <div className="w-32 h-32 rounded-full bg-gradient-to-r from-blue-600 to-blue-400 flex items-center justify-center mb-4">
                 <User size={48} className="text-white" />
               </div>
               {!isEditing ? (
@@ -171,10 +171,10 @@ function Profile() {
                   type="text"
                   value={editData?.fullName || ''}
                   onChange={(e) => handleInputChange('fullName', e.target.value)}
-                  className="text-2xl font-bold text-Centre bg-gray-50 border border-gray-300 rounded-lg px-3 py-2 w-full mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="text-2xl font-bold text-center bg-gray-50 border border-gray-300 rounded-lg px-3 py-2 w-full mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               )}
-              <div className="flex items-Centre text-gray-600 mb-4">
+              <div className="flex items-center text-gray-600 mb-4">
                 <Shield size={16} className="mr-2" />
                 <span className="text-sm">Verified User</span>
               </div>
@@ -185,7 +185,7 @@ function Profile() {
               {!isEditing ? (
                 <button
                   onClick={handleEditClick}
-                  className="w-full flex items-Centre justify-Centre py-3 px-4 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                  className="w-full flex items-center justify-center py-3 px-4 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
                 >
                   <Edit2 size={20} className="mr-3" />
                   Edit Profile
@@ -194,14 +194,14 @@ function Profile() {
                 <div className="flex space-x-3">
                   <button
                     onClick={handleSaveClick}
-                    className="flex-1 flex items-Centre justify-Centre py-3 px-4 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                    className="flex-1 flex items-center justify-center py-3 px-4 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
                   >
                     <Save size={20} className="mr-2" />
                     Save Changes
                   </button>
                   <button
                     onClick={handleCancelClick}
-                    className="flex-1 flex items-Centre justify-Centre py-3 px-4 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition-colors"
+                    className="flex-1 flex items-center justify-center py-3 px-4 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition-colors"
                   >
                     <X size={20} className="mr-2" />
                     Cancel
@@ -212,7 +212,7 @@ function Profile() {
 
             {/* Account Status */}
             <div className="bg-blue-50 rounded-lg p-4">
-              <div className="flex items-Centre mb-2">
+              <div className="flex items-center mb-2">
                 <CheckCircle size={20} className="text-blue-600 mr-2" />
                 <h3 className="font-semibold text-gray-800">Account Status</h3>
               </div>
@@ -236,7 +236,7 @@ function Profile() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Phone Number - Read Only */}
                 <div className="space-y-2">
-                  <label className="flex items-Centre text-sm font-medium text-gray-700">
+                  <label className="flex items-center text-sm font-medium text-gray-700">
                     <Phone size={16} className="mr-2" />
                     Phone Number
                   </label>
@@ -247,7 +247,7 @@ function Profile() {
 
                 {/* Email Address */}
                 <div className="space-y-2">
-                  <label className="flex items-Centre text-sm font-medium text-gray-700">
+                  <label className="flex items-center text-sm font-medium text-gray-700">
                     <Mail size={16} className="mr-2" />
                     Email Address
                   </label>
@@ -268,7 +268,7 @@ function Profile() {
 
                 {/* Address - Display only (no edit) */}
                 <div className="md:col-span-2 space-y-2">
-                  <label className="flex items-Centre text-sm font-medium text-gray-700">
+                  <label className="flex items-center text-sm font-medium text-gray-700">
                     <MapPin size={16} className="mr-2" />
                     Address
                   </label>
@@ -279,7 +279,7 @@ function Profile() {
 
                 {/* Date of Birth */}
                 <div className="space-y-2">
-                  <label className="flex items-Centre text-sm font-medium text-gray-700">
+                  <label className="flex items-center text-sm font-medium text-gray-700">
                     <Calendar size={16} className="mr-2" />
                     Date of Birth
                   </label>
@@ -299,7 +299,7 @@ function Profile() {
 
                 {/* Gender */}
                 <div className="space-y-2">
-                  <label className="flex items-Centre text-sm font-medium text-gray-700">
+                  <label className="flex items-center text-sm font-medium text-gray-700">
                     <User size={16} className="mr-2" />
                     Gender
                   </label>

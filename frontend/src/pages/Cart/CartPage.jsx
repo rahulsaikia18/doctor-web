@@ -157,14 +157,14 @@ export default function CartPage() {
   if (items.length === 0) {
     return (
       <Layout>
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 flex items-Centre justify-Centre p-4">
-          <div className="text-Centre max-w-md">
-            <div className="w-36 h-36 bg-gradient-to-br from-blue-100 to-indigo-200 rounded-3xl flex items-Centre justify-Centre mx-auto mb-8 shadow-xl">
+        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 flex items-center justify-center p-4">
+          <div className="text-center max-w-md">
+            <div className="w-36 h-36 bg-gradient-to-br from-blue-100 to-indigo-200 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-xl">
               <ShoppingCart className="h-18 w-18 text-blue-400" style={{ width: 72, height: 72 }} />
             </div>
             <h2 className="text-3xl font-extrabold text-gray-900 mb-3">Your cart is empty</h2>
             <p className="text-gray-500 mb-8 text-lg">Add tests, packages or consultations to get started.</p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-Centre">
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <button onClick={() => navigate('/tests')} className="px-6 py-3.5 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/30">
                 Browse Tests
               </button>
@@ -184,7 +184,7 @@ export default function CartPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="mb-8 pt-4">
-            <button onClick={() => navigate(-1)} className="flex items-Centre gap-2 text-blue-600 hover:text-blue-700 font-semibold mb-4 group">
+            <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-blue-600 hover:text-blue-700 font-semibold mb-4 group">
               <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" /> Back
             </button>
             <h1 className="text-3xl font-extrabold text-gray-900">Your Cart</h1>
@@ -203,7 +203,7 @@ export default function CartPage() {
                       <img src={item.image} alt={item.name} className="w-20 h-20 object-cover rounded-xl flex-shrink-0"
                         onError={e => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex'; }} />
                     ) : null}
-                    <div className={`w-20 h-20 rounded-xl bg-gradient-to-br ${col.grad} flex items-Centre justify-Centre flex-shrink-0 ${item.image ? 'hidden' : 'flex'}`}>
+                    <div className={`w-20 h-20 rounded-xl bg-gradient-to-br ${col.grad} flex items-center justify-center flex-shrink-0 ${item.image ? 'hidden' : 'flex'}`}>
                       <Icon className="h-9 w-9 text-white" />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -221,19 +221,19 @@ export default function CartPage() {
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
-                      <div className="flex items-Centre justify-between mt-3">
-                        <div className="flex items-Centre gap-2 bg-gray-50 rounded-xl p-1">
+                      <div className="flex items-center justify-between mt-3">
+                        <div className="flex items-center gap-2 bg-gray-50 rounded-xl p-1">
                           <button
                             onClick={() => dispatch(updateQuantity({ id: item.id, type: item.type, quantity: item.quantity - 1 }))}
                             disabled={item.quantity <= 1}
-                            className="w-7 h-7 rounded-lg bg-white shadow-sm flex items-Centre justify-Centre text-gray-600 hover:text-blue-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors border border-gray-100"
+                            className="w-7 h-7 rounded-lg bg-white shadow-sm flex items-center justify-center text-gray-600 hover:text-blue-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors border border-gray-100"
                           >
                             <Minus className="h-3 w-3" />
                           </button>
-                          <span className="w-6 text-Centre font-bold text-gray-800">{item.quantity}</span>
+                          <span className="w-6 text-center font-bold text-gray-800">{item.quantity}</span>
                           <button
                             onClick={() => dispatch(updateQuantity({ id: item.id, type: item.type, quantity: item.quantity + 1 }))}
-                            className="w-7 h-7 rounded-lg bg-white shadow-sm flex items-Centre justify-Centre text-gray-600 hover:text-blue-600 transition-colors border border-gray-100"
+                            className="w-7 h-7 rounded-lg bg-white shadow-sm flex items-center justify-center text-gray-600 hover:text-blue-600 transition-colors border border-gray-100"
                           >
                             <Plus className="h-3 w-3" />
                           </button>
@@ -246,7 +246,7 @@ export default function CartPage() {
               })}
               <button
                 onClick={() => dispatch(clearCart())}
-                className="text-sm text-red-500 hover:text-red-600 font-semibold flex items-Centre gap-1.5 px-4 py-2 hover:bg-red-50 rounded-xl transition-colors"
+                className="text-sm text-red-500 hover:text-red-600 font-semibold flex items-center gap-1.5 px-4 py-2 hover:bg-red-50 rounded-xl transition-colors"
               >
                 <Trash2 className="h-4 w-4" /> Clear Cart
               </button>
@@ -256,11 +256,11 @@ export default function CartPage() {
             <div className="space-y-4">
               {/* Coupon */}
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-                <h3 className="font-bold text-gray-800 mb-3 flex items-Centre gap-2">
+                <h3 className="font-bold text-gray-800 mb-3 flex items-center gap-2">
                   <Tag className="h-4 w-4 text-blue-600" /> Apply Coupon
                 </h3>
                 {coupon ? (
-                  <div className="flex items-Centre justify-between bg-green-50 border border-green-200 rounded-xl px-4 py-3">
+                  <div className="flex items-center justify-between bg-green-50 border border-green-200 rounded-xl px-4 py-3">
                     <div>
                       <p className="font-bold text-green-700">{coupon.code}</p>
                       <p className="text-xs text-green-600">{coupon.discountPercentage}% off applied 🎉</p>
@@ -282,7 +282,7 @@ export default function CartPage() {
                     <button
                       onClick={applyCoupon}
                       disabled={couponLoading}
-                      className="px-4 py-2.5 bg-blue-600 text-white rounded-xl font-bold text-sm hover:bg-blue-700 disabled:opacity-60 transition-colors flex items-Centre gap-1"
+                      className="px-4 py-2.5 bg-blue-600 text-white rounded-xl font-bold text-sm hover:bg-blue-700 disabled:opacity-60 transition-colors flex items-center gap-1"
                     >
                       {couponLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Apply'}
                     </button>
@@ -314,29 +314,29 @@ export default function CartPage() {
                     <span className="font-extrabold text-blue-600 text-xl">₹{finalTotal.toLocaleString('en-IN')}</span>
                   </div>
                   {coupon && (
-                    <div className="bg-green-50 border border-green-100 rounded-xl py-2.5 text-Centre">
+                    <div className="bg-green-50 border border-green-100 rounded-xl py-2.5 text-center">
                       <p className="text-green-600 text-sm font-bold">🎉 You save ₹{discountAmt.toLocaleString('en-IN')}!</p>
                     </div>
                   )}
                 </div>
                 <button
                   onClick={openCheckout}
-                  className="w-full mt-5 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 transition-all flex items-Centre justify-Centre gap-2 active:scale-[0.98]"
+                  className="w-full mt-5 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 transition-all flex items-center justify-center gap-2 active:scale-[0.98]"
                 >
                   Proceed to Checkout <ChevronRight className="h-5 w-5" />
                 </button>
-                <p className="text-Centre text-gray-400 text-xs mt-3">🔒 Secure &amp; Encrypted Checkout</p>
+                <p className="text-center text-gray-400 text-xs mt-3">🔒 Secure &amp; Encrypted Checkout</p>
               </div>
             </div>
           </div>
 
           {/* ─── Why Choose Us ─── */}
           <div className="mt-10 mb-4 bg-white rounded-2xl border border-gray-100 shadow-sm px-6 py-8">
-            <h2 className="text-Centre text-xl font-bold text-gray-800 mb-8">Why Choose Dupleix Diagnostic Centre?</h2>
+            <h2 className="text-center text-xl font-bold text-gray-800 mb-8">Why Choose Dupleix Diagnostic center?</h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
               {/* Card 1 */}
-              <div className="flex flex-col items-Centre text-Centre gap-3">
-                <div className="w-16 h-16 rounded-full bg-gray-100 flex items-Centre justify-Centre">
+              <div className="flex flex-col items-center text-center gap-3">
+                <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center">
                   <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                     <circle cx="11" cy="11" r="7" /><line x1="16.5" y1="16.5" x2="21" y2="21" strokeLinecap="round" />
                     <path d="M11 8v3m0 0v3m0-3h3m-3 0H8" strokeLinecap="round" />
@@ -345,8 +345,8 @@ export default function CartPage() {
                 <p className="text-sm font-semibold text-gray-700 leading-snug">100% Honest Pricing</p>
               </div>
               {/* Card 2 */}
-              <div className="flex flex-col items-Centre text-Centre gap-3">
-                <div className="w-16 h-16 rounded-full bg-gray-100 flex items-Centre justify-Centre">
+              <div className="flex flex-col items-center text-center gap-3">
+                <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center">
                   <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                     <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" strokeLinecap="round" strokeLinejoin="round" />
                     <path d="M9 22V12h6v10" strokeLinecap="round" strokeLinejoin="round" />
@@ -355,8 +355,8 @@ export default function CartPage() {
                 <p className="text-sm font-semibold text-gray-700 leading-snug">India's Widest Home Collection Network</p>
               </div>
               {/* Card 3 */}
-              <div className="flex flex-col items-Centre text-Centre gap-3">
-                <div className="w-16 h-16 rounded-full bg-gray-100 flex items-Centre justify-Centre">
+              <div className="flex flex-col items-center text-center gap-3">
+                <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center">
                   <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                     <path d="M9 12l2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
                     <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" strokeLinecap="round" strokeLinejoin="round" />
@@ -365,8 +365,8 @@ export default function CartPage() {
                 <p className="text-sm font-semibold text-gray-700 leading-snug">100% Report Accuracy Guaranteed</p>
               </div>
               {/* Card 4 */}
-              <div className="flex flex-col items-Centre text-Centre gap-3">
-                <div className="w-16 h-16 rounded-full bg-gray-100 flex items-Centre justify-Centre">
+              <div className="flex flex-col items-center text-center gap-3">
+                <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center">
                   <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                     <path d="M17 20h5v-2a4 4 0 00-3-3.87" strokeLinecap="round" strokeLinejoin="round" />
                     <path d="M9 20H4v-2a4 4 0 013-3.87" strokeLinecap="round" strokeLinejoin="round" />
@@ -386,14 +386,14 @@ export default function CartPage() {
       {/* ─── Checkout Modal ─── */}
       {showCheckout && (
         <div
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-Centre justify-Centre p-4"
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
           onClick={e => e.target === e.currentTarget && setShowCheckout(false)}
         >
           <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[92vh] overflow-hidden flex flex-col">
 
             {/* Modal Header */}
             <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-5 flex-shrink-0">
-              <div className="flex items-Centre justify-between mb-4">
+              <div className="flex items-center justify-between mb-4">
                 <h2 className="text-white font-extrabold text-xl">Complete Booking</h2>
                 <button onClick={() => setShowCheckout(false)} className="p-1.5 text-white/80 hover:text-white hover:bg-white/20 rounded-full transition-colors">
                   <X className="h-5 w-5" />
@@ -401,15 +401,15 @@ export default function CartPage() {
               </div>
 
               {/* Step Indicators */}
-              <div className="flex items-Centre justify-between">
+              <div className="flex items-center justify-between">
                 {STEPS.map((s, i) => {
                   const Icon = s.icon;
                   const done = step > s.id;
                   const active = step === s.id;
                   return (
                     <React.Fragment key={s.id}>
-                      <div className="flex flex-col items-Centre gap-1">
-                        <div className={`w-9 h-9 rounded-full flex items-Centre justify-Centre font-bold text-sm transition-all ${done ? 'bg-green-400 text-white' : active ? 'bg-white text-blue-600 shadow-lg' : 'bg-white/20 text-white/60'}`}>
+                      <div className="flex flex-col items-center gap-1">
+                        <div className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm transition-all ${done ? 'bg-green-400 text-white' : active ? 'bg-white text-blue-600 shadow-lg' : 'bg-white/20 text-white/60'}`}>
                           {done ? <CheckCircle className="h-5 w-5" /> : <Icon className="h-4 w-4" />}
                         </div>
                         <span className={`text-[10px] font-semibold ${active ? 'text-white' : 'text-white/60'}`}>{s.label}</span>
@@ -430,7 +430,7 @@ export default function CartPage() {
               {step === 1 && (
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-1.5 flex items-Centre gap-1.5">
+                    <label className="block text-sm font-bold text-gray-700 mb-1.5 flex items-center gap-1.5">
                       <User className="h-4 w-4 text-blue-500" /> Full Name *
                     </label>
                     <input
@@ -442,7 +442,7 @@ export default function CartPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-1.5 flex items-Centre gap-1.5">
+                    <label className="block text-sm font-bold text-gray-700 mb-1.5 flex items-center gap-1.5">
                       <Phone className="h-4 w-4 text-blue-500" /> Phone Number *
                     </label>
                     <input
@@ -464,7 +464,7 @@ export default function CartPage() {
                     <div className="grid grid-cols-2 gap-3">
                       {[
                         { value: 'home', label: '🏠 Home Collection', desc: 'Free pickup at doorstep', icon: Home },
-                        { value: 'lab', label: '🏥 Visit Lab', desc: 'Walk in to nearest Centre', icon: Building2 },
+                        { value: 'lab', label: '🏥 Visit Lab', desc: 'Walk in to nearest center', icon: Building2 },
                       ].map(opt => (
                         <button
                           key={opt.value}
@@ -480,7 +480,7 @@ export default function CartPage() {
                   </div>
                   {checkoutForm.collectionType === 'home' && (
                     <div>
-                      <label className="block text-sm font-bold text-gray-700 mb-1.5 flex items-Centre gap-1.5">
+                      <label className="block text-sm font-bold text-gray-700 mb-1.5 flex items-center gap-1.5">
                         <MapPin className="h-4 w-4 text-blue-500" /> Home Address *
                       </label>
                       <textarea
@@ -494,7 +494,7 @@ export default function CartPage() {
                   )}
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-sm font-bold text-gray-700 mb-1.5 flex items-Centre gap-1.5">
+                      <label className="block text-sm font-bold text-gray-700 mb-1.5 flex items-center gap-1.5">
                         <Calendar className="h-4 w-4 text-blue-500" /> Date *
                       </label>
                       <input
@@ -506,7 +506,7 @@ export default function CartPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-bold text-gray-700 mb-1.5 flex items-Centre gap-1.5">
+                      <label className="block text-sm font-bold text-gray-700 mb-1.5 flex items-center gap-1.5">
                         <Clock className="h-4 w-4 text-blue-500" /> Time Slot *
                       </label>
                       <select
@@ -527,7 +527,7 @@ export default function CartPage() {
               {step === 3 && (
                 <div className="space-y-4">
                   <div className="bg-blue-50 border border-blue-100 rounded-2xl p-4 space-y-2.5">
-                    <h4 className="font-bold text-gray-900 flex items-Centre gap-2">
+                    <h4 className="font-bold text-gray-900 flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-blue-600" /> Booking Summary
                     </h4>
                     <div className="space-y-1.5 text-sm">
@@ -541,7 +541,7 @@ export default function CartPage() {
                   </div>
 
                   <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-4 border border-blue-100">
-                    <div className="flex justify-between items-Centre">
+                    <div className="flex justify-between items-center">
                       <div>
                         <p className="text-gray-600 text-sm font-medium">Items ({items.length})</p>
                         {coupon && <p className="text-green-600 text-xs font-semibold">Coupon "{coupon.code}" applied</p>}
@@ -552,7 +552,7 @@ export default function CartPage() {
                       </div>
                     </div>
                   </div>
-                  <p className="text-xs text-gray-400 text-Centre bg-gray-50 rounded-xl py-2.5 border border-gray-100">
+                  <p className="text-xs text-gray-400 text-center bg-gray-50 rounded-xl py-2.5 border border-gray-100">
                     💳 Payment collected at time of sample collection
                   </p>
                 </div>
@@ -572,7 +572,7 @@ export default function CartPage() {
               {step < 3 ? (
                 <button
                   onClick={handleNextStep}
-                  className="flex-1 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 hover:from-blue-700 hover:to-indigo-700 transition-all flex items-Centre justify-Centre gap-2"
+                  className="flex-1 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 hover:from-blue-700 hover:to-indigo-700 transition-all flex items-center justify-center gap-2"
                 >
                   Continue <ChevronRight className="h-5 w-5" />
                 </button>
@@ -580,7 +580,7 @@ export default function CartPage() {
                 <button
                   onClick={handleCheckout}
                   disabled={checkoutLoading}
-                  className="flex-1 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 disabled:opacity-60 flex items-Centre justify-Centre gap-2 hover:from-blue-700 hover:to-indigo-700 transition-all"
+                  className="flex-1 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 disabled:opacity-60 flex items-center justify-center gap-2 hover:from-blue-700 hover:to-indigo-700 transition-all"
                 >
                   {checkoutLoading
                     ? <><Loader2 className="h-5 w-5 animate-spin" /> Placing Order...</>

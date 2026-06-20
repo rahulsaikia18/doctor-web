@@ -290,7 +290,7 @@ const ReportManagement = () => {
   const renderTableRow = (report) => (
     <tr key={report._id || report.fileUrl} className="hover:bg-gray-50 transition-colors">
       <td className="px-6 py-4">
-        <div className="flex items-Centre">
+        <div className="flex items-center">
           <div className="p-3 bg-gray-100 rounded-lg">
             <span className="text-lg">{getFileTypeIcon(report.fileUrl)}</span>
           </div>
@@ -334,7 +334,7 @@ const ReportManagement = () => {
         </div>
       </td>
       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-        <div className="flex items-Centre space-x-2">
+        <div className="flex items-center space-x-2">
           <button
             onClick={() => handleDownloadReport(report.fileUrl, report.title)}
             className="text-blue-600 hover:text-blue-900 p-1 rounded hover:bg-blue-50 transition-colors"
@@ -366,8 +366,8 @@ const ReportManagement = () => {
 
   const renderEmptyState = () => (
     <tr>
-      <td colSpan="6" className="px-6 py-8 text-Centre">
-        <div className="flex flex-col items-Centre justify-Centre">
+      <td colSpan="6" className="px-6 py-8 text-center">
+        <div className="flex flex-col items-center justify-center">
           <DocumentArrowUpIcon className="h-12 w-12 text-gray-400 mb-3" />
           <p className="text-gray-500">No reports found</p>
           <p className="text-sm text-gray-400 mt-1">
@@ -382,7 +382,7 @@ const ReportManagement = () => {
 
   if (loading && !reports.length) {
     return (
-      <div className="flex items-Centre justify-Centre h-64">
+      <div className="flex items-center justify-center h-64">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
       </div>
     );
@@ -393,7 +393,7 @@ const ReportManagement = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-Centre justify-between">
+      <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Report Management</h1>
           <p className="text-gray-600">Manage and view all medical reports</p>
@@ -401,7 +401,7 @@ const ReportManagement = () => {
         <div className="flex space-x-3 mt-4 md:mt-0">
           <button 
             onClick={() => setShowUploadModal(true)}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium flex items-Centre space-x-2 transition-colors"
+            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium flex items-center space-x-2 transition-colors"
           >
             <DocumentArrowUpIcon className="h-5 w-5" />
             <span>Upload Report</span>
@@ -409,7 +409,7 @@ const ReportManagement = () => {
           <button 
             onClick={fetchReports}
             disabled={loading}
-            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-Centre space-x-2 transition-colors disabled:opacity-50"
+            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center space-x-2 transition-colors disabled:opacity-50"
           >
             <ArrowPathIcon className={`h-5 w-5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -474,7 +474,7 @@ const ReportManagement = () => {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('title')}
-                    className="flex items-Centre space-x-1 hover:text-gray-700 transition-colors"
+                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Report Title</span>
                     {sortField === 'title' && (
@@ -496,7 +496,7 @@ const ReportManagement = () => {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   <button 
                     onClick={() => handleSort('uploadedAt')}
-                    className="flex items-Centre space-x-1 hover:text-gray-700 transition-colors"
+                    className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Upload Date</span>
                     {sortField === 'uploadedAt' && (
@@ -514,8 +514,8 @@ const ReportManagement = () => {
             <tbody className="bg-white divide-y divide-gray-200">
               {loading ? (
                 <tr>
-                  <td colSpan="6" className="px-6 py-8 text-Centre">
-                    <div className="flex justify-Centre">
+                  <td colSpan="6" className="px-6 py-8 text-center">
+                    <div className="flex justify-center">
                       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
                     </div>
                   </td>
@@ -532,13 +532,13 @@ const ReportManagement = () => {
         {/* Pagination */}
         {totalPages > 1 && (
           <div className="px-6 py-4 border-t border-gray-200">
-            <div className="flex items-Centre justify-between">
+            <div className="flex items-center justify-between">
               <div className="text-sm text-gray-700">
                 Showing <span className="font-medium">{(currentPage - 1) * itemsPerPage + 1}</span> to{' '}
                 <span className="font-medium">{Math.min(currentPage * itemsPerPage, totalReports)}</span> of{' '}
                 <span className="font-medium">{totalReports}</span> reports
               </div>
-              <div className="flex items-Centre space-x-2">
+              <div className="flex items-center space-x-2">
                 <button
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                   disabled={currentPage === 1}

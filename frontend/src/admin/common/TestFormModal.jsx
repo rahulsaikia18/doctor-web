@@ -329,11 +329,11 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-Centre justify-Centre p-4 z-50 overflow-y-auto">
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 overflow-y-auto">
       <div className="bg-white  rounded-xl w-full max-w-6xl max-h-[90vh] overflow-y-auto">
         <div className="sticky top-0 bg-white  z-10 border-b border-gray-200 ">
           <div className="p-6">
-            <div className="flex items-Centre justify-between">
+            <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-2xl font-bold text-gray-900 ">
                   {mode === "add" ? "Add New Test" : "Edit Test"}
@@ -358,7 +358,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
         <form onSubmit={handleSubmit} className="p-6 space-y-6">
           {/* Basic Information Section */}
           <div className="bg-gray-50  rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-gray-900  mb-4 flex items-Centre gap-2">
+            <h3 className="text-lg font-semibold text-gray-900  mb-4 flex items-center gap-2">
               <BeakerIcon className="h-5 w-5" />
               Basic Information
             </h3>
@@ -374,7 +374,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                   <div className="mt-1">
                     <div className="relative group">
                       <div
-                        className={`w-48 h-48 mx-auto rounded-xl border-2 border-dashed flex flex-col items-Centre justify-Centre transition-all ${
+                        className={`w-48 h-48 mx-auto rounded-xl border-2 border-dashed flex flex-col items-center justify-center transition-all ${
                           errors.image
                             ? "border-red-300 bg-red-50 /20"
                             : previewImage
@@ -389,7 +389,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                               alt="Preview"
                               className="w-full h-full object-cover rounded-xl"
                             />
-                            <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all rounded-xl flex items-Centre justify-Centre opacity-0 group-hover:opacity-100">
+                            <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all rounded-xl flex items-center justify-center opacity-0 group-hover:opacity-100">
                               <span className="text-white text-sm font-medium">
                                 Change Image
                               </span>
@@ -421,7 +421,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                       </p>
                     )}
                     {previewImage && (
-                      <div className="mt-3 flex justify-Centre gap-3">
+                      <div className="mt-3 flex justify-center gap-3">
                         <button
                           type="button"
                           onClick={handleRemoveImage}
@@ -531,7 +531,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                       Price (₹) *
                     </label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-Centre pointer-events-none">
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <span className="text-gray-500">₹</span>
                       </div>
                       <input
@@ -564,7 +564,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                       Discounted Price (₹)
                     </label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-Centre pointer-events-none">
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <span className="text-gray-500">₹</span>
                       </div>
                       <input
@@ -710,7 +710,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
 
                 {/* Status Checkboxes */}
                 <div className="flex flex-wrap gap-6">
-                  <div className="flex items-Centre">
+                  <div className="flex items-center">
                     <input
                       type="checkbox"
                       id="isActive"
@@ -729,7 +729,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                     </label>
                   </div>
 
-                  <div className="flex items-Centre">
+                  <div className="flex items-center">
                     <input
                       type="checkbox"
                       id="isPopular"
@@ -745,7 +745,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                     />
                     <label
                       htmlFor="isPopular"
-                      className="ml-2 text-sm text-gray-700  flex items-Centre gap-1"
+                      className="ml-2 text-sm text-gray-700  flex items-center gap-1"
                     >
                       <StarIcon className="h-4 w-4" />
                       Mark as Popular
@@ -767,7 +767,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                     key={organ._id}
                     type="button"
                     onClick={() => toggleOrgan(organ._id)}
-                    className={`flex items-Centre gap-2 px-3 py-2 rounded-lg border-2 text-sm font-medium transition-all ${
+                    className={`flex items-center gap-2 px-3 py-2 rounded-lg border-2 text-sm font-medium transition-all ${
                       formData.organs.includes(organ._id)
                         ? 'border-blue-500 bg-blue-50 text-blue-700'
                         : 'border-gray-200 bg-white text-gray-600 hover:border-blue-300'
@@ -804,7 +804,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
 
           {/* Parameters Section */}
           <div className="bg-gray-50  rounded-lg p-6">
-            <div className="flex items-Centre justify-between mb-4">
+            <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-semibold text-gray-900 ">
                 Test Parameters
               </h3>
@@ -857,7 +857,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Inclusions */}
             <div className="bg-gray-50  rounded-lg p-6">
-              <h3 className="text-lg font-semibold text-gray-900  mb-4 flex items-Centre gap-2">
+              <h3 className="text-lg font-semibold text-gray-900  mb-4 flex items-center gap-2">
                 <InformationCircleIcon className="h-5 w-5" />
                 Inclusions
               </h3>
@@ -878,7 +878,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
 
             {/* Exclusions */}
             <div className="bg-gray-50  rounded-lg p-6">
-              <h3 className="text-lg font-semibold text-gray-900  mb-4 flex items-Centre gap-2">
+              <h3 className="text-lg font-semibold text-gray-900  mb-4 flex items-center gap-2">
                 <InformationCircleIcon className="h-5 w-5" />
                 Exclusions
               </h3>
@@ -899,7 +899,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
 
             {/* Instructions */}
             <div className="bg-gray-50  rounded-lg p-6">
-              <h3 className="text-lg font-semibold text-gray-900  mb-4 flex items-Centre gap-2">
+              <h3 className="text-lg font-semibold text-gray-900  mb-4 flex items-center gap-2">
                 <QuestionMarkCircleIcon className="h-5 w-5" />
                 Patient Instructions
               </h3>
@@ -933,7 +933,7 @@ Instruction 3"
             </button>
             <button
               type="submit"
-              className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium disabled:opacity-50 transition-colors flex items-Centre space-x-2"
+              className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium disabled:opacity-50 transition-colors flex items-center space-x-2"
               disabled={loading}
             >
               {loading && (

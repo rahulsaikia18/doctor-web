@@ -181,7 +181,7 @@ function Address() {
     const Icon = typeConfig.icon;
     
     return (
-      <span className={`inline-flex items-Centre px-3 py-1 rounded-full text-sm font-medium ${typeConfig.color}`}>
+      <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${typeConfig.color}`}>
         <Icon size={14} className="mr-1" />
         {typeConfig.label}
       </span>
@@ -192,14 +192,14 @@ function Address() {
     <div className="p-4 lg:p-6">
       {/* Page Header */}
       <div className="mb-8">
-        <div className="flex flex-col md:flex-row md:items-Centre justify-between gap-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl lg:text-3xl font-bold text-gray-800">Addresses</h1>
             <p className="text-gray-600 mt-2">Manage your delivery addresses</p>
           </div>
           <button 
             onClick={() => setShowAddModal(true)}
-            className="flex items-Centre px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
           >
             <Plus size={20} className="mr-2" />
             Add New Address
@@ -210,7 +210,7 @@ function Address() {
       {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
         <div className="bg-white p-4 rounded-xl shadow border border-gray-200">
-          <div className="flex items-Centre justify-between">
+          <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600">Total Addresses</p>
               <p className="text-2xl font-bold text-gray-800">{addresses.length}</p>
@@ -219,7 +219,7 @@ function Address() {
           </div>
         </div>
         <div className="bg-white p-4 rounded-xl shadow border border-gray-200">
-          <div className="flex items-Centre justify-between">
+          <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600">Home Addresses</p>
               <p className="text-2xl font-bold text-blue-600">
@@ -230,7 +230,7 @@ function Address() {
           </div>
         </div>
         <div className="bg-white p-4 rounded-xl shadow border border-gray-200">
-          <div className="flex items-Centre justify-between">
+          <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600">Work Addresses</p>
               <p className="text-2xl font-bold text-purple-600">
@@ -241,7 +241,7 @@ function Address() {
           </div>
         </div>
         <div className="bg-white p-4 rounded-xl shadow border border-gray-200">
-          <div className="flex items-Centre justify-between">
+          <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600">Default Address</p>
               <p className="text-lg font-bold text-green-600 truncate">
@@ -271,8 +271,8 @@ function Address() {
           </div>
 
           {/* Type Filter */}
-          <div className="flex items-Centre space-x-4">
-            <div className="flex items-Centre">
+          <div className="flex items-center space-x-4">
+            <div className="flex items-center">
               <Filter size={20} className="text-gray-500 mr-2" />
               <select
                 value={filterType}
@@ -292,8 +292,8 @@ function Address() {
       {/* Empty State */}
       {addresses.length === 0 ? (
         <div className="bg-white rounded-xl p-8 shadow-lg border border-gray-200">
-          <div className="text-Centre py-12">
-            <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-blue-50 flex items-Centre justify-Centre">
+          <div className="text-center py-12">
+            <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-blue-50 flex items-center justify-center">
               <MapPin size={48} className="text-blue-400" />
             </div>
             <h3 className="text-xl font-bold text-gray-800 mb-2">No Addresses Saved</h3>
@@ -321,7 +321,7 @@ function Address() {
                 <div className="p-6">
                   <div className="flex items-start justify-between mb-4">
                     <div>
-                      <div className="flex items-Centre mb-2">
+                      <div className="flex items-center mb-2">
                         <h3 className="text-lg font-bold text-gray-800">{address.label}</h3>
                         {address.isDefault && (
                           <span className="ml-3 px-2 py-1 bg-green-100 text-green-800 text-xs font-medium rounded-full">
@@ -354,19 +354,19 @@ function Address() {
                     </div>
                     
                     <div className="grid grid-cols-2 gap-3">
-                      <div className="flex items-Centre text-gray-600">
+                      <div className="flex items-center text-gray-600">
                         <Pin size={16} className="mr-2 text-gray-400" />
                         <span>{address.locality || 'Not specified'}</span>
                       </div>
                       
-                      <div className="flex items-Centre text-gray-600">
+                      <div className="flex items-center text-gray-600">
                         <Navigation size={16} className="mr-2 text-gray-400" />
                         <span>{address.city}, {address.state}</span>
                       </div>
                     </div>
 
-                    <div className="flex items-Centre justify-between pt-3 border-t border-gray-100">
-                      <div className="flex items-Centre">
+                    <div className="flex items-center justify-between pt-3 border-t border-gray-100">
+                      <div className="flex items-center">
                         <span className="text-sm font-medium text-gray-700">Pincode:</span>
                         <span className="ml-2 px-3 py-1 bg-gray-100 text-gray-800 rounded-md text-sm font-medium">
                           {address.pincode}
@@ -378,8 +378,8 @@ function Address() {
 
                 {/* Actions Footer */}
                 <div className="border-t border-gray-100 px-6 py-4 bg-gray-50">
-                  <div className="flex items-Centre justify-between">
-                    <div className="flex items-Centre space-x-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
                       <button 
                         onClick={() => handleSetDefault(address.id)}
                         className={`px-3 py-1 rounded-lg text-sm font-medium transition-colors ${
@@ -392,7 +392,7 @@ function Address() {
                         {address.isDefault ? 'Default Address' : 'Set as Default'}
                       </button>
                     </div>
-                    <div className="flex items-Centre space-x-2">
+                    <div className="flex items-center space-x-2">
                       <button className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Edit">
                         <Edit2 size={16} />
                       </button>
@@ -411,7 +411,7 @@ function Address() {
           </div>
 
           {/* Summary */}
-          <div className="mt-6 flex justify-between items-Centre">
+          <div className="mt-6 flex justify-between items-center">
             <p className="text-gray-600">
               Showing {filteredAddresses.length} of {addresses.length} addresses
             </p>
@@ -426,10 +426,10 @@ function Address() {
       {showAddModal && (
         <>
           <div className="fixed inset-0 backdrop-blur-2xl bg-opacity-50 z-40" onClick={() => setShowAddModal(false)} />
-          <div className="fixed inset-0 z-50 flex items-Centre justify-Centre p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <div className="bg-white rounded-xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
               {/* Modal Header */}
-              <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-Centre justify-between">
+              <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
                 <div>
                   <h3 className="text-lg font-bold text-gray-800">Add New Address</h3>
                   <p className="text-sm text-gray-600 mt-1">Add a new delivery address</p>
@@ -557,12 +557,12 @@ function Address() {
                             className="sr-only peer"
                             required
                           />
-                          <div className={`p-4 border-2 rounded-lg text-Centre cursor-pointer transition-all ${
+                          <div className={`p-4 border-2 rounded-lg text-center cursor-pointer transition-all ${
                             formData.type === type.value 
                               ? 'border-blue-500 bg-blue-50' 
                               : 'border-gray-300 hover:border-gray-400'
                           }`}>
-                            <div className="flex flex-col items-Centre">
+                            <div className="flex flex-col items-center">
                               <type.icon size={20} className="mb-2" />
                               <span className="text-sm font-medium">{type.label}</span>
                             </div>
@@ -591,7 +591,7 @@ function Address() {
                   </div>
 
                   {/* Set as Default */}
-                  <div className="flex items-Centre">
+                  <div className="flex items-center">
                     <input
                       type="checkbox"
                       id="isDefault"

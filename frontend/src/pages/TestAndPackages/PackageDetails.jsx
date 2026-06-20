@@ -53,16 +53,16 @@ export default function PackageDetails() {
 
   if (loading) return (
     <Layout>
-      <div className="min-h-screen bg-gray-50 flex items-Centre justify-Centre">
-        <div className="text-Centre"><Loader2 className="h-12 w-12 text-blue-600 animate-spin mx-auto mb-4" /><p className="text-gray-500">Loading package details...</p></div>
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center"><Loader2 className="h-12 w-12 text-blue-600 animate-spin mx-auto mb-4" /><p className="text-gray-500">Loading package details...</p></div>
       </div>
     </Layout>
   );
 
   if (error || !pkg) return (
     <Layout>
-      <div className="min-h-screen bg-gray-50 flex items-Centre justify-Centre">
-        <div className="text-Centre">
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
           <AlertCircle className="h-16 w-16 text-red-400 mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-gray-900 mb-2">Package Not Found</h2>
           <p className="text-gray-500 mb-6">{error}</p>
@@ -81,7 +81,7 @@ export default function PackageDetails() {
         {/* Breadcrumb */}
         <div className="bg-white border-b border-gray-100">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <button onClick={() => navigate("/packages")} className="flex items-Centre gap-2 text-blue-600 hover:text-blue-800 font-medium text-sm transition-colors">
+            <button onClick={() => navigate("/packages")} className="flex items-center gap-2 text-blue-600 hover:text-blue-800 font-medium text-sm transition-colors">
               <ChevronLeft className="h-4 w-4" /> Back to Packages
             </button>
           </div>
@@ -99,14 +99,14 @@ export default function PackageDetails() {
                   </div>
                 )}
                 {!pkg.image && (
-                  <div className="h-32 bg-gradient-to-br from-blue-50 to-indigo-100 flex items-Centre justify-Centre">
+                  <div className="h-32 bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
                     <Package className="h-16 w-16 text-blue-300" />
                   </div>
                 )}
                 <div className="p-8">
                   <div className="flex flex-wrap gap-2 mb-3">
                     {pkg.category && <span className="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-full">{pkg.category}</span>}
-                    {pkg.isPopular && <span className="px-3 py-1 bg-amber-50 text-amber-700 text-xs font-bold rounded-full flex items-Centre gap-1"><Star className="h-3 w-3 fill-amber-500" /> Popular</span>}
+                    {pkg.isPopular && <span className="px-3 py-1 bg-amber-50 text-amber-700 text-xs font-bold rounded-full flex items-center gap-1"><Star className="h-3 w-3 fill-amber-500" /> Popular</span>}
                     {discount > 0 && <span className="px-3 py-1 bg-red-50 text-red-700 text-xs font-bold rounded-full">{discount}% OFF</span>}
                   </div>
                   <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">{pkg.name}</h1>
@@ -121,8 +121,8 @@ export default function PackageDetails() {
                   { label: "Tests", value: pkg.testCount || 0, icon: FlaskConical, color: "green" },
                   { label: "Parameters", value: pkg.parameterCount || 0, icon: Package, color: "purple" },
                 ].map(item => (
-                  <div key={item.label} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 text-Centre">
-                    <div className={`w-12 h-12 bg-${item.color}-50 rounded-xl flex items-Centre justify-Centre mx-auto mb-3`}>
+                  <div key={item.label} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 text-center">
+                    <div className={`w-12 h-12 bg-${item.color}-50 rounded-xl flex items-center justify-center mx-auto mb-3`}>
                       <item.icon className={`h-6 w-6 text-${item.color}-600`} />
                     </div>
                     <p className={`text-2xl font-bold text-${item.color}-700`}>{item.value}</p>
@@ -149,7 +149,7 @@ export default function PackageDetails() {
               {/* Suitable For */}
               {pkg.suitableFor?.length > 0 && (
                 <div className="bg-blue-50 border border-blue-100 rounded-2xl p-6">
-                  <h2 className="text-lg font-bold text-blue-900 mb-3 flex items-Centre gap-2"><Users className="h-5 w-5" /> Suitable For</h2>
+                  <h2 className="text-lg font-bold text-blue-900 mb-3 flex items-center gap-2"><Users className="h-5 w-5" /> Suitable For</h2>
                   <div className="flex flex-wrap gap-2">
                     {pkg.suitableFor.map((s, i) => (
                       <span key={i} className="px-3 py-1.5 bg-white text-blue-700 rounded-full text-sm font-semibold border border-blue-200">{s}</span>
@@ -176,8 +176,8 @@ export default function PackageDetails() {
                     {pkg.tests.map((t, i) => {
                       const test = t.test || t;
                       return (
-                        <li key={i} className="px-6 py-4 flex items-Centre gap-3 hover:bg-gray-50 transition-colors">
-                          <div className="w-8 h-8 bg-blue-50 rounded-lg flex items-Centre justify-Centre flex-shrink-0"><FlaskConical className="h-4 w-4 text-blue-500" /></div>
+                        <li key={i} className="px-6 py-4 flex items-center gap-3 hover:bg-gray-50 transition-colors">
+                          <div className="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0"><FlaskConical className="h-4 w-4 text-blue-500" /></div>
                           <span className="text-gray-800 font-medium">{typeof test === "object" ? test.title : test}</span>
                         </li>
                       );
@@ -192,7 +192,7 @@ export default function PackageDetails() {
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sticky top-32">
                 <div className="mb-5">
                   {discount > 0 && (
-                    <div className="flex items-Centre gap-2 mb-1">
+                    <div className="flex items-center gap-2 mb-1">
                       <del className="text-gray-400 text-sm">₹{(pkg.originalPrice || 0).toLocaleString("en-IN")}</del>
                       <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{discount}% OFF</span>
                     </div>
@@ -202,7 +202,7 @@ export default function PackageDetails() {
                 </div>
 
                 <button onClick={handleAddToCart}
-                  className={`w-full py-3.5 rounded-xl font-bold text-base flex items-Centre justify-Centre gap-2 transition-all ${added || isInCart ? "bg-green-500 text-white" : "bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-500/30 hover:shadow-xl"}`}>
+                  className={`w-full py-3.5 rounded-xl font-bold text-base flex items-center justify-center gap-2 transition-all ${added || isInCart ? "bg-green-500 text-white" : "bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-500/30 hover:shadow-xl"}`}>
                   {added ? <><CheckCircle className="h-5 w-5" /> Added to Cart!</> : isInCart ? <><CheckCircle className="h-5 w-5" /> In Cart</> : <><ShoppingCart className="h-5 w-5" /> Add to Cart</>}
                 </button>
 
@@ -212,8 +212,8 @@ export default function PackageDetails() {
                     { icon: Home, text: "Free Home Collection" },
                     { icon: Clock, text: "Fast Report Delivery" },
                   ].map(({ icon: Icon, text }) => (
-                    <div key={text} className="flex items-Centre gap-3 text-sm text-gray-600">
-                      <div className="w-8 h-8 bg-blue-50 rounded-lg flex items-Centre justify-Centre flex-shrink-0"><Icon className="h-4 w-4 text-blue-600" /></div>
+                    <div key={text} className="flex items-center gap-3 text-sm text-gray-600">
+                      <div className="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0"><Icon className="h-4 w-4 text-blue-600" /></div>
                       {text}
                     </div>
                   ))}

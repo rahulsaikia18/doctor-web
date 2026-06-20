@@ -63,12 +63,12 @@ function Footer() {
           
           {/* Company Info */}
           <div className="space-y-4">
-            <div className="flex items-Centre space-x-3 mb-6">
-              <div className="w-12 h-12 bg-blue-800 rounded-lg flex items-Centre justify-Centre">
+            <div className="flex items-center space-x-3 mb-6">
+              <div className="w-12 h-12 bg-blue-800 rounded-lg flex items-center justify-center">
                 <span className="text-lg font-bold">D</span>
               </div>
               <div>
-                <h3 className="text-xl font-bold">Dupleix Diagnostic Centre</h3>
+                <h3 className="text-xl font-bold">Dupleix Diagnostic center</h3>
                 <p className="text-gray-400 text-sm">Trusted Diagnostics</p>
               </div>
             </div>
@@ -139,7 +139,7 @@ function Footer() {
                 <a
                   key={social.name}
                   href={social.url}
-                  className="w-10 h-10 bg-gray-800 hover:bg-blue-800 rounded-full flex items-Centre justify-Centre transition-colors"
+                  className="w-10 h-10 bg-gray-800 hover:bg-blue-800 rounded-full flex items-center justify-center transition-colors"
                   aria-label={social.name}
                 >
                   {social.icon}
@@ -167,22 +167,22 @@ function Footer() {
       {/* Bottom Bar */}
       <div className="border-t border-gray-800 py-6">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row md:items-Centre justify-between space-y-4 md:space-y-0">
+          <div className="flex flex-col md:flex-row md:items-center justify-between space-y-4 md:space-y-0">
             {/* Copyright */}
             <div className="text-gray-400 text-sm">
-              © {currentYear} Dupleix Diagnostic Centre. All Rights Reserved | 
+              © {currentYear} Dupleix Diagnostic center. All Rights Reserved | 
               <a href="#" className="hover:text-white ml-1 transition-colors">Unsubscribe</a>
             </div>
 
             {/* Certifications */}
-            <div className="flex items-Centre space-x-6">
+            <div className="flex items-center space-x-6">
               <div className="text-xs text-gray-400">
                 <span className="font-medium">Certifications:</span> NABL | ISO 9001 | CAP
               </div>
             </div>
 
             {/* Payment Methods */}
-            <div className="flex items-Centre space-x-2">
+            <div className="flex items-center space-x-2">
               <div className="w-8 h-5 bg-gray-800 rounded"></div>
               <div className="w-8 h-5 bg-gray-800 rounded"></div>
               <div className="w-8 h-5 bg-gray-800 rounded"></div>
@@ -195,7 +195,7 @@ function Footer() {
       {/* Back to Top Button - Appears on scroll */}
       <button 
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className={`fixed bottom-24 lg:bottom-6 right-6 w-12 h-12 bg-blue-900 hover:bg-blue-950 rounded-full flex items-Centre justify-Centre shadow-xl transition-all duration-300 z-50 ${
+        className={`fixed bottom-24 lg:bottom-6 right-6 w-12 h-12 bg-blue-900 hover:bg-blue-950 rounded-full flex items-center justify-center shadow-xl transition-all duration-300 z-50 ${
           showBackToTop 
             ? 'opacity-100 translate-y-0' 
             : 'opacity-0 translate-y-10 pointer-events-none'
@@ -206,17 +206,17 @@ function Footer() {
         {/* Animated Arrows Container */}
         <div className="relative w-6 h-6 overflow-hidden">
           {/* Arrow 1 */}
-          <div className="absolute inset-0 flex items-Centre justify-Centre animate-arrow-up-1">
+          <div className="absolute inset-0 flex items-center justify-center animate-arrow-up-1">
             <ChevronUp className="w-5 h-5 text-white" />
           </div>
           
           {/* Arrow 2 */}
-          <div className="absolute inset-0 flex items-Centre justify-Centre animate-arrow-up-2">
+          <div className="absolute inset-0 flex items-center justify-center animate-arrow-up-2">
             <ChevronUp className="w-5 h-5 text-white" />
           </div>
           
           {/* Arrow 3 */}
-          <div className="absolute inset-0 flex items-Centre justify-Centre animate-arrow-up-3">
+          <div className="absolute inset-0 flex items-center justify-center animate-arrow-up-3">
             <ChevronUp className="w-5 h-5 text-white" />
           </div>
         </div>

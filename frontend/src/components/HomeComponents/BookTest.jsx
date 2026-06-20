@@ -87,7 +87,7 @@ function BookTest() {
     return (
       <section className="py-16 bg-gradient-to-b from-blue-50/50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-Centre mb-10">
+          <div className="text-center mb-10">
             <span className="text-cyan-600 font-semibold text-sm uppercase tracking-widest">Diagnostics</span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mt-1">Book Diagnostic Tests</h2>
           </div>
@@ -111,7 +111,7 @@ function BookTest() {
   if (error || tests.length === 0) {
     return (
       <section className="py-16 bg-gradient-to-b from-blue-50/50 to-white">
-        <div className="max-w-7xl mx-auto px-4 text-Centre">
+        <div className="max-w-7xl mx-auto px-4 text-center">
           <FlaskConical className="h-16 w-16 text-gray-300 mx-auto mb-4" />
           <h2 className="text-3xl font-extrabold text-gray-900 mb-2">Book Diagnostic Tests</h2>
           <p className="text-gray-500 mb-4">{error || "No popular tests available."}</p>
@@ -135,11 +135,11 @@ function BookTest() {
             <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mt-1">Book Diagnostic Tests</h2>
             <p className="text-gray-500 mt-2 max-w-xl">Accurate results from NABL-accredited labs with free home sample collection.</p>
           </div>
-          <div className="flex items-Centre gap-3">
-            <button onClick={scrollLeft} className="w-11 h-11 rounded-full bg-white border border-gray-200 flex items-Centre justify-Centre hover:bg-cyan-50 hover:border-cyan-300 transition-all shadow-sm" aria-label="Scroll left">
+          <div className="flex items-center gap-3">
+            <button onClick={scrollLeft} className="w-11 h-11 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-cyan-50 hover:border-cyan-300 transition-all shadow-sm" aria-label="Scroll left">
               <ChevronLeft className="h-5 w-5 text-gray-600" />
             </button>
-            <button onClick={scrollRight} className="w-11 h-11 rounded-full bg-white border border-gray-200 flex items-Centre justify-Centre hover:bg-cyan-50 hover:border-cyan-300 transition-all shadow-sm" aria-label="Scroll right">
+            <button onClick={scrollRight} className="w-11 h-11 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-cyan-50 hover:border-cyan-300 transition-all shadow-sm" aria-label="Scroll right">
               <ChevronRight className="h-5 w-5 text-gray-600" />
             </button>
             <button onClick={() => navigate('/tests')} className="px-5 py-2.5 bg-cyan-600 text-white text-sm font-semibold rounded-xl hover:bg-cyan-700 transition-colors shadow-md shadow-cyan-500/20">
@@ -155,7 +155,7 @@ function BookTest() {
             { Icon: Clock, label: 'Same Day Reports', color: 'cyan' },
             { Icon: Shield, label: 'NABL Accredited', color: 'green' },
           ].map(({ Icon, label, color }) => (
-            <div key={label} className={`flex items-Centre gap-2 px-4 py-2 bg-${color}-50 border border-${color}-100 rounded-full`}>
+            <div key={label} className={`flex items-center gap-2 px-4 py-2 bg-${color}-50 border border-${color}-100 rounded-full`}>
               <Icon className={`h-4 w-4 text-${color}-600`} />
               <span className={`text-${color}-700 text-sm font-semibold`}>{label}</span>
             </div>
@@ -191,7 +191,7 @@ function BookTest() {
                     />
                   ) : null}
                   <div
-                    className="w-full h-full items-Centre justify-Centre"
+                    className="w-full h-full items-center justify-center"
                     style={{ display: (test.icon || test.image) ? 'none' : 'flex' }}
                   >
                     <FlaskConical className="h-16 w-16 text-cyan-300" />
@@ -222,9 +222,9 @@ function BookTest() {
                     {test.title}
                   </h3>
 
-                  <div className="flex items-Centre gap-3 text-xs text-gray-500 mb-3">
-                    <span className="flex items-Centre gap-1"><Activity className="h-3 w-3" />{test.parameters || 1} params</span>
-                    <span className="flex items-Centre gap-1"><Clock className="h-3 w-3" />{test.reportTime || '24h'}</span>
+                  <div className="flex items-center gap-3 text-xs text-gray-500 mb-3">
+                    <span className="flex items-center gap-1"><Activity className="h-3 w-3" />{test.parameters || 1} params</span>
+                    <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{test.reportTime || '24h'}</span>
                   </div>
 
                   {/* Price */}
@@ -250,7 +250,7 @@ function BookTest() {
                     </button>
                     <button
                       onClick={() => handleAddToCart(test)}
-                      className={`py-2.5 rounded-xl font-semibold text-sm flex items-Centre justify-Centre gap-1.5 transition-all ${
+                      className={`py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-1.5 transition-all ${
                         justAdded || inCart
                           ? 'bg-green-500 text-white'
                           : 'bg-cyan-600 text-white hover:bg-cyan-700 shadow-md shadow-cyan-500/25'

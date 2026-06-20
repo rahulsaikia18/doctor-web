@@ -94,10 +94,10 @@ const TimeSlotFormModal = ({ isOpen, onClose, onSubmit, timeSlot, mode = 'add' }
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-Centre justify-Centre p-4 z-50">
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
       <div className="bg-white  rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         <div className="p-6">
-          <div className="flex items-Centre justify-between mb-6">
+          <div className="flex items-center justify-between mb-6">
             <h2 className="text-xl font-bold text-gray-900 ">
               {mode === 'add' ? 'Add New Time Slot' : 'Edit Time Slot'}
             </h2>
@@ -214,7 +214,7 @@ const TimeSlotFormModal = ({ isOpen, onClose, onSubmit, timeSlot, mode = 'add' }
             </div>
 
             {/* Status */}
-            <div className="flex items-Centre">
+            <div className="flex items-center">
               <input
                 type="checkbox"
                 id="isAvailable"
@@ -250,7 +250,7 @@ const TimeSlotFormModal = ({ isOpen, onClose, onSubmit, timeSlot, mode = 'add' }
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium disabled:opacity-50 flex items-Centre space-x-2"
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium disabled:opacity-50 flex items-center space-x-2"
                 disabled={loading}
               >
                 {loading && (

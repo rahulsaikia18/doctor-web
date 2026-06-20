@@ -99,7 +99,7 @@ function HomeCollection() {
 
     <section className="py-16 bg-blue-50/50">
       <div className="container mx-auto px-4 max-w-5xl">
-        <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-blue-100 flex flex-col md:flex-row items-Centre justify-between gap-12">
+        <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-blue-100 flex flex-col md:flex-row items-center justify-between gap-12">
           
           <div className="flex-1">
             <h2 className="text-3xl md:text-5xl font-extrabold text-[#0B1528] mb-4">
@@ -148,7 +148,7 @@ function HomeCollection() {
 
       {/* Glassmorphism Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-Centre justify-Centre p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div 
             className="absolute inset-0 bg-gray-900/40 backdrop-blur-md transition-opacity" 
             onClick={() => setIsModalOpen(false)}
@@ -165,7 +165,7 @@ function HomeCollection() {
               <div className="mt-2">
                 <div className="mb-6">
                   <h3 className="text-2xl font-extrabold text-gray-900 mb-2">Book Collection</h3>
-                  <div className="flex items-Centre text-blue-600 font-semibold bg-blue-50 w-fit px-3 py-1 rounded-full text-xs border border-blue-100">
+                  <div className="flex items-center text-blue-600 font-semibold bg-blue-50 w-fit px-3 py-1 rounded-full text-xs border border-blue-100">
                     <Calendar className="h-3.5 w-3.5 mr-1.5" />
                     <span>Quick & Easy Booking</span>
                   </div>
@@ -255,7 +255,7 @@ function HomeCollection() {
                             className="sr-only"
                           />
                           <div
-                            className={`w-4 h-4 rounded-md border flex items-Centre justify-Centre transition-all ${
+                            className={`w-4 h-4 rounded-md border flex items-center justify-center transition-all ${
                               formData.authorize 
                                 ? 'bg-blue-600 border-blue-600 shadow-sm' 
                                 : 'border-gray-300 group-hover:border-blue-400 bg-white'
@@ -265,7 +265,7 @@ function HomeCollection() {
                           </div>
                         </div>
                         <span className="text-[11px] font-medium text-gray-600 leading-snug">
-                          I authorize Dupleix Diagnostic Centre to contact me via phone calls, email, SMS or WhatsApp.
+                          I authorize Dupleix Diagnostic center to contact me via phone calls, email, SMS or WhatsApp.
                         </span>
                       </label>
                     </div>

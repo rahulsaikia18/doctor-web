@@ -106,7 +106,7 @@ const HomeCollections = () => {
     const option = statusOptions.find(opt => opt.value === status) || statusOptions[0];
     const Icon = option.icon;
     return (
-      <span className={`inline-flex items-Centre px-2.5 py-0.5 rounded-full text-xs font-medium ${option.color}`}>
+      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${option.color}`}>
         <Icon className="h-3 w-3 mr-1" />
         {option.label}
       </span>
@@ -115,7 +115,7 @@ const HomeCollections = () => {
 
   if (loading && collections.length === 0) {
     return (
-      <div className="flex justify-Centre items-Centre h-64">
+      <div className="flex justify-center items-center h-64">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
       </div>
     );
@@ -130,7 +130,7 @@ const HomeCollections = () => {
       </div>
 
       {/* Filters */}
-      <div className="mb-6 flex flex-wrap gap-4 items-Centre justify-between">
+      <div className="mb-6 flex flex-wrap gap-4 items-center justify-between">
         <div className="flex gap-2">
           <select
             value={statusFilter}
@@ -169,7 +169,7 @@ const HomeCollections = () => {
                     {formatDate(item.createdAt)}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="flex items-Centre">
+                    <div className="flex items-center">
                       <UserIcon className="h-5 w-5 text-gray-400 mr-2" />
                       <div>
                         <div className="text-sm font-medium text-gray-900">{item.name}</div>
@@ -182,13 +182,13 @@ const HomeCollections = () => {
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="flex items-Centre text-sm text-gray-900">
+                    <div className="flex items-center text-sm text-gray-900">
                       <PhoneIcon className="h-4 w-4 text-gray-400 mr-1" />
                       {item.phoneNumber}
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="flex items-Centre text-sm text-gray-900">
+                    <div className="flex items-center text-sm text-gray-900">
                       <MapPinIcon className="h-4 w-4 text-gray-400 mr-1" />
                       {item.city}
                     </div>
@@ -212,7 +212,7 @@ const HomeCollections = () => {
               ))}
               {collections.length === 0 && (
                 <tr>
-                  <td colSpan="6" className="px-6 py-12 text-Centre text-gray-500">
+                  <td colSpan="6" className="px-6 py-12 text-center text-gray-500">
                     No home collection requests found.
                   </td>
                 </tr>
@@ -223,7 +223,7 @@ const HomeCollections = () => {
 
         {/* Pagination */}
         {pagination.totalPages > 1 && (
-          <div className="px-6 py-4 bg-white border-t border-gray-200 flex items-Centre justify-between">
+          <div className="px-6 py-4 bg-white border-t border-gray-200 flex items-center justify-between">
             <div className="text-sm text-gray-700">
               Showing page <span className="font-medium">{pagination.page}</span> of{' '}
               <span className="font-medium">{pagination.totalPages}</span>

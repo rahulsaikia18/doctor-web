@@ -120,10 +120,10 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-Centre justify-Centre p-4 z-50">
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
       <div className="bg-white  rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         <div className="p-6">
-          <div className="flex items-Centre justify-between mb-6">
+          <div className="flex items-center justify-between mb-6">
             <h2 className="text-xl font-bold text-gray-900 ">
               {mode === 'add' ? 'Add New Testimonial' : 'Edit Testimonial'}
             </h2>
@@ -175,7 +175,7 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
               <label className="block text-sm font-medium text-gray-700  mb-2">
                 Rating *
               </label>
-              <div className="flex items-Centre space-x-2">
+              <div className="flex items-center space-x-2">
                 {renderStars(formData.rating)}
                 <span className="ml-2 text-lg font-semibold text-gray-900 ">
                   {formData.rating}.0
@@ -204,7 +204,7 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
               <label className="block text-sm font-medium text-gray-700  mb-2">
                 Profile Image
               </label>
-              <div className="flex items-Centre space-x-4">
+              <div className="flex items-center space-x-4">
                 {imagePreview ? (
                   <div className="relative">
                     <img 
@@ -225,7 +225,7 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
                     </button>
                   </div>
                 ) : (
-                  <div className="h-32 w-32 border-2 border-dashed border-gray-300  rounded-full flex items-Centre justify-Centre">
+                  <div className="h-32 w-32 border-2 border-dashed border-gray-300  rounded-full flex items-center justify-center">
                     <PhotoIcon className="h-12 w-12 text-gray-400" />
                   </div>
                 )}
@@ -240,7 +240,7 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
                   />
                   <label
                     htmlFor="profileImage"
-                    className="px-4 py-2 border border-gray-300  rounded-lg hover:bg-gray-50  cursor-pointer inline-flex items-Centre space-x-2"
+                    className="px-4 py-2 border border-gray-300  rounded-lg hover:bg-gray-50  cursor-pointer inline-flex items-center space-x-2"
                   >
                     <CloudArrowUpIcon className="h-5 w-5" />
                     <span>Upload Image</span>
@@ -253,7 +253,7 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
             </div>
 
             {/* Status */}
-            <div className="flex items-Centre">
+            <div className="flex items-center">
               <input
                 type="checkbox"
                 id="isActive"
@@ -279,7 +279,7 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
                       className="h-16 w-16 rounded-full object-cover"
                     />
                   ) : (
-                    <div className="h-16 w-16 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-Centre justify-Centre">
+                    <div className="h-16 w-16 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center">
                       <span className="text-white font-bold text-lg">
                         {formData.name.charAt(0) || 'C'}
                       </span>
@@ -287,7 +287,7 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
                   )}
                 </div>
                 <div className="flex-1">
-                  <div className="flex items-Centre justify-between">
+                  <div className="flex items-center justify-between">
                     <div>
                       <h5 className="font-medium text-gray-900 ">{formData.name || 'Customer Name'}</h5>
                       <p className="text-sm text-gray-600 ">{formData.designation || 'Customer'}</p>
@@ -314,7 +314,7 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium disabled:opacity-50 flex items-Centre space-x-2"
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium disabled:opacity-50 flex items-center space-x-2"
                 disabled={loading}
               >
                 {loading && (

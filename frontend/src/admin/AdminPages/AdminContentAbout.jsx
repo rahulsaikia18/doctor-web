@@ -228,7 +228,7 @@ const AdminContentAbout = () => {
   const renderImageGallery = () => {
     if (!aboutContent?.images || aboutContent.images.length === 0) {
       return (
-        <div className="text-Centre py-12 border-2 border-dashed border-gray-300 rounded-lg">
+        <div className="text-center py-12 border-2 border-dashed border-gray-300 rounded-lg">
           <PhotoIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
           <p className="text-gray-500">No images uploaded</p>
           <p className="text-sm text-gray-400 mt-1">
@@ -257,7 +257,7 @@ const AdminContentAbout = () => {
                   e.target.src = "/images/image-not-found.png"; // local image
                 }}
               />
-              <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-200 rounded-lg flex items-Centre justify-Centre opacity-0 group-hover:opacity-100">
+              <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-200 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100">
                 <button
                   onClick={() => {
                     setImageToDelete(imageUrl);
@@ -279,7 +279,7 @@ const AdminContentAbout = () => {
   const renderJourney = () => {
     if (!aboutContent?.journey || aboutContent.journey.length === 0) {
       return (
-        <div className="text-Centre py-8 text-gray-500">
+        <div className="text-center py-8 text-gray-500">
           No journey milestones added
         </div>
       );
@@ -290,7 +290,7 @@ const AdminContentAbout = () => {
         {aboutContent.journey.map((item, index) => (
           <div key={index} className="flex items-start space-x-4">
             <div className="flex-shrink-0">
-              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-Centre justify-Centre">
+              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
                 <span className="text-blue-600 font-bold">
                   {item.year}
                 </span>
@@ -313,7 +313,7 @@ const AdminContentAbout = () => {
   const renderWhyChooseUs = () => {
     if (!aboutContent?.whyChooseUs || aboutContent.whyChooseUs.length === 0) {
       return (
-        <div className="text-Centre py-8 text-gray-500">
+        <div className="text-center py-8 text-gray-500">
           No features added
         </div>
       );
@@ -326,7 +326,7 @@ const AdminContentAbout = () => {
             key={index}
             className="bg-gray-50 p-6 rounded-lg"
           >
-            <div className="flex items-Centre space-x-3 mb-4">
+            <div className="flex items-center space-x-3 mb-4">
               <div className="p-2 bg-blue-100 rounded-lg">
                 {item.icon ? (
                   <span className="text-2xl">{item.icon}</span>
@@ -353,7 +353,7 @@ const AdminContentAbout = () => {
       aboutContent.boardOfDirectors.length === 0
     ) {
       return (
-        <div className="text-Centre py-8 text-gray-500">
+        <div className="text-center py-8 text-gray-500">
           No board members added
         </div>
       );
@@ -385,7 +385,7 @@ const AdminContentAbout = () => {
                       e.target.style.display = "none";
                       // Show fallback instead
                       e.target.parentElement.innerHTML = `
-                        <div class="h-32 w-32 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-Centre justify-Centre mx-auto mb-4">
+                        <div class="h-32 w-32 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center mx-auto mb-4">
                           <span class="text-2xl text-white font-bold">
                             ${member.name?.charAt(0) || "?"}
                           </span>
@@ -394,19 +394,19 @@ const AdminContentAbout = () => {
                     }}
                   />
                 ) : (
-                  <div className="h-32 w-32 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-Centre justify-Centre mx-auto mb-4">
+                  <div className="h-32 w-32 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center mx-auto mb-4">
                     <span className="text-2xl text-white font-bold">
                       {member.name?.charAt(0) || "?"}
                     </span>
                   </div>
                 )}
-                <h4 className="text-xl font-bold text-gray-900 text-Centre">
+                <h4 className="text-xl font-bold text-gray-900 text-center">
                   {member.name || "Unnamed"}
                 </h4>
-                <p className="text-blue-600 text-Centre font-medium">
+                <p className="text-blue-600 text-center font-medium">
                   {member.position || member.designation || "Member"}
                 </p>
-                <p className="text-gray-600 text-Centre mt-3">
+                <p className="text-gray-600 text-center mt-3">
                   {member.description || "No description provided"}
                 </p>
               </div>
@@ -421,7 +421,7 @@ const AdminContentAbout = () => {
 
   if (loading && !aboutContent) {
     return (
-      <div className="flex items-Centre justify-Centre h-64">
+      <div className="flex items-center justify-center h-64">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
       </div>
     );
@@ -432,7 +432,7 @@ const AdminContentAbout = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-Centre justify-between">
+      <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">
             About Page Content
@@ -444,14 +444,14 @@ const AdminContentAbout = () => {
         <div className="flex space-x-3 mt-4 md:mt-0">
           <button
             onClick={() => setShowEditModal(true)}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium flex items-Centre space-x-2 transition-colors"
+            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium flex items-center space-x-2 transition-colors"
           >
             <PencilIcon className="h-5 w-5" />
             <span>Edit Content</span>
           </button>
           <button
             onClick={handleToggleStatus}
-            className={`px-4 py-2 rounded-lg font-medium flex items-Centre space-x-2 transition-colors ${
+            className={`px-4 py-2 rounded-lg font-medium flex items-center space-x-2 transition-colors ${
               aboutContent?.isActive
                 ? "bg-red-600 hover:bg-red-700 text-white"
                 : "bg-green-600 hover:bg-green-700 text-white"
@@ -471,7 +471,7 @@ const AdminContentAbout = () => {
           </button>
           <button
             onClick={fetchAboutContent}
-            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-Centre space-x-2 transition-colors"
+            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center space-x-2 transition-colors"
           >
             <ArrowPathIcon className="h-5 w-5" />
             <span>Refresh</span>
@@ -489,7 +489,7 @@ const AdminContentAbout = () => {
       {/* Page Preview */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="p-6">
-          <div className="flex items-Centre justify-between mb-6">
+          <div className="flex items-center justify-between mb-6">
             <h2 className="text-xl font-bold text-gray-900">
               About Page Preview
             </h2>

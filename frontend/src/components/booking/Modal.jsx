@@ -12,10 +12,10 @@ function Modal({ isOpen, onClose, title, children }) {
       />
       
       {/* Modal */}
-      <div className="flex min-h-full items-Centre justify-Centre p-4">
+      <div className="flex min-h-full items-center justify-center p-4">
         <div className="relative bg-white rounded-xl shadow-xl max-w-md w-full mx-auto">
           {/* Header */}
-          <div className="flex items-Centre justify-between p-6 border-b">
+          <div className="flex items-center justify-between p-6 border-b">
             <h3 className="text-xl font-semibold text-gray-900">
               {title}
             </h3>

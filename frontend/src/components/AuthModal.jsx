@@ -165,7 +165,7 @@ const AuthModal = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-Centre justify-Centre p-4 sm:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
       {/* Backdrop */}
       <div 
         className="fixed inset-0 bg-gray-900/40 backdrop-blur-sm transition-opacity"
@@ -190,9 +190,9 @@ const AuthModal = () => {
         </button>
 
         {/* Header */}
-        <div className="text-Centre mb-6 relative z-10">
-          <div className="mx-auto h-16 w-auto flex items-Centre justify-Centre mb-4">
-            <img src={logo} alt="Dupleix Diagnostic Centre" className="h-full w-auto rounded-lg drop-shadow-sm" />
+        <div className="text-center mb-6 relative z-10">
+          <div className="mx-auto h-16 w-auto flex items-center justify-center mb-4">
+            <img src={logo} alt="Dupleix Diagnostic center" className="h-full w-auto rounded-lg drop-shadow-sm" />
           </div>
           <h2 className="text-2xl font-extrabold text-gray-900 tracking-tight">
             Dupleix Diagnostics
@@ -238,7 +238,7 @@ const AuthModal = () => {
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1 ml-1">Full Name</label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-Centre pointer-events-none">
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <UserIcon className="h-5 w-5 text-gray-400" />
                       </div>
                       <input
@@ -253,7 +253,7 @@ const AuthModal = () => {
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1 ml-1">Email Address</label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-Centre pointer-events-none">
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <EnvelopeIcon className="h-5 w-5 text-gray-400" />
                       </div>
                       <input
@@ -271,10 +271,10 @@ const AuthModal = () => {
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1 ml-1">Phone Number</label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-Centre pointer-events-none">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                     <PhoneIcon className="h-5 w-5 text-gray-400" />
                   </div>
-                  <div className="absolute inset-y-0 left-10 pl-2 flex items-Centre pointer-events-none border-r border-gray-300 pr-2">
+                  <div className="absolute inset-y-0 left-10 pl-2 flex items-center pointer-events-none border-r border-gray-300 pr-2">
                     <span className="text-gray-500 text-sm font-semibold">+91</span>
                   </div>
                   <input
@@ -294,7 +294,7 @@ const AuthModal = () => {
               id="send-otp-button"
               onClick={handleSendOTP}
               disabled={sendingOTP || phoneNumber.length !== 10}
-              className="w-full flex justify-Centre items-Centre py-3.5 px-4 rounded-xl  font-bold   bg-blue-600 text-white focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 transition-all shadow-lg shadow-blue-500/30 group border border-white/20"
+              className="w-full flex justify-center items-center py-3.5 px-4 rounded-xl  font-bold   bg-blue-600 text-white focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 transition-all shadow-lg shadow-blue-500/30 group border border-white/20"
             >
               {sendingOTP ? 'Sending OTP...' : (
                 <>
@@ -309,31 +309,31 @@ const AuthModal = () => {
         {step === 2 && (
           <form onSubmit={handleVerifyOTP} className="relative z-10 space-y-6">
             <div>
-              <div className="flex items-Centre justify-between mb-2 ml-1">
+              <div className="flex items-center justify-between mb-2 ml-1">
                 <label className="block text-xs font-semibold text-gray-700">Enter OTP</label>
                 {countdown > 0 ? (
                   <span className="text-xs text-gray-500 font-medium">Resend in <span className="font-bold">{countdown}s</span></span>
                 ) : (
-                  <button type="button" onClick={handleSendOTP} disabled={sendingOTP} className="text-xs text-blue-600 hover:text-blue-700 font-bold flex items-Centre">
+                  <button type="button" onClick={handleSendOTP} disabled={sendingOTP} className="text-xs text-blue-600 hover:text-blue-700 font-bold flex items-center">
                     <ArrowPathIcon className="h-3.5 w-3.5 mr-1" /> Resend
                   </button>
                 )}
               </div>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-Centre pointer-events-none">
+                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                   <LockClosedIcon className="h-6 w-6 text-gray-400" />
                 </div>
                 <input
                   type="text"
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                  className="pl-12 block w-full px-4 py-4 bg-white/90 backdrop-blur-md border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500/50 text-Centre text-2xl tracking-[0.5em] font-bold text-gray-900 transition-all shadow-sm"
+                  className="pl-12 block w-full px-4 py-4 bg-white/90 backdrop-blur-md border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500/50 text-center text-2xl tracking-[0.5em] font-bold text-gray-900 transition-all shadow-sm"
                   placeholder="000000"
                   maxLength={6}
                   disabled={verifyingOTP}
                 />
               </div>
-              <p className="mt-3 text-Centre text-xs text-gray-500">
+              <p className="mt-3 text-center text-xs text-gray-500">
                 OTP sent to <span className="font-bold text-gray-700">+91 {phoneNumber}</span>{' '}
                 <button type="button" onClick={() => setStep(1)} className="text-blue-600 font-semibold hover:underline">Edit</button>
               </p>
@@ -352,14 +352,14 @@ const AuthModal = () => {
         {step === 3 && (
           <form onSubmit={handleCompleteProfile} className="relative z-10 space-y-5">
             <div className="bg-blue-50 p-4 rounded-xl border border-blue-100 mb-2">
-              <p className="text-sm text-blue-800 font-medium text-Centre">
+              <p className="text-sm text-blue-800 font-medium text-center">
                 Almost there! Please provide your details to complete your profile.
               </p>
             </div>
             <div>
               <label className="block text-xs font-semibold text-gray-700 mb-1 ml-1">Full Name</label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-Centre pointer-events-none">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                   <UserIcon className="h-5 w-5 text-gray-400" />
                 </div>
                 <input
@@ -375,7 +375,7 @@ const AuthModal = () => {
             <div>
               <label className="block text-xs font-semibold text-gray-700 mb-1 ml-1">Email Address</label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-Centre pointer-events-none">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                   <EnvelopeIcon className="h-5 w-5 text-gray-400" />
                 </div>
                 <input

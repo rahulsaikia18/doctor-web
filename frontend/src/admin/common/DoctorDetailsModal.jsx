@@ -26,10 +26,10 @@ const DoctorDetailsModal = ({
   if (!isOpen || !doctor) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-Centre justify-Centre p-4 z-50">
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
       <div className="bg-white rounded-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
         <div className="p-6">
-          <div className="flex items-Centre justify-between mb-6">
+          <div className="flex items-center justify-between mb-6">
             <h2 className="text-xl font-bold text-gray-900">Doctor Details</h2>
             <button
               onClick={onClose}
@@ -51,8 +51,8 @@ const DoctorDetailsModal = ({
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="h-full w-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-Centre justify-Centre">
-                      <div className="text-white text-Centre">
+                    <div className="h-full w-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center">
+                      <div className="text-white text-center">
                         <div className="text-4xl font-bold">{doctor.name?.charAt(0)}</div>
                         <div className="text-sm mt-2">No Image</div>
                       </div>
@@ -65,7 +65,7 @@ const DoctorDetailsModal = ({
                 <div className="flex items-start justify-between">
                   <div>
                     <h3 className="text-2xl font-bold text-gray-900">{doctor.name}</h3>
-                    <div className="flex items-Centre mt-2">
+                    <div className="flex items-center mt-2">
                       {renderStars(doctor.rating)}
                       <span className="ml-2 text-sm text-gray-600">
                         {doctor.rating?.toFixed(1) || '0.0'} rating
@@ -85,7 +85,7 @@ const DoctorDetailsModal = ({
                 </div>
                 
                 <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="flex items-Centre space-x-3">
+                  <div className="flex items-center space-x-3">
                     <AcademicCapIcon className="h-5 w-5 text-gray-400" />
                     <div>
                       <p className="text-sm text-gray-500">Specialization</p>
@@ -93,7 +93,7 @@ const DoctorDetailsModal = ({
                     </div>
                   </div>
                   
-                  <div className="flex items-Centre space-x-3">
+                  <div className="flex items-center space-x-3">
                     <CalendarIcon className="h-5 w-5 text-gray-400" />
                     <div>
                       <p className="text-sm text-gray-500">Experience</p>
@@ -101,7 +101,7 @@ const DoctorDetailsModal = ({
                     </div>
                   </div>
                   
-                  <div className="flex items-Centre space-x-3">
+                  <div className="flex items-center space-x-3">
                     <CurrencyRupeeIcon className="h-5 w-5 text-gray-400" />
                     <div>
                       <p className="text-sm text-gray-500">Consultation Fee</p>
@@ -110,7 +110,7 @@ const DoctorDetailsModal = ({
                   </div>
                   
                   {doctor.state && (
-                    <div className="flex items-Centre space-x-3">
+                    <div className="flex items-center space-x-3">
                       <MapPinIcon className="h-5 w-5 text-gray-400" />
                       <div>
                         <p className="text-sm text-gray-500">State</p>
@@ -125,7 +125,7 @@ const DoctorDetailsModal = ({
             {/* Languages */}
             {doctor.languages && doctor.languages.length > 0 && (
               <div className="border-t border-gray-200 pt-6">
-                <div className="flex items-Centre space-x-2 mb-4">
+                <div className="flex items-center space-x-2 mb-4">
                   <LanguageIcon className="h-5 w-5 text-gray-400" />
                   <h4 className="text-lg font-semibold text-gray-900">Languages</h4>
                 </div>
@@ -142,7 +142,7 @@ const DoctorDetailsModal = ({
             {/* Cities */}
             {doctor.cities && doctor.cities.length > 0 && (
               <div className="border-t border-gray-200 pt-6">
-                <div className="flex items-Centre space-x-2 mb-4">
+                <div className="flex items-center space-x-2 mb-4">
                   <MapPinIcon className="h-5 w-5 text-gray-400" />
                   <h4 className="text-lg font-semibold text-gray-900">Cities</h4>
                 </div>
@@ -160,14 +160,14 @@ const DoctorDetailsModal = ({
             <div className="border-t border-gray-200 pt-6">
               <h4 className="text-lg font-semibold text-gray-900 mb-4">Additional Information</h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="flex items-Centre justify-between p-3 bg-gray-50 rounded-lg">
+                <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                   <span className="text-gray-600">Availability Status</span>
                   <span className={`px-2 py-1 text-xs font-semibold rounded-full ${getStatusColor(doctor.isAvailable)}`}>
                     {doctor.isAvailable ? 'Active' : 'Inactive'}
                   </span>
                 </div>
                 
-                <div className="flex items-Centre justify-between p-3 bg-gray-50 rounded-lg">
+                <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                   <span className="text-gray-600">Popular Status</span>
                   <span className={`px-2 py-1 text-xs font-semibold rounded-full ${doctor.isPopular ? 'bg-yellow-100 text-yellow-800' : 'bg-gray-100 text-gray-800'}`}>
                     {doctor.isPopular ? 'Popular' : 'Regular'}
@@ -181,7 +181,7 @@ const DoctorDetailsModal = ({
               <div className="border-t border-gray-200 pt-6">
                 <h4 className="text-lg font-semibold text-gray-900 mb-4">Metadata</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                  <div className="flex items-Centre space-x-2">
+                  <div className="flex items-center space-x-2">
                     <CalendarIcon className="h-4 w-4 text-gray-400" />
                     <span className="text-gray-600">Created:</span>
                     <span className="text-gray-900">
@@ -189,7 +189,7 @@ const DoctorDetailsModal = ({
                     </span>
                   </div>
                   {doctor.updatedAt && (
-                    <div className="flex items-Centre space-x-2">
+                    <div className="flex items-center space-x-2">
                       <ClockIcon className="h-4 w-4 text-gray-400" />
                       <span className="text-gray-600">Last Updated:</span>
                       <span className="text-gray-900">

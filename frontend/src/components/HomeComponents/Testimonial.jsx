@@ -51,7 +51,7 @@ function Testimonial() {
 
     return (
       <div
-        className={`w-12 h-12 rounded-full flex items-Centre justify-Centre ${colors[colorIndex]} font-bold text-lg`}
+        className={`w-12 h-12 rounded-full flex items-center justify-center ${colors[colorIndex]} font-bold text-lg`}
       >
         {initials}
       </div>
@@ -102,7 +102,7 @@ function Testimonial() {
                     const colorIndex = name.charCodeAt(0) % colors.length;
 
                     parent.innerHTML = "";
-                    parent.className = `w-12 h-12 rounded-full flex items-Centre justify-Centre ${colors[colorIndex]} font-bold text-lg mr-4`;
+                    parent.className = `w-12 h-12 rounded-full flex items-center justify-center ${colors[colorIndex]} font-bold text-lg mr-4`;
                     parent.textContent = initials;
                   }}
                 />
@@ -227,8 +227,8 @@ function Testimonial() {
     return (
       <section className="py-16 bg-gradient-to-b from-white to-blue-50">
         <div className="container mx-auto px-4">
-          <div className="text-Centre mb-12">
-            <div className="inline-flex items-Centre justify-Centre w-16 h-16 bg-blue-100 rounded-full mb-4">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
               <Quote className="h-8 w-8 text-blue-600" />
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -238,7 +238,7 @@ function Testimonial() {
               Loading testimonials from our database...
             </p>
           </div>
-          <div className="flex justify-Centre items-Centre h-64">
+          <div className="flex justify-center items-center h-64">
             <Loader2 className="h-12 w-12 text-blue-600 animate-spin" />
           </div>
         </div>
@@ -251,8 +251,8 @@ function Testimonial() {
     return (
       <section className="py-16 bg-gradient-to-b from-white to-blue-50">
         <div className="container mx-auto px-4">
-          <div className="text-Centre mb-12">
-            <div className="inline-flex items-Centre justify-Centre w-16 h-16 bg-blue-100 rounded-full mb-4">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
               <Quote className="h-8 w-8 text-blue-600" />
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -276,8 +276,8 @@ function Testimonial() {
     return (
       <section className="py-16 bg-gradient-to-b from-white to-blue-50">
         <div className="container mx-auto px-4">
-          <div className="text-Centre mb-12">
-            <div className="inline-flex items-Centre justify-Centre w-16 h-16 bg-blue-100 rounded-full mb-4">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
               <Quote className="h-8 w-8 text-blue-600" />
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -300,7 +300,7 @@ function Testimonial() {
 
         {/* Feedback Modal (for empty state) */}
         {isModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-Centre justify-Centre p-4 bg-black/50 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
             <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden relative">
               <div className="p-6">
                 <button
@@ -310,8 +310,8 @@ function Testimonial() {
                   <X className="h-6 w-6" />
                 </button>
                 
-                <div className="text-Centre mb-6">
-                  <div className="inline-flex items-Centre justify-Centre w-12 h-12 bg-blue-100 rounded-full mb-3">
+                <div className="text-center mb-6">
+                  <div className="inline-flex items-center justify-center w-12 h-12 bg-blue-100 rounded-full mb-3">
                     <Star className="h-6 w-6 text-blue-600" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900">Share Your Experience</h3>
@@ -319,8 +319,8 @@ function Testimonial() {
                 </div>
 
                 {submitSuccess ? (
-                  <div className="text-Centre py-8">
-                    <div className="inline-flex items-Centre justify-Centre w-16 h-16 bg-green-100 rounded-full mb-4">
+                  <div className="text-center py-8">
+                    <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
                       <Star className="h-8 w-8 text-green-500 fill-current" />
                     </div>
                     <h4 className="text-xl font-bold text-gray-900 mb-2">Thank You!</h4>
@@ -391,7 +391,7 @@ function Testimonial() {
                     <button
                       type="submit"
                       disabled={submitLoading}
-                      className="w-full py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-all flex items-Centre justify-Centre gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                      className="w-full py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                     >
                       {submitLoading ? (
                         <Loader2 className="h-5 w-5 animate-spin" />
@@ -415,8 +415,8 @@ function Testimonial() {
     <section className="py-16 bg-gradient-to-b from-white to-blue-50">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div className="text-Centre mb-12">
-          <div className="inline-flex items-Centre justify-Centre w-16 h-16 bg-blue-100 rounded-full mb-4">
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
             <Quote className="h-8 w-8 text-blue-600" />
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -446,7 +446,7 @@ function Testimonial() {
             <>
               <button
                 onClick={scrollLeft}
-                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-20 w-12 h-12 bg-white rounded-full shadow-lg flex items-Centre justify-Centre hover:bg-blue-50 transition-colors"
+                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-20 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-50 transition-colors"
                 aria-label="Previous testimonials"
               >
                 <ChevronLeft className="h-6 w-6 text-gray-700" />
@@ -454,7 +454,7 @@ function Testimonial() {
 
               <button
                 onClick={scrollRight}
-                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-20 w-12 h-12 bg-white rounded-full shadow-lg flex items-Centre justify-Centre hover:bg-blue-50 transition-colors"
+                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-20 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-50 transition-colors"
                 aria-label="Next testimonials"
               >
                 <ChevronRight className="h-6 w-6 text-gray-700" />
@@ -482,8 +482,8 @@ function Testimonial() {
                     </div>
 
                     {/* Rating and Verified Badge */}
-                    <div className="flex items-Centre justify-between mb-4">
-                      <div className="flex items-Centre">
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center">
                         {[...Array(5)].map((_, i) => (
                           <Star
                             key={i}
@@ -507,10 +507,10 @@ function Testimonial() {
                     </p>
 
                     {/* User Info */}
-                    <div className="flex items-Centre">
+                    <div className="flex items-center">
                       {testimonial.avatar}
                       <div>
-                        <div className="flex items-Centre">
+                        <div className="flex items-center">
                           <div className="font-semibold text-gray-900">
                             {testimonial.name}
                           </div>
@@ -548,7 +548,7 @@ function Testimonial() {
 
         {/* Dots Indicator - Only show if we have more than 1 testimonial */}
         {testimonials.length > 1 && (
-          <div className="flex justify-Centre space-x-2 mt-8">
+          <div className="flex justify-center space-x-2 mt-8">
             {testimonials.map((_, index) => (
               <button
                 key={index}
@@ -567,7 +567,7 @@ function Testimonial() {
 
         {/* Feedback Modal */}
         {isModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-Centre justify-Centre p-4 bg-black/50 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
             <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden relative">
               <div className="p-6">
                 <button
@@ -577,8 +577,8 @@ function Testimonial() {
                   <X className="h-6 w-6" />
                 </button>
                 
-                <div className="text-Centre mb-6">
-                  <div className="inline-flex items-Centre justify-Centre w-12 h-12 bg-blue-100 rounded-full mb-3">
+                <div className="text-center mb-6">
+                  <div className="inline-flex items-center justify-center w-12 h-12 bg-blue-100 rounded-full mb-3">
                     <Star className="h-6 w-6 text-blue-600" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900">Share Your Experience</h3>
@@ -586,8 +586,8 @@ function Testimonial() {
                 </div>
 
                 {submitSuccess ? (
-                  <div className="text-Centre py-8">
-                    <div className="inline-flex items-Centre justify-Centre w-16 h-16 bg-green-100 rounded-full mb-4">
+                  <div className="text-center py-8">
+                    <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
                       <Star className="h-8 w-8 text-green-500 fill-current" />
                     </div>
                     <h4 className="text-xl font-bold text-gray-900 mb-2">Thank You!</h4>
@@ -658,7 +658,7 @@ function Testimonial() {
                     <button
                       type="submit"
                       disabled={submitLoading}
-                      className="w-full py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-all flex items-Centre justify-Centre gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                      className="w-full py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                     >
                       {submitLoading ? (
                         <Loader2 className="h-5 w-5 animate-spin" />

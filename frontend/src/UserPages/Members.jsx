@@ -164,14 +164,14 @@ function Members() {
     <div className="p-4 lg:p-6">
       {/* Page Header */}
       <div className="mb-8">
-        <div className="flex flex-col md:flex-row md:items-Centre justify-between gap-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl lg:text-3xl font-bold text-gray-800">Family Members</h1>
             <p className="text-gray-600 mt-2">Manage your family members for quick bookings</p>
           </div>
           <button 
             onClick={() => setShowAddModal(true)}
-            className="flex items-Centre px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
           >
             <UserPlus size={20} className="mr-2" />
             Add Member
@@ -182,7 +182,7 @@ function Members() {
       {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
         <div className="bg-white p-4 rounded-xl shadow border border-gray-200">
-          <div className="flex items-Centre justify-between">
+          <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600">Total Members</p>
               <p className="text-2xl font-bold text-gray-800">{members.length}</p>
@@ -191,7 +191,7 @@ function Members() {
           </div>
         </div>
         <div className="bg-white p-4 rounded-xl shadow border border-gray-200">
-          <div className="flex items-Centre justify-between">
+          <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600">Active</p>
               <p className="text-2xl font-bold text-green-600">
@@ -202,7 +202,7 @@ function Members() {
           </div>
         </div>
         <div className="bg-white p-4 rounded-xl shadow border border-gray-200">
-          <div className="flex items-Centre justify-between">
+          <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600">Primary</p>
               <p className="text-2xl font-bold text-purple-600">
@@ -213,7 +213,7 @@ function Members() {
           </div>
         </div>
         <div className="bg-white p-4 rounded-xl shadow border border-gray-200">
-          <div className="flex items-Centre justify-between">
+          <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600">Children</p>
               <p className="text-2xl font-bold text-yellow-600">
@@ -243,8 +243,8 @@ function Members() {
           </div>
 
           {/* Relation Filter */}
-          <div className="flex items-Centre space-x-4">
-            <div className="flex items-Centre">
+          <div className="flex items-center space-x-4">
+            <div className="flex items-center">
               <Filter size={20} className="text-gray-500 mr-2" />
               <select
                 value={filterRelation}
@@ -264,8 +264,8 @@ function Members() {
       {/* Empty State */}
       {members.length === 0 ? (
         <div className="bg-white rounded-xl p-8 shadow-lg border border-gray-200">
-          <div className="text-Centre py-12">
-            <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-blue-50 flex items-Centre justify-Centre">
+          <div className="text-center py-12">
+            <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-blue-50 flex items-center justify-center">
               <Users size={48} className="text-blue-400" />
             </div>
             <h3 className="text-xl font-bold text-gray-800 mb-2">No Family Members Added</h3>
@@ -290,8 +290,8 @@ function Members() {
                 <div className="p-6">
                   <div className="flex items-start justify-between mb-4">
                     <div>
-                      <div className="flex items-Centre mb-2">
-                        <div className={`w-12 h-12 rounded-full flex items-Centre justify-Centre mr-3 ${
+                      <div className="flex items-center mb-2">
+                        <div className={`w-12 h-12 rounded-full flex items-center justify-center mr-3 ${
                           member.gender === 'Female' ? 'bg-pink-100' : 
                           member.gender === 'Male' ? 'bg-blue-100' : 'bg-gray-100'
                         }`}>
@@ -318,26 +318,26 @@ function Members() {
 
                   {/* Member Details */}
                   <div className="space-y-3">
-                    <div className="flex items-Centre text-gray-600">
+                    <div className="flex items-center text-gray-600">
                       <Phone size={16} className="mr-3 text-gray-400" />
                       <span>{member.phone}</span>
                     </div>
                     
                     {member.email && (
-                      <div className="flex items-Centre text-gray-600">
+                      <div className="flex items-center text-gray-600">
                         <Mail size={16} className="mr-3 text-gray-400" />
                         <span className="truncate">{member.email}</span>
                       </div>
                     )}
 
-                    <div className="flex items-Centre justify-between">
-                      <div className="flex items-Centre text-gray-600">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center text-gray-600">
                         <User size={16} className="mr-3 text-gray-400" />
                         <span>{member.gender}</span>
                       </div>
                       
                       {member.age && (
-                        <div className="flex items-Centre text-gray-600">
+                        <div className="flex items-center text-gray-600">
                           <Calendar size={16} className="mr-2 text-gray-400" />
                           <span>{member.age} years</span>
                         </div>
@@ -348,11 +348,11 @@ function Members() {
 
                 {/* Actions Footer */}
                 <div className="border-t border-gray-100 px-6 py-4 bg-gray-50">
-                  <div className="flex items-Centre justify-between">
+                  <div className="flex items-center justify-between">
                     <span className="text-sm text-gray-500">
                       Added: {new Date(member.addedDate).toLocaleDateString()}
                     </span>
-                    <div className="flex items-Centre space-x-2">
+                    <div className="flex items-center space-x-2">
                       <button className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Edit">
                         <Edit2 size={16} />
                       </button>
@@ -371,11 +371,11 @@ function Members() {
           </div>
 
           {/* Summary */}
-          <div className="mt-6 flex justify-between items-Centre">
+          <div className="mt-6 flex justify-between items-center">
             <p className="text-gray-600">
               Showing {filteredMembers.length} of {members.length} members
             </p>
-            <button className="flex items-Centre px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+            <button className="flex items-center px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
               <Download size={18} className="mr-2" />
               Export List
             </button>
@@ -387,10 +387,10 @@ function Members() {
       {showAddModal && (
         <>
           <div className="fixed inset-0 backdrop-blur-xl bg-opacity-50 z-40" onClick={() => setShowAddModal(false)} />
-          <div className="fixed inset-0 z-50 flex items-Centre justify-Centre p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <div className="bg-white rounded-xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
               {/* Modal Header */}
-              <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-Centre justify-between">
+              <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
                 <div>
                   <h3 className="text-lg font-bold text-gray-800">Add Family Member</h3>
                   <p className="text-sm text-gray-600 mt-1">Add a new member to your family list</p>
@@ -491,7 +491,7 @@ function Members() {
                             className="sr-only peer"
                             required
                           />
-                          <div className="p-3 border border-gray-300 rounded-lg text-Centre cursor-pointer peer-checked:border-blue-500 peer-checked:bg-blue-50">
+                          <div className="p-3 border border-gray-300 rounded-lg text-center cursor-pointer peer-checked:border-blue-500 peer-checked:bg-blue-50">
                             {gender}
                           </div>
                         </label>

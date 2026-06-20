@@ -133,7 +133,7 @@ const SidebarItem = ({ item, isCollapsed }) => {
       <div>
         <button
           onClick={() => setIsExpanded(!isExpanded)}
-          className={`w-full flex items-Centre gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 group
+          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 group
             ${isChildActive
               ? 'bg-blue-50 text-blue-700'
               : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
@@ -179,7 +179,7 @@ const SidebarItem = ({ item, isCollapsed }) => {
       to={item.path}
       end={item.path === '/admin/dashboard'}
       className={({ isActive }) =>
-        `flex items-Centre gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 group
+        `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 group
         ${isActive
           ? 'bg-blue-600 text-white shadow-sm'
           : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
@@ -211,8 +211,8 @@ const Sidebar = () => {
           ${isCollapsed ? 'w-16' : 'w-64'}`}
       >
         {/* Brand Header */}
-        <div className={`flex items-Centre h-16 border-b border-gray-100 flex-shrink-0 ${isCollapsed ? 'justify-Centre px-2' : 'px-4 gap-3'}`}>
-          <div className="h-8 w-8 bg-blue-600 rounded-lg flex items-Centre justify-Centre flex-shrink-0">
+        <div className={`flex items-center h-16 border-b border-gray-100 flex-shrink-0 ${isCollapsed ? 'justify-center px-2' : 'px-4 gap-3'}`}>
+          <div className="h-8 w-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
             <span className="text-white font-bold text-sm">D</span>
           </div>
           {!isCollapsed && (
@@ -226,7 +226,7 @@ const Sidebar = () => {
         {/* Collapse Toggle */}
         <button
           onClick={() => dispatch(toggleSidebar())}
-          className={`absolute -right-3 top-[72px] h-6 w-6 bg-white border border-gray-200 rounded-full flex items-Centre justify-Centre shadow-sm hover:bg-gray-50 transition-colors z-40`}
+          className={`absolute -right-3 top-[72px] h-6 w-6 bg-white border border-gray-200 rounded-full flex items-center justify-center shadow-sm hover:bg-gray-50 transition-colors z-40`}
         >
           {isCollapsed
             ? <ChevronRight size={12} className="text-gray-500" />
@@ -247,8 +247,8 @@ const Sidebar = () => {
         {/* Footer */}
         {!isCollapsed && (
           <div className="p-4 border-t border-gray-100 flex-shrink-0">
-            <div className="flex items-Centre gap-3 px-2 py-2 rounded-lg bg-gray-50">
-              <div className="h-7 w-7 bg-blue-100 rounded-full flex items-Centre justify-Centre">
+            <div className="flex items-center gap-3 px-2 py-2 rounded-lg bg-gray-50">
+              <div className="h-7 w-7 bg-blue-100 rounded-full flex items-center justify-center">
                 <span className="text-blue-700 font-bold text-xs">A</span>
               </div>
               <div className="min-w-0">

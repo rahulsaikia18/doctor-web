@@ -229,7 +229,7 @@ const OrderManagement = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-Centre">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Order Management</h1>
           <p className="text-gray-600">Manage and track all customer orders</p>
@@ -237,7 +237,7 @@ const OrderManagement = () => {
         <button
           onClick={fetchOrders}
           disabled={loading}
-          className="mt-4 md:mt-0 px-4 py-2 border rounded-lg hover:bg-gray-50 flex items-Centre space-x-2 disabled:opacity-50"
+          className="mt-4 md:mt-0 px-4 py-2 border rounded-lg hover:bg-gray-50 flex items-center space-x-2 disabled:opacity-50"
         >
           <ArrowPathIcon className={`h-5 w-5 ${loading ? 'animate-spin' : ''}`} />
           <span>Refresh</span>
@@ -309,7 +309,7 @@ const OrderManagement = () => {
             <thead className="bg-gray-50">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <button onClick={() => handleSort('createdAt')} className="flex items-Centre space-x-1">
+                  <button onClick={() => handleSort('createdAt')} className="flex items-center space-x-1">
                     <span>Order ID & Date</span>
                     {sortField === 'createdAt' && (sortOrder === 'asc' ? <ChevronUpIcon className="h-4 w-4" /> : <ChevronDownIcon className="h-4 w-4" />)}
                   </button>
@@ -318,7 +318,7 @@ const OrderManagement = () => {
                   Customer
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <button onClick={() => handleSort('finalAmount')} className="flex items-Centre space-x-1">
+                  <button onClick={() => handleSort('finalAmount')} className="flex items-center space-x-1">
                     <span>Amount</span>
                     {sortField === 'finalAmount' && (sortOrder === 'asc' ? <ChevronUpIcon className="h-4 w-4" /> : <ChevronDownIcon className="h-4 w-4" />)}
                   </button>
@@ -337,15 +337,15 @@ const OrderManagement = () => {
             <tbody className="bg-white divide-y divide-gray-200">
               {loading ? (
                 <tr>
-                  <td colSpan="6" className="px-6 py-4 text-Centre">
-                    <div className="flex justify-Centre">
+                  <td colSpan="6" className="px-6 py-4 text-center">
+                    <div className="flex justify-center">
                       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
                     </div>
                   </td>
                 </tr>
               ) : filteredOrders.length === 0 ? (
                 <tr>
-                  <td colSpan="6" className="px-6 py-8 text-Centre text-gray-500">
+                  <td colSpan="6" className="px-6 py-8 text-center text-gray-500">
                     No orders found
                   </td>
                 </tr>
@@ -369,7 +369,7 @@ const OrderManagement = () => {
                         )}
                       </td>
                       <td className="px-6 py-4">
-                        <div className="flex items-Centre space-x-2">
+                        <div className="flex items-center space-x-2">
                           <StatusIcon className="h-4 w-4" />
                           <span className={`px-2 py-1 text-xs rounded-full ${getStatusColor(order.status)}`}>
                             {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
@@ -407,7 +407,7 @@ const OrderManagement = () => {
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="px-6 py-4 border-t border-gray-200 flex items-Centre justify-between">
+          <div className="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
             <div className="text-sm text-gray-700">
               Showing {(currentPage - 1) * itemsPerPage + 1} to {Math.min(currentPage * itemsPerPage, totalOrders)} of {totalOrders} orders
             </div>
@@ -434,10 +434,10 @@ const OrderManagement = () => {
 
       {/* Order Details Modal */}
       {showDetails && selectedOrder && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-Centre justify-Centre p-4 z-50">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
             <div className="p-6">
-              <div className="flex justify-between items-Centre mb-4">
+              <div className="flex justify-between items-center mb-4">
                 <h2 className="text-xl font-bold">Order Details</h2>
                 <button onClick={() => setShowDetails(false)} className="text-gray-500 hover:text-gray-700">
                   <XMarkIcon className="h-6 w-6" />

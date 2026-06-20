@@ -35,7 +35,7 @@ const BlogDetails = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex justify-Centre items-Centre">
+      <div className="min-h-screen bg-white flex justify-center items-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
       </div>
     );
@@ -43,9 +43,9 @@ const BlogDetails = () => {
 
   if (!blog) {
     return (
-      <div className="min-h-screen bg-white flex flex-col justify-Centre items-Centre pt-20">
+      <div className="min-h-screen bg-white flex flex-col justify-center items-center pt-20">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">Article Not Found</h2>
-        <Link to="/blogs" className="text-blue-600 hover:text-blue-800 flex items-Centre">
+        <Link to="/blogs" className="text-blue-600 hover:text-blue-800 flex items-center">
           <ArrowLeft className="w-4 h-4 mr-2" /> Back to Blogs
         </Link>
       </div>
@@ -56,12 +56,12 @@ const BlogDetails = () => {
     <div className="min-h-screen bg-white pb-20">
       {/* Article Header & Hero Image */}
       <div className="w-full">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12 text-Centre">
-          <Link to="/blogs" className="inline-flex items-Centre text-sm font-semibold text-blue-600 hover:text-blue-800 mb-8 transition-colors">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12 text-center">
+          <Link to="/blogs" className="inline-flex items-center text-sm font-semibold text-blue-600 hover:text-blue-800 mb-8 transition-colors">
             <ArrowLeft className="w-4 h-4 mr-2" /> Back to all articles
           </Link>
           
-          <div className="flex items-Centre justify-Centre text-sm text-gray-500 mb-4 font-medium uppercase tracking-wide">
+          <div className="flex items-center justify-center text-sm text-gray-500 mb-4 font-medium uppercase tracking-wide">
             <Calendar className="w-4 h-4 mr-2" />
             {formatDate(blog.createdAt)}
           </div>

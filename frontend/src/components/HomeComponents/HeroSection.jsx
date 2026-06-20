@@ -10,9 +10,9 @@ const slides = [
   {
     id: 0,
     image: heroBg,
-    badge:    'Trusted Diagnostic Centre in Eastern India',
+    badge:    'Trusted Diagnostic center in Eastern India',
     heading1: "India's Leading",
-    heading2: 'Diagnostics Centre.',
+    heading2: 'Diagnostics center.',
     sub:      'Book top-quality lab tests and health packages from the comfort of your home. Experience fast, reliable, and secure digital health services.',
   },
   {
@@ -110,7 +110,7 @@ function HeroSection() {
         }
       `}</style>
 
-      <section className="relative min-h-[95vh] lg:min-h-screen flex items-Centre  pb-12 lg:pt-10 lg:pb-0 overflow-hidden">
+      <section className="relative min-h-[95vh] lg:min-h-screen flex items-center  pb-12 lg:pt-10 lg:pb-0 overflow-hidden">
 
         {/* ── background images (crossfade via opacity) ────────────── */}
         {slides.map((s, i) => (
@@ -132,30 +132,30 @@ function HeroSection() {
         <div className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 flex-col items-end space-y-4 z-20">
           <button
             onClick={() => window.open(`https://wa.me/+91000000000?text=${encodeURIComponent('Hello! I would like to know more about your diagnostic services.')}`, '_blank')}
-            className="flex items-Centre justify-end bg-green-500 hover:bg-green-600 rounded-full shadow-lg transition-all duration-300 w-14 hover:w-44 group overflow-hidden whitespace-nowrap text-white h-14"
+            className="flex items-center justify-end bg-green-500 hover:bg-green-600 rounded-full shadow-lg transition-all duration-300 w-14 hover:w-44 group overflow-hidden whitespace-nowrap text-white h-14"
           >
             <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-semibold pl-4">WhatsApp Us</span>
-            <div className="w-14 h-14 flex items-Centre justify-Centre flex-shrink-0">
+            <div className="w-14 h-14 flex items-center justify-center flex-shrink-0">
               <MessageCircle className="h-6 w-6" />
             </div>
           </button>
 
           <button
             onClick={() => window.open('tel:+1234567890')}
-            className="flex items-Centre justify-end bg-blue-600 hover:bg-blue-700 rounded-full shadow-lg transition-all duration-300 w-14 hover:w-40 group overflow-hidden whitespace-nowrap text-white h-14"
+            className="flex items-center justify-end bg-blue-600 hover:bg-blue-700 rounded-full shadow-lg transition-all duration-300 w-14 hover:w-40 group overflow-hidden whitespace-nowrap text-white h-14"
           >
             <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-semibold pl-4">Call Us Now</span>
-            <div className="w-14 h-14 flex items-Centre justify-Centre flex-shrink-0">
+            <div className="w-14 h-14 flex items-center justify-center flex-shrink-0">
               <Phone className="h-6 w-6" />
             </div>
           </button>
 
           <button
             onClick={() => {}}
-            className="flex items-Centre justify-end bg-purple-600 hover:bg-purple-700 rounded-full shadow-lg transition-all duration-300 w-14 hover:w-40 group overflow-hidden whitespace-nowrap text-white h-14"
+            className="flex items-center justify-end bg-purple-600 hover:bg-purple-700 rounded-full shadow-lg transition-all duration-300 w-14 hover:w-40 group overflow-hidden whitespace-nowrap text-white h-14"
           >
             <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-semibold pl-4">Live Support</span>
-            <div className="w-14 h-14 flex items-Centre justify-Centre flex-shrink-0">
+            <div className="w-14 h-14 flex items-center justify-center flex-shrink-0">
               <MessageSquare className="h-6 w-6" />
             </div>
           </button>
@@ -163,16 +163,16 @@ function HeroSection() {
 
         {/* ── Main content ─────────────────────────────────────────── */}
         <div className="container mx-auto px-4 relative z-10 h-full">
-          <div className="flex flex-col justify-Centre h-full">
+          <div className="flex flex-col justify-center h-full">
 
             {/* Animated text block */}
             <div className={`lg:w-[80%] text-white pt-8 lg:pt-0 ${animDir}`}>
 
               {/* Trust Badges - Horizontal top row (Responsive) */}
-              <div className="flex flex-col sm:flex-row items-start sm:items-Centre space-y-4 sm:space-y-0 sm:space-x-6 mb-8 w-full max-w-4xl">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-6 mb-8 w-full max-w-4xl">
                 {/* Card 1: 10% OFF */}
-                <div className="flex items-Centre p-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl shadow-lg w-full max-w-[320px] transform transition-transform duration-300 hover:scale-105 hover:bg-white/15 cursor-default relative overflow-hidden">
-                  <div className="w-12 h-12 rounded-full bg-blue-500/30 flex items-Centre justify-Centre border border-blue-400/50 flex-shrink-0 text-white font-black text-2xl mr-4 shadow-inner">
+                <div className="flex items-center p-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl shadow-lg w-full max-w-[320px] transform transition-transform duration-300 hover:scale-105 hover:bg-white/15 cursor-default relative overflow-hidden">
+                  <div className="w-12 h-12 rounded-full bg-blue-500/30 flex items-center justify-center border border-blue-400/50 flex-shrink-0 text-white font-black text-2xl mr-4 shadow-inner">
                     %
                   </div>
                   <div className="flex-1">
@@ -183,10 +183,10 @@ function HeroSection() {
                 </div>
 
                 {/* Card 2: Free Home Collection */}
-                <div className="flex items-Centre p-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl shadow-lg w-full max-w-[320px] transform transition-transform duration-300 hover:scale-105 hover:bg-white/15 cursor-default relative overflow-hidden">
-                  <div className="w-12 h-12 rounded-full bg-green-500/30 flex items-Centre justify-Centre border border-green-400/50 flex-shrink-0 text-white relative mr-4 shadow-inner">
+                <div className="flex items-center p-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl shadow-lg w-full max-w-[320px] transform transition-transform duration-300 hover:scale-105 hover:bg-white/15 cursor-default relative overflow-hidden">
+                  <div className="w-12 h-12 rounded-full bg-green-500/30 flex items-center justify-center border border-green-400/50 flex-shrink-0 text-white relative mr-4 shadow-inner">
                     <Home className="w-6 h-6" />
-                    <div className="absolute top-1.5 right-1.5 bg-green-500 rounded-full w-3.5 h-3.5 flex items-Centre justify-Centre border border-white/20">
+                    <div className="absolute top-1.5 right-1.5 bg-green-500 rounded-full w-3.5 h-3.5 flex items-center justify-center border border-white/20">
                       <Plus className="w-3 h-3 text-white" strokeWidth={4} />
                     </div>
                   </div>
@@ -199,7 +199,7 @@ function HeroSection() {
               </div>
 
               {/* Badge */}
-              <div className="inline-flex items-Centre space-x-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-sm font-semibold mb-8 shadow-sm">
+              <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-sm font-semibold mb-8 shadow-sm">
                 <ShieldCheck className="h-4 w-4 text-blue-300" />
                 <span>{slide.badge}</span>
               </div>
@@ -219,21 +219,21 @@ function HeroSection() {
               <div className="flex md:hidden flex-wrap gap-3 mb-8">
                 <button
                   onClick={() => window.open(`https://wa.me/+91000000000?text=${encodeURIComponent('Hello! I would like to know more about your diagnostic services.')}`, '_blank')}
-                  className="flex items-Centre bg-green-500 hover:bg-green-600 rounded-full shadow-lg px-4 py-2.5 text-white"
+                  className="flex items-center bg-green-500 hover:bg-green-600 rounded-full shadow-lg px-4 py-2.5 text-white"
                 >
                   <MessageCircle className="h-4 w-4 mr-2" />
                   <span className="font-semibold text-sm">WhatsApp</span>
                 </button>
                 <button
                   onClick={() => window.open('tel:+1234567890')}
-                  className="flex items-Centre bg-blue-600 hover:bg-blue-700 rounded-full shadow-lg px-4 py-2.5 text-white"
+                  className="flex items-center bg-blue-600 hover:bg-blue-700 rounded-full shadow-lg px-4 py-2.5 text-white"
                 >
                   <Phone className="h-4 w-4 mr-2" />
                   <span className="font-semibold text-sm">Call Us</span>
                 </button>
                 <button
                   onClick={() => {}}
-                  className="flex items-Centre bg-purple-600 hover:bg-purple-700 rounded-full shadow-lg px-4 py-2.5 text-white"
+                  className="flex items-center bg-purple-600 hover:bg-purple-700 rounded-full shadow-lg px-4 py-2.5 text-white"
                 >
                   <MessageSquare className="h-4 w-4 mr-2" />
                   <span className="font-semibold text-sm">Chat</span>
@@ -242,22 +242,22 @@ function HeroSection() {
 
               {/* Feature badges */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8 max-w-3xl">
-                <div className="flex items-Centre space-x-4 bg-white/5 backdrop-blur-sm p-4 rounded-2xl border border-white/10 shadow-lg">
-                  <div className="w-12 h-12 rounded-xl bg-blue-500/20 flex items-Centre justify-Centre border border-blue-400/30 flex-shrink-0">
+                <div className="flex items-center space-x-4 bg-white/5 backdrop-blur-sm p-4 rounded-2xl border border-white/10 shadow-lg">
+                  <div className="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center border border-blue-400/30 flex-shrink-0">
                     <Clock className="h-6 w-6 text-blue-300" />
                   </div>
                   <span className="font-bold text-sm leading-tight text-blue-50">Fast<br />Reports</span>
                 </div>
 
-                <div className="flex items-Centre space-x-4 bg-white/5 backdrop-blur-sm p-4 rounded-2xl border border-white/10 shadow-lg">
-                  <div className="w-12 h-12 rounded-xl bg-green-500/20 flex items-Centre justify-Centre border border-green-400/30 flex-shrink-0">
+                <div className="flex items-center space-x-4 bg-white/5 backdrop-blur-sm p-4 rounded-2xl border border-white/10 shadow-lg">
+                  <div className="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center border border-green-400/30 flex-shrink-0">
                     <CheckCircle className="h-6 w-6 text-green-300" />
                   </div>
                   <span className="font-bold text-sm leading-tight text-blue-50">NABL<br />Certified</span>
                 </div>
 
-                <div className="flex items-Centre space-x-4 bg-white/5 backdrop-blur-sm p-4 rounded-2xl border border-white/10 shadow-lg">
-                  <div className="w-12 h-12 rounded-xl bg-purple-500/20 flex items-Centre justify-Centre border border-purple-400/30 flex-shrink-0">
+                <div className="flex items-center space-x-4 bg-white/5 backdrop-blur-sm p-4 rounded-2xl border border-white/10 shadow-lg">
+                  <div className="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center border border-purple-400/30 flex-shrink-0">
                     <FileText className="h-6 w-6 text-purple-300" />
                   </div>
                   <span className="font-bold text-sm leading-tight text-blue-50">Digital<br />Records</span>
@@ -271,20 +271,20 @@ function HeroSection() {
         {/* <button
           onClick={prev}
           aria-label="Previous slide"
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white flex items-Centre justify-Centre transition-all duration-200 shadow-lg"
+          className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all duration-200 shadow-lg"
         >
           <ChevronLeft className="h-6 w-6" />
         </button>
         <button
           onClick={next}
           aria-label="Next slide"
-          className="absolute right-20 md:right-24 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white flex items-Centre justify-Centre transition-all duration-200 shadow-lg"
+          className="absolute right-20 md:right-24 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all duration-200 shadow-lg"
         >
           <ChevronRight className="h-6 w-6" />
         </button> */}
 
         {/* ── Dot indicators ───────────────────────────────────────── */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-Centre gap-2">
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
           {slides.map((s, i) => (
             <button
               key={s.id}

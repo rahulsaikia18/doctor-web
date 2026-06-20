@@ -208,21 +208,21 @@ function Navbar() {
         }`}
       >
         {/* Top bar with quick actions */}
-        <div className="hidden lg:flex justify-between items-Centre px-8 py-1.5 bg-blue-900/90 backdrop-blur-md text-white text-sm border-b border-gray-200/50">
-          <div className="flex items-Centre space-x-6">
-            <span className="flex items-Centre space-x-2">
+        <div className="hidden lg:flex justify-between items-center px-8 py-1.5 bg-blue-900/90 backdrop-blur-md text-white text-sm border-b border-gray-200/50">
+          <div className="flex items-center space-x-6">
+            <span className="flex items-center space-x-2">
               <MapPin className="h-4 w-4 text-blue-600" />
               <span className="font-medium">Available across Eastern India</span>
             </span>
-            <span className="flex items-Centre space-x-2">
+            <span className="flex items-center space-x-2">
               <Phone className="h-4 w-4 text-blue-600" />
               <span className="font-medium">Emergency: +91-234-567-890</span>
             </span>
           </div>
-          <div className="flex items-Centre space-x-6">
+          <div className="flex items-center space-x-6">
             <button
               onClick={toggleLanguage}
-              className="flex items-Centre space-x-1.5 hover:text-blue-600 font-medium transition-colors"
+              className="flex items-center space-x-1.5 hover:text-blue-600 font-medium transition-colors"
             >
               <Globe className="h-4 w-4" />
               <span>{language}</span>
@@ -234,19 +234,19 @@ function Navbar() {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-Centre h-20">
+          <div className="flex justify-between items-center h-20">
             {/* Logo */}
-            <div className="flex-shrink-0 flex items-Centre cursor-pointer" onClick={() => navigate("/")}>
-              <img src={logo} alt="Dupleix Diagnostic Centre" className="h-12 w-auto mr-3 rounded" />
+            <div className="flex-shrink-0 flex items-center cursor-pointer" onClick={() => navigate("/")}>
+              <img src={logo} alt="Dupleix Diagnostic center" className="h-12 w-auto mr-3 rounded" />
               <div className="flex flex-col drop-shadow-sm">
                 <span className="text-xl font-bold text-gray-900 leading-tight">Dupleix</span>
-                <span className="text-xs font-semibold text-blue-700 tracking-wider uppercase">Diagnostic Centre</span>
+                <span className="text-xs font-semibold text-blue-700 tracking-wider uppercase">Diagnostic center</span>
               </div>
             </div>
 
             {/* Desktop Search */}
             <div className="hidden lg:flex flex-1 max-w-xl ml-8 relative group">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-Centre pointer-events-none">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                 <Search className="h-5 w-5 text-gray-500 group-focus-within:text-blue-600 transition-colors" />
               </div>
               <input
@@ -257,7 +257,7 @@ function Navbar() {
                 placeholder="Search tests, doctors, packages..."
                 className="w-full pl-11 pr-32 py-2.5 rounded-full bg-white/60 backdrop-blur-md border border-white/40 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 focus:bg-white/90 transition-all shadow-inner placeholder-gray-500"
               />
-              <div className="absolute inset-y-1 right-1 flex items-Centre">
+              <div className="absolute inset-y-1 right-1 flex items-center">
                 <select
                   value={selectedLocation}
                   onChange={(e) => setSelectedLocation(e.target.value)}
@@ -271,11 +271,11 @@ function Navbar() {
             </div>
 
             {/* Desktop Actions */}
-            <div className="hidden lg:flex items-Centre space-x-3 ml-8">
+            <div className="hidden lg:flex items-center space-x-3 ml-8">
               
               <button
                 onClick={handleSupport}
-                className="flex items-Centre space-x-2 px-4 py-2 rounded-full text-green-600 bg-transparent hover:bg-green-50 border-2 border-green-500 font-semibold transition-all shadow-sm group"
+                className="flex items-center space-x-2 px-4 py-2 rounded-full text-green-600 bg-transparent hover:bg-green-50 border-2 border-green-500 font-semibold transition-all shadow-sm group"
               >
                 <WhatsAppIcon className="h-4.5 w-4.5 group-hover:scale-110 transition-transform" />
                 <span>Support</span>
@@ -283,18 +283,18 @@ function Navbar() {
 
               <button
                 onClick={() => navigate('/cart')}
-                className="relative flex items-Centre space-x-2 px-4 py-2 rounded-full text-blue-700 bg-white/60 backdrop-blur-md hover:bg-white/90 border border-white/40 font-semibold transition-all shadow-sm hover:-translate-y-0.5 group"
+                className="relative flex items-center space-x-2 px-4 py-2 rounded-full text-blue-700 bg-white/60 backdrop-blur-md hover:bg-white/90 border border-white/40 font-semibold transition-all shadow-sm hover:-translate-y-0.5 group"
               >
                 <ShoppingCart className="h-4.5 w-4.5 text-blue-600 group-hover:scale-110 transition-transform" />
                 <span>Cart</span>
                 {cartCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-Centre justify-Centre shadow">{cartCount > 9 ? '9+' : cartCount}</span>
+                  <span className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center shadow">{cartCount > 9 ? '9+' : cartCount}</span>
                 )}
               </button>
 
               <button
                 onClick={handleDownloadClick}
-                className="flex items-Centre space-x-2 px-4 py-2 rounded-full text-blue-700 bg-white/60 backdrop-blur-md hover:bg-white/90 border border-white/40 font-semibold transition-all shadow-sm"
+                className="flex items-center space-x-2 px-4 py-2 rounded-full text-blue-700 bg-white/60 backdrop-blur-md hover:bg-white/90 border border-white/40 font-semibold transition-all shadow-sm"
               >
                 <Download className="h-4.5 w-4.5" />
                 <span>Reports</span>
@@ -304,9 +304,9 @@ function Navbar() {
                 <div className="relative">
                   <button
                     onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
-                    className="flex items-Centre space-x-2 px-3 py-2 rounded-full bg-white/60 backdrop-blur-md hover:bg-white/90 border border-white/40 transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                    className="flex items-center space-x-2 px-3 py-2 rounded-full bg-white/60 backdrop-blur-md hover:bg-white/90 border border-white/40 transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                   >
-                    <div className="w-7 h-7 bg-blue-100 text-blue-700 rounded-full flex items-Centre justify-Centre font-bold text-sm">
+                    <div className="w-7 h-7 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center font-bold text-sm">
                       {user?.phoneNumber?.charAt(0) || "U"}
                     </div>
                     <span className="text-sm font-semibold text-gray-800">{user?.phoneNumber?.slice(0, 5)}...</span>
@@ -320,7 +320,7 @@ function Navbar() {
                       </div>
                       <Link
                         to={user?.role === "admin" ? "/admin/dashboard" : "/dashboard"}
-                        className="flex items-Centre px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 font-medium transition-colors"
+                        className="flex items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 font-medium transition-colors"
                         onClick={() => setIsProfileDropdownOpen(false)}
                       >
                         <LayoutDashboard className="h-4.5 w-4.5 mr-3" />
@@ -328,7 +328,7 @@ function Navbar() {
                       </Link>
                       <button
                         onClick={handleLogout}
-                        className="flex items-Centre w-full px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 font-medium transition-colors"
+                        className="flex items-center w-full px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 font-medium transition-colors"
                       >
                         <LogOut className="h-4.5 w-4.5 mr-3" />
                         Logout
@@ -339,7 +339,7 @@ function Navbar() {
               ) : (
                 <button
                   onClick={handleSignIn}
-                  className="flex items-Centre space-x-2 px-5 py-2.5 rounded-full bg-blue-600/90 backdrop-blur-md hover:bg-blue-700 text-white font-semibold transition-all shadow-lg shadow-blue-500/30 border border-blue-500/50 hover:-translate-y-0.5"
+                  className="flex items-center space-x-2 px-5 py-2.5 rounded-full bg-blue-600/90 backdrop-blur-md hover:bg-blue-700 text-white font-semibold transition-all shadow-lg shadow-blue-500/30 border border-blue-500/50 hover:-translate-y-0.5"
                 >
                   <User className="h-4.5 w-4.5" />
                   <span>Sign In</span>
@@ -348,7 +348,7 @@ function Navbar() {
             </div>
 
             {/* Mobile/Tablet Toggles */}
-            <div className="flex items-Centre space-x-3 lg:hidden">
+            <div className="flex items-center space-x-3 lg:hidden">
               <button
                 onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
                 className="p-2 text-gray-700 bg-white/30 backdrop-blur-md rounded-full shadow-sm hover:bg-white/50 transition-colors border border-white/20"
@@ -369,7 +369,7 @@ function Navbar() {
         {/* Desktop Navigation Links */}
         <div className="hidden lg:block border-t border-gray-200/50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-end items-Centre space-x-8 py-3">
+            <div className="flex justify-end items-center space-x-8 py-3">
               {navLinks.map((link, index) => (
                 <NavLink
                   key={index}
@@ -441,8 +441,8 @@ function Navbar() {
           isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <div className="flex items-Centre justify-between p-5 border-b border-white/40 bg-white/30">
-          <div className="flex items-Centre">
+        <div className="flex items-center justify-between p-5 border-b border-white/40 bg-white/30">
+          <div className="flex items-center">
               <img src={logo} alt="Logo" className="h-8 w-auto mr-2 rounded" />
               <span className="text-lg font-bold text-gray-900 drop-shadow-sm">Menu</span>
           </div>
@@ -459,8 +459,8 @@ function Navbar() {
           <div className="mb-8">
             {isAuthenticated ? (
               <div className="bg-white/50 backdrop-blur-md rounded-2xl p-4 border border-white/60 shadow-sm">
-                <div className="flex items-Centre space-x-3 mb-4">
-                  <div className="w-12 h-12 bg-blue-600 text-white rounded-full flex items-Centre justify-Centre font-bold text-xl shadow-md">
+                <div className="flex items-center space-x-3 mb-4">
+                  <div className="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl shadow-md">
                     {user?.phoneNumber?.charAt(0) || "U"}
                   </div>
                   <div>
@@ -472,14 +472,14 @@ function Navbar() {
                   <Link
                     to={user?.role === "admin" ? "/admin/dashboard" : "/dashboard"}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex items-Centre justify-Centre space-x-1.5 py-2.5 bg-white/80 text-blue-700 rounded-xl font-bold shadow-sm text-sm border border-white/50 hover:bg-white"
+                    className="flex items-center justify-center space-x-1.5 py-2.5 bg-white/80 text-blue-700 rounded-xl font-bold shadow-sm text-sm border border-white/50 hover:bg-white"
                   >
                     <LayoutDashboard className="h-4 w-4" />
                     <span>Dashboard</span>
                   </Link>
                   <button
                     onClick={handleLogout}
-                    className="flex items-Centre justify-Centre space-x-1.5 py-2.5 bg-white/80 text-red-600 rounded-xl font-bold shadow-sm text-sm border border-white/50 hover:bg-white"
+                    className="flex items-center justify-center space-x-1.5 py-2.5 bg-white/80 text-red-600 rounded-xl font-bold shadow-sm text-sm border border-white/50 hover:bg-white"
                   >
                     <LogOut className="h-4 w-4" />
                     <span>Logout</span>
@@ -489,9 +489,9 @@ function Navbar() {
             ) : (
               <button
                 onClick={handleSignIn}
-                className="w-full flex items-Centre justify-between p-4 bg-blue-600/90 backdrop-blur-md text-white rounded-2xl shadow-lg shadow-blue-500/30 border border-blue-500/50"
+                className="w-full flex items-center justify-between p-4 bg-blue-600/90 backdrop-blur-md text-white rounded-2xl shadow-lg shadow-blue-500/30 border border-blue-500/50"
               >
-                <div className="flex items-Centre space-x-3">
+                <div className="flex items-center space-x-3">
                   <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
                     <User className="h-6 w-6" />
                   </div>
@@ -509,9 +509,9 @@ function Navbar() {
           <div className="hidden md:grid grid-cols-2 gap-3 mb-8">
              <button
                 onClick={handleDownloadClick}
-                className="flex flex-col items-Centre justify-Centre p-4 bg-white/50 backdrop-blur-md rounded-2xl border border-white/60 hover:bg-white/80 transition-colors shadow-sm group"
+                className="flex flex-col items-center justify-center p-4 bg-white/50 backdrop-blur-md rounded-2xl border border-white/60 hover:bg-white/80 transition-colors shadow-sm group"
               >
-                <div className="w-10 h-10 bg-white/80 rounded-full flex items-Centre justify-Centre mb-2 shadow-sm text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                <div className="w-10 h-10 bg-white/80 rounded-full flex items-center justify-center mb-2 shadow-sm text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                    <Download className="h-5 w-5" />
                 </div>
                 <span className="text-xs font-bold text-gray-800">Get Reports</span>
@@ -519,9 +519,9 @@ function Navbar() {
               
               <button
                 onClick={() => { setIsMobileMenuOpen(false); dispatch(togglePrescriptionModal(true)); }}
-                className="flex flex-col items-Centre justify-Centre p-4 bg-white/50 backdrop-blur-md rounded-2xl border border-white/60 hover:bg-white/80 transition-colors shadow-sm group"
+                className="flex flex-col items-center justify-center p-4 bg-white/50 backdrop-blur-md rounded-2xl border border-white/60 hover:bg-white/80 transition-colors shadow-sm group"
               >
-                <div className="w-10 h-10 bg-white/80 rounded-full flex items-Centre justify-Centre mb-2 shadow-sm text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                <div className="w-10 h-10 bg-white/80 rounded-full flex items-center justify-center mb-2 shadow-sm text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                    <Upload className="h-5 w-5" />
                 </div>
                 <span className="text-xs font-bold text-gray-800">Prescription</span>
@@ -536,7 +536,7 @@ function Navbar() {
                 key={index}
                 to={link.path}
                 className={({ isActive }) => `
-                  flex items-Centre justify-between px-4 py-3.5 rounded-xl font-bold transition-all
+                  flex items-center justify-between px-4 py-3.5 rounded-xl font-bold transition-all
                   ${isActive ? "bg-white/80 text-blue-700 shadow-sm border border-white/60" : "text-gray-800 hover:bg-white/50 border border-transparent"}
                 `}
                 onClick={() => setIsMobileMenuOpen(false)}
@@ -553,9 +553,9 @@ function Navbar() {
         <div className="p-5 bg-white/40 backdrop-blur-lg border-t border-white/50 mt-auto space-y-3 pb-safe">
           <button
             onClick={toggleLanguage}
-            className="flex items-Centre justify-between w-full p-3 bg-white/60 backdrop-blur-md rounded-xl border border-white/50 font-bold text-gray-800 shadow-sm"
+            className="flex items-center justify-between w-full p-3 bg-white/60 backdrop-blur-md rounded-xl border border-white/50 font-bold text-gray-800 shadow-sm"
           >
-            <div className="flex items-Centre space-x-3">
+            <div className="flex items-center space-x-3">
               <Globe className="h-5 w-5 text-gray-600" />
               <span>Language</span>
             </div>
@@ -566,7 +566,7 @@ function Navbar() {
           
           <button
             onClick={handleCall}
-            className="flex items-Centre justify-Centre space-x-2 w-full p-3.5 bg-green-500/90 backdrop-blur-md hover:bg-green-600 text-white rounded-xl font-bold transition-colors shadow-lg shadow-green-500/30 border border-green-500/50"
+            className="flex items-center justify-center space-x-2 w-full p-3.5 bg-green-500/90 backdrop-blur-md hover:bg-green-600 text-white rounded-xl font-bold transition-colors shadow-lg shadow-green-500/30 border border-green-500/50"
           >
             <Phone className="h-5 w-5" />
             <span>Call +91-234-567-890</span>
@@ -575,10 +575,10 @@ function Navbar() {
       </div>
 
       {/* Mobile Bottom Tab Bar (App-like Navigation) */}
-      <div className="lg:hidden fixed bottom-0 left-0 w-full bg-white/70 backdrop-blur-2xl border-t border-white/50 shadow-[0_-10px_30px_rgba(0,0,0,0.1)] z-40 flex justify-around items-Centre pt-2 pb-safe px-2">
+      <div className="lg:hidden fixed bottom-0 left-0 w-full bg-white/70 backdrop-blur-2xl border-t border-white/50 shadow-[0_-10px_30px_rgba(0,0,0,0.1)] z-40 flex justify-around items-center pt-2 pb-safe px-2">
         <button 
           onClick={() => { navigate('/'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} 
-          className="flex flex-col items-Centre p-2 text-gray-700 hover:text-blue-600 transition-colors flex-1"
+          className="flex flex-col items-center p-2 text-gray-700 hover:text-blue-600 transition-colors flex-1"
         >
           <div className="p-1.5 bg-white/50 rounded-xl mb-1 shadow-sm border border-white/60">
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
@@ -587,19 +587,19 @@ function Navbar() {
         </button>
         <button 
           onClick={() => navigate('/cart')} 
-          className="flex flex-col items-Centre p-2 text-gray-700 hover:text-blue-600 transition-colors flex-1 relative"
+          className="flex flex-col items-center p-2 text-gray-700 hover:text-blue-600 transition-colors flex-1 relative"
         >
           <div className="p-1.5 bg-white/50 rounded-xl mb-1 shadow-sm border border-white/60">
             <ShoppingCart className="h-5 w-5" />
           </div>
           <span className="text-[10px] font-bold">Cart</span>
           {cartCount > 0 && (
-            <span className="absolute top-1 right-2 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-Centre justify-Centre shadow">{cartCount > 9 ? '9+' : cartCount}</span>
+            <span className="absolute top-1 right-2 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow">{cartCount > 9 ? '9+' : cartCount}</span>
           )}
         </button>
         <button
           onClick={() => dispatch(togglePrescriptionModal(true))}
-          className="flex flex-col items-Centre p-2 text-gray-700 hover:text-blue-600 transition-colors flex-1"
+          className="flex flex-col items-center p-2 text-gray-700 hover:text-blue-600 transition-colors flex-1"
         >
           <div className="p-1.5 bg-white/50 rounded-xl mb-1 shadow-sm border border-white/60">
             <Upload className="h-5 w-5" />
@@ -608,7 +608,7 @@ function Navbar() {
         </button>
         <button 
           onClick={() => setIsMobileMenuOpen(true)} 
-          className="flex flex-col items-Centre p-2 text-gray-700 hover:text-blue-600 transition-colors flex-1"
+          className="flex flex-col items-center p-2 text-gray-700 hover:text-blue-600 transition-colors flex-1"
         >
           <div className="p-1.5 bg-blue-600 text-white rounded-xl mb-1 shadow-md border border-blue-500/50">
             <Menu className="h-5 w-5" />

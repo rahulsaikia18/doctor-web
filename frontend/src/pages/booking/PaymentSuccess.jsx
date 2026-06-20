@@ -46,7 +46,7 @@ function PaymentSuccess() {
 
   if (status === "processing") {
     return (
-      <div className="flex flex-col items-Centre justify-Centre min-h-screen">
+      <div className="flex flex-col items-center justify-center min-h-screen">
         <LoadingSpinner />
         <p className="mt-4 text-gray-600">Confirming your payment...</p>
       </div>
@@ -55,7 +55,7 @@ function PaymentSuccess() {
 
   if (status === "error") {
     return (
-      <div className="flex flex-col items-Centre justify-Centre min-h-screen">
+      <div className="flex flex-col items-center justify-center min-h-screen">
         <div className="text-red-600 text-6xl mb-4">✗</div>
         <h2 className="text-2xl font-bold text-gray-900 mb-2">
           Payment Confirmation Failed
@@ -76,7 +76,7 @@ function PaymentSuccess() {
 
   // Success state – will redirect automatically
   return (
-    <div className="flex flex-col items-Centre justify-Centre min-h-screen">
+    <div className="flex flex-col items-center justify-center min-h-screen">
       <div className="text-green-600 text-6xl mb-4">✓</div>
       <h2 className="text-2xl font-bold text-gray-900 mb-2">
         Payment Confirmed!

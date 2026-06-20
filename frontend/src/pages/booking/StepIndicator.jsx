@@ -2,13 +2,13 @@ import React from 'react';
 
 function StepIndicator({ steps, currentStep }) {
   return (
-    <div className="flex items-Centre justify-Centre space-x-4">
+    <div className="flex items-center justify-center space-x-4">
       {steps.map((step, index) => (
         <React.Fragment key={index}>
-          <div className="flex items-Centre">
+          <div className="flex items-center">
             <div
               className={`
-                w-8 h-8 rounded-full flex items-Centre justify-Centre font-semibold text-sm
+                w-8 h-8 rounded-full flex items-center justify-center font-semibold text-sm
                 ${index < currentStep 
                   ? 'bg-green-600 text-white' 
                   : index === currentStep 

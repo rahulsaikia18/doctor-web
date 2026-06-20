@@ -50,10 +50,10 @@ const PrescriptionDetailsModal = ({
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-Centre justify-Centre p-4 z-50">
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
       <div className="bg-white  rounded-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
         <div className="p-6">
-          <div className="flex items-Centre justify-between mb-6">
+          <div className="flex items-center justify-between mb-6">
             <div>
               <h2 className="text-xl font-bold text-gray-900 ">Prescription Details</h2>
               <p className="text-sm text-gray-600 ">
@@ -74,21 +74,21 @@ const PrescriptionDetailsModal = ({
               <div className="bg-gray-50  p-4 rounded-lg">
                 <h3 className="text-sm font-medium text-gray-500  mb-2">Patient Information</h3>
                 <div className="space-y-2">
-                  <div className="flex items-Centre space-x-2">
+                  <div className="flex items-center space-x-2">
                     <UserIcon className="h-4 w-4 text-gray-400" />
                     <span className="text-sm text-gray-900 ">{prescription.name || prescription.user?.fullName || 'N/A'}</span>
                   </div>
-                  <div className="flex items-Centre space-x-2">
+                  <div className="flex items-center space-x-2">
                     <PhoneIcon className="h-4 w-4 text-gray-400" />
                     <span className="text-sm text-gray-900 ">{prescription.phoneNumber || prescription.user?.phoneNumber || 'N/A'}</span>
                   </div>
                   {prescription.email && (
-                    <div className="flex items-Centre space-x-2">
+                    <div className="flex items-center space-x-2">
                       <span className="text-sm text-gray-900 ">{prescription.email}</span>
                     </div>
                   )}
                   {prescription.city && (
-                    <div className="flex items-Centre space-x-2">
+                    <div className="flex items-center space-x-2">
                       <span className="text-sm text-gray-900 ">{prescription.city}</span>
                     </div>
                   )}
@@ -98,20 +98,20 @@ const PrescriptionDetailsModal = ({
               <div className="bg-gray-50  p-4 rounded-lg">
                 <h3 className="text-sm font-medium text-gray-500  mb-2">Prescription Details</h3>
                 <div className="space-y-2">
-                  <div className="flex items-Centre justify-between">
+                  <div className="flex items-center justify-between">
                     <span className="text-sm text-gray-600 ">Date:</span>
                     <span className="text-sm font-medium text-gray-900 ">
                       {formatDate(prescription.createdAt)}
                     </span>
                   </div>
-                  <div className="flex items-Centre justify-between">
+                  <div className="flex items-center justify-between">
                     <span className="text-sm text-gray-600 ">Status:</span>
                     <span className={`px-2 py-1 text-xs font-semibold rounded-full ${getStatusColor(prescription.status)}`}>
                       {prescription.status.charAt(0).toUpperCase() + prescription.status.slice(1)}
                     </span>
                   </div>
                   {prescription.validUntil && (
-                    <div className="flex items-Centre justify-between">
+                    <div className="flex items-center justify-between">
                       <span className="text-sm text-gray-600 ">Valid Until:</span>
                       <span className="text-sm font-medium text-gray-900 ">
                         {new Date(prescription.validUntil).toLocaleDateString()}
@@ -127,12 +127,12 @@ const PrescriptionDetailsModal = ({
               <div>
                 <h3 className="text-lg font-semibold text-gray-900  mb-4">Uploaded Prescription Document</h3>
                 <div className="bg-gray-50  p-4 rounded-lg">
-                  <div className="flex items-Centre space-x-4">
+                  <div className="flex items-center space-x-4">
                     <a 
                       href={getFileUrl(prescription.prescriptionFile)} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="flex items-Centre space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                      className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
                     >
                       <DocumentTextIcon className="h-5 w-5" />
                       <span>View Full Document</span>
@@ -140,7 +140,7 @@ const PrescriptionDetailsModal = ({
                     {prescription.prescriptionFile.match(/\.(jpg|jpeg|png|gif)$/i) && (
                       <button
                         onClick={() => setIsImageOpen(true)}
-                        className="flex items-Centre space-x-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+                        className="flex items-center space-x-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
                       >
                         <span>View Image</span>
                       </button>
@@ -274,7 +274,7 @@ const PrescriptionDetailsModal = ({
                           key={option.value}
                           type="button"
                           onClick={() => setStatus(option.value)}
-                          className={`p-3 rounded-lg border flex flex-col items-Centre justify-Centre transition-colors ${
+                          className={`p-3 rounded-lg border flex flex-col items-center justify-center transition-colors ${
                             isSelected
                               ? 'border-blue-500 bg-blue-50 /20'
                               : 'border-gray-300  hover:bg-gray-50 '
@@ -311,7 +311,7 @@ const PrescriptionDetailsModal = ({
                   <button
                     onClick={handleStatusUpdate}
                     disabled={status === prescription.status}
-                    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-Centre space-x-2"
+                    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
                   >
                     <CheckCircleIcon className="h-4 w-4" />
                     <span>Update Status</span>
@@ -326,7 +326,7 @@ const PrescriptionDetailsModal = ({
       {/* Full Screen Image Overlay */}
       {isImageOpen && prescription.prescriptionFile?.match(/\.(jpg|jpeg|png|gif)$/i) && (
         <div 
-          className="fixed inset-0 bg-black/90 z-[60] flex items-Centre justify-Centre p-4 cursor-zoom-out"
+          className="fixed inset-0 bg-black/90 z-[60] flex items-center justify-center p-4 cursor-zoom-out"
           onClick={() => setIsImageOpen(false)}
         >
           <button 

@@ -56,7 +56,7 @@ const Blogs = () => {
           <h1 className="text-3xl font-bold text-red-600 mb-8">Latest Blogs</h1>
 
           {loading ? (
-            <div className="flex justify-Centre items-Centre h-40">
+            <div className="flex justify-center items-center h-40">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
             </div>
           ) : blogs.length === 0 ? (
@@ -69,7 +69,7 @@ const Blogs = () => {
                     <div>
                       <h2 className="text-2xl font-bold text-[#0A2540] mb-3">{blog.title}</h2>
                       <div className="flex flex-col space-y-2 text-gray-600 mb-4">
-                        <div className="flex items-Centre">
+                        <div className="flex items-center">
                           <Calendar className="w-5 h-5 text-red-500 mr-2" />
                           <span>Published on: {formatDate(blog.createdAt)}</span>
                         </div>

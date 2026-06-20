@@ -11,6 +11,6 @@ createRoot(document.getElementById("root")).render(
     <Provider store={store}>
       <App />
     </Provider>
-    <Toaster position="top-Centre" />
+    <Toaster position="top-center" />
   </StrictMode>,
 );

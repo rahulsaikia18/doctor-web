@@ -169,7 +169,7 @@ const AdminDashboard = () => {
           { label: 'Pending',    val: stats?.pendingOrders,    icon: ClockIcon,       cls: 'text-yellow-600 bg-yellow-50 border-yellow-200' },
           { label: 'Cancelled',  val: stats?.cancelledOrders,  icon: XCircleIcon,     cls: 'text-red-600 bg-red-50 border-red-200' },
         ].map(({ label, val, icon: Icon, cls }) => (
-          <div key={label} className={`rounded-xl border p-4 flex items-Centre gap-3 ${cls}`}>
+          <div key={label} className={`rounded-xl border p-4 flex items-center gap-3 ${cls}`}>
             <Icon className="h-6 w-6 flex-shrink-0" />
             <div>
               <p className="text-2xl font-extrabold">{loading ? '…' : fmt(val)}</p>
@@ -210,7 +210,7 @@ const AdminDashboard = () => {
         <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
           <h3 className="text-base font-bold text-gray-800 mb-4">Order Status Breakdown</h3>
           {loading ? <div className="h-60 bg-gray-100 animate-pulse rounded-xl" /> : (
-            <div className="h-60 flex items-Centre justify-Centre">
+            <div className="h-60 flex items-center justify-center">
               <Pie data={orderStatusData} options={{ responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }} />
             </div>
           )}
@@ -225,7 +225,7 @@ const AdminDashboard = () => {
                 <Bar data={topTestsChartData} options={{ ...chartOpts('Tests'), plugins: { legend: { display: false } } }} />
               </div>
             ) : (
-              <div className="h-60 flex flex-col items-Centre justify-Centre text-gray-400 gap-2">
+              <div className="h-60 flex flex-col items-center justify-center text-gray-400 gap-2">
                 <BeakerIcon className="h-12 w-12 text-gray-200" />
                 <p className="text-sm font-medium">No test order data yet</p>
               </div>
@@ -236,7 +236,7 @@ const AdminDashboard = () => {
 
       {/* ── Recent Orders Table ─────────────────────────────────── */}
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-        <div className="flex items-Centre justify-between px-6 py-4 border-b border-gray-100">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <h3 className="text-base font-bold text-gray-800">Recent Orders</h3>
           <button
             onClick={() => navigate('/admin/orders')}
@@ -250,7 +250,7 @@ const AdminDashboard = () => {
             {[1,2,3,4,5].map(i => <div key={i} className="h-10 bg-gray-100 animate-pulse rounded-lg" />)}
           </div>
         ) : recentOrders.length === 0 ? (
-          <div className="py-16 text-Centre text-gray-400">
+          <div className="py-16 text-center text-gray-400">
             <ShoppingCartIcon className="h-12 w-12 mx-auto mb-3 text-gray-200" />
             <p className="font-medium">No orders yet</p>
           </div>
@@ -303,7 +303,7 @@ const AdminDashboard = () => {
             <button
               key={label}
               onClick={() => navigate(path)}
-              className={`flex flex-col items-Centre gap-2 p-4 rounded-xl font-semibold text-sm transition-colors ${color}`}
+              className={`flex flex-col items-center gap-2 p-4 rounded-xl font-semibold text-sm transition-colors ${color}`}
             >
               <Icon className="h-8 w-8" />
               {label}

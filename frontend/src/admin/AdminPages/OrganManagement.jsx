@@ -112,18 +112,18 @@ const OrganManagement = () => {
 
   return (
     <div className="p-6">
-      <div className="flex justify-between items-Centre mb-6">
+      <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Body Organs</h1>
           <p className="text-sm text-gray-500 mt-1">Manage organs for filtering tests and packages</p>
         </div>
-        <button onClick={() => handleOpenModal()} className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-Centre gap-2 text-sm font-medium">
+        <button onClick={() => handleOpenModal()} className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2 text-sm font-medium">
           <PlusIcon className="h-5 w-5" /> Add Organ
         </button>
       </div>
 
       {loading ? (
-        <div className="flex justify-Centre py-16"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div></div>
+        <div className="flex justify-center py-16"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div></div>
       ) : (
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
           <table className="w-full text-left">
@@ -142,7 +142,7 @@ const OrganManagement = () => {
                     {organ.image ? (
                       <img src={organ.image} alt={organ.name} className="h-10 w-10 rounded-lg object-cover border border-gray-200" />
                     ) : (
-                      <div className="h-10 w-10 bg-gray-100 rounded-lg flex items-Centre justify-Centre text-gray-400">
+                      <div className="h-10 w-10 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400">
                         <PhotoIcon className="h-6 w-6" />
                       </div>
                     )}
@@ -165,7 +165,7 @@ const OrganManagement = () => {
               ))}
               {organs.length === 0 && (
                 <tr>
-                  <td colSpan="4" className="px-6 py-12 text-Centre text-gray-400">
+                  <td colSpan="4" className="px-6 py-12 text-center text-gray-400">
                     <PhotoIcon className="h-10 w-10 mx-auto mb-2 opacity-40" />
                     <p className="font-medium">No organs found</p>
                     <p className="text-sm">Click "Add Organ" to create your first one.</p>
@@ -179,9 +179,9 @@ const OrganManagement = () => {
 
       {/* Add/Edit Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-Centre justify-Centre bg-black/50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md">
-            <div className="flex justify-between items-Centre p-6 border-b border-gray-100">
+            <div className="flex justify-between items-center p-6 border-b border-gray-100">
               <h3 className="text-xl font-bold text-gray-900">{selectedOrgan ? 'Edit Organ' : 'Add Organ'}</h3>
               <button onClick={handleCloseModal} className="text-gray-400 hover:text-gray-600 p-1 rounded-lg hover:bg-gray-100">
                 <XMarkIcon className="h-6 w-6" />
@@ -199,11 +199,11 @@ const OrganManagement = () => {
               </div>
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">Organ Image</label>
-                <div className="flex items-Centre gap-4">
+                <div className="flex items-center gap-4">
                   {imagePreview ? (
                     <img src={imagePreview} alt="Preview" className="h-16 w-16 rounded-xl object-cover border border-gray-200" />
                   ) : (
-                    <div className="h-16 w-16 bg-gray-100 rounded-xl flex items-Centre justify-Centre border text-gray-400">
+                    <div className="h-16 w-16 bg-gray-100 rounded-xl flex items-center justify-center border text-gray-400">
                       <PhotoIcon className="h-8 w-8" />
                     </div>
                   )}
@@ -215,7 +215,7 @@ const OrganManagement = () => {
                   </label>
                 </div>
               </div>
-              <div className="flex items-Centre gap-3">
+              <div className="flex items-center gap-3">
                 <input type="checkbox" id="isActive" checked={formData.isActive}
                   onChange={(e) => setFormData({ ...formData, isActive: e.target.checked })}
                   className="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" />
