@@ -101,6 +101,9 @@ exports.createOrder = async (req, res) => {
           customer_name: req.body.customerName || address.addressLine1 || req.user.name || 'Customer',
           customer_email: req.user.email || 'customer@example.com',
           customer_phone: req.body.customerPhone || address.phoneNumber || req.user.phoneNumber || '9999999999'
+        },
+        order_meta: {
+          return_url: `${process.env.CORS_ORIGIN || 'http://localhost:5173'}/payment-success?order_id=${order.orderId}`
         }
       };
       

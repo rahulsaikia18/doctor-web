@@ -115,6 +115,7 @@ export default function CartPage() {
       
       if (cashfreeData) {
         await loadCashfreeScript();
+        // TODO: For PRODUCTION, change mode: "sandbox" to mode: "production"
         const cashfree = new window.Cashfree({ mode: "sandbox" });
         const returnUrl = `${window.location.origin}/payment-success?order_id=${order.orderId}`;
         cashfree.checkout({

@@ -28,8 +28,11 @@ exports.initiateBooking = async (req, res) => {
       customer_details: {
         customer_id: userId,
         customer_name: member.fullName,
-        customer_email: member.email || user.email,
-        customer_phone: member.mobileNumber || user.phoneNumber
+        customer_email: member.email || user.email || 'customer@example.com',
+        customer_phone: member.mobileNumber || user.phoneNumber || '9999999999'
+      },
+      order_meta: {
+        return_url: `${process.env.CORS_ORIGIN || 'http://localhost:5173'}/booking-success?order_id={order_id}`
       }
     };
     const cashfreeOrder = await cashfreeService.createOrder(orderData);

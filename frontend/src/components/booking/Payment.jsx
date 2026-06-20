@@ -83,7 +83,8 @@ function Payment({
 
       // Load Cashfree SDK
       await loadCashfreeScript();
-      const cashfree = new window.Cashfree({ mode: "sandbox" }); // use env variable
+      // TODO: For PRODUCTION, change mode: "sandbox" to mode: "production"
+      const cashfree = new window.Cashfree({ mode: "sandbox" }); 
 
       // Build return URL – after payment, user comes back here
       const returnUrl = `${window.location.origin}/payment-success?order_id=${order.orderId}`;
