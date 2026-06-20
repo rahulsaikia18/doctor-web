@@ -117,11 +117,11 @@ const ReportManagement = () => {
 
   const handleDownloadReport = async (reportUrl, fileName) => {
     try {
-      const response = await api.get(reportUrl, {
-        responseType: 'blob'
-      });
+      const response = await fetch(`${AppUrl}${reportUrl}`);
+      if (!response.ok) throw new Error('Network response was not ok');
+      const blob = await response.blob();
       
-      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const url = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
       link.setAttribute('download', fileName || 'report.pdf');
@@ -136,10 +136,23 @@ const ReportManagement = () => {
   };
 
   const handleDeleteReport = async () => {
-    // Note: Backend doesn't have delete report endpoint yet
-    toast.error('Delete functionality not implemented yet');
-    setShowDeleteModal(false);
-    setReportToDelete(null);
+    if (!reportToDelete || !reportToDelete.orderId || !reportToDelete._id) {
+      toast.error('Invalid report data for deletion');
+      return;
+    }
+    
+    try {
+      const response = await api.delete(`/admin/reports/${reportToDelete.orderId}/${reportToDelete._id}`);
+      if (response.data.success) {
+        toast.success('Report deleted successfully');
+        setShowDeleteModal(false);
+        setReportToDelete(null);
+        fetchReports();
+      }
+    } catch (error) {
+      console.error('Error deleting report:', error);
+      toast.error(error.response?.data?.message || 'Failed to delete report');
+    }
   };
 
   // ==================== UTILITY FUNCTIONS ====================

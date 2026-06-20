@@ -2682,6 +2682,36 @@ exports.getReports = async (req, res) => {
   }
 };
 
+exports.deleteReport = async (req, res) => {
+  try {
+    const { orderId, reportId } = req.params;
+    const Order = require('../models/order.model');
+    
+    const order = await Order.findOne({ orderId });
+    if (!order) {
+      return res.status(404).json({ success: false, message: 'Order not found' });
+    }
+
+    const reportIndex = order.reports.findIndex(r => r._id.toString() === reportId);
+    if (reportIndex === -1) {
+      return res.status(404).json({ success: false, message: 'Report not found' });
+    }
+
+    // Optionally delete the physical file here if needed (using fs.unlink)
+    // For now, we just remove the reference from the order array
+    order.reports.splice(reportIndex, 1);
+    await order.save();
+
+    res.status(200).json({ success: true, message: 'Report deleted successfully' });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error deleting report',
+      error: error.message
+    });
+  }
+};
+
 exports.uploadReport = async (req, res) => {
   try {
     const { orderId, title, description, phoneNumber } = req.body;

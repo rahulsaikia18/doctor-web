@@ -125,6 +125,7 @@ router.get('/dashboard', adminController.getDashboardStats);
 // Reports
 router.get('/reports', adminController.getReports);
 router.post('/reports/upload', upload.single('report'), adminController.uploadReport);
+router.delete('/reports/:orderId/:reportId', adminController.deleteReport);
 
 // Coupon Management
 router.get('/coupons', adminController.getCoupons);
