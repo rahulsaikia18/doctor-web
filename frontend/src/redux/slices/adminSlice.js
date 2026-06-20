@@ -55,6 +55,8 @@ const adminSlice = createSlice({
   name: 'admin',
   initialState: {
     dashboardStats: null,
+    dashboardCharts: null,
+    dashboardRecentOrders: [],
     states: [],
     doctors: [],
     tests: [],
@@ -78,6 +80,8 @@ const adminSlice = createSlice({
       .addCase(getDashboardStats.fulfilled, (state, action) => {
         state.loading = false;
         state.dashboardStats = action.payload.stats;
+        state.dashboardCharts = action.payload.charts || null;
+        state.dashboardRecentOrders = action.payload.recentOrders || [];
       })
       .addCase(getDashboardStats.rejected, (state, action) => {
         state.loading = false;

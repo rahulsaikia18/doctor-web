@@ -2453,28 +2453,112 @@ exports.getDashboardStats = async (req, res) => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
+    // ── Core counts ──────────────────────────────────────────────
     const [
       totalUsers,
       totalOrders,
       totalPrescriptions,
       todayOrders,
       pendingOrders,
+      completedOrders,
+      cancelledOrders,
+      processingOrders,
       totalDoctors,
       totalTests,
+      totalPackages,
     ] = await Promise.all([
       User.countDocuments(),
       Order.countDocuments(),
       Prescription.countDocuments(),
       Order.countDocuments({ createdAt: { $gte: today } }),
       Order.countDocuments({ status: "pending" }),
+      Order.countDocuments({ status: "completed" }),
+      Order.countDocuments({ status: "cancelled" }),
+      Order.countDocuments({ status: "processing" }),
       Doctor.countDocuments(),
       Test.countDocuments(),
+      Package.countDocuments(),
     ]);
 
+    // ── Total revenue (completed payments) ───────────────────────
     const revenue = await Order.aggregate([
       { $match: { "payment.status": "completed" } },
       { $group: { _id: null, total: { $sum: "$finalAmount" } } },
     ]);
+
+    // ── Revenue last 7 days ──────────────────────────────────────
+    const sevenDaysAgo = new Date();
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
+    sevenDaysAgo.setHours(0, 0, 0, 0);
+
+    const revenueByDay = await Order.aggregate([
+      {
+        $match: {
+          createdAt: { $gte: sevenDaysAgo },
+          "payment.status": "completed",
+        },
+      },
+      {
+        $group: {
+          _id: {
+            $dateToString: { format: "%Y-%m-%d", date: "$createdAt" },
+          },
+          revenue: { $sum: "$finalAmount" },
+          orders: { $sum: 1 },
+        },
+      },
+      { $sort: { _id: 1 } },
+    ]);
+
+    // Fill in missing days with 0
+    const revenueChartLabels = [];
+    const revenueChartData = [];
+    const ordersChartData = [];
+    const dayMap = {};
+    revenueByDay.forEach((d) => { dayMap[d._id] = d; });
+
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const key = d.toISOString().slice(0, 10);
+      const label = d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric" });
+      revenueChartLabels.push(label);
+      revenueChartData.push(dayMap[key]?.revenue || 0);
+      ordersChartData.push(dayMap[key]?.orders || 0);
+    }
+
+    // ── Order status distribution ────────────────────────────────
+    const orderStatusChart = {
+      labels: ["Completed", "Processing", "Pending", "Cancelled"],
+      data: [completedOrders, processingOrders, pendingOrders, cancelledOrders],
+    };
+
+    // ── Top 5 tests by order count ───────────────────────────────
+    const topTestsRaw = await Order.aggregate([
+      { $unwind: "$items" },
+      { $match: { "items.itemType": "test" } },
+      {
+        $group: {
+          _id: "$items.itemId",
+          name: { $first: "$items.name" },
+          count: { $sum: "$items.quantity" },
+        },
+      },
+      { $sort: { count: -1 } },
+      { $limit: 5 },
+    ]);
+
+    const topTestsChart = {
+      labels: topTestsRaw.map((t) => t.name || "Unknown"),
+      data: topTestsRaw.map((t) => t.count),
+    };
+
+    // ── Recent orders ────────────────────────────────────────────
+    const recentOrders = await Order.find()
+      .sort({ createdAt: -1 })
+      .limit(5)
+      .populate("user", "phoneNumber fullName")
+      .lean();
 
     res.status(200).json({
       success: true,
@@ -2484,10 +2568,31 @@ exports.getDashboardStats = async (req, res) => {
         totalPrescriptions,
         todayOrders,
         pendingOrders,
+        completedOrders,
+        cancelledOrders,
+        processingOrders,
         totalDoctors,
         totalTests,
+        totalPackages,
         totalRevenue: revenue[0]?.total || 0,
       },
+      charts: {
+        revenue: {
+          labels: revenueChartLabels,
+          revenue: revenueChartData,
+          orders: ordersChartData,
+        },
+        orderStatus: orderStatusChart,
+        topTests: topTestsChart,
+      },
+      recentOrders: recentOrders.map((o) => ({
+        id: o._id,
+        orderId: o.orderId,
+        user: o.user?.phoneNumber || o.customerInfo?.phone || "Guest",
+        amount: o.finalAmount || 0,
+        status: o.status,
+        date: o.createdAt,
+      })),
     });
   } catch (error) {
     res.status(500).json({
@@ -2497,6 +2602,7 @@ exports.getDashboardStats = async (req, res) => {
     });
   }
 };
+
 
 // ==================== ORDER MANAGEMENT ====================
 exports.getLatestOrderByPhone = async (req, res) => {
