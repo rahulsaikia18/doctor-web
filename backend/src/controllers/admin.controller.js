@@ -2740,7 +2740,14 @@ exports.uploadReport = async (req, res) => {
 
       let order = await Order.findOne({ user: user._id }).sort({ createdAt: -1 });
       if (!order) {
+        const generateOrderId = () => {
+          const timestamp = Date.now().toString();
+          const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+          return `ORD${timestamp}${random}`;
+        };
+        
         order = new Order({
+          orderId: generateOrderId(),
           user: user._id,
           totalAmount: 0,
           finalAmount: 0,
