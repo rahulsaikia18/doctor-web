@@ -332,7 +332,7 @@ export default function CartPage() {
 
           {/* ─── Why Choose Us ─── */}
           <div className="mt-10 mb-4 bg-white rounded-2xl border border-gray-100 shadow-sm px-6 py-8">
-            <h2 className="text-center text-xl font-bold text-gray-800 mb-8">Why Choose Dupleix Diagnostic center?</h2>
+            <h2 className="text-center text-xl font-bold text-gray-800 mb-8">Why Choose Dupleix Diagnostic Centre?</h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
               {/* Card 1 */}
               <div className="flex flex-col items-center text-center gap-3">

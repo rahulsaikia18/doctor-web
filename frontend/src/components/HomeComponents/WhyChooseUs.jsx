@@ -88,7 +88,7 @@ function WhyChooseUs() {
         {/* Header */}
         <div className="text-center mb-10">
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
-            Why Choose <span className="text-blue-900">Dupleix Diagnostic center</span>
+            Why Choose <span className="text-blue-900">Dupleix Diagnostic Centre</span>
           </h2>
           <p className="text-gray-600 text-sm max-w-2xl mx-auto">
             Delivering excellence in diagnostic healthcare services nationwide

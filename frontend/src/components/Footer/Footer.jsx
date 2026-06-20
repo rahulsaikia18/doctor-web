@@ -68,7 +68,7 @@ function Footer() {
                 <span className="text-lg font-bold">D</span>
               </div>
               <div>
-                <h3 className="text-xl font-bold">Dupleix Diagnostic center</h3>
+                <h3 className="text-xl font-bold">Dupleix Diagnostic Centre</h3>
                 <p className="text-gray-400 text-sm">Trusted Diagnostics</p>
               </div>
             </div>
@@ -170,7 +170,7 @@ function Footer() {
           <div className="flex flex-col md:flex-row md:items-center justify-between space-y-4 md:space-y-0">
             {/* Copyright */}
             <div className="text-gray-400 text-sm">
-              © {currentYear} Dupleix Diagnostic center. All Rights Reserved | 
+              © {currentYear} Dupleix Diagnostic Centre. All Rights Reserved | 
               <a href="#" className="hover:text-white ml-1 transition-colors">Unsubscribe</a>
             </div>
 

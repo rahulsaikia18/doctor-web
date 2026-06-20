@@ -237,10 +237,10 @@ function Navbar() {
           <div className="flex justify-between items-center h-20">
             {/* Logo */}
             <div className="flex-shrink-0 flex items-center cursor-pointer" onClick={() => navigate("/")}>
-              <img src={logo} alt="Dupleix Diagnostic center" className="h-12 w-auto mr-3 rounded" />
+              <img src={logo} alt="Dupleix Diagnostic Centre" className="h-12 w-auto mr-3 rounded" />
               <div className="flex flex-col drop-shadow-sm">
                 <span className="text-xl font-bold text-gray-900 leading-tight">Dupleix</span>
-                <span className="text-xs font-semibold text-blue-700 tracking-wider uppercase">Diagnostic center</span>
+                <span className="text-xs font-semibold text-blue-700 tracking-wider uppercase">Diagnostic Centre</span>
               </div>
             </div>
 

@@ -79,7 +79,7 @@ export default function PrescriptionModal() {
             </div>
             <div>
               <h2 className="text-gray-900 font-extrabold text-xl leading-tight">Upload Prescription</h2>
-              <p className="text-gray-500 text-sm font-medium">Dupleix Diagnostic center</p>
+              <p className="text-gray-500 text-sm font-medium">Dupleix Diagnostic Centre</p>
             </div>
           </div>
           <button onClick={close} className="p-2.5 rounded-full bg-gray-50 hover:bg-gray-100 text-gray-500 hover:text-gray-700 transition-colors border border-gray-100 shrink-0">

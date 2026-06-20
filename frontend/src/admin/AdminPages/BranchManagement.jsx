@@ -53,7 +53,7 @@ export default function BranchManagement() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2"><MapPin className="h-6 w-6 text-blue-600" /> Branch Management</h1>
-          <p className="text-gray-500 text-sm mt-1">Manage your diagnostic center locations</p>
+          <p className="text-gray-500 text-sm mt-1">Manage your Diagnostic Centre locations</p>
         </div>
         <button onClick={() => { setForm(empty); setEditId(null); setShowForm(true); }} className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors shadow-md">
           <Plus className="h-4 w-4" /> Add Branch
@@ -83,7 +83,7 @@ export default function BranchManagement() {
         <div className="text-center py-20 bg-white rounded-2xl border border-gray-100">
           <MapPin className="h-16 w-16 text-gray-300 mx-auto mb-4" />
           <h3 className="text-xl font-bold text-gray-400 mb-2">No branches yet</h3>
-          <p className="text-gray-400 mb-6">Add your first diagnostic center branch</p>
+          <p className="text-gray-400 mb-6">Add your first Diagnostic Centre branch</p>
           <button onClick={() => setShowForm(true)} className="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors">Add First Branch</button>
         </div>
       ) : (

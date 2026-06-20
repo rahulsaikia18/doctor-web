@@ -265,7 +265,7 @@ function HomeCollection() {
                           </div>
                         </div>
                         <span className="text-[11px] font-medium text-gray-600 leading-snug">
-                          I authorize Dupleix Diagnostic center to contact me via phone calls, email, SMS or WhatsApp.
+                          I authorize Dupleix Diagnostic Centre to contact me via phone calls, email, SMS or WhatsApp.
                         </span>
                       </label>
                     </div>

@@ -192,7 +192,7 @@ const AuthModal = () => {
         {/* Header */}
         <div className="text-center mb-6 relative z-10">
           <div className="mx-auto h-16 w-auto flex items-center justify-center mb-4">
-            <img src={logo} alt="Dupleix Diagnostic center" className="h-full w-auto rounded-lg drop-shadow-sm" />
+            <img src={logo} alt="Dupleix Diagnostic Centre" className="h-full w-auto rounded-lg drop-shadow-sm" />
           </div>
           <h2 className="text-2xl font-extrabold text-gray-900 tracking-tight">
             Dupleix Diagnostics

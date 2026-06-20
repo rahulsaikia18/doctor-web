@@ -135,7 +135,7 @@ const AboutUs = () => {
                 </div>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 leading-tight">
                   Dupleix<br />
-                  <span className="text-blue-300">Diagnostic center</span>
+                  <span className="text-blue-300">Diagnostic Centre</span>
                 </h1>
                 <p className="text-xl text-blue-100 italic font-medium mb-4">"Bharosa sahi jaanch ka"</p>
                 <p className="text-blue-100 text-lg leading-relaxed mb-8">
@@ -157,7 +157,7 @@ const AboutUs = () => {
               <div>
                 <img
                   src="https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/aboutbanner.png"
-                  alt="Dupleix Diagnostic center"
+                  alt="Dupleix Diagnostic Centre"
                   className="rounded-3xl shadow-2xl w-full h-auto ring-4 ring-white/10"
                   loading="lazy"
                   onError={e => { e.target.style.display = 'none'; }}
@@ -355,7 +355,7 @@ const AboutUs = () => {
               Continuing Our Legacy of Trust
             </h2>
             <p className="text-blue-100 text-lg leading-relaxed mb-8">
-              At Dupleix Diagnostic center, we believe that accurate diagnostics form the foundation of good healthcare. With every test we conduct, we uphold our promise of reliability, accessibility, and excellence.
+              At Dupleix Diagnostic Centre, we believe that accurate diagnostics form the foundation of good healthcare. With every test we conduct, we uphold our promise of reliability, accessibility, and excellence.
             </p>
             <blockquote className="text-blue-200 text-xl italic font-medium">
               "Your health is our priority. Your trust is our commitment."

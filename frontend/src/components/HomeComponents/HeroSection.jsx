@@ -10,7 +10,7 @@ const slides = [
   {
     id: 0,
     image: heroBg,
-    badge:    'Trusted Diagnostic center in Eastern India',
+    badge:    'Trusted Diagnostic Centre in Eastern India',
     heading1: "India's Leading",
     heading2: 'Diagnostics center.',
     sub:      'Book top-quality lab tests and health packages from the comfort of your home. Experience fast, reliable, and secure digital health services.',
