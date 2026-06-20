@@ -25,7 +25,8 @@ const initialState = loadCartState();
 
 const calculateTotal = (items) => {
   return items.reduce((total, item) => {
-    return total + (item.price || 0) * (item.quantity || 1);
+    const priceNum = Number(String(item.price || 0).replace(/[^0-9.-]+/g, "")) || 0;
+    return total + priceNum * (item.quantity || 1);
   }, 0);
 };
 

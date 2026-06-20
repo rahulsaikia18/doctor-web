@@ -43,7 +43,7 @@ export default function PackageDetails() {
 
   const handleAddToCart = () => {
     if (!isAuthenticated) { dispatch(openAuthModal()); toast.error("Please sign in to add to cart"); return; }
-    dispatch(addToCart({ id: pkg.id || pkg._id, type: "package", name: pkg.name, price: pkg.price, image: pkg.image }));
+    dispatch(addToCart({ id: pkg.id || pkg._id, type: "package", name: pkg.name, price: pkg.discountedPrice || pkg.price, image: pkg.image }));
     setAdded(true);
     toast.success(`${pkg.name} added to cart!`);
     setTimeout(() => setAdded(false), 2000);

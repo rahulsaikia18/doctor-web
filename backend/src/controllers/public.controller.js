@@ -522,6 +522,8 @@ exports.getPopularPackages = async (req, res) => {
         gender: pkg.suitableFor?.join(', ') || 'Male, Female',
         originalPrice: formatIndianRupee(pkg.originalPrice),
         discountedPrice: formatIndianRupee(pkg.price),
+        price: pkg.price || 0,
+        originalPriceNum: pkg.originalPrice || 0,
         discount: discountPercentage,
         link: `/package/${pkg._id}`
       };

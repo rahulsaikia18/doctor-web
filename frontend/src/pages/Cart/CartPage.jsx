@@ -220,7 +220,7 @@ export default function CartPage() {
                             <Plus className="h-3 w-3" />
                           </button>
                         </div>
-                        <p className="text-xl font-extrabold text-blue-600">₹{((item.price || 0) * item.quantity).toLocaleString('en-IN')}</p>
+                        <p className="text-xl font-extrabold text-blue-600">₹{((Number(String(item.price || 0).replace(/[^0-9.-]+/g, "")) || 0) * item.quantity).toLocaleString('en-IN')}</p>
                       </div>
                     </div>
                   </div>
