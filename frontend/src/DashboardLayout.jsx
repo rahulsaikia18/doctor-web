@@ -145,9 +145,9 @@ function DashboardLayout() {
     <div className="min-h-screen flex flex-col bg-gray-50">
       <Navbar />
 
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1 overflow-hidden pt-20 lg:pt-40">
         {/* Desktop Sidebar (always visible lg+) */}
-        <div className="hidden lg:flex lg:flex-col lg:w-64 lg:flex-shrink-0 sticky top-0 h-[calc(100vh-64px)]">
+        <div className="hidden lg:flex lg:flex-col lg:w-64 lg:flex-shrink-0 sticky top-0 h-[calc(100vh-80px)] lg:h-[calc(100vh-160px)]">
           <Sidebar />
         </div>
 
