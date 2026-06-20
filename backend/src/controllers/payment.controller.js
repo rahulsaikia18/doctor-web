@@ -7,7 +7,7 @@ const cashfreeService = require('../services/cashfree.service');
 
 exports.createOrder = async (req, res) => {
   try {
-    const { items, address, schedule, member, couponCode } = req.body;
+    const { items, address, schedule, member, couponCode, customerName, customerPhone } = req.body;
     
     // Validate items
     if (!items || !Array.isArray(items) || items.length === 0) {
@@ -74,6 +74,11 @@ exports.createOrder = async (req, res) => {
       address: address || {},
       schedule,
       member,
+      customerInfo: {
+        name: customerName || req.user.name || '',
+        phone: customerPhone || req.user.phoneNumber || '',
+        email: req.user.email || ''
+      },
       status: 'pending',
       payment: {
         method: 'razorpay',

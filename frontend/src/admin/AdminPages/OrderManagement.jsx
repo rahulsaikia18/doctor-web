@@ -77,7 +77,7 @@ const OrderManagement = () => {
         const total = response.data.total;
         const pending = response.data.orders.filter(o => o.status === 'pending').length;
         const revenue = response.data.orders
-          .filter(o => o.payment?.status === 'completed')
+          .filter(o => o.status !== 'cancelled')
           .reduce((sum, o) => sum + (o.finalAmount || 0), 0);
         const avg = total > 0 ? revenue / total : 0;
 
@@ -126,6 +126,8 @@ const OrderManagement = () => {
       // Search filter
       const matchesSearch = searchTerm === '' ||
         order.orderId?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        order.customerInfo?.phone?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        order.customerInfo?.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
         order.user?.phoneNumber?.toLowerCase().includes(searchTerm.toLowerCase()) ||
         order.user?.fullName?.toLowerCase().includes(searchTerm.toLowerCase());
 
@@ -357,8 +359,8 @@ const OrderManagement = () => {
                         <div className="text-xs text-gray-500">{formatDate(order.createdAt)}</div>
                       </td>
                       <td className="px-6 py-4">
-                        <div className="text-sm text-gray-900">{order.user?.fullName || 'N/A'}</div>
-                        <div className="text-xs text-gray-500">{order.user?.phoneNumber}</div>
+                        <div className="text-sm text-gray-900">{order.customerInfo?.name || order.user?.fullName || 'N/A'}</div>
+                        <div className="text-xs text-gray-500">{order.customerInfo?.phone || order.user?.phoneNumber || 'N/A'}</div>
                       </td>
                       <td className="px-6 py-4">
                         <div className="text-sm font-medium text-gray-900">{formatCurrency(order.finalAmount)}</div>
@@ -458,9 +460,9 @@ const OrderManagement = () => {
                   </div>
                   <div className="bg-gray-50 p-4 rounded">
                     <h3 className="text-sm font-medium text-gray-500 mb-2">Customer</h3>
-                    <p><span className="font-medium">Name:</span> {selectedOrder.user?.fullName || 'N/A'}</p>
-                    <p><span className="font-medium">Phone:</span> {selectedOrder.user?.phoneNumber}</p>
-                    <p><span className="font-medium">Email:</span> {selectedOrder.user?.email || 'N/A'}</p>
+                    <p><span className="font-medium">Name:</span> {selectedOrder.customerInfo?.name || selectedOrder.user?.fullName || 'N/A'}</p>
+                    <p><span className="font-medium">Phone:</span> {selectedOrder.customerInfo?.phone || selectedOrder.user?.phoneNumber || 'N/A'}</p>
+                    <p><span className="font-medium">Email:</span> {selectedOrder.customerInfo?.email || selectedOrder.user?.email || 'N/A'}</p>
                   </div>
                   <div className="bg-gray-50 p-4 rounded">
                     <h3 className="text-sm font-medium text-gray-500 mb-2">Payment</h3>

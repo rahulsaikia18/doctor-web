@@ -2482,7 +2482,7 @@ exports.getDashboardStats = async (req, res) => {
 
     // ── Total revenue (completed payments) ───────────────────────
     const revenue = await Order.aggregate([
-      { $match: { "payment.status": "completed" } },
+      { $match: { "status": { $ne: "cancelled" } } },
       { $group: { _id: null, total: { $sum: "$finalAmount" } } },
     ]);
 
@@ -2495,7 +2495,7 @@ exports.getDashboardStats = async (req, res) => {
       {
         $match: {
           createdAt: { $gte: sevenDaysAgo },
-          "payment.status": "completed",
+          "status": { $ne: "cancelled" },
         },
       },
       {

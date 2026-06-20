@@ -18,6 +18,11 @@ const orderSchema = new mongoose.Schema({
     age: Number,
     gender: String
   },
+  customerInfo: {
+    name: String,
+    phone: String,
+    email: String
+  },
   items: [{
     itemType: {
       type: String,
