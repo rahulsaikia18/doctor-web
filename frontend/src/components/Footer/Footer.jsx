@@ -103,7 +103,7 @@ function Footer() {
                 <Phone className="h-5 w-5 text-blue-400 mt-0.5" />
                 <div>
                   <div className="font-medium">Call Us</div>
-                  <div className="text-gray-400 text-sm">+91 90514 89197</div>
+                  <div className="text-gray-400 text-sm">9831188370 / 8777528391</div>
                 </div>
               </div>
               
@@ -120,17 +120,26 @@ function Footer() {
                 </div>
               </div>
 
-              <div className="flex items-start space-x-3">
-                <MapPin className="h-5 w-5 text-blue-400 mt-0.5" />
-                <div>
-                  <div className="font-medium">Radiology Test Available in</div>
-                  <div className="text-gray-400 text-sm">
-                    {cities.map((city, index) => (
-                      <span key={city}>
-                        {city}
-                        {index < cities.length - 1 && ', '}
-                      </span>
-                    ))}
+              <div className="flex flex-col space-y-4">
+                <div className="flex items-start space-x-3">
+                  <MapPin className="h-5 w-5 text-blue-400 mt-1 flex-shrink-0" />
+                  <div>
+                    <div className="font-medium text-white mb-1">Imaging centre available in</div>
+                    <div className="text-gray-400 text-sm leading-relaxed">
+                      Pearabagan, Dutta Bagan Road,<br />
+                      Chinsurah, Hooghly-712103
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-3">
+                  <MapPin className="h-5 w-5 text-blue-400 mt-1 flex-shrink-0" />
+                  <div>
+                    <div className="font-medium text-white mb-1">Diagnostic Centre available in</div>
+                    <div className="text-gray-400 text-sm leading-relaxed">
+                      Hari Dham Lane Akhan Bazar,<br />
+                      Chinsurah, Hooghly-712101
+                    </div>
                   </div>
                 </div>
               </div>

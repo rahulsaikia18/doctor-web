@@ -11,7 +11,7 @@ const FloatingSupport = () => {
       name: 'WhatsApp',
       icon: <i className="fab fa-whatsapp text-2xl"></i>,
       color: 'bg-green-500 hover:bg-green-600',
-      href: 'https://wa.me/919051489197', // Replace with actual WhatsApp number
+      href: 'https://wa.me/919831188370', // Replace with actual WhatsApp number
       textColor: 'text-white'
     },
     {

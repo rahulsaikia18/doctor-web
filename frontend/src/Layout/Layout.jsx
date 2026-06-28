@@ -6,7 +6,7 @@ import Navbar from "../components/Navbar/Navbar";
 function Layout({ children }) {
   const handleWhatsAppClick = () => {
     // Replace with your actual WhatsApp number
-    const phoneNumber = "+91000000000"; // Example Indian number
+    const phoneNumber = "919831188370"; // Example Indian number
     const message =
       "Hello! I would like to know more about your diagnostic services.";
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;

@@ -143,11 +143,11 @@ function Navbar() {
   }, [isMobileMenuOpen]);
 
   const handleCall = () => {
-    window.open("tel:+919051489197");
+    window.open("tel:+919831188370");
   };
 
   const handleSupport = () => {
-    window.open("https://wa.me/919051489197", "_blank");
+    window.open("https://wa.me/919831188370", "_blank");
   };
 
   const toggleLanguage = () => {
@@ -216,7 +216,7 @@ function Navbar() {
             </span>
             <span className="flex items-center space-x-2">
               <Phone className="h-4 w-4 text-blue-600" />
-              <span className="font-medium">Emergency: +91 90514 89197</span>
+              <span className="font-medium">Emergency: 9831188370 / 8777528391</span>
             </span>
           </div>
           <div className="flex items-center space-x-6">
@@ -569,7 +569,7 @@ function Navbar() {
             className="flex items-center justify-center space-x-2 w-full p-3.5 bg-green-500/90 backdrop-blur-md hover:bg-green-600 text-white rounded-xl font-bold transition-colors shadow-lg shadow-green-500/30 border border-green-500/50"
           >
             <Phone className="h-5 w-5" />
-            <span>Call +91-234-567-890</span>
+            <span>Call 9831188370 / 8777528391</span>
           </button>
         </div>
       </div>
