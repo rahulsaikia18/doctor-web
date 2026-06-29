@@ -24,38 +24,39 @@ const missionPillars = [
 
 const boardMembers = [
   {
-    name: "Dr. Sushil Shah",
-    designation: "Founder & Chairman",
-    image: "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/sushil.png",
-    description: "Pioneer in Indian diagnostics industry with over 4 decades of experience in clinical excellence.",
+    name: "Sujit Sen",
+    designation: "Founder and Chairman",
+    image: "",
+    description: "Leading the diagnostic center with a foundational vision for accessible, high-quality healthcare.",
   },
   {
-    name: "Mr. Ashutosh Raghuvanshi",
-    designation: "CEO & Managing Director",
-    image: "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/ashutosh.png",
-    description: "Leading healthcare transformation with strategic vision and operational expertise.",
+    name: "Subham Sen",
+    designation: "CEO",
+    image: "",
+    description: "Driving operational excellence and strategic vision across all branches.",
   },
   {
-    name: "Dr. Kunal Sarkar",
-    designation: "Medical Director",
-    image: "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/kunal.png",
-    description: "Renowned cardiologist ensuring clinical excellence across all diagnostic verticals.",
+    name: "Sujit Sen",
+    designation: "MD",
+    image: "",
+    description: "Ensuring clinical excellence and pioneering specialized care.",
   },
   {
-    name: "Dr. Aarti Shah",
-    designation: "Director — Operations",
-    image: "https://pathkindwebsiteprod.blob.core.windows.net/websiteprod/assets/img/aarti.png",
-    description: "Driving operational efficiency and maintaining gold-standard quality benchmarks.",
+    name: "Pratima Sen",
+    designation: "Medical Director and Operations Director",
+    image: "",
+    description: "Maintaining gold-standard quality benchmarks and robust digital transformations.",
   },
 ];
 
 const milestones = [
-  { year: "1996", title: "Foundation", description: "Started as a single diagnostic lab in Mumbai with a vision for accessible healthcare.", icon: Heart },
-  { year: "2005", title: "Expansion", description: "Launched our pioneering franchise model to reach smaller cities and towns.", icon: Globe },
-  { year: "2012", title: "Technology", description: "Implemented a fully integrated LIMS system across all our network labs.", icon: Zap },
-  { year: "2018", title: "Digital First", description: "Launched our online booking & digital report delivery platform.", icon: Clock },
-  { year: "2021", title: "Pan-India", description: "Reached 500+ collection centers serving millions of patients across India.", icon: Building2 },
-  { year: "2023", title: "AI Diagnostics", description: "Launched AI-assisted diagnostics for faster, smarter health insights.", icon: Microscope },
+  { year: "1995", title: "Foundation", description: "Established our first diagnostic center with a foundational vision for accessible, high-quality healthcare by Our Founder Mr. Sujit Sen", icon: Heart },
+  { year: "2005", title: "Service Excellence", description: "Launched professional home collection services and upgraded our infrastructure with advanced semi-automatic analyzers to enhance testing accuracy.", icon: Globe },
+  { year: "2019", title: "Specialized Care", description: "Expanded our clinical capabilities by introducing specialized in-house testing, including EEG and NCV services.", icon: Zap },
+  { year: "2023", title: "Comprehensive Imaging & Expansion", description: "Inaugurated our second branch, reinforcing our commitment to operational excellence, while simultaneously launching comprehensive in-house X-ray imaging services.", icon: Building2 },
+  { year: "2025", title: "Operational Integration", description: "Implemented a fully integrated Laboratory Information Management System (LIMS) across all locations to streamline patient data and laboratory efficiency.", icon: Clock },
+  { year: "2026", title: "Digital Transformation", description: "Launched our robust online booking platform and instant digital report delivery system to provide a seamless, patient-first experience.", icon: Microscope },
+  { year: "2027", title: "The Future of Diagnostics", description: "Coming Soon: We are pioneering AI-assisted diagnostics to deliver faster, smarter, and more precise health insights for our community.", icon: Target },
 ];
 
 const whyChooseUs = [
@@ -299,7 +300,7 @@ const AboutUs = () => {
               <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Our Story</span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2 mb-4">Our Journey</h2>
               <p className="text-gray-500 max-w-2xl mx-auto">
-                From a humble beginning to becoming one of India's most trusted diagnostic chains.
+                From a humble beginning to becoming one of West Bengal's most trusted diagnostic chains.
               </p>
             </div>
 
