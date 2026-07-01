@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { CheckCircle, ShieldCheck, Clock, FileText, MessageCircle, Phone, MessageSquare, ChevronLeft, ChevronRight, Home, Plus } from 'lucide-react';
+import axios from 'axios';
+import { AppUrl } from '../../lib/AppUrl';
 import heroBg  from '../../assets/hero.png';
 import slide2  from '../../assets/hero_slide_2.png';
 import slide3  from '../../assets/hero_slide_3.png';
@@ -47,6 +49,21 @@ function HeroSection() {
   const [current, setCurrent]   = useState(0);
   const [animDir, setAnimDir]   = useState(''); // 'slide-in-right' | 'slide-in-left'
   const [visible, setVisible]   = useState(true);
+  const [heroBannerText, setHeroBannerText] = useState('Book Online to Avail Flat 10% OFF Now');
+
+  useEffect(() => {
+    const fetchSettings = async () => {
+      try {
+        const res = await axios.get(`${AppUrl}/api/public/settings`);
+        if (res.data.success && res.data.data?.heroBannerText) {
+          setHeroBannerText(res.data.data.heroBannerText);
+        }
+      } catch (error) {
+        console.error('Error fetching settings:', error);
+      }
+    };
+    fetchSettings();
+  }, []);
 
   /* ── helper: transition to a new slide ─────────────────────────── */
   const goTo = useCallback((next, direction = 'left') => {
@@ -131,7 +148,7 @@ function HeroSection() {
         {/* ── Desktop floating socials (right) ─────────────────────── */}
         <div className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 flex-col items-end space-y-4 z-20">
           <button
-            onClick={() => window.open(`https://wa.me/+91000000000?text=${encodeURIComponent('Hello! I would like to know more about your diagnostic services.')}`, '_blank')}
+            onClick={() => window.open(`https://wa.me/919831188370?text=${encodeURIComponent('Hello! I would like to know more about your diagnostic services.')}`, '_blank')}
             className="flex items-center justify-end bg-green-500 hover:bg-green-600 rounded-full shadow-lg transition-all duration-300 w-14 hover:w-44 group overflow-hidden whitespace-nowrap text-white h-14"
           >
             <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-semibold pl-4">WhatsApp Us</span>
@@ -141,7 +158,7 @@ function HeroSection() {
           </button>
 
           <button
-            onClick={() => window.open('tel:+1234567890')}
+            onClick={() => window.open('tel:919831188370')}
             className="flex items-center justify-end bg-blue-600 hover:bg-blue-700 rounded-full shadow-lg transition-all duration-300 w-14 hover:w-40 group overflow-hidden whitespace-nowrap text-white h-14"
           >
             <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-semibold pl-4">Call Us Now</span>
@@ -151,7 +168,7 @@ function HeroSection() {
           </button>
 
           <button
-            onClick={() => {}}
+            onClick={() => window.open('sms:919831188370')}
             className="flex items-center justify-end bg-purple-600 hover:bg-purple-700 rounded-full shadow-lg transition-all duration-300 w-14 hover:w-40 group overflow-hidden whitespace-nowrap text-white h-14"
           >
             <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-semibold pl-4">Live Support</span>
@@ -176,7 +193,7 @@ function HeroSection() {
                     %
                   </div>
                   <div className="flex-1">
-                    <h4 className="text-white font-bold text-sm leading-snug mb-1.5">Book Online to Avail Flat 10% OFF Now</h4>
+                    <h4 className="text-white font-bold text-sm leading-snug mb-1.5">{heroBannerText}</h4>
                     <hr className="border-white/20 mb-1.5" />
                     <p className="text-blue-100 text-[11px] leading-tight">Coupon Auto Applied on checkout</p>
                   </div>
@@ -218,21 +235,21 @@ function HeroSection() {
               {/* Mobile socials */}
               <div className="flex md:hidden flex-wrap gap-3 mb-8">
                 <button
-                  onClick={() => window.open(`https://wa.me/+91000000000?text=${encodeURIComponent('Hello! I would like to know more about your diagnostic services.')}`, '_blank')}
+                  onClick={() => window.open(`https://wa.me/919831188370?text=${encodeURIComponent('Hello! I would like to know more about your diagnostic services.')}`, '_blank')}
                   className="flex items-center bg-green-500 hover:bg-green-600 rounded-full shadow-lg px-4 py-2.5 text-white"
                 >
                   <MessageCircle className="h-4 w-4 mr-2" />
                   <span className="font-semibold text-sm">WhatsApp</span>
                 </button>
                 <button
-                  onClick={() => window.open('tel:+1234567890')}
+                  onClick={() => window.open('tel:919831188370')}
                   className="flex items-center bg-blue-600 hover:bg-blue-700 rounded-full shadow-lg px-4 py-2.5 text-white"
                 >
                   <Phone className="h-4 w-4 mr-2" />
                   <span className="font-semibold text-sm">Call Us</span>
                 </button>
                 <button
-                  onClick={() => {}}
+                  onClick={() => window.open('sms:919831188370')}
                   className="flex items-center bg-purple-600 hover:bg-purple-700 rounded-full shadow-lg px-4 py-2.5 text-white"
                 >
                   <MessageSquare className="h-4 w-4 mr-2" />

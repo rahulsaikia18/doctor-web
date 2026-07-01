@@ -106,7 +106,8 @@ const menuItems = [
     title: 'Content',
     icon: BookOpen,
     children: [
-      { title: 'Blogs', path: '/admin/blogs' }
+      { title: 'Blogs', path: '/admin/blogs' },
+      { title: 'Home Content', path: '/admin/content/home' }
     ]
   },
   // {

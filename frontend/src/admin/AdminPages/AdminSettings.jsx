@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Settings, Bell, Shield, Globe, Palette, Save, RefreshCw } from 'lucide-react';
 import toast from 'react-hot-toast';
+import axios from 'axios';
+import { AppUrl } from '../../lib/AppUrl';
 
 const SettingsSection = ({ title, icon: Icon, children }) => (
   <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
@@ -62,13 +64,34 @@ const AdminSettings = () => {
 
   const [saving, setSaving] = useState(false);
 
+  useEffect(() => {
+    fetchSettings();
+  }, []);
+
+  const fetchSettings = async () => {
+    try {
+      const token = localStorage.getItem('token');
+      const res = await axios.get(`${AppUrl}/api/admin/settings`, { headers: { Authorization: `Bearer ${token}` } });
+      if (res.data.success && res.data.data) {
+        setSettings(prev => ({ ...prev, ...res.data.data }));
+      }
+    } catch (error) {
+      console.error('Error fetching settings:', error);
+    }
+  };
+
   const update = (key, val) => setSettings(prev => ({ ...prev, [key]: val }));
 
   const handleSave = async () => {
     setSaving(true);
-    await new Promise(r => setTimeout(r, 800));
+    try {
+      const token = localStorage.getItem('token');
+      await axios.put(`${AppUrl}/api/admin/settings/multiple`, settings, { headers: { Authorization: `Bearer ${token}` } });
+      toast.success('Settings saved successfully!');
+    } catch (error) {
+      toast.error('Failed to save settings');
+    }
     setSaving(false);
-    toast.success('Settings saved successfully!');
   };
 
   return (
@@ -119,7 +142,7 @@ const AdminSettings = () => {
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             />
           </div>
-          <div className="pt-2 border-t border-gray-100">
+          <div className="pt-4 border-t border-gray-100">
             <ToggleSwitch
               label="Maintenance Mode"
               description="Temporarily disable the site for maintenance. Users will see a maintenance page."

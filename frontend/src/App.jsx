@@ -53,6 +53,7 @@ import ManageBlogs from "./admin/AdminPages/ManageBlogs";
 import AdminSettings from "./admin/AdminPages/AdminSettings";
 import AdminProfile from "./admin/AdminPages/AdminProfile";
 import OrganManagement from "./admin/AdminPages/OrganManagement";
+import AdminContentHome from "./admin/AdminPages/AdminContentHome";
 import TestDetails from "./pages/TestAndPackages/TestDetails";
 import SeoTestInfo from "./pages/SeoTestInfo";
 import PackageDetails from "./pages/TestAndPackages/PackageDetails";
@@ -127,8 +128,8 @@ function AppContent() {
           <Route path="/admin/content/about" element={<AdminContentAbout />} />
           <Route path="/admin/content/testimonials" element={<AdminContentTestimonials />} />
           <Route path="/admin/organs" element={<OrganManagement />} />
-          {/* <Route path="/admin/content/legal" element={<AdminContentLegal />} />
-          <Route path="/admin/content/home" element={<AdminContentHome />} /> */}
+          <Route path="/admin/content/home" element={<AdminContentHome />} />
+          {/* <Route path="/admin/content/legal" element={<AdminContentLegal />} /> */}
         </Route>
 
         <Route path="*" element={<NotFound />} />

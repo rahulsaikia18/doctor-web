@@ -151,4 +151,10 @@ router.get('/blogs', blogController.getAllBlogsAdmin);
 router.put('/blogs/:id', upload.single('blogImage'), blogController.updateBlog);
 router.delete('/blogs/:id', blogController.deleteBlog);
 
+// Settings Management
+const settingController = require('../controllers/setting.controller');
+router.get('/settings', settingController.getSettings);
+router.put('/settings', settingController.updateSetting);
+router.put('/settings/multiple', settingController.updateMultipleSettings);
+
 module.exports = router;

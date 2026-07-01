@@ -1,17 +1,32 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import { AppUrl } from '../../lib/AppUrl';
 import cmcImage from './img/cmc.jpeg';
 import isoImage from './img/iso.jpg';
 import udyamImage from './img/udyam.jpeg';
-import ukImage from './img/uk.jpeg';
 
 const certificates = [
   { id: 1, image: cmcImage,   alt: 'NABL Certificate',     title: 'NABL Certified',    desc: 'National Accreditation' },
   { id: 2, image: isoImage,   alt: 'ISO 9001 Certificate', title: 'ISO 9001:2015',     desc: 'Quality Management' },
   { id: 3, image: udyamImage, alt: 'Udyam Certificate',    title: 'Udyam Registered',  desc: 'Govt. of India' },
-  { id: 4, image: ukImage,    alt: 'UK Certificate',       title: 'UK Certification',  desc: 'International Standard' },
 ];
 
 function TrustBadges() {
+  const [trustedText, setTrustedText] = useState('Trusted & Certified');
+
+  useEffect(() => {
+    const fetchSettings = async () => {
+      try {
+        const res = await axios.get(`${AppUrl}/api/public/settings`);
+        if (res.data.success && res.data.data?.trustedCertifiedText) {
+          setTrustedText(res.data.data.trustedCertifiedText);
+        }
+      } catch (error) {
+        console.error('Error fetching settings:', error);
+      }
+    };
+    fetchSettings();
+  }, []);
   // Duplicate certificates for seamless infinite scroll
   const scrollItems = [...certificates, ...certificates];
 
@@ -38,7 +53,7 @@ function TrustBadges() {
             Our Credentials
           </span>
           <h2 className="text-3xl md:text-4xl font-extrabold text-gray-800 mb-4">
-            Trusted &amp; Certified
+            {trustedText}
           </h2>
           <p className="text-gray-500 max-w-md mx-auto text-sm md:text-base">
             Accredited by leading national and international bodies ensuring the highest quality standards.

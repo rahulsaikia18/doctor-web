@@ -75,4 +75,8 @@ router.post("/jobs/apply", upload.single("cv"), jobController.applyForJob);
 router.get("/blogs", blogController.getAllBlogs);
 router.get("/blogs/:id", blogController.getBlogById);
 
+// Settings
+const settingController = require('../controllers/setting.controller');
+router.get('/settings', settingController.getSettings);
+
 module.exports = router;
