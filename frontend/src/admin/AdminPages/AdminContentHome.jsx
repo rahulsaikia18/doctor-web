@@ -121,7 +121,7 @@ const AdminContentHome = () => {
           </div>
 
           {/* Trusted & Certified Text */}
-          <div className="pt-4 border-t border-gray-100">
+          {/* <div className="pt-4 border-t border-gray-100">
             <label className="block text-sm font-medium text-gray-700 mb-1">
               "Trusted & Certified" Section Heading
             </label>
@@ -134,9 +134,9 @@ const AdminContentHome = () => {
               onChange={e => update('trustedCertifiedText', e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
               placeholder="Trusted & Certified"
-            />
+            /> */}
             {/* Live preview */}
-            <div className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-gray-50 border border-gray-200 rounded-xl">
+            {/* <div className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-gray-50 border border-gray-200 rounded-xl">
               <ShieldCheck size={16} className="text-blue-500 flex-shrink-0" />
               <span className="text-gray-800 font-extrabold text-sm">
                 {settings.trustedCertifiedText || 'Trusted & Certified'}
@@ -145,7 +145,7 @@ const AdminContentHome = () => {
             <p className="text-xs text-gray-400 mt-1.5 flex items-center gap-1">
               <Eye size={11} /> Live preview above
             </p>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>
