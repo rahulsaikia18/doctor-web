@@ -154,7 +154,7 @@ export default function CartPage() {
         },
         theme: { color: '#2563EB' },
         handler: async function (response) {
-          // Payment successful — verify on backend
+          // Payment successful — verify signature on backend
           try {
             await axios.post(
               `${AppUrl}/api/payment/verify-payment`,
@@ -166,9 +166,10 @@ export default function CartPage() {
               },
               { headers: { Authorization: `Bearer ${token}` } }
             );
+            // Payment verified & order confirmed in DB — go straight to success
             dispatch(clearCart());
-            toast.success('🎉 Order confirmed! Redirecting...');
-            navigate(`/payment-success?order_id=${order.orderId}`);
+            toast.success('🎉 Payment successful! Booking confirmed.');
+            navigate('/booking-success');
           } catch (verifyErr) {
             console.error('Verification error:', verifyErr);
             toast.error('Payment was made but verification failed. Please contact support.');

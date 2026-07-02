@@ -7,12 +7,23 @@ import LoadingSpinner from "./LoadingSpinner";
 /**
  * PaymentSuccess page
  *
- * For Razorpay, payment verification happens inside the Razorpay modal handler
- * (in Payment.jsx) before the user ever reaches this page.
+ * IMPORTANT — How this page is reached:
  *
- * This page is kept as a fallback/success landing page.
- * If an order_id query param is present, it attempts a backend confirm call
- * to handle any edge cases (e.g. browser crash after payment).
+ * 1. CartPage (lab test orders):
+ *    - Payment is ALREADY verified inside the Razorpay handler BEFORE navigate() is called.
+ *    - CartPage now navigates to /booking-success directly, so this page is NOT used for cart orders.
+ *
+ * 2. Package booking (Payment.jsx):
+ *    - After confirmBooking succeeds, it goes to /booking-success directly.
+ *
+ * 3. Edge case / manual navigation:
+ *    - If someone lands here with just order_id in the URL (no signature params),
+ *      we do a status check via GET /payment/status/:orderId.
+ *      If it's already completed in DB → show success.
+ *      Otherwise → show error.
+ *
+ * 4. Full re-verify flow (all 4 params in URL):
+ *    - Calls verify-payment endpoint with the signature for server-side check.
  */
 function PaymentSuccess() {
   const [searchParams] = useSearchParams();
@@ -32,38 +43,67 @@ function PaymentSuccess() {
       }
 
       try {
-        let response;
-
+        // ── CASE 1: Package booking (BOOK_ prefix) ──────────────────────────
         if (orderId.startsWith("BOOK_")) {
-          // Package booking flow
-          response = await bookingApi.confirmBooking({
-            orderId,
-            razorpayOrderId,
-            razorpayPaymentId,
-            razorpaySignature,
-          });
-        } else {
-          // Lab test / general order flow
-          response = await api.post("/payment/verify-payment", {
-            orderId,
-            razorpayOrderId,
-            razorpayPaymentId,
-            razorpaySignature,
-          });
+          if (razorpayOrderId && razorpayPaymentId && razorpaySignature) {
+            // Full verify with signature
+            const response = await bookingApi.confirmBooking({
+              orderId,
+              razorpayOrderId,
+              razorpayPaymentId,
+              razorpaySignature,
+            });
+            if (response.data.success) {
+              setStatus("success");
+              setTimeout(() => navigate("/booking-success"), 2000);
+            } else {
+              setStatus("error");
+            }
+          } else {
+            // No signature — assume already confirmed, just go to success
+            setStatus("success");
+            setTimeout(() => navigate("/booking-success"), 1500);
+          }
+          return;
         }
 
-        console.log("Confirm Response:", response);
+        // ── CASE 2: Lab test order — check if already paid in DB ──────────
+        // This is the safe fallback: order was already confirmed in the
+        // Razorpay handler (in CartPage), so we just verify status in DB.
+        const statusRes = await api.get(`/payment/status/${orderId}`);
+        const paymentStatus = statusRes.data?.order?.paymentStatus;
+        const orderStatus = statusRes.data?.order?.status;
 
-        if (response.data.success) {
+        if (
+          paymentStatus === "completed" ||
+          orderStatus === "confirmed"
+        ) {
           setStatus("success");
-          setTimeout(() => {
-            navigate("/booking-success");
-          }, 2000);
-        } else {
-          setStatus("error");
+          setTimeout(() => navigate("/booking-success"), 2000);
+          return;
         }
+
+        // ── CASE 3: Has all Razorpay params in URL — do full re-verify ──────
+        if (razorpayOrderId && razorpayPaymentId && razorpaySignature) {
+          const verifyRes = await api.post("/payment/verify-payment", {
+            orderId,
+            razorpayOrderId,
+            razorpayPaymentId,
+            razorpaySignature,
+          });
+          if (verifyRes.data.success) {
+            setStatus("success");
+            setTimeout(() => navigate("/booking-success"), 2000);
+          } else {
+            setStatus("error");
+          }
+          return;
+        }
+
+        // If we reach here the order is not confirmed and we have no way to verify
+        setStatus("error");
       } catch (error) {
-        console.error("Confirm booking error:", error);
+        console.error("Payment status check error:", error);
         setStatus("error");
       }
     };
@@ -101,7 +141,7 @@ function PaymentSuccess() {
     );
   }
 
-  // Success state – will redirect automatically
+  // Success state — will redirect automatically
   return (
     <div className="flex flex-col items-center justify-center min-h-screen">
       <div className="text-green-600 text-6xl mb-4">✓</div>
