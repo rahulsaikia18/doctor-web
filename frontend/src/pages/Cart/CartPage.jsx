@@ -11,7 +11,7 @@ import Layout from '../../Layout/Layout';
 import axios from 'axios';
 import { AppUrl } from '../../lib/AppUrl';
 import toast from 'react-hot-toast';
-import { loadCashfreeScript } from '../../utils/cashfreeLoader';
+import { loadRazorpayScript } from '../../utils/razorpayLoader';
 import { useEffect } from 'react';
 
 const typeIcon = { test: FlaskConical, package: Package, doctor: Stethoscope };
@@ -114,44 +114,87 @@ export default function CartPage() {
       const res = await axios.post(`${AppUrl}/api/payment/create-order`, orderData, { headers: { Authorization: `Bearer ${token}` } });
 
       const order = res.data.order;
-      const cashfreeData = res.data.cashfreeOrder;
-      const cashfreeError = res.data.cashfreeError;
+      const razorpayData = res.data.razorpayOrder;
+      const razorpayError = res.data.razorpayError;
 
-      if (cashfreeError) {
-        // Payment gateway failed — order is saved, but we couldn't open Cashfree
-        // Show error and let user know order is recorded
-        toast.error(`⚠️ Payment gateway error: ${cashfreeError}`, { duration: 8000 });
-        console.error('Cashfree error from backend:', cashfreeError);
-        // Do NOT clear cart or navigate away — let user retry or contact support
+      if (razorpayError) {
+        // Payment gateway failed — order is saved, but we couldn't create Razorpay order
+        toast.error(`⚠️ Payment gateway error: ${razorpayError}`, { duration: 8000 });
+        console.error('Razorpay error from backend:', razorpayError);
         return;
       }
 
-      if (cashfreeData) {
-        dispatch(clearCart());
-        setShowCheckout(false);
-        await loadCashfreeScript();
-        // TODO: For PRODUCTION, change mode: "sandbox" to mode: "production"
-        const cashfree = new window.Cashfree({ mode: "sandbox" });
-        const returnUrl = `${window.location.origin}/payment-success?order_id=${order.orderId}`;
-        cashfree.checkout({
-          paymentSessionId: cashfreeData.paymentSessionId,
-          redirectTarget: "_self",
-          returnUrl: returnUrl,
-          onFailure: (error) => {
-            toast.error("Payment failed: " + (error.message || "Unknown error"));
-            console.error(error);
-          },
-        });
-      } else {
-        // No cashfreeOrder and no cashfreeError: shouldn't happen, but handle gracefully
-        dispatch(clearCart());
-        setShowCheckout(false);
-        toast.success('🎉 Order placed successfully!');
-        navigate('/dashboard');
+      if (!razorpayData) {
+        toast.error('Could not initiate payment. Please try again.');
+        return;
       }
+
+      // Load Razorpay SDK
+      await loadRazorpayScript();
+
+      if (!window.Razorpay) {
+        toast.error('Razorpay SDK failed to load. Please check your internet connection.');
+        return;
+      }
+
+      // Close modal before opening Razorpay popup
+      setShowCheckout(false);
+
+      // Open Razorpay checkout modal
+      const options = {
+        key: razorpayData.keyId,
+        amount: razorpayData.amount,         // in paise
+        currency: razorpayData.currency || 'INR',
+        name: 'Dupleix Diagnostics',
+        description: `Lab Test Booking (${items.length} item${items.length !== 1 ? 's' : ''})`,
+        order_id: razorpayData.orderId,      // Razorpay order_XXXX id
+        prefill: {
+          name: checkoutForm.name,
+          contact: checkoutForm.phone,
+        },
+        theme: { color: '#2563EB' },
+        handler: async function (response) {
+          // Payment successful — verify on backend
+          try {
+            await axios.post(
+              `${AppUrl}/api/payment/verify-payment`,
+              {
+                orderId: order.orderId,
+                razorpayOrderId: response.razorpay_order_id,
+                razorpayPaymentId: response.razorpay_payment_id,
+                razorpaySignature: response.razorpay_signature,
+              },
+              { headers: { Authorization: `Bearer ${token}` } }
+            );
+            dispatch(clearCart());
+            toast.success('🎉 Order confirmed! Redirecting...');
+            navigate(`/payment-success?order_id=${order.orderId}`);
+          } catch (verifyErr) {
+            console.error('Verification error:', verifyErr);
+            toast.error('Payment was made but verification failed. Please contact support.');
+          }
+        },
+        modal: {
+          ondismiss: function () {
+            setCheckoutLoading(false);
+          },
+        },
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.on('payment.failed', function (response) {
+        console.error('Payment failed:', response.error);
+        toast.error('Payment failed: ' + (response.error?.description || 'Unknown error'));
+        setCheckoutLoading(false);
+      });
+      rzp.open();
+
     } catch (e) {
       toast.error(e?.response?.data?.message || 'Failed to place order. Please try again.');
-    } finally { setCheckoutLoading(false); }
+    } finally {
+      // Don't reset loading here — Razorpay modal handles it via ondismiss
+      setCheckoutLoading(false);
+    }
   };
 
   if (items.length === 0) {
@@ -552,9 +595,9 @@ export default function CartPage() {
                       </div>
                     </div>
                   </div>
-                  <p className="text-xs text-gray-400 text-center bg-gray-50 rounded-xl py-2.5 border border-gray-100">
-                    💳 Payment collected at time of sample collection
-                  </p>
+                   <p className="text-xs text-gray-400 text-center bg-gray-50 rounded-xl py-2.5 border border-gray-100">
+                     🔒 Secure payment powered by Razorpay
+                   </p>
                 </div>
               )}
             </div>
