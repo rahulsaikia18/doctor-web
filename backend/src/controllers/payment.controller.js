@@ -3,7 +3,7 @@ const Order = require('../models/order.model');
 const User = require('../models/user.model');
 const Coupon = require('../models/coupon.model');
 const crypto = require('crypto');
-const cashfreeService = require('../services/cashfree.service');
+const razorpayService = require('../services/razorpay.service');
 
 exports.createOrder = async (req, res) => {
   try {
@@ -96,39 +96,35 @@ exports.createOrder = async (req, res) => {
       await appliedCoupon.save();
     }
     
-    let cashfreeOrder = null;
-    let cashfreeError = null;
+    let razorpayOrder = null;
+    let razorpayError = null;
 
     try {
-      // Create Cashfree order
-      const orderDataForCf = {
-        order_amount: finalAmount,
-        order_currency: 'INR',
-        order_id: order.orderId,
-        customer_details: {
-          customer_id: req.user.id.toString(),
-          customer_name: req.body.customerName || address?.addressLine1 || req.user.name || 'Customer',
+      // Create Razorpay order
+      const orderDataForRzp = {
+        amount: finalAmount,           // razorpayService converts to paise internally
+        currency: 'INR',
+        receipt: order.orderId,
+        notes: {
+          customer_name: customerName || req.user.name || 'Customer',
           customer_email: req.user.email || 'customer@example.com',
-          customer_phone: req.body.customerPhone || address?.phoneNumber || req.user.phoneNumber || '9999999999'
-        },
-        order_meta: {
-          return_url: `${process.env.CORS_ORIGIN || 'http://localhost:5173'}/payment-success?order_id=${order.orderId}`
+          customer_phone: customerPhone || req.user.phoneNumber || '9999999999',
+          db_order_id: order.orderId
         }
       };
 
-      cashfreeOrder = await cashfreeService.createOrder(orderDataForCf);
+      razorpayOrder = await razorpayService.createOrder(orderDataForRzp);
 
-      // Update order with Cashfree order ID
-      order.payment.cashfreeOrderId = cashfreeOrder.order_id;
-      order.payment.paymentSessionId = cashfreeOrder.payment_session_id;
-      order.payment.method = 'cashfree';
+      // Update order with Razorpay order ID
+      order.payment.razorpayOrderId = razorpayOrder.id;
+      order.payment.method = 'razorpay';
       await order.save();
 
-    } catch (cfError) {
-      // Log the Cashfree error but don't fail the whole request.
+    } catch (rzpError) {
+      // Log the Razorpay error but don't fail the whole request.
       // The order is saved; payment gateway just couldn't be initiated.
-      cashfreeError = cfError.message || 'Payment gateway unavailable';
-      console.error('Cashfree API error:', cashfreeError);
+      razorpayError = rzpError.message || 'Payment gateway unavailable';
+      console.error('Razorpay API error:', razorpayError);
     }
 
     // Generate audit log
@@ -146,16 +142,18 @@ exports.createOrder = async (req, res) => {
       }
     };
 
-    if (cashfreeOrder) {
-      responsePayload.cashfreeOrder = {
-        orderId: cashfreeOrder.order_id,
-        paymentSessionId: cashfreeOrder.payment_session_id
+    if (razorpayOrder) {
+      responsePayload.razorpayOrder = {
+        orderId: razorpayOrder.id,        // rzp order id (e.g. order_XXXX)
+        amount: razorpayOrder.amount,     // amount in paise
+        currency: razorpayOrder.currency,
+        keyId: process.env.RAZORPAY_KEY_ID  // send key_id to frontend
       };
     }
 
-    // Surface the cashfree error to the frontend so it can show it
-    if (cashfreeError) {
-      responsePayload.cashfreeError = cashfreeError;
+    // Surface the Razorpay error to the frontend so it can show it
+    if (razorpayError) {
+      responsePayload.razorpayError = razorpayError;
     }
 
     res.status(200).json(responsePayload);
@@ -171,18 +169,18 @@ exports.createOrder = async (req, res) => {
 
 exports.verifyPayment = async (req, res) => {
   try {
-    const { orderId } = req.body;
+    const { orderId, razorpayOrderId, razorpayPaymentId, razorpaySignature } = req.body;
     
-    if (!orderId) {
+    if (!orderId || !razorpayOrderId || !razorpayPaymentId || !razorpaySignature) {
       return res.status(400).json({
         success: false,
         message: 'Missing payment verification parameters'
       });
     }
     
-    // Find order
+    // Find order by our internal orderId
     const order = await Order.findOne({ 
-      'payment.cashfreeOrderId': orderId,
+      orderId,
       user: req.user.id 
     });
     
@@ -193,18 +191,21 @@ exports.verifyPayment = async (req, res) => {
       });
     }
     
-    // Verify payment with Cashfree API
-    const cfOrder = await cashfreeService.getOrder(orderId);
+    // Verify Razorpay payment signature
+    const isValid = razorpayService.verifySignature(razorpayOrderId, razorpayPaymentId, razorpaySignature);
     
-    if (cfOrder.order_status !== 'PAID') {
+    if (!isValid) {
       return res.status(400).json({
         success: false,
-        message: `Payment not completed. Status: ${cfOrder.order_status}`
+        message: 'Invalid payment signature. Payment verification failed.'
       });
     }
     
     // Update order
     order.payment.status = 'completed';
+    order.payment.razorpayOrderId = razorpayOrderId;
+    order.payment.razorpayPaymentId = razorpayPaymentId;
+    order.payment.razorpaySignature = razorpaySignature;
     order.status = 'confirmed';
     order.payment.completedAt = new Date();
     
@@ -237,7 +238,7 @@ exports.getPaymentStatus = async (req, res) => {
     const order = await Order.findOne({ 
       orderId,
       user: req.user.id 
-    }).select('orderId status payment.finalAmount payment.status payment.cashfreeOrderId');
+    }).select('orderId status payment.finalAmount payment.status payment.razorpayOrderId payment.razorpayPaymentId');
     
     if (!order) {
       return res.status(404).json({
@@ -253,7 +254,8 @@ exports.getPaymentStatus = async (req, res) => {
         status: order.status,
         paymentStatus: order.payment.status,
         amount: order.payment.finalAmount,
-        cashfreeOrderId: order.payment.cashfreeOrderId
+        razorpayOrderId: order.payment.razorpayOrderId,
+        razorpayPaymentId: order.payment.razorpayPaymentId
       }
     });
   } catch (error) {
@@ -329,16 +331,16 @@ exports.cancelOrder = async (req, res) => {
     order.cancelledAt = new Date();
     
     // Initiate refund if payment was completed
-    if (order.payment.status === 'completed' && order.payment.cashfreeOrderId) {
+    if (order.payment.status === 'completed' && order.payment.razorpayPaymentId) {
       try {
-        const refund = await cashfreeService.initiateRefund(order.payment.cashfreeOrderId, {
-          refund_amount: order.finalAmount,
-          refund_id: `REF_${Date.now()}`,
-          refund_note: reason || 'Customer requested cancellation'
-        });
+        const refund = await razorpayService.initiateRefund(
+          order.payment.razorpayPaymentId,
+          order.finalAmount,
+          reason || 'Customer requested cancellation'
+        );
         
-        order.payment.refundId = refund.refund_id || refund.cf_refund_id;
-        order.payment.refundStatus = refund.refund_status;
+        order.payment.refundId = refund.id;
+        order.payment.refundStatus = refund.status;
       } catch (refundError) {
         console.error('Refund initiation failed:', refundError);
       }
@@ -371,7 +373,7 @@ exports.getRefundStatus = async (req, res) => {
     const order = await Order.findOne({ 
       orderId,
       user: req.user.id 
-    }).select('orderId payment.cashfreeOrderId payment.refundId payment.refundStatus');
+    }).select('orderId payment.razorpayPaymentId payment.refundId payment.refundStatus');
     
     if (!order) {
       return res.status(404).json({
@@ -387,18 +389,16 @@ exports.getRefundStatus = async (req, res) => {
       });
     }
     
-    // Fetch refund details from Cashfree
-    const refund = await cashfreeService.getRefund(order.payment.cashfreeOrderId, order.payment.refundId);
+    // Fetch refund details from Razorpay
+    const refund = await razorpayService.getRefund(order.payment.razorpayPaymentId, order.payment.refundId);
     
     res.status(200).json({
       success: true,
       refund: {
-        id: refund.cf_refund_id,
-        amount: refund.refund_amount,
-        status: refund.refund_status,
-        speedRequested: refund.refund_speed,
-        speedProcessed: refund.refund_speed,
-        createdAt: refund.created_at
+        id: refund.id,
+        amount: refund.amount / 100,  // convert paise back to rupees
+        status: refund.status,
+        createdAt: new Date(refund.created_at * 1000)
       }
     });
   } catch (error) {

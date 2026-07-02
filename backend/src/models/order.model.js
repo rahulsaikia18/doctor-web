@@ -76,14 +76,15 @@ const orderSchema = new mongoose.Schema({
   payment: {
     method: {
       type: String,
-      enum: ['razorpay', 'cashfree', 'cash'],
-      default: 'cashfree'
+      enum: ['razorpay', 'cash'],
+      default: 'razorpay'
     },
     razorpayOrderId: String,
     razorpayPaymentId: String,
     razorpaySignature: String,
-    cashfreeOrderId: String,
-    paymentSessionId: String,
+    refundId: String,
+    refundStatus: String,
+    completedAt: Date,
     status: {
       type: String,
       enum: ['pending', 'completed', 'failed', 'refunded'],

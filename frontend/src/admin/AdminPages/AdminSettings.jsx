@@ -57,7 +57,7 @@ const AdminSettings = () => {
     supportPhone: '+91-234-567-890',
 
     // Payments
-    cashfreeMode: 'sandbox',
+    razorpayMode: 'test',
     currency: 'INR',
     taxRate: '18',
   });
@@ -215,16 +215,16 @@ const AdminSettings = () => {
       <SettingsSection title="Payment Gateway" icon={Palette}>
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1.5">Cashfree Mode</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1.5">Razorpay Mode</label>
             <select
-              value={settings.cashfreeMode}
-              onChange={e => update('cashfreeMode', e.target.value)}
+              value={settings.razorpayMode}
+              onChange={e => update('razorpayMode', e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
-              <option value="sandbox">Sandbox (Testing)</option>
-              <option value="production">Production (Live)</option>
+              <option value="test">Test (Sandbox)</option>
+              <option value="live">Live (Production)</option>
             </select>
-            {settings.cashfreeMode === 'production' && (
+            {settings.razorpayMode === 'live' && (
               <p className="text-xs text-amber-600 mt-1.5 font-medium">⚠️ Live payments will be processed in production mode.</p>
             )}
           </div>

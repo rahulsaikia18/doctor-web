@@ -4,6 +4,16 @@ import bookingApi from "../../services/bookingApi";
 import api from "../../services/api";
 import LoadingSpinner from "./LoadingSpinner";
 
+/**
+ * PaymentSuccess page
+ *
+ * For Razorpay, payment verification happens inside the Razorpay modal handler
+ * (in Payment.jsx) before the user ever reaches this page.
+ *
+ * This page is kept as a fallback/success landing page.
+ * If an order_id query param is present, it attempts a backend confirm call
+ * to handle any edge cases (e.g. browser crash after payment).
+ */
 function PaymentSuccess() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -12,6 +22,10 @@ function PaymentSuccess() {
   useEffect(() => {
     const confirmPayment = async () => {
       const orderId = searchParams.get("order_id");
+      const razorpayOrderId = searchParams.get("razorpay_order_id");
+      const razorpayPaymentId = searchParams.get("razorpay_payment_id");
+      const razorpaySignature = searchParams.get("razorpay_signature");
+
       if (!orderId) {
         setStatus("error");
         return;
@@ -19,13 +33,26 @@ function PaymentSuccess() {
 
       try {
         let response;
+
         if (orderId.startsWith("BOOK_")) {
-          response = await bookingApi.confirmBooking({ orderId });
+          // Package booking flow
+          response = await bookingApi.confirmBooking({
+            orderId,
+            razorpayOrderId,
+            razorpayPaymentId,
+            razorpaySignature,
+          });
         } else {
-          response = await api.post("/payment/verify-payment", { orderId });
+          // Lab test / general order flow
+          response = await api.post("/payment/verify-payment", {
+            orderId,
+            razorpayOrderId,
+            razorpayPaymentId,
+            razorpaySignature,
+          });
         }
 
-        console.log("Confirm Response:", response); // debug
+        console.log("Confirm Response:", response);
 
         if (response.data.success) {
           setStatus("success");

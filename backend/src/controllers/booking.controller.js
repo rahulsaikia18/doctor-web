@@ -1,9 +1,9 @@
 const Booking = require('../models/booking.model');
 const Package = require('../models/package.model');
 const User = require('../models/user.model');
-const cashfreeService = require('../services/cashfree.service');
+const razorpayService = require('../services/razorpay.service');
 
-// Initiate booking – create pending booking & get Cashfree payment session
+// Initiate booking – create pending booking & get Razorpay order
 exports.initiateBooking = async (req, res) => {
   try {
     const { packageId, memberId, addressId, slotDate, slotTime } = req.body;
@@ -19,23 +19,20 @@ exports.initiateBooking = async (req, res) => {
     if (!member || !address) return res.status(400).json({ success: false, message: 'Invalid member or address' });
 
     const amount = pkg.discountedPrice || pkg.price;
+    const internalOrderId = `BOOK_${Date.now()}_${userId.slice(-4)}`;
 
-    // Create Cashfree order
-    const orderData = {
-      order_amount: amount,
-      order_currency: 'INR',
-      order_id: `BOOK_${Date.now()}_${userId.slice(-4)}`,
-      customer_details: {
-        customer_id: userId,
+    // Create Razorpay order
+    const razorpayOrder = await razorpayService.createOrder({
+      amount,
+      currency: 'INR',
+      receipt: internalOrderId,
+      notes: {
         customer_name: member.fullName,
         customer_email: member.email || user.email || 'customer@example.com',
-        customer_phone: member.mobileNumber || user.phoneNumber || '9999999999'
-      },
-      order_meta: {
-        return_url: `${process.env.CORS_ORIGIN || 'http://localhost:5173'}/booking-success?order_id={order_id}`
+        customer_phone: member.mobileNumber || user.phoneNumber || '9999999999',
+        package_id: packageId
       }
-    };
-    const cashfreeOrder = await cashfreeService.createOrder(orderData);
+    });
 
     // Save booking
     const booking = new Booking({
@@ -45,17 +42,24 @@ exports.initiateBooking = async (req, res) => {
       address: address.toObject(),
       slot: { date: new Date(slotDate), time: slotTime },
       amount,
-      cashfreeOrderId: cashfreeOrder.order_id,
-      paymentSessionId: cashfreeOrder.payment_session_id
+      razorpayOrderId: razorpayOrder.id,
+      internalOrderId
     });
     await booking.save();
 
     res.json({
       success: true,
       order: {
-        orderId: cashfreeOrder.order_id,
-        paymentSessionId: cashfreeOrder.payment_session_id,
-        amount
+        orderId: internalOrderId,
+        razorpayOrderId: razorpayOrder.id,
+        amount: razorpayOrder.amount,   // in paise
+        currency: razorpayOrder.currency,
+        keyId: process.env.RAZORPAY_KEY_ID,
+        prefill: {
+          name: member.fullName,
+          email: member.email || user.email || '',
+          contact: member.mobileNumber || user.phoneNumber || ''
+        }
       }
     });
   } catch (error) {
@@ -64,15 +68,30 @@ exports.initiateBooking = async (req, res) => {
   }
 };
 
-// Confirm booking after successful payment
+// Confirm booking after successful payment (signature verified on frontend via Razorpay callback)
 exports.confirmBooking = async (req, res) => {
   try {
-    const { orderId } = req.body;
-    const booking = await Booking.findOne({ cashfreeOrderId: orderId });
+    const { orderId, razorpayOrderId, razorpayPaymentId, razorpaySignature } = req.body;
+
+    // Verify signature
+    if (razorpayOrderId && razorpayPaymentId && razorpaySignature) {
+      const isValid = razorpayService.verifySignature(razorpayOrderId, razorpayPaymentId, razorpaySignature);
+      if (!isValid) {
+        return res.status(400).json({ success: false, message: 'Invalid payment signature' });
+      }
+    }
+
+    const booking = await Booking.findOne({
+      $or: [
+        { internalOrderId: orderId },
+        { razorpayOrderId: razorpayOrderId }
+      ]
+    });
     if (!booking) return res.status(404).json({ success: false, message: 'Booking not found' });
 
     booking.paymentStatus = 'completed';
     booking.status = 'confirmed';
+    if (razorpayPaymentId) booking.razorpayPaymentId = razorpayPaymentId;
     await booking.save();
 
     res.json({ success: true, message: 'Booking confirmed' });

@@ -26,8 +26,9 @@ const bookingSchema = new mongoose.Schema({
   },
   amount: Number,
   paymentStatus: { type: String, enum: ['pending', 'completed', 'failed'], default: 'pending' },
-  cashfreeOrderId: String,
-  paymentSessionId: String,
+  internalOrderId: String,
+  razorpayOrderId: String,
+  razorpayPaymentId: String,
   status: { type: String, enum: ['pending', 'confirmed', 'cancelled'], default: 'pending' }
 }, { timestamps: true });
 

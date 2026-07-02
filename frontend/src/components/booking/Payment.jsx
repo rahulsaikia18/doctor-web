@@ -1,6 +1,6 @@
-import React, { useEffect } from "react";
+import React, { useState } from "react";
 import bookingApi from "../../services/bookingApi";
-import { loadCashfreeScript } from "../../utils/cashfreeLoader";
+import { loadRazorpayScript } from "../../utils/razorpayLoader";
 
 function Payment({
   onBack,
@@ -11,57 +11,13 @@ function Payment({
   setBookingOrder,
   bookingOrder,
 }) {
-  // const handlePay = async () => {
-  //   try {
-  //     // Initiate booking if not already done
-  //     let order = bookingOrder;
-  //     if (!order) {
-  //       const res = await bookingApi.initiateBooking({
-  //         packageId: packageData._id,
-  //         memberId: selectedMember._id,
-  //         addressId: selectedAddress._id,
-  //         slotDate: selectedSlot.date.toISOString().split("T")[0],
-  //         slotTime: selectedSlot.time,
-  //       });
+  const [loading, setLoading] = useState(false);
 
-  //       console.log("Initiate Booking Response:", res);
-
-  //       if (res.data.success) {
-  //         order = res.data.order;
-  //         setBookingOrder(order);
-  //       } else {
-  //         alert("Failed to initiate booking");
-  //         return;
-  //       }
-  //     }
-
-  //     // Load Cashfree and launch checkout
-  //     await loadCashfreeScript();
-  //     const cashfree = new window.Cashfree({ mode: "sandbox" });
-  //     // const cashfree = new window.Cashfree({ mode: 'production' }); // or 'sandbox'
-  //     cashfree.checkout({
-  //       paymentSessionId: order.paymentSessionId,
-  //       redirectTarget: "_self", // or '_blank' to open in new tab
-  //       onSuccess: (data) => {
-  //         // Call backend to confirm booking
-  //         bookingApi.confirmBooking({ orderId: order.orderId }).then(() => {
-  //           window.location.href = "/booking-success";
-  //         });
-  //       },
-
-  //       onFailure: (error) => {
-  //         alert("Payment failed");
-  //         console.error(error);
-  //       },
-  //     });
-  //   } catch (error) {
-  //     console.error(error);
-  //     alert("Something went wrong");
-  //   }
-  // };
   const handlePay = async () => {
     try {
-      // Initiate booking if not already done
+      setLoading(true);
+
+      // Step 1 – Initiate booking and get Razorpay order details
       let order = bookingOrder;
       if (!order) {
         const res = await bookingApi.initiateBooking({
@@ -81,27 +37,66 @@ function Payment({
         }
       }
 
-      // Load Cashfree SDK
-      await loadCashfreeScript();
-      // TODO: For PRODUCTION, change mode: "sandbox" to mode: "production"
-      const cashfree = new window.Cashfree({ mode: "sandbox" }); 
+      // Step 2 – Load Razorpay SDK
+      await loadRazorpayScript();
 
-      // Build return URL – after payment, user comes back here
-      const returnUrl = `${window.location.origin}/payment-success?order_id=${order.orderId}`;
+      if (!window.Razorpay) {
+        alert("Razorpay SDK failed to load. Please check your internet connection.");
+        return;
+      }
 
-      // Launch checkout
-      cashfree.checkout({
-        paymentSessionId: order.paymentSessionId,
-        redirectTarget: "_self", // stay in same tab
-        returnUrl: returnUrl, // Cashfree will redirect here after payment
-        onFailure: (error) => {
-          alert("Payment failed: " + (error.message || "Unknown error"));
-          console.error(error);
+      // Step 3 – Open Razorpay checkout modal
+      const options = {
+        key: order.keyId,                   // Razorpay Key ID from backend
+        amount: order.amount,               // in paise (backend already sends paise)
+        currency: order.currency || "INR",
+        name: "Dupleix Diagnostics",
+        description: `Booking: ${packageData.name}`,
+        order_id: order.razorpayOrderId,    // rzp order_XXXX id
+        prefill: order.prefill || {
+          name: selectedMember.fullName,
+          email: "",
+          contact: selectedMember.mobileNumber || "",
         },
+        theme: { color: "#2563EB" },
+        handler: async function (response) {
+          // Step 4 – Payment successful; confirm booking on backend
+          try {
+            const confirmRes = await bookingApi.confirmBooking({
+              orderId: order.orderId,
+              razorpayOrderId: response.razorpay_order_id,
+              razorpayPaymentId: response.razorpay_payment_id,
+              razorpaySignature: response.razorpay_signature,
+            });
+
+            if (confirmRes.data.success) {
+              window.location.href = "/booking-success";
+            } else {
+              alert("Payment confirmed but booking update failed. Please contact support.");
+            }
+          } catch (err) {
+            console.error("Booking confirm error:", err);
+            alert("Payment was successful but we could not update your booking. Please contact support.");
+          }
+        },
+        modal: {
+          ondismiss: function () {
+            setLoading(false);
+          },
+        },
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.on("payment.failed", function (response) {
+        console.error("Payment failed:", response.error);
+        alert("Payment failed: " + (response.error?.description || "Unknown error"));
+        setLoading(false);
       });
+      rzp.open();
     } catch (error) {
       console.error(error);
       alert("Something went wrong. Please try again.");
+      setLoading(false);
     }
   };
 
@@ -133,17 +128,24 @@ function Payment({
             </p>
           </div>
         </div>
+
         {/* Payment button */}
         <div className="flex flex-col items-center justify-center">
           <button
             onClick={handlePay}
-            className="w-full py-4 bg-green-600 text-white text-xl font-bold rounded-lg hover:bg-green-700"
+            disabled={loading}
+            className="w-full py-4 bg-blue-600 text-white text-xl font-bold rounded-lg hover:bg-blue-700 disabled:opacity-60 transition-colors"
           >
-            Pay Now
+            {loading ? "Please wait..." : "Pay Now with Razorpay"}
           </button>
           <p className="text-sm text-gray-500 mt-4">
-            You will be redirected to secure payment page.
+            Secure payment powered by Razorpay.
           </p>
+          <img
+            src="https://razorpay.com/assets/razorpay-glyph.svg"
+            alt="Razorpay"
+            className="h-6 mt-2 opacity-70"
+          />
         </div>
       </div>
       <div className="mt-6">
