@@ -3,12 +3,14 @@ import axios from 'axios';
 import { AppUrl } from '../../lib/AppUrl';
 import cmcImage from './img/cmc.jpeg';
 import isoImage from './img/iso.jpg';
-import udyamImage from './img/udyam.jpeg';
+import udyamImage from '../../assets/Udyam certificate.jpeg';
+import tradeLicenseImage from '../../assets/Trade license.jpeg';
 
 const certificates = [
   { id: 1, image: cmcImage,   alt: 'NABL Certificate',     title: 'NABL Certified',    desc: 'National Accreditation' },
   { id: 2, image: isoImage,   alt: 'ISO 9001 Certificate', title: 'ISO 9001:2015',     desc: 'Quality Management' },
   { id: 3, image: udyamImage, alt: 'Udyam Certificate',    title: 'Udyam Registered',  desc: 'Govt. of India' },
+  { id: 4, image: tradeLicenseImage, alt: 'Trade License', title: 'Trade License', desc: 'Authorized Business' },
 ];
 
 function TrustBadges() {

@@ -58,6 +58,7 @@ import TestDetails from "./pages/TestAndPackages/TestDetails";
 import SeoTestInfo from "./pages/SeoTestInfo";
 import PackageDetails from "./pages/TestAndPackages/PackageDetails";
 import ScrollToTop from "./components/ScrollToTop";
+import DiscountModal from "./components/DiscountModal";
 
 function AppContent() {
   const location = useLocation();
@@ -67,6 +68,7 @@ function AppContent() {
     <>
       <ScrollToTop />
       {/* <GlobalBannerModal/> */}
+      <DiscountModal />
       <AuthModal />
       {!isAdminRoute && <FloatingSupport />}
       <PrescriptionModal />

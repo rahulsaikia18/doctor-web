@@ -64,8 +64,8 @@ const AuthModal = () => {
       toast.error('Please enter a valid 10-digit phone number');
       return;
     }
-    if (activeTab === 'register' && (!fullName.trim() || !email.trim())) {
-      toast.error('Please fill in all details');
+    if (activeTab === 'register' && (!fullName.trim())) {
+      toast.error('Please fill in your full name');
       return;
     }
     setSendingOTP(true);
@@ -120,7 +120,7 @@ const AuthModal = () => {
             navigate(loggedInUser.role === 'admin' ? '/admin/dashboard' : '/dashboard');
           } else {
             // Login flow: check if missing details
-            if (!loggedInUser.fullName || !loggedInUser.email) {
+            if (!loggedInUser.fullName) {
               setStep(3); // Switch to Complete Profile step
             } else {
               dispatch(closeAuthModal());
@@ -142,8 +142,8 @@ const AuthModal = () => {
 
   const handleCompleteProfile = async (e) => {
     e.preventDefault();
-    if (!fullName.trim() || !email.trim()) {
-      toast.error('Please fill in all details');
+    if (!fullName.trim()) {
+      toast.error('Please fill in your full name');
       return;
     }
     setUpdatingProfile(true);
@@ -251,7 +251,7 @@ const AuthModal = () => {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-gray-700 mb-1 ml-1">Email Address</label>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1 ml-1">Email Address (Optional)</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <EnvelopeIcon className="h-5 w-5 text-gray-400" />
@@ -373,14 +373,13 @@ const AuthModal = () => {
               </div>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1 ml-1">Email Address</label>
+              <label className="block text-xs font-semibold text-gray-700 mb-1 ml-1">Email Address (Optional)</label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                   <EnvelopeIcon className="h-5 w-5 text-gray-400" />
                 </div>
                 <input
                   type="email"
-                  required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="pl-10 block w-full px-4 py-3 bg-white/90 backdrop-blur-md border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500/50 text-gray-900 shadow-sm"

@@ -3,8 +3,11 @@ import Layout from "../../Layout/Layout";
 import {
   Shield, Award, Users, Clock, CheckCircle, Star,
   Heart, Target, Microscope, Building2, ChevronRight,
+  Heart, Target, Microscope, Building2, ChevronRight,
   Home, Zap, Globe
 } from "lucide-react";
+import sujitSenImg from '../../assets/Sujit Sen.jpeg';
+import pratimaSenImg from '../../assets/Pratima Sen.jpeg';
 
 const stats = [
   { value: "30+", label: "Years of Excellence", icon: Award, color: "blue" },
@@ -26,7 +29,7 @@ const boardMembers = [
   {
     name: "Sujit Sen",
     designation: "Founder and Chairman",
-    image: "",
+    image: sujitSenImg,
     description: "Leading the diagnostic center with a foundational vision for accessible, high-quality healthcare.",
   },
   {
@@ -38,13 +41,13 @@ const boardMembers = [
   {
     name: "Sujit Sen",
     designation: "MD",
-    image: "",
+    image: sujitSenImg,
     description: "Ensuring clinical excellence and pioneering specialized care.",
   },
   {
     name: "Pratima Sen",
     designation: "Medical Director and Operations Director",
-    image: "",
+    image: pratimaSenImg,
     description: "Maintaining gold-standard quality benchmarks and robust digital transformations.",
   },
 ];
