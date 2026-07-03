@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import logo from '../assets/logo.jpg';
 import { useDispatch, useSelector } from 'react-redux';
-import { openAuthModal } from '../redux/slices/uiSlice';
+import { openAuthModal } from '../redux/slices/authSlice';
 
 const DiscountModal = () => {
   const [isOpen, setIsOpen] = useState(false);
