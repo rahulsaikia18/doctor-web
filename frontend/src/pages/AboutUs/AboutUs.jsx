@@ -3,7 +3,6 @@ import Layout from "../../Layout/Layout";
 import {
   Shield, Award, Users, Clock, CheckCircle, Star,
   Heart, Target, Microscope, Building2, ChevronRight,
-  Heart, Target, Microscope, Building2, ChevronRight,
   Home, Zap, Globe
 } from "lucide-react";
 import sujitSenImg from '../../assets/Sujit Sen.jpeg';
