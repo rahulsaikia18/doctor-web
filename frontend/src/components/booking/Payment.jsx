@@ -33,15 +33,17 @@ function Payment({
           setBookingOrder(order);
         } else {
           alert("Failed to initiate booking");
+          setLoading(false);
           return;
         }
       }
 
       // Step 2 – Load Razorpay SDK
-      await loadRazorpayScript();
+      const isLoaded = await loadRazorpayScript();
 
-      if (!window.Razorpay) {
-        alert("Razorpay SDK failed to load. Please check your internet connection.");
+      if (!isLoaded || !window.Razorpay) {
+        alert("Razorpay SDK failed to load. Please check your internet connection or disable adblockers.");
+        setLoading(false);
         return;
       }
 

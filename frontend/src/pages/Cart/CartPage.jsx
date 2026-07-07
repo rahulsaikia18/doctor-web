@@ -130,10 +130,11 @@ export default function CartPage() {
       }
 
       // Load Razorpay SDK
-      await loadRazorpayScript();
+      const isLoaded = await loadRazorpayScript();
 
-      if (!window.Razorpay) {
-        toast.error('Razorpay SDK failed to load. Please check your internet connection.');
+      if (!isLoaded || !window.Razorpay) {
+        toast.error('Razorpay SDK failed to load. Please check your internet connection or disable adblockers.');
+        setCheckoutLoading(false);
         return;
       }
 
@@ -192,8 +193,6 @@ export default function CartPage() {
 
     } catch (e) {
       toast.error(e?.response?.data?.message || 'Failed to place order. Please try again.');
-    } finally {
-      // Don't reset loading here — Razorpay modal handles it via ondismiss
       setCheckoutLoading(false);
     }
   };
