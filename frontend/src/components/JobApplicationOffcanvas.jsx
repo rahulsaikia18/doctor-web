@@ -155,7 +155,8 @@ const JobApplicationOffcanvas = ({ isOpen, onClose, job }) => {
               <input
                 type="number"
                 name="totalExperience"
-                placeholder="Total Experience (in Years)"
+                placeholder="Total Experience (in Years) *"
+                required
                 min="0"
                 step="0.1"
                 value={formData.totalExperience}
@@ -219,7 +220,7 @@ const JobApplicationOffcanvas = ({ isOpen, onClose, job }) => {
               />
               <Upload className="w-8 h-8 text-gray-400 mb-2" />
               <p className="text-sm text-gray-500 text-center">
-                Upload CV (Doc, Docx and PDF format only)
+                Upload CV (Optional) - Doc, Docx and PDF format only
               </p>
               {cvFile && (
                 <p className="text-xs text-blue-600 mt-2 truncate w-full text-center px-4">

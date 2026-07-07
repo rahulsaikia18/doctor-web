@@ -71,14 +71,13 @@ exports.getAllJobs = async (req, res) => {
 
 exports.applyForJob = async (req, res) => {
   try {
-    if (!req.file) {
-      return res.status(400).json({ success: false, message: 'Please upload a CV' });
-    }
-
     const applicationData = {
       ...req.body,
-      cvUrl: `/uploads/cvs/${req.file.filename}`
     };
+
+    if (req.file) {
+      applicationData.cvUrl = `/uploads/cvs/${req.file.filename}`;
+    }
 
     const application = new JobApplication(applicationData);
     await application.save();

@@ -28,17 +28,14 @@ const jobApplicationSchema = new mongoose.Schema({
   },
   currentOrganization: {
     type: String,
-    required: [true, 'Current organization is required'],
     trim: true
   },
   currentDesignation: {
     type: String,
-    required: [true, 'Current designation is required'],
     trim: true
   },
   noticePeriod: {
     type: Number,
-    required: [true, 'Notice period (in months) is required']
   },
   address: {
     type: String,
@@ -46,7 +43,6 @@ const jobApplicationSchema = new mongoose.Schema({
   },
   cvUrl: {
     type: String,
-    required: [true, 'CV upload is required']
   }
 }, {
   timestamps: true
