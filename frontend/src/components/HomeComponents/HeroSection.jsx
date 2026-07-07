@@ -41,6 +41,14 @@ const slides = [
     heading2: 'Trusted Results.',
     sub:      'Cutting-edge diagnostic technology meets rigorous quality standards so you get results you can count on.',
   },
+  {
+    id: 4,
+    image: 'https://media.gettyimages.com/id/917730202/photo/female-patient-lying-down-ready-for-an-xray-and-radiologist-getting-ready-the-machine.jpg?s=612x612&w=0&k=20&c=elv5bisJnhXi7dDgTH3kJbPy3cg6VG4FYqTs3_wYsDM=',
+    badge:    'Advanced Imaging Services',
+    heading1: 'Digital',
+    heading2: 'X-Ray Services.',
+    sub:      'We have this also. Experience high-quality digital X-Ray imaging for accurate and quick diagnosis.',
+  },
 ];
 
 const AUTOPLAY_DELAY = 4500; // ms
