@@ -3,24 +3,25 @@ import { XMarkIcon } from '@heroicons/react/24/outline';
 import logo from '../assets/logo.jpg';
 import { useDispatch, useSelector } from 'react-redux';
 import { openAuthModal } from '../redux/slices/authSlice';
+import { useLocation } from 'react-router-dom';
 
 const DiscountModal = () => {
   const [isOpen, setIsOpen] = useState(false);
   const dispatch = useDispatch();
   const { isAuthenticated } = useSelector((state) => state.auth);
+  const location = useLocation();
 
   useEffect(() => {
-    // Only show if the user hasn't seen it and isn't authenticated yet
-    const hasSeenDiscountModal = localStorage.getItem('hasSeenDiscountModal');
-    if (!hasSeenDiscountModal && !isAuthenticated) {
-      // Add a slight delay for better UX
-      const timer = setTimeout(() => {
-        setIsOpen(true);
-        localStorage.setItem('hasSeenDiscountModal', 'true');
-      }, 2000);
-      return () => clearTimeout(timer);
-    }
-  }, [isAuthenticated]);
+    // Only show if we are on the home page and not authenticated
+    if (location.pathname !== '/' || isAuthenticated) return;
+
+    // Add a slight delay for better UX
+    const timer = setTimeout(() => {
+      setIsOpen(true);
+    }, 2000);
+    
+    return () => clearTimeout(timer);
+  }, [isAuthenticated, location.pathname]);
 
   if (!isOpen) return null;
 
