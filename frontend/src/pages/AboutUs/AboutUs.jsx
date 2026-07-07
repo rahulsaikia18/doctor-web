@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import sujitSenImg from '../../assets/Sujit Sen.jpeg';
 import pratimaSenImg from '../../assets/Pratima Sen.jpeg';
+import defaultUserImg from '../../assets/user.jpg';
 
 const stats = [
   { value: "30+", label: "Years of Excellence", icon: Award, color: "blue" },
@@ -271,13 +272,13 @@ const AboutUs = () => {
                 <div key={member.name} className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
                   <div className="relative h-64 overflow-hidden bg-gradient-to-br from-blue-100 to-indigo-100">
                     <img
-                      src={member.image}
+                      src={member.image || defaultUserImg}
                       alt={member.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                       onError={e => {
                         e.target.onerror = null;
-                        e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=3b82f6&color=fff&size=256`;
+                        e.target.src = defaultUserImg;
                       }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
