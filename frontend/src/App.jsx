@@ -59,6 +59,7 @@ import SeoTestInfo from "./pages/SeoTestInfo";
 import PackageDetails from "./pages/TestAndPackages/PackageDetails";
 import ScrollToTop from "./components/ScrollToTop";
 import DiscountModal from "./components/DiscountModal";
+import FeedbackForm from "./pages/Feedback/FeedbackForm";
 
 function AppContent() {
   const location = useLocation();
@@ -83,6 +84,7 @@ function AppContent() {
         <Route path="/terms-of-use" element={<Terms />} />
         <Route path="/privacy-policy" element={<Privacy />} />
         <Route path="/branches" element={<Branches />} />
+        <Route path="/leave-feedback" element={<FeedbackForm />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="/blogs" element={<Blogs />} />
         <Route path="/blog/:id" element={<BlogDetails />} />
