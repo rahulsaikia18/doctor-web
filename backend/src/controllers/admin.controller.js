@@ -1,4 +1,4 @@
-// src/controllers/admin.controller.js
+﻿
 const State = require("../models/state.model");
 const Doctor = require("../models/doctor.model");
 const Test = require("../models/test.model");
@@ -13,18 +13,16 @@ const path = require("path");
 const fs = require("fs");
 const homeCollectionModel = require("../models/homeCollection.model");
 
-
-// Get all home collection requests (admin only)
 exports.getHomeCollections = async (req, res) => {
   try {
     const { page = 1, limit = 20, status } = req.query;
     const skip = (page - 1) * limit;
-    
+
     const filter = {};
     if (status) filter.status = status;
 
     const homeCollections = await homeCollectionModel.find(filter)
-      .populate('user', 'phoneNumber fullName email') // populate user details
+      .populate('user', 'phoneNumber fullName email')
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(parseInt(limit));
@@ -48,7 +46,6 @@ exports.getHomeCollections = async (req, res) => {
   }
 };
 
-// Optional: update status of a home collection request
 exports.updateHomeCollectionStatus = async (req, res) => {
   try {
     const { id } = req.params;
@@ -85,8 +82,7 @@ exports.updateHomeCollectionStatus = async (req, res) => {
     });
   }
 };
-// ==================== ADMIN CONTROLLERS ====================
-// 🔥 SAFE JSON ARRAY PARSER
+
 const safeParseArray = (value) => {
   if (!value) return [];
   if (Array.isArray(value)) return value;
@@ -103,13 +99,12 @@ const safeParseArray = (value) => {
   return [];
 };
 
-// Get about content (admin)
 exports.adminGetAboutContent = async (req, res) => {
   try {
     const about = await About.findOne().lean();
 
     if (!about) {
-      // Return empty structure if no about content exists
+
       return res.status(200).json({
         success: true,
         about: {
@@ -129,7 +124,6 @@ exports.adminGetAboutContent = async (req, res) => {
       });
     }
 
-    // Format images with full URLs
     const formattedAbout = { ...about };
 
     if (formattedAbout.images && formattedAbout.images.length > 0) {
@@ -141,7 +135,6 @@ exports.adminGetAboutContent = async (req, res) => {
       });
     }
 
-    // Format board of directors images
     if (
       formattedAbout.boardOfDirectors &&
       formattedAbout.boardOfDirectors.length > 0
@@ -173,13 +166,11 @@ exports.adminGetAboutContent = async (req, res) => {
   }
 };
 
-// Create or update about content
 exports.adminUpdateAbout = async (req, res) => {
   try {
     const aboutData = { ...req.body };
     console.log("About update request:", aboutData);
 
-    // Parse JSON fields if they come as strings
     if (aboutData.journey && typeof aboutData.journey === "string") {
       try {
         aboutData.journey = JSON.parse(aboutData.journey);
@@ -197,25 +188,23 @@ exports.adminUpdateAbout = async (req, res) => {
         aboutData.whyChooseUs = [];
       }
     }
-    // 🔥 SANITIZE boardOfDirectors.image
+
     if (Array.isArray(aboutData.boardOfDirectors)) {
       aboutData.boardOfDirectors = aboutData.boardOfDirectors.map((member) => ({
         ...member,
         image: typeof member.image === "string" ? member.image : "",
       }));
     }
-    // ✅ FORCE correct data types BEFORE mongoose
+
     aboutData.journey = safeParseArray(aboutData.journey);
     aboutData.whyChooseUs = safeParseArray(aboutData.whyChooseUs);
     aboutData.boardOfDirectors = safeParseArray(aboutData.boardOfDirectors);
 
-    // 🔥 FIX image:{} problem
     aboutData.boardOfDirectors = aboutData.boardOfDirectors.map((member) => ({
       ...member,
       image: typeof member.image === "string" ? member.image : "",
     }));
 
-    // Handle gallery images upload
     const galleryImages = [];
     if (req.files && req.files["images"]) {
       const imageFiles = Array.isArray(req.files["images"])
@@ -227,7 +216,6 @@ exports.adminUpdateAbout = async (req, res) => {
       });
     }
 
-    // ================= IMAGE SAVE FIX =================
     let existingImages = [];
 
     const existingAbout = await About.findOne();
@@ -243,23 +231,18 @@ exports.adminUpdateAbout = async (req, res) => {
       });
     }
 
-    // ✅ MERGE OLD + NEW
     aboutData.images = [...existingImages, ...newImages];
 
-    // Handle board member images
     if (
       aboutData.boardOfDirectors &&
       Array.isArray(aboutData.boardOfDirectors)
     ) {
       aboutData.boardOfDirectors = aboutData.boardOfDirectors.map((member) => {
-        // For new members with images uploaded in this request
-        // Note: You'll need to handle file uploads for board members separately
-        // For now, we'll just accept the existing image URLs
+
         return member;
       });
     }
 
-    // Parse boolean fields
     if (aboutData.isActive !== undefined) {
       aboutData.isActive =
         aboutData.isActive === "true" ||
@@ -267,25 +250,21 @@ exports.adminUpdateAbout = async (req, res) => {
         aboutData.isActive === "on";
     }
 
-    // Check if about content exists
-    // const existingAbout = await About.findOne();
-
     let about;
     if (existingAbout) {
-      // Update existing
+
       about = await About.findByIdAndUpdate(existingAbout._id, aboutData, {
         new: true,
         runValidators: true,
         context: "query",
       }).lean();
     } else {
-      // Create new
+
       about = new About(aboutData);
       await about.save();
       about = about.toObject();
     }
 
-    // Format images with full URLs for response
     if (about.images && about.images.length > 0) {
       about.images = about.images.map((image) => {
         if (image && !image.startsWith("http")) {
@@ -295,7 +274,6 @@ exports.adminUpdateAbout = async (req, res) => {
       });
     }
 
-    // Format board of directors images
     if (about.boardOfDirectors && about.boardOfDirectors.length > 0) {
       about.boardOfDirectors = about.boardOfDirectors.map((member) => {
         if (member.image && !member.image.startsWith("http")) {
@@ -316,7 +294,6 @@ exports.adminUpdateAbout = async (req, res) => {
   } catch (error) {
     console.error("Error updating about content:", error);
 
-    // Clean up uploaded files if there was an error
     if (req.files && req.files["images"]) {
       const imageFiles = Array.isArray(req.files["images"])
         ? req.files["images"]
@@ -334,7 +311,6 @@ exports.adminUpdateAbout = async (req, res) => {
       });
     }
 
-    // Handle validation errors
     if (error.name === "ValidationError") {
       const messages = Object.values(error.errors).map((err) => err.message);
       return res.status(400).json({
@@ -352,7 +328,6 @@ exports.adminUpdateAbout = async (req, res) => {
   }
 };
 
-// Delete image from about page
 exports.adminDeleteImage = async (req, res) => {
   try {
     const { imageUrl } = req.body;
@@ -364,11 +339,9 @@ exports.adminDeleteImage = async (req, res) => {
       });
     }
 
-    // Extract filename from URL
     const filename = imageUrl.split("/").pop();
     const imagePath = `/uploads/about/${filename}`;
 
-    // Find about document and remove image
     const about = await About.findOne();
 
     if (!about) {
@@ -378,11 +351,9 @@ exports.adminDeleteImage = async (req, res) => {
       });
     }
 
-    // Remove image from array
     about.images = about.images.filter((img) => img !== imagePath);
     await about.save();
 
-    // Delete file from server
     const fullPath = path.join(__dirname, "../..", imagePath);
     fs.unlink(fullPath, (err) => {
       if (err && err.code !== "ENOENT") {
@@ -404,7 +375,6 @@ exports.adminDeleteImage = async (req, res) => {
   }
 };
 
-// Toggle about page status
 exports.adminToggleStatus = async (req, res) => {
   try {
     const about = await About.findOne();
@@ -449,10 +419,8 @@ exports.adminGetTestimonials = async (req, res) => {
 
     const skip = (parseInt(page) - 1) * parseInt(limit);
 
-    // Build filter
     const filter = {};
 
-    // Search filter
     if (search && search.trim() !== "") {
       filter.$or = [
         { name: { $regex: search, $options: "i" } },
@@ -461,26 +429,22 @@ exports.adminGetTestimonials = async (req, res) => {
       ];
     }
 
-    // Rating filter
     if (rating && rating !== "all") {
       filter.rating = parseInt(rating);
     }
 
-    // Status filter
     if (status === "active") {
       filter.isActive = true;
     } else if (status === "inactive") {
       filter.isActive = false;
     }
 
-    // Featured filter
     if (featured === "true") {
       filter.featured = true;
     } else if (featured === "false") {
       filter.featured = false;
     }
 
-    // Validate sort field
     const allowedSortFields = [
       "name",
       "rating",
@@ -492,7 +456,6 @@ exports.adminGetTestimonials = async (req, res) => {
     const sortOrder = order === "asc" ? 1 : -1;
     const sort = { [sortField]: sortOrder };
 
-    // Execute queries in parallel
     const [testimonials, total] = await Promise.all([
       Testimonial.find(filter)
         .sort(sort)
@@ -502,11 +465,9 @@ exports.adminGetTestimonials = async (req, res) => {
       Testimonial.countDocuments(filter),
     ]);
 
-    // Format testimonials with full image URLs
     const formattedTestimonials = testimonials.map((testimonial) => {
       const testimonialObj = { ...testimonial };
 
-      // Add full image URL
       if (testimonialObj.image && !testimonialObj.image.startsWith("http")) {
         testimonialObj.image = `${req.protocol}://${req.get("host")}${testimonialObj.image}`;
       }
@@ -514,7 +475,6 @@ exports.adminGetTestimonials = async (req, res) => {
       return testimonialObj;
     });
 
-    // Get statistics for dashboard
     const stats = await Testimonial.aggregate([
       {
         $group: {
@@ -555,7 +515,6 @@ exports.adminGetTestimonials = async (req, res) => {
   }
 };
 
-// Get testimonial by ID (admin)
 exports.adminGetTestimonialById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -569,7 +528,6 @@ exports.adminGetTestimonialById = async (req, res) => {
       });
     }
 
-    // Add full image URL
     if (testimonial.image && !testimonial.image.startsWith("http")) {
       testimonial.image = `${req.protocol}://${req.get("host")}${testimonial.image}`;
     }
@@ -588,17 +546,14 @@ exports.adminGetTestimonialById = async (req, res) => {
   }
 };
 
-// Add new testimonial (admin)
 exports.adminAddTestimonial = async (req, res) => {
   try {
     const testimonialData = { ...req.body };
 
-    // Handle image upload
     if (req.file) {
       testimonialData.image = `/uploads/testimonials/${req.file.filename}`;
     }
 
-    // Parse numeric fields
     if (testimonialData.rating) {
       testimonialData.rating = parseInt(testimonialData.rating);
     }
@@ -607,7 +562,6 @@ exports.adminAddTestimonial = async (req, res) => {
       testimonialData.order = parseInt(testimonialData.order);
     }
 
-    // Parse boolean fields
     testimonialData.isActive =
       testimonialData.isActive === "true" ||
       testimonialData.isActive === true ||
@@ -623,11 +577,9 @@ exports.adminAddTestimonial = async (req, res) => {
       testimonialData.verified === true ||
       testimonialData.verified === "on";
 
-    // Create new testimonial
     const testimonial = new Testimonial(testimonialData);
     await testimonial.save();
 
-    // Add full image URL for response
     const testimonialObj = testimonial.toObject();
     if (testimonialObj.image && !testimonialObj.image.startsWith("http")) {
       testimonialObj.image = `${req.protocol}://${req.get("host")}${testimonialObj.image}`;
@@ -643,7 +595,6 @@ exports.adminAddTestimonial = async (req, res) => {
   } catch (error) {
     console.error("Error adding testimonial:", error);
 
-    // Clean up uploaded file if there was an error
     if (req.file) {
       const filePath = path.join(
         __dirname,
@@ -655,7 +606,6 @@ exports.adminAddTestimonial = async (req, res) => {
       });
     }
 
-    // Handle validation errors
     if (error.name === "ValidationError") {
       const messages = Object.values(error.errors).map((err) => err.message);
       return res.status(400).json({
@@ -673,7 +623,6 @@ exports.adminAddTestimonial = async (req, res) => {
   }
 };
 
-// Update testimonial (admin)
 exports.adminUpdateTestimonial = async (req, res) => {
   try {
     const { id } = req.params;
@@ -683,7 +632,6 @@ exports.adminUpdateTestimonial = async (req, res) => {
     console.log("Update data:", updateData);
     console.log("File:", req.file);
 
-    // Find existing testimonial
     const existingTestimonial = await Testimonial.findById(id);
     if (!existingTestimonial) {
       return res.status(404).json({
@@ -692,9 +640,8 @@ exports.adminUpdateTestimonial = async (req, res) => {
       });
     }
 
-    // Handle image upload - only update if new file provided
     if (req.file) {
-      // Delete old image if exists
+
       if (
         existingTestimonial.image &&
         existingTestimonial.image.startsWith("/uploads/")
@@ -712,7 +659,7 @@ exports.adminUpdateTestimonial = async (req, res) => {
       }
       updateData.image = `/uploads/testimonials/${req.file.filename}`;
     } else if (updateData.image === "") {
-      // Handle explicit image removal (empty string sent from frontend)
+
       console.log("Image removal requested");
       if (
         existingTestimonial.image &&
@@ -734,12 +681,11 @@ exports.adminUpdateTestimonial = async (req, res) => {
       updateData.image === undefined ||
       updateData.image === "undefined"
     ) {
-      // If image field is not provided at all, keep existing
+
       console.log("Image field not provided, keeping existing");
       delete updateData.image;
     }
 
-    // Parse numeric fields
     if (updateData.rating !== undefined) {
       updateData.rating = parseInt(updateData.rating);
     }
@@ -748,7 +694,6 @@ exports.adminUpdateTestimonial = async (req, res) => {
       updateData.order = parseInt(updateData.order);
     }
 
-    // Parse boolean fields
     if (updateData.isActive !== undefined) {
       updateData.isActive =
         updateData.isActive === "true" ||
@@ -770,7 +715,6 @@ exports.adminUpdateTestimonial = async (req, res) => {
         updateData.verified === "on";
     }
 
-    // Update testimonial
     const testimonial = await Testimonial.findByIdAndUpdate(id, updateData, {
       new: true,
       runValidators: true,
@@ -783,7 +727,6 @@ exports.adminUpdateTestimonial = async (req, res) => {
       });
     }
 
-    // Add full image URL
     if (testimonial.image && !testimonial.image.startsWith("http")) {
       testimonial.image = `${req.protocol}://${req.get("host")}${testimonial.image}`;
     }
@@ -798,7 +741,6 @@ exports.adminUpdateTestimonial = async (req, res) => {
   } catch (error) {
     console.error("Error updating testimonial:", error);
 
-    // Clean up uploaded file if there was an error
     if (req.file) {
       const filePath = path.join(
         __dirname,
@@ -810,7 +752,6 @@ exports.adminUpdateTestimonial = async (req, res) => {
       });
     }
 
-    // Handle validation errors
     if (error.name === "ValidationError") {
       const messages = Object.values(error.errors).map((err) => err.message);
       return res.status(400).json({
@@ -828,12 +769,10 @@ exports.adminUpdateTestimonial = async (req, res) => {
   }
 };
 
-// Delete testimonial (admin)
 exports.adminDeleteTestimonial = async (req, res) => {
   try {
     const { id } = req.params;
 
-    // Find testimonial first to get image path
     const testimonial = await Testimonial.findById(id);
 
     if (!testimonial) {
@@ -843,7 +782,6 @@ exports.adminDeleteTestimonial = async (req, res) => {
       });
     }
 
-    // Delete associated image if exists
     if (testimonial.image && testimonial.image.startsWith("/uploads/")) {
       const imagePath = path.join(__dirname, "../..", testimonial.image);
       fs.unlink(imagePath, (err) => {
@@ -853,7 +791,6 @@ exports.adminDeleteTestimonial = async (req, res) => {
       });
     }
 
-    // Delete testimonial from database
     await Testimonial.findByIdAndDelete(id);
 
     res.status(200).json({
@@ -870,7 +807,6 @@ exports.adminDeleteTestimonial = async (req, res) => {
   }
 };
 
-// Toggle testimonial status (admin)
 exports.adminToggleTestimonialStatus = async (req, res) => {
   try {
     const { id } = req.params;
@@ -884,7 +820,6 @@ exports.adminToggleTestimonialStatus = async (req, res) => {
       });
     }
 
-    // Toggle isActive status
     testimonial.isActive = !testimonial.isActive;
     await testimonial.save();
 
@@ -909,7 +844,6 @@ exports.adminToggleTestimonialStatus = async (req, res) => {
   }
 };
 
-// Bulk update testimonials (admin)
 exports.adminBulkUpdateTestimonials = async (req, res) => {
   try {
     const { testimonialIds, updates } = req.body;
@@ -932,10 +866,8 @@ exports.adminBulkUpdateTestimonials = async (req, res) => {
       });
     }
 
-    // Prepare update data
     const updateData = { ...updates };
 
-    // Parse boolean fields
     if (updateData.isActive !== undefined) {
       updateData.isActive =
         updateData.isActive === "true" || updateData.isActive === true;
@@ -946,7 +878,6 @@ exports.adminBulkUpdateTestimonials = async (req, res) => {
         updateData.featured === "true" || updateData.featured === true;
     }
 
-    // Update multiple testimonials
     const result = await Testimonial.updateMany(
       { _id: { $in: testimonialIds } },
       updateData,
@@ -967,9 +898,7 @@ exports.adminBulkUpdateTestimonials = async (req, res) => {
     });
   }
 };
-// ==================== TEST MANAGEMENT ====================
 
-// Add new test with image upload
 exports.addTest = async (req, res) => {
   try {
     console.log("Request body:", req.body);
@@ -977,12 +906,10 @@ exports.addTest = async (req, res) => {
 
     const testData = { ...req.body };
 
-    // Handle image upload
     if (req.file) {
       testData.image = `/uploads/tests/${req.file.filename}`;
     }
 
-    // Parse numeric fields
     if (testData.price) testData.price = parseFloat(testData.price);
     if (testData.discountedPrice && testData.discountedPrice !== "") {
       testData.discountedPrice = parseFloat(testData.discountedPrice);
@@ -994,7 +921,6 @@ exports.addTest = async (req, res) => {
     if (testData.numberOfParameters)
       testData.numberOfParameters = parseInt(testData.numberOfParameters);
 
-    // Parse boolean fields
     testData.isActive =
       testData.isActive === "true" ||
       testData.isActive === true ||
@@ -1004,7 +930,6 @@ exports.addTest = async (req, res) => {
       testData.isPopular === true ||
       testData.isPopular === "on";
 
-    // Parse JSON fields
     if (testData.parameters && testData.parameters !== "") {
       try {
         testData.parameters = JSON.parse(testData.parameters);
@@ -1020,7 +945,6 @@ exports.addTest = async (req, res) => {
       testData.organs = safeParseArray(testData.organs);
     }
 
-    // Create new test
     const test = new Test(testData);
     await test.save();
 
@@ -1034,7 +958,6 @@ exports.addTest = async (req, res) => {
   } catch (error) {
     console.error("Error adding test:", error);
 
-    // Clean up uploaded file if there was an error
     if (req.file) {
       const filePath = path.join(
         __dirname,
@@ -1046,7 +969,6 @@ exports.addTest = async (req, res) => {
       });
     }
 
-    // Handle duplicate key error
     if (error.code === 11000) {
       return res.status(400).json({
         success: false,
@@ -1054,7 +976,6 @@ exports.addTest = async (req, res) => {
       });
     }
 
-    // Handle validation errors
     if (error.name === "ValidationError") {
       const messages = Object.values(error.errors).map((err) => err.message);
       return res.status(400).json({
@@ -1072,7 +993,6 @@ exports.addTest = async (req, res) => {
   }
 };
 
-// Get all tests with advanced filtering
 exports.getTests = async (req, res) => {
   try {
     const {
@@ -1090,10 +1010,8 @@ exports.getTests = async (req, res) => {
 
     const skip = (parseInt(page) - 1) * parseInt(limit);
 
-    // Build filter
     const filter = {};
 
-    // Search filter
     if (search && search.trim() !== "") {
       filter.$or = [
         { title: { $regex: search, $options: "i" } },
@@ -1103,22 +1021,18 @@ exports.getTests = async (req, res) => {
       ];
     }
 
-    // Category filter
     if (category && category !== "all") {
       filter.category = category;
     }
 
-    // Status filter
     if (isActive === "true" || isActive === "false") {
       filter.isActive = isActive === "true";
     }
 
-    // Popular filter
     if (isPopular === "true" || isPopular === "false") {
       filter.isPopular = isPopular === "true";
     }
 
-    // Price range filter
     const priceFilter = {};
     if (minPrice && !isNaN(minPrice)) {
       priceFilter.$gte = parseFloat(minPrice);
@@ -1130,7 +1044,6 @@ exports.getTests = async (req, res) => {
       filter.price = priceFilter;
     }
 
-    // Validate sort field
     const allowedSortFields = [
       "title",
       "price",
@@ -1143,27 +1056,22 @@ exports.getTests = async (req, res) => {
     const sortOrder = order === "asc" ? 1 : -1;
     const sort = { [sortField]: sortOrder };
 
-    // Get unique categories for filter dropdown
     const categories = await Test.distinct("category", {
       category: { $ne: null, $ne: "" },
     });
 
-    // Execute queries in parallel
     const [tests, total] = await Promise.all([
       Test.find(filter).sort(sort).skip(skip).limit(parseInt(limit)).lean(),
       Test.countDocuments(filter),
     ]);
 
-    // Format tests with full image URLs
     const formattedTests = tests.map((test) => {
       const testObj = { ...test };
 
-      // Add full image URL if image exists
       if (testObj.image && !testObj.image.startsWith("http")) {
         testObj.image = `${req.protocol}://${req.get("host")}${testObj.image}`;
       }
 
-      // Add discount percentage
       if (testObj.discountedPrice && testObj.price) {
         testObj.discountPercentage = Math.round(
           ((testObj.price - testObj.discountedPrice) / testObj.price) * 100,
@@ -1175,7 +1083,6 @@ exports.getTests = async (req, res) => {
       return testObj;
     });
 
-    // Get statistics
     const stats = await Test.aggregate([
       { $match: filter },
       {
@@ -1222,7 +1129,6 @@ exports.getTests = async (req, res) => {
   }
 };
 
-// Update test with image handling
 exports.updateTest = async (req, res) => {
   try {
     const { id } = req.params;
@@ -1232,7 +1138,6 @@ exports.updateTest = async (req, res) => {
     console.log("Update data:", updateData);
     console.log("File:", req.file);
 
-    // Find existing test
     const existingTest = await Test.findById(id);
     if (!existingTest) {
       return res.status(404).json({
@@ -1241,9 +1146,8 @@ exports.updateTest = async (req, res) => {
       });
     }
 
-    // Handle image upload - only update if new file provided
     if (req.file) {
-      // Delete old image if exists
+
       if (existingTest.image && existingTest.image.startsWith("/uploads/")) {
         const oldImagePath = path.join(__dirname, "../..", existingTest.image);
         fs.unlink(oldImagePath, (err) => {
@@ -1254,7 +1158,7 @@ exports.updateTest = async (req, res) => {
       }
       updateData.image = `/uploads/tests/${req.file.filename}`;
     } else if (updateData.image === "") {
-      // Handle explicit image removal (empty string sent from frontend)
+
       console.log("Image removal requested");
       if (existingTest.image && existingTest.image.startsWith("/uploads/")) {
         const oldImagePath = path.join(__dirname, "../..", existingTest.image);
@@ -1269,12 +1173,11 @@ exports.updateTest = async (req, res) => {
       updateData.image === undefined ||
       updateData.image === "undefined"
     ) {
-      // If image field is not provided at all, keep existing
+
       console.log("Image field not provided, keeping existing");
       delete updateData.image;
     }
 
-    // Parse numeric fields
     if (updateData.price !== undefined) {
       updateData.price = parseFloat(updateData.price);
     }
@@ -1292,7 +1195,6 @@ exports.updateTest = async (req, res) => {
       updateData.numberOfParameters = parseInt(updateData.numberOfParameters);
     }
 
-    // Parse boolean fields
     if (updateData.isActive !== undefined) {
       updateData.isActive =
         updateData.isActive === "true" ||
@@ -1306,7 +1208,6 @@ exports.updateTest = async (req, res) => {
         updateData.isPopular === "on";
     }
 
-    // Parse JSON fields
     if (updateData.parameters !== undefined) {
       if (
         typeof updateData.parameters === "string" &&
@@ -1320,12 +1221,12 @@ exports.updateTest = async (req, res) => {
           updateData.parameters = [];
         }
       } else if (Array.isArray(updateData.parameters)) {
-        // already correct
+
       } else {
         updateData.parameters = [];
       }
     }
-    
+
     if (updateData.organs !== undefined) {
       updateData.organs = safeParseArray(updateData.organs);
     }
@@ -1337,7 +1238,7 @@ exports.updateTest = async (req, res) => {
         .replace(/\s+/g, "-")
         .replace(/--+/g, "-");
     }
-    // Update test
+
     const test = await Test.findByIdAndUpdate(id, updateData, {
       new: true,
       runValidators: true,
@@ -1351,7 +1252,6 @@ exports.updateTest = async (req, res) => {
       });
     }
 
-    // Add full image URL
     if (test.image && !test.image.startsWith("http")) {
       test.image = `${req.protocol}://${req.get("host")}${test.image}`;
     }
@@ -1366,7 +1266,6 @@ exports.updateTest = async (req, res) => {
   } catch (error) {
     console.error("Error updating test:", error);
 
-    // Clean up uploaded file if there was an error
     if (req.file) {
       const filePath = path.join(
         __dirname,
@@ -1378,7 +1277,6 @@ exports.updateTest = async (req, res) => {
       });
     }
 
-    // Handle validation errors
     if (error.name === "ValidationError") {
       const messages = Object.values(error.errors).map((err) => err.message);
       return res.status(400).json({
@@ -1396,12 +1294,10 @@ exports.updateTest = async (req, res) => {
   }
 };
 
-// Delete test
 exports.deleteTest = async (req, res) => {
   try {
     const { id } = req.params;
 
-    // Find test first to get image path
     const test = await Test.findById(id);
 
     if (!test) {
@@ -1411,7 +1307,6 @@ exports.deleteTest = async (req, res) => {
       });
     }
 
-    // Delete associated image if exists
     if (test.image && test.image.startsWith("/uploads/")) {
       const imagePath = path.join(__dirname, "../..", test.image);
       fs.unlink(imagePath, (err) => {
@@ -1421,7 +1316,6 @@ exports.deleteTest = async (req, res) => {
       });
     }
 
-    // Delete test from database
     await Test.findByIdAndDelete(id);
 
     res.status(200).json({
@@ -1438,7 +1332,6 @@ exports.deleteTest = async (req, res) => {
   }
 };
 
-// Get test by ID
 exports.getTestById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -1452,12 +1345,10 @@ exports.getTestById = async (req, res) => {
       });
     }
 
-    // Add full image URL
     if (test.image && !test.image.startsWith("http")) {
       test.image = `${req.protocol}://${req.get("host")}${test.image}`;
     }
 
-    // Add discount percentage
     if (test.discountedPrice && test.price) {
       test.discountPercentage = Math.round(
         ((test.price - test.discountedPrice) / test.price) * 100,
@@ -1480,7 +1371,6 @@ exports.getTestById = async (req, res) => {
   }
 };
 
-// Bulk update tests
 exports.bulkUpdateTests = async (req, res) => {
   try {
     const { testIds, updates } = req.body;
@@ -1499,10 +1389,8 @@ exports.bulkUpdateTests = async (req, res) => {
       });
     }
 
-    // Prepare update data
     const updateData = { ...updates };
 
-    // Parse boolean fields
     if (updateData.isActive !== undefined) {
       updateData.isActive =
         updateData.isActive === "true" || updateData.isActive === true;
@@ -1512,7 +1400,6 @@ exports.bulkUpdateTests = async (req, res) => {
         updateData.isPopular === "true" || updateData.isPopular === true;
     }
 
-    // Update multiple tests
     const result = await Test.updateMany(
       { _id: { $in: testIds } },
       updateData,
@@ -1534,14 +1421,12 @@ exports.bulkUpdateTests = async (req, res) => {
   }
 };
 
-// Export tests to CSV/Excel
 exports.exportTests = async (req, res) => {
   try {
     const { format = "csv" } = req.query;
 
     const tests = await Test.find({}).lean();
 
-    // Format tests for export
     const exportData = tests.map((test) => ({
       Title: test.title,
       Category: test.category,
@@ -1562,7 +1447,7 @@ exports.exportTests = async (req, res) => {
     }));
 
     if (format === "csv") {
-      // Convert to CSV
+
       const headers = Object.keys(exportData[0] || {}).join(",");
       const rows = exportData.map((obj) =>
         Object.values(obj)
@@ -1581,7 +1466,7 @@ exports.exportTests = async (req, res) => {
       );
       return res.send(csv);
     } else {
-      // Return JSON
+
       res.status(200).json({
         success: true,
         count: exportData.length,
@@ -1597,7 +1482,7 @@ exports.exportTests = async (req, res) => {
     });
   }
 };
-// ==================== USER MANAGEMENT ====================
+
 exports.getUsers = async (req, res) => {
   try {
     const { page = 1, limit = 20, role, search, status } = req.query;
@@ -1605,17 +1490,14 @@ exports.getUsers = async (req, res) => {
 
     const filter = {};
 
-    // Filter by role
     if (role && ["user", "admin"].includes(role)) {
       filter.role = role;
     }
 
-    // Filter by status
     if (status !== undefined) {
       filter.isActive = status === "true";
     }
 
-    // Search functionality
     if (search) {
       filter.$or = [
         { phoneNumber: { $regex: search, $options: "i" } },
@@ -1632,7 +1514,6 @@ exports.getUsers = async (req, res) => {
       .skip(skip)
       .limit(parseInt(limit));
 
-    // Get user stats
     const totalUsers = await User.countDocuments(filter);
     const totalAdmins = await User.countDocuments({ ...filter, role: "admin" });
     const totalActive = await User.countDocuments({
@@ -1644,7 +1525,6 @@ exports.getUsers = async (req, res) => {
       isActive: false,
     });
 
-    // Get user registration trends (last 7 days)
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
 
@@ -1703,12 +1583,10 @@ exports.getUserById = async (req, res) => {
       });
     }
 
-    // Get user's orders
     const userOrders = await Order.find({ user: id })
       .sort({ createdAt: -1 })
       .limit(10);
 
-    // Get user's prescriptions
     const userPrescriptions = await Prescription.find({ user: id })
       .sort({ createdAt: -1 })
       .limit(10);
@@ -1735,7 +1613,6 @@ exports.updateUser = async (req, res) => {
     const { id } = req.params;
     const updateData = req.body;
 
-    // Prevent role changes for non-super admins
     if (updateData.role && req.user.role !== "admin") {
       return res.status(403).json({
         success: false,
@@ -1743,7 +1620,6 @@ exports.updateUser = async (req, res) => {
       });
     }
 
-    // Validate email if provided
     if (updateData.email) {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(updateData.email)) {
@@ -1753,7 +1629,6 @@ exports.updateUser = async (req, res) => {
         });
       }
 
-      // Check if email already exists for another user
       const existingUser = await User.findOne({
         email: updateData.email,
         _id: { $ne: id },
@@ -1797,7 +1672,6 @@ exports.deleteUser = async (req, res) => {
   try {
     const { id } = req.params;
 
-    // Check if user exists
     const user = await User.findById(id);
 
     if (!user) {
@@ -1807,7 +1681,6 @@ exports.deleteUser = async (req, res) => {
       });
     }
 
-    // Prevent deleting own account
     if (user._id.toString() === req.user.id.toString()) {
       return res.status(400).json({
         success: false,
@@ -1815,7 +1688,6 @@ exports.deleteUser = async (req, res) => {
       });
     }
 
-    // Check if user has active orders
     const activeOrders = await Order.countDocuments({
       user: id,
       status: { $in: ["pending", "confirmed", "processing"] },
@@ -1828,7 +1700,6 @@ exports.deleteUser = async (req, res) => {
       });
     }
 
-    // Soft delete - mark as inactive
     user.isActive = false;
     user.deactivatedAt = new Date();
     user.deactivatedBy = req.user.id;
@@ -1879,10 +1750,9 @@ exports.activateUser = async (req, res) => {
   }
 };
 
-// ==================== USER STATISTICS ====================
 exports.getUserStatistics = async (req, res) => {
   try {
-    // Total users by month (last 6 months)
+
     const sixMonthsAgo = new Date();
     sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
 
@@ -1907,7 +1777,6 @@ exports.getUserStatistics = async (req, res) => {
       { $sort: { "_id.year": 1, "_id.month": 1 } },
     ]);
 
-    // Users by city (top 10)
     const cityStats = await User.aggregate([
       { $unwind: "$addresses" },
       {
@@ -1920,7 +1789,6 @@ exports.getUserStatistics = async (req, res) => {
       { $limit: 10 },
     ]);
 
-    // User activity (last login in last 30 days)
     const thirtyDaysAgo = new Date();
     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
@@ -1950,7 +1818,6 @@ exports.getUserStatistics = async (req, res) => {
   }
 };
 
-// ==================== STATE MANAGEMENT ====================
 exports.addState = async (req, res) => {
   try {
     const { name, cities } = req.body;
@@ -2035,7 +1902,6 @@ exports.updateState = async (req, res) => {
   }
 };
 
-// ==================== DOCTOR MANAGEMENT ====================
 exports.addDoctor = async (req, res) => {
   try {
     const doctorData = { ...req.body };
@@ -2044,12 +1910,10 @@ exports.addDoctor = async (req, res) => {
       doctorData.image = `/uploads/doctors/${req.file.filename}`;
     }
 
-    // Remove empty state to avoid ObjectId CastError
     if (!doctorData.state || doctorData.state === '') {
       delete doctorData.state;
     }
 
-    // Parse JSON-stringified arrays from FormData
     if (doctorData.languages && typeof doctorData.languages === 'string') {
       try { doctorData.languages = JSON.parse(doctorData.languages); } catch { doctorData.languages = []; }
     }
@@ -2101,12 +1965,10 @@ exports.updateDoctor = async (req, res) => {
       updateData.image = `/uploads/doctors/${req.file.filename}`;
     }
 
-    // Remove empty state to avoid ObjectId CastError
     if (!updateData.state || updateData.state === '') {
       delete updateData.state;
     }
 
-    // Parse JSON-stringified arrays from FormData
     if (updateData.languages && typeof updateData.languages === 'string') {
       try { updateData.languages = JSON.parse(updateData.languages); } catch { updateData.languages = []; }
     }
@@ -2140,12 +2002,10 @@ exports.updateDoctor = async (req, res) => {
   }
 };
 
-// ==================== PACKAGE MANAGEMENT ====================
 exports.addPackage = async (req, res) => {
   try {
     const packageData = { ...req.body };
 
-    // ================== PARSE JSON FIELDS ==================
     if (packageData.tests) {
       packageData.tests = JSON.parse(packageData.tests);
     }
@@ -2158,7 +2018,6 @@ exports.addPackage = async (req, res) => {
       packageData.suitableFor = JSON.parse(packageData.suitableFor);
     }
 
-    // ================== CAST TYPES ==================
     packageData.price = Number(packageData.price);
     packageData.originalPrice = Number(packageData.originalPrice || 0);
     packageData.profiles = Number(packageData.profiles || 0);
@@ -2171,11 +2030,10 @@ exports.addPackage = async (req, res) => {
     packageData.isPopular =
       packageData.isPopular === "true" || packageData.isPopular === true;
 
-    // ================== IMAGE ==================
     if (req.file) {
       packageData.image = `/uploads/packages/${req.file.filename}`;
     } else {
-      delete packageData.image; // 🚀 prevents image: {}
+      delete packageData.image;
     }
 
     const newPackage = new Package(packageData);
@@ -2214,49 +2072,16 @@ exports.getPackages = async (req, res) => {
   }
 };
 
-// exports.updatePackage = async (req, res) => {
-//   try {
-//     const { id } = req.params;
-//     const updateData = req.body;
-
-//     const package = await Package.findByIdAndUpdate(
-//       id,
-//       updateData,
-//       { new: true, runValidators: true }
-//     );
-
-//     if (!package) {
-//       return res.status(404).json({
-//         success: false,
-//         message: 'Package not found'
-//       });
-//     }
-
-//     res.status(200).json({
-//       success: true,
-//       message: 'Package updated successfully',
-//       package
-//     });
-//   } catch (error) {
-//     res.status(500).json({
-//       success: false,
-//       message: 'Error updating package',
-//       error: error.message
-//     });
-//   }
-// };
 exports.updatePackage = async (req, res) => {
   try {
     const { id } = req.params;
 
     const updateData = { ...req.body };
 
-    // ================== REMOVE BAD IMAGE ==================
     if (!req.file) {
-      delete updateData.image; // 🚀 THIS FIXES THE ERROR
+      delete updateData.image;
     }
 
-    // ================== PARSE JSON ==================
     if (updateData.tests) {
       updateData.tests = JSON.parse(updateData.tests);
     }
@@ -2269,7 +2094,6 @@ exports.updatePackage = async (req, res) => {
       updateData.suitableFor = JSON.parse(updateData.suitableFor);
     }
 
-    // ================== CAST TYPES ==================
     updateData.price = Number(updateData.price);
     updateData.originalPrice = Number(updateData.originalPrice || 0);
     updateData.profiles = Number(updateData.profiles || 0);
@@ -2282,7 +2106,6 @@ exports.updatePackage = async (req, res) => {
     updateData.isPopular =
       updateData.isPopular === "true" || updateData.isPopular === true;
 
-    // ================== IMAGE (ONLY IF FILE EXISTS) ==================
     if (req.file) {
       updateData.image = `/uploads/packages/${req.file.filename}`;
     }
@@ -2314,7 +2137,6 @@ exports.updatePackage = async (req, res) => {
   }
 };
 
-// ==================== PRESCRIPTION MANAGEMENT ====================
 exports.getPrescriptions = async (req, res) => {
   try {
     const { status } = req.query;
@@ -2380,7 +2202,6 @@ exports.updatePrescriptionStatus = async (req, res) => {
   }
 };
 
-// ==================== ORDER MANAGEMENT ====================
 exports.getOrders = async (req, res) => {
   try {
     const { status, page = 1, limit = 20 } = req.query;
@@ -2470,13 +2291,11 @@ exports.updateOrderStatus = async (req, res) => {
   }
 };
 
-// ==================== DASHBOARD STATISTICS ====================
 exports.getDashboardStats = async (req, res) => {
   try {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    // ── Core counts ──────────────────────────────────────────────
     const [
       totalUsers,
       totalOrders,
@@ -2503,13 +2322,11 @@ exports.getDashboardStats = async (req, res) => {
       Package.countDocuments(),
     ]);
 
-    // ── Total revenue (completed payments) ───────────────────────
     const revenue = await Order.aggregate([
       { $match: { "payment.status": "completed" } },
       { $group: { _id: null, total: { $sum: "$finalAmount" } } },
     ]);
 
-    // ── Revenue last 7 days ──────────────────────────────────────
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
     sevenDaysAgo.setHours(0, 0, 0, 0);
@@ -2533,7 +2350,6 @@ exports.getDashboardStats = async (req, res) => {
       { $sort: { _id: 1 } },
     ]);
 
-    // Fill in missing days with 0
     const revenueChartLabels = [];
     const revenueChartData = [];
     const ordersChartData = [];
@@ -2550,13 +2366,11 @@ exports.getDashboardStats = async (req, res) => {
       ordersChartData.push(dayMap[key]?.orders || 0);
     }
 
-    // ── Order status distribution ────────────────────────────────
     const orderStatusChart = {
       labels: ["Completed", "Processing", "Pending", "Cancelled"],
       data: [completedOrders, processingOrders, pendingOrders, cancelledOrders],
     };
 
-    // ── Top 5 tests by order count ───────────────────────────────
     const topTestsRaw = await Order.aggregate([
       { $unwind: "$items" },
       { $match: { "items.itemType": "test" } },
@@ -2576,7 +2390,6 @@ exports.getDashboardStats = async (req, res) => {
       data: topTestsRaw.map((t) => t.count),
     };
 
-    // ── Recent orders ────────────────────────────────────────────
     const recentOrders = await Order.find()
       .sort({ createdAt: -1 })
       .limit(5)
@@ -2626,26 +2439,22 @@ exports.getDashboardStats = async (req, res) => {
   }
 };
 
-
-// ==================== ORDER MANAGEMENT ====================
 exports.getLatestOrderByPhone = async (req, res) => {
   try {
     const { phoneNumber } = req.query;
     if (!phoneNumber) {
       return res.status(400).json({ success: false, message: 'Phone number is required' });
     }
-    
-    // Find user by phone number
+
     const User = require('../models/user.model');
     const user = await User.findOne({ phoneNumber });
     if (!user) {
       return res.status(404).json({ success: false, message: 'User not found for this phone number' });
     }
 
-    // Find latest order for this user
     const Order = require('../models/order.model');
     const latestOrder = await Order.findOne({ user: user._id }).sort({ createdAt: -1 });
-    
+
     if (!latestOrder) {
       return res.status(404).json({ success: false, message: 'No orders found for this user' });
     }
@@ -2656,19 +2465,15 @@ exports.getLatestOrderByPhone = async (req, res) => {
   }
 };
 
-// ==================== REPORT UPLOAD ====================
-// Get all reports from orders
 exports.getReports = async (req, res) => {
   try {
     const { page = 1, limit = 15 } = req.query;
     const Order = require('../models/order.model');
-    
-    // Find all orders that have at least one report
+
     const orders = await Order.find({ 'reports.0': { $exists: true } })
       .populate('user', 'name fullName email')
       .sort({ createdAt: -1 });
 
-    // Flatten reports
     const allReports = [];
     orders.forEach(order => {
       if (order.reports && order.reports.length > 0) {
@@ -2683,7 +2488,6 @@ exports.getReports = async (req, res) => {
       }
     });
 
-    // Pagination for reports
     const startIndex = (page - 1) * limit;
     const endIndex = page * limit;
     const paginatedReports = allReports.slice(startIndex, endIndex);
@@ -2709,7 +2513,7 @@ exports.deleteReport = async (req, res) => {
   try {
     const { orderId, reportId } = req.params;
     const Order = require('../models/order.model');
-    
+
     const order = await Order.findOne({ orderId });
     if (!order) {
       return res.status(404).json({ success: false, message: 'Order not found' });
@@ -2720,8 +2524,6 @@ exports.deleteReport = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Report not found' });
     }
 
-    // Optionally delete the physical file here if needed (using fs.unlink)
-    // For now, we just remove the reference from the order array
     order.reports.splice(reportIndex, 1);
     await order.save();
 
@@ -2757,7 +2559,6 @@ exports.uploadReport = async (req, res) => {
 
     let savedToOrder = false;
 
-    // Save to order if orderId is provided
     if (orderId) {
       const Order = require('../models/order.model');
       const order = await Order.findOne({ orderId });
@@ -2767,7 +2568,7 @@ exports.uploadReport = async (req, res) => {
         await order.save();
         savedToOrder = true;
       } else if (!phoneNumber) {
-        // If orderId was given but invalid, and no phoneNumber is present
+
         return res.status(404).json({
           success: false,
           message: "Order not found",
@@ -2780,11 +2581,10 @@ exports.uploadReport = async (req, res) => {
       });
     }
 
-    // Try finding an order by phoneNumber if orderId was missing/invalid
     if (!savedToOrder && phoneNumber) {
       const User = require('../models/user.model');
       const Order = require('../models/order.model');
-      
+
       let user = await User.findOne({ phoneNumber });
       if (!user) {
         user = new User({ phoneNumber, fullName: 'Guest User' });
@@ -2798,7 +2598,7 @@ exports.uploadReport = async (req, res) => {
           const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
           return `ORD${timestamp}${random}`;
         };
-        
+
         order = new Order({
           orderId: generateOrderId(),
           user: user._id,
@@ -2815,7 +2615,6 @@ exports.uploadReport = async (req, res) => {
       savedToOrder = true;
     }
 
-    // Send WhatsApp Message via Twilio if phone number is provided
     let twilioStatus = 'skipped';
     if (phoneNumber) {
       try {
@@ -2823,16 +2622,14 @@ exports.uploadReport = async (req, res) => {
         const accountSid = process.env.TWILIO_ACCOUNT_SID;
         const authToken = process.env.TWILIO_AUTH_TOKEN;
         const fromNumber = process.env.TWILIO_WHATSAPP_NUMBER || 'whatsapp:+14155238886';
-        
+
         if (accountSid && authToken) {
           const client = twilio(accountSid, authToken);
-          // Format phone number to E.164 (Assuming India +91 if 10 digits)
+
           let formattedPhone = phoneNumber.replace(/[^0-9+]/g, '');
           if (formattedPhone.length === 10) formattedPhone = '+91' + formattedPhone;
           if (!formattedPhone.startsWith('+')) formattedPhone = '+' + formattedPhone;
-          
-          // Full media URL (e.g., https://yourdomain.com/uploads/reports/...)
-          // Fallback to a placeholder if host is not perfectly resolved (for dev)
+
           const protocol = req.protocol === 'http' && req.headers['x-forwarded-proto'] ? req.headers['x-forwarded-proto'] : req.protocol;
           const host = req.get('host');
           const fullMediaUrl = `${protocol}://${host}${fileUrl}`;
@@ -2870,7 +2667,6 @@ exports.uploadReport = async (req, res) => {
   }
 };
 
-// ==================== TIME SLOT MANAGEMENT ====================
 exports.addTimeSlot = async (req, res) => {
   try {
     const { date, slotType, startTime, endTime, maxBookings } = req.body;
@@ -2930,7 +2726,6 @@ exports.getTimeSlots = async (req, res) => {
 const Coupon = require('../models/coupon.model');
 const Branch = require('../models/branch.model');
 
-// ========== COUPON MANAGEMENT ==========
 exports.getCoupons = async (req, res) => {
   try {
     const coupons = await Coupon.find().sort({ createdAt: -1 });
@@ -2957,7 +2752,7 @@ exports.deleteCoupon = async (req, res) => {
     res.json({ success: true, message: 'Coupon deleted' });
   } catch (e) { res.status(500).json({ success: false, message: e.message }); }
 };
-// ========== BRANCH MANAGEMENT ==========
+
 exports.getBranches = async (req, res) => {
   try {
     const branches = await Branch.find().sort({ createdAt: -1 });

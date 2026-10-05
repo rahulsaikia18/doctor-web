@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Tag, Plus, Trash2, Edit2, CheckCircle, XCircle, Loader2, Search, Calendar } from 'lucide-react';
 import axios from 'axios';
 import { AppUrl } from '../../lib/AppUrl';
@@ -68,7 +68,6 @@ export default function CouponManagement() {
         </button>
       </div>
 
-      {/* Stats */}
       <div className="grid grid-cols-3 gap-4 mb-6">
         {[{ label: 'Total Coupons', value: coupons.length, color: 'blue' }, { label: 'Active', value: coupons.filter(c => c.isActive && !isExpired(c)).length, color: 'green' }, { label: 'Expired/Inactive', value: coupons.filter(c => !c.isActive || isExpired(c)).length, color: 'red' }].map(s => (
           <div key={s.label} className={`bg-${s.color}-50 border border-${s.color}-200 rounded-2xl p-4`}>
@@ -78,13 +77,11 @@ export default function CouponManagement() {
         ))}
       </div>
 
-      {/* Search */}
       <div className="relative mb-4">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
         <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search coupons..." className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30" />
       </div>
 
-      {/* Table */}
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center py-16"><Loader2 className="h-8 w-8 text-blue-600 animate-spin" /></div>
@@ -121,7 +118,6 @@ export default function CouponManagement() {
         )}
       </div>
 
-      {/* Form Modal */}
       {showForm && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={e => e.target === e.currentTarget && setShowForm(false)}>
           <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md">

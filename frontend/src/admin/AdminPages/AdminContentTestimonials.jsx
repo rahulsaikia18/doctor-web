@@ -1,4 +1,4 @@
-// src/pages/admin/AdminContentTestimonials.jsx
+﻿
 import React, { useState, useEffect, useMemo } from 'react';
 import { toast } from 'react-hot-toast';
 import {
@@ -35,19 +35,16 @@ const AdminContentTestimonials = () => {
   const [showEditModal, setShowEditModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [testimonialToDelete, setTestimonialToDelete] = useState(null);
-  
-  // Filters
+
   const [searchTerm, setSearchTerm] = useState('');
   const [ratingFilter, setRatingFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
-  
-  // Pagination
+
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalTestimonials, setTotalTestimonials] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(15);
-  
-  // Sorting
+
   const [sortField, setSortField] = useState('createdAt');
   const [SortOrder, setSortOrder] = useState('desc');
 
@@ -59,12 +56,10 @@ const AdminContentTestimonials = () => {
     filterTestimonials();
   }, [searchTerm, ratingFilter, statusFilter, testimonials]);
 
-  // ==================== API FUNCTIONS ====================
-
   const fetchTestimonials = async () => {
     try {
       setLoading(true);
-      // Note: You'll need to create this endpoint in your backend
+
       const response = await api.get('/admin/testimonials', {
         params: {
           page: currentPage,
@@ -73,7 +68,7 @@ const AdminContentTestimonials = () => {
           order: SortOrder
         }
       });
-      
+
       if (response.data.success) {
         setTestimonials(response.data.testimonials || []);
         setFilteredTestimonials(response.data.testimonials || []);
@@ -93,24 +88,21 @@ const AdminContentTestimonials = () => {
   const handleAddTestimonial = async (formData, imageFile) => {
     try {
       const formDataToSend = new FormData();
-      
-      // Append form data
+
       Object.keys(formData).forEach(key => {
         formDataToSend.append(key, formData[key]);
       });
-      
-      // Append image file if exists
+
       if (imageFile) {
         formDataToSend.append('image', imageFile);
       }
-      
-      // Note: You'll need to create this endpoint in your backend
+
       const response = await api.post('/admin/testimonials', formDataToSend, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
       });
-      
+
       if (response.data.success) {
         toast.success('Testimonial added successfully');
         setShowAddModal(false);
@@ -127,24 +119,21 @@ const AdminContentTestimonials = () => {
   const handleUpdateTestimonial = async (testimonialId, formData, imageFile) => {
     try {
       const formDataToSend = new FormData();
-      
-      // Append form data
+
       Object.keys(formData).forEach(key => {
         formDataToSend.append(key, formData[key]);
       });
-      
-      // Append image file if exists
+
       if (imageFile) {
         formDataToSend.append('image', imageFile);
       }
-      
-      // Note: You'll need to create this endpoint in your backend
+
       const response = await api.put(`/admin/testimonials/${testimonialId}`, formDataToSend, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
       });
-      
+
       if (response.data.success) {
         toast.success('Testimonial updated successfully');
         setShowEditModal(false);
@@ -160,9 +149,9 @@ const AdminContentTestimonials = () => {
 
   const handleDeleteTestimonial = async () => {
     try {
-      // Note: You'll need to create this endpoint in your backend
+
       const response = await api.delete(`/admin/testimonials/${testimonialToDelete._id}`);
-      
+
       if (response.data.success) {
         toast.success('Testimonial deleted successfully');
         setShowDeleteModal(false);
@@ -179,12 +168,11 @@ const AdminContentTestimonials = () => {
     try {
       const testimonial = testimonials.find(t => t._id === testimonialId);
       if (!testimonial) return;
-      
-      // Note: You'll need to create this endpoint in your backend
+
       const response = await api.patch(`/admin/testimonials/${testimonialId}/status`, {
         isActive: !testimonial.isActive
       });
-      
+
       if (response.data.success) {
         toast.success(`Testimonial ${!testimonial.isActive ? 'activated' : 'deactivated'}`);
         fetchTestimonials();
@@ -195,12 +183,9 @@ const AdminContentTestimonials = () => {
     }
   };
 
-  // ==================== UTILITY FUNCTIONS ====================
-
   const filterTestimonials = () => {
     let filtered = [...testimonials];
-    
-    // Search filter
+
     if (searchTerm) {
       filtered = filtered.filter(testimonial =>
         testimonial.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -208,21 +193,19 @@ const AdminContentTestimonials = () => {
         testimonial.designation?.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
-    
-    // Rating filter
+
     if (ratingFilter !== 'all') {
-      filtered = filtered.filter(testimonial => 
+      filtered = filtered.filter(testimonial =>
         testimonial.rating === parseInt(ratingFilter)
       );
     }
-    
-    // Status filter
+
     if (statusFilter !== 'all') {
-      filtered = filtered.filter(testimonial => 
+      filtered = filtered.filter(testimonial =>
         statusFilter === 'active' ? testimonial.isActive : !testimonial.isActive
       );
     }
-    
+
     setFilteredTestimonials(filtered);
   };
 
@@ -257,12 +240,10 @@ const AdminContentTestimonials = () => {
   };
 
   const getStatusColor = (isActive) => {
-    return isActive 
-      ? 'bg-green-100 text-green-800' 
+    return isActive
+      ? 'bg-green-100 text-green-800'
       : 'bg-red-100 text-red-800';
   };
-
-  // ==================== COMPUTED VALUES ====================
 
   const statCards = useMemo(() => [
     {
@@ -281,7 +262,7 @@ const AdminContentTestimonials = () => {
     },
     {
       title: 'Avg. Rating',
-      value: testimonials.length > 0 
+      value: testimonials.length > 0
         ? (testimonials.reduce((sum, t) => sum + t.rating, 0) / testimonials.length).toFixed(1)
         : '0.0',
       icon: StarIconSolid,
@@ -298,8 +279,6 @@ const AdminContentTestimonials = () => {
   ], [testimonials, totalTestimonials]);
 
   const ratingOptions = [1, 2, 3, 4, 5];
-
-  // ==================== RENDER FUNCTIONS ====================
 
   const renderTableRow = (testimonial) => (
     <tr key={testimonial._id} className="hover:bg-gray-50 transition-colors">
@@ -356,7 +335,7 @@ const AdminContentTestimonials = () => {
           <button
             onClick={() => handleToggleStatus(testimonial._id)}
             className={`p-1 rounded ${
-              testimonial.isActive 
+              testimonial.isActive
                 ? 'text-red-600 hover:text-red-900 hover:bg-red-50'
                 : 'text-green-600 hover:text-green-900 hover:bg-green-50'
             } transition-colors`}
@@ -405,8 +384,6 @@ const AdminContentTestimonials = () => {
     </tr>
   );
 
-  // ==================== LOADING STATE ====================
-
   if (loading && !testimonials.length) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -415,25 +392,23 @@ const AdminContentTestimonials = () => {
     );
   }
 
-  // ==================== MAIN RENDER ====================
-
   return (
     <div className="space-y-6">
-      {/* Header */}
+
       <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Testimonials Management</h1>
           <p className="text-gray-600">Manage customer testimonials and reviews</p>
         </div>
         <div className="flex space-x-3 mt-4 md:mt-0">
-          <button 
+          <button
             onClick={() => setShowAddModal(true)}
             className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium flex items-center space-x-2 transition-colors"
           >
             <PlusIcon className="h-5 w-5" />
             <span>Add Testimonial</span>
           </button>
-          <button 
+          <button
             onClick={fetchTestimonials}
             disabled={loading}
             className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center space-x-2 transition-colors disabled:opacity-50"
@@ -444,17 +419,15 @@ const AdminContentTestimonials = () => {
         </div>
       </div>
 
-      {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {statCards.map((stat, index) => (
           <StatCard key={index} {...stat} />
         ))}
       </div>
 
-      {/* Filters and Search */}
       <div className="bg-white rounded-xl p-6 border border-gray-200">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Search */}
+
           <div className="relative">
             <MagnifyingGlassIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
             <input
@@ -466,7 +439,6 @@ const AdminContentTestimonials = () => {
             />
           </div>
 
-          {/* Rating Filter */}
           <select
             value={ratingFilter}
             onChange={(e) => setRatingFilter(e.target.value)}
@@ -480,7 +452,6 @@ const AdminContentTestimonials = () => {
             ))}
           </select>
 
-          {/* Status Filter */}
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
@@ -493,21 +464,20 @@ const AdminContentTestimonials = () => {
         </div>
       </div>
 
-      {/* Testimonials Table */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <button 
+                  <button
                     onClick={() => handleSort('name')}
                     className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Customer</span>
                     {sortField === 'name' && (
-                      SortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
+                      SortOrder === 'asc' ?
+                      <ChevronUpIcon className="h-4 w-4" /> :
                       <ChevronDownIcon className="h-4 w-4" />
                     )}
                   </button>
@@ -516,27 +486,27 @@ const AdminContentTestimonials = () => {
                   Testimonial
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <button 
+                  <button
                     onClick={() => handleSort('rating')}
                     className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Rating</span>
                     {sortField === 'rating' && (
-                      SortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
+                      SortOrder === 'asc' ?
+                      <ChevronUpIcon className="h-4 w-4" /> :
                       <ChevronDownIcon className="h-4 w-4" />
                     )}
                   </button>
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <button 
+                  <button
                     onClick={() => handleSort('createdAt')}
                     className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Date Added</span>
                     {sortField === 'createdAt' && (
-                      SortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
+                      SortOrder === 'asc' ?
+                      <ChevronUpIcon className="h-4 w-4" /> :
                       <ChevronDownIcon className="h-4 w-4" />
                     )}
                   </button>
@@ -567,7 +537,6 @@ const AdminContentTestimonials = () => {
           </table>
         </div>
 
-        {/* Pagination */}
         {totalPages > 1 && (
           <div className="px-6 py-4 border-t border-gray-200">
             <div className="flex items-center justify-between">
@@ -600,7 +569,6 @@ const AdminContentTestimonials = () => {
         )}
       </div>
 
-      {/* Add Testimonial Modal */}
       <TestimonialFormModal
         isOpen={showAddModal}
         onClose={() => setShowAddModal(false)}
@@ -608,7 +576,6 @@ const AdminContentTestimonials = () => {
         mode="add"
       />
 
-      {/* Edit Testimonial Modal */}
       <TestimonialFormModal
         isOpen={showEditModal}
         onClose={() => setShowEditModal(false)}
@@ -617,7 +584,6 @@ const AdminContentTestimonials = () => {
         mode="edit"
       />
 
-      {/* Delete Confirmation Modal */}
       <ConfirmModal
         isOpen={showDeleteModal}
         onClose={() => {

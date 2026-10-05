@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
-import { 
-  MapPin, 
-  Plus, 
-  Home, 
-  Briefcase, 
-  Map, 
-  Edit2, 
-  Trash2, 
+﻿import React, { useState } from 'react';
+import {
+  MapPin,
+  Plus,
+  Home,
+  Briefcase,
+  Map,
+  Edit2,
+  Trash2,
   CheckCircle,
   Search,
   Filter,
@@ -17,57 +17,14 @@ import {
 } from 'lucide-react';
 
 function Address() {
-  // State for addresses list
-  const [addresses, setAddresses] = useState([]);
-  // Uncomment below to see addresses with sample data
-  /*
-  const [addresses, setAddresses] = useState([
-    {
-      id: 1,
-      line1: '123 Main Street',
-      line2: 'Apartment 4B',
-      city: 'New York',
-      state: 'NY',
-      locality: 'Manhattan',
-      pincode: '10001',
-      type: 'Home',
-      isDefault: true,
-      label: 'Home Address'
-    },
-    {
-      id: 2,
-      line1: '456 Business Avenue',
-      line2: 'Suite 500',
-      city: 'New York',
-      state: 'NY',
-      locality: 'Financial District',
-      pincode: '10005',
-      type: 'Work',
-      isDefault: false,
-      label: 'Office'
-    },
-    {
-      id: 3,
-      line1: '789 Park Road',
-      line2: '',
-      city: 'Brooklyn',
-      state: 'NY',
-      locality: 'Williamsburg',
-      pincode: '11249',
-      type: 'Other',
-      isDefault: false,
-      label: 'Weekend Home'
-    }
-  ]);
-  */
 
-  // State for add address modal
+  const [addresses, setAddresses] = useState([]);
+
   const [showAddModal, setShowAddModal] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterType, setFilterType] = useState('all');
   const [selectedAddress, setSelectedAddress] = useState(null);
 
-  // Form state
   const [formData, setFormData] = useState({
     line1: '',
     line2: '',
@@ -80,14 +37,12 @@ function Address() {
     isDefault: false
   });
 
-  // Address types
   const addressTypes = [
     { value: 'Home', label: 'Home', icon: Home, color: 'bg-blue-100 text-blue-800' },
     { value: 'Work', label: 'Work', icon: Briefcase, color: 'bg-purple-100 text-purple-800' },
     { value: 'Other', label: 'Other', icon: Map, color: 'bg-green-100 text-green-800' }
   ];
 
-  // Handle form input change
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
     setFormData(prev => ({
@@ -96,10 +51,9 @@ function Address() {
     }));
   };
 
-  // Handle add address
   const handleAddAddress = (e) => {
     e.preventDefault();
-    
+
     if (!formData.line1 || !formData.city || !formData.state || !formData.pincode) {
       alert('Please fill in all required fields');
       return;
@@ -111,7 +65,6 @@ function Address() {
       label: formData.label || `${formData.type} Address`
     };
 
-    // If this is set as default, update other addresses
     if (formData.isDefault) {
       setAddresses(prev => prev.map(addr => ({ ...addr, isDefault: false })));
     }
@@ -131,30 +84,27 @@ function Address() {
     setShowAddModal(false);
   };
 
-  // Handle delete address
   const handleDeleteAddress = (id) => {
     if (window.confirm('Are you sure you want to delete this address?')) {
       const addressToDelete = addresses.find(addr => addr.id === id);
-      
-      // If deleting default address, set another as default
+
       if (addressToDelete.isDefault && addresses.length > 1) {
         const otherAddress = addresses.find(addr => addr.id !== id);
         if (otherAddress) {
           setAddresses(prev => prev
             .filter(addr => addr.id !== id)
-            .map((addr, index) => 
+            .map((addr, index) =>
               index === 0 ? { ...addr, isDefault: true } : addr
             )
           );
           return;
         }
       }
-      
+
       setAddresses(prev => prev.filter(address => address.id !== id));
     }
   };
 
-  // Handle set as default
   const handleSetDefault = (id) => {
     setAddresses(prev => prev.map(address => ({
       ...address,
@@ -162,24 +112,22 @@ function Address() {
     })));
   };
 
-  // Filter addresses
   const filteredAddresses = addresses.filter(address => {
-    const matchesSearch = 
+    const matchesSearch =
       address.line1.toLowerCase().includes(searchTerm.toLowerCase()) ||
       address.city.toLowerCase().includes(searchTerm.toLowerCase()) ||
       address.locality.toLowerCase().includes(searchTerm.toLowerCase()) ||
       address.pincode.includes(searchTerm);
-    
+
     const matchesType = filterType === 'all' || address.type === filterType;
-    
+
     return matchesSearch && matchesType;
   });
 
-  // Address type badge component
   const AddressTypeBadge = ({ type }) => {
     const typeConfig = addressTypes.find(t => t.value === type) || addressTypes[2];
     const Icon = typeConfig.icon;
-    
+
     return (
       <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${typeConfig.color}`}>
         <Icon size={14} className="mr-1" />
@@ -190,14 +138,14 @@ function Address() {
 
   return (
     <div className="p-4 lg:p-6">
-      {/* Page Header */}
+
       <div className="mb-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl lg:text-3xl font-bold text-gray-800">Addresses</h1>
             <p className="text-gray-600 mt-2">Manage your delivery addresses</p>
           </div>
-          <button 
+          <button
             onClick={() => setShowAddModal(true)}
             className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
           >
@@ -207,7 +155,6 @@ function Address() {
         </div>
       </div>
 
-      {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
         <div className="bg-white p-4 rounded-xl shadow border border-gray-200">
           <div className="flex items-center justify-between">
@@ -253,10 +200,9 @@ function Address() {
         </div>
       </div>
 
-      {/* Search and Filters */}
       <div className="mb-6 bg-white rounded-xl p-4 shadow border border-gray-200">
         <div className="flex flex-col md:flex-row gap-4">
-          {/* Search Bar */}
+
           <div className="flex-1">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
@@ -270,7 +216,6 @@ function Address() {
             </div>
           </div>
 
-          {/* Type Filter */}
           <div className="flex items-center space-x-4">
             <div className="flex items-center">
               <Filter size={20} className="text-gray-500 mr-2" />
@@ -289,7 +234,6 @@ function Address() {
         </div>
       </div>
 
-      {/* Empty State */}
       {addresses.length === 0 ? (
         <div className="bg-white rounded-xl p-8 shadow-lg border border-gray-200">
           <div className="text-center py-12">
@@ -300,7 +244,7 @@ function Address() {
             <p className="text-gray-600 mb-6 max-w-md mx-auto">
               You haven't saved any addresses yet. Add your first address for quick delivery.
             </p>
-            <button 
+            <button
               onClick={() => setShowAddModal(true)}
               className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
             >
@@ -313,8 +257,8 @@ function Address() {
           {/* Addresses Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {filteredAddresses.map((address) => (
-              <div 
-                key={address.id} 
+              <div
+                key={address.id}
                 className={`bg-white rounded-xl shadow-lg border ${address.isDefault ? 'border-blue-500 border-2' : 'border-gray-200'} overflow-hidden`}
               >
                 {/* Address Header */}
@@ -333,7 +277,7 @@ function Address() {
                         <AddressTypeBadge type={address.type} />
                       </div>
                     </div>
-                    <button 
+                    <button
                       onClick={() => setSelectedAddress(selectedAddress?.id === address.id ? null : address)}
                       className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
                     >
@@ -352,13 +296,13 @@ function Address() {
                         )}
                       </div>
                     </div>
-                    
+
                     <div className="grid grid-cols-2 gap-3">
                       <div className="flex items-center text-gray-600">
                         <Pin size={16} className="mr-2 text-gray-400" />
                         <span>{address.locality || 'Not specified'}</span>
                       </div>
-                      
+
                       <div className="flex items-center text-gray-600">
                         <Navigation size={16} className="mr-2 text-gray-400" />
                         <span>{address.city}, {address.state}</span>
@@ -380,11 +324,11 @@ function Address() {
                 <div className="border-t border-gray-100 px-6 py-4 bg-gray-50">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-3">
-                      <button 
+                      <button
                         onClick={() => handleSetDefault(address.id)}
                         className={`px-3 py-1 rounded-lg text-sm font-medium transition-colors ${
-                          address.isDefault 
-                            ? 'bg-blue-100 text-blue-700 cursor-default' 
+                          address.isDefault
+                            ? 'bg-blue-100 text-blue-700 cursor-default'
                             : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
                         }`}
                         disabled={address.isDefault}
@@ -396,9 +340,9 @@ function Address() {
                       <button className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Edit">
                         <Edit2 size={16} />
                       </button>
-                      <button 
+                      <button
                         onClick={() => handleDeleteAddress(address.id)}
-                        className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors" 
+                        className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                         title="Delete"
                       >
                         <Trash2 size={16} />
@@ -434,7 +378,7 @@ function Address() {
                   <h3 className="text-lg font-bold text-gray-800">Add New Address</h3>
                   <p className="text-sm text-gray-600 mt-1">Add a new delivery address</p>
                 </div>
-                <button 
+                <button
                   onClick={() => setShowAddModal(false)}
                   className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
                 >
@@ -558,8 +502,8 @@ function Address() {
                             required
                           />
                           <div className={`p-4 border-2 rounded-lg text-center cursor-pointer transition-all ${
-                            formData.type === type.value 
-                              ? 'border-blue-500 bg-blue-50' 
+                            formData.type === type.value
+                              ? 'border-blue-500 bg-blue-50'
                               : 'border-gray-300 hover:border-gray-400'
                           }`}>
                             <div className="flex flex-col items-center">

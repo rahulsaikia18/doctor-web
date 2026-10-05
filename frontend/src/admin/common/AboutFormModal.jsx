@@ -1,4 +1,4 @@
-// src/components/admin/AboutFormModal.jsx
+﻿
 import React, { useState, useEffect } from 'react';
 import { XMarkIcon, PlusIcon, TrashIcon, PhotoIcon } from '@heroicons/react/24/outline';
 
@@ -16,19 +16,18 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
     boardOfDirectors: [],
     isActive: true
   });
-  
+
   const [newImages, setNewImages] = useState([]);
   const [loading, setLoading] = useState(false);
-  
-  // Form sections
+
   const [journeyItem, setJourneyItem] = useState({ year: '', title: '', description: '' });
   const [whyChooseUsItem, setWhyChooseUsItem] = useState({ title: '', description: '', icon: '✅' });
-  const [boardMember, setBoardMember] = useState({ 
-    name: '', 
-    position: '', 
-    description: '', 
+  const [boardMember, setBoardMember] = useState({
+    name: '',
+    position: '',
+    description: '',
     image: null,
-    imageFile: null 
+    imageFile: null
   });
 
   useEffect(() => {
@@ -58,14 +57,14 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
 
   const handleImageUpload = (e) => {
     const files = Array.from(e.target.files);
-    const validImages = files.filter(file => 
+    const validImages = files.filter(file =>
       file.type.startsWith('image/') && file.size <= 5 * 1024 * 1024
     );
-    
+
     if (validImages.length !== files.length) {
       alert('Please upload valid image files (max 5MB each)');
     }
-    
+
     setNewImages([...newImages, ...validImages]);
   };
 
@@ -118,14 +117,14 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
         position: boardMember.position,
         description: boardMember.description,
         image: boardMember.imageFile ? URL.createObjectURL(boardMember.imageFile) : '',
-        imageFile: boardMember.imageFile // Store the file object separately
+        imageFile: boardMember.imageFile
       };
-      
+
       setFormData({
         ...formData,
         boardOfDirectors: [...formData.boardOfDirectors, newMember]
       });
-      
+
       setBoardMember({ name: '', position: '', description: '', image: null, imageFile: null });
     } else {
       alert('Name and Position are required for board members');
@@ -146,23 +145,22 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
         alert('Image size should be less than 5MB');
         return;
       }
-      setBoardMember({ 
-        ...boardMember, 
+      setBoardMember({
+        ...boardMember,
         image: URL.createObjectURL(file),
-        imageFile: file 
+        imageFile: file
       });
     }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    // Validation
+
     if (!formData.title.trim()) {
       alert('Title is required');
       return;
     }
-    
+
     if (!formData.description.trim()) {
       alert('Description is required');
       return;
@@ -170,23 +168,20 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
 
     try {
       setLoading(true);
-      
-      // Prepare board members data
+
       const boardMembersData = formData.boardOfDirectors.map(member => ({
         name: member.name,
         position: member.position,
         description: member.description,
-        // Image will be handled via file upload separately
+
         image: member.imageFile || member.image
       }));
 
-      // Prepare form data for submission
       const dataToSubmit = {
         ...formData,
         boardOfDirectors: boardMembersData
       };
 
-      // Pass new images and board member files separately
       await onSubmit(dataToSubmit, newImages);
       resetForm();
     } catch (error) {
@@ -220,10 +215,10 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Hero Section */}
+
             <div className="space-y-4">
               <h3 className="text-lg font-semibold text-gray-900">Hero Section</h3>
-              
+
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Title *
@@ -269,11 +264,10 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
               </div>
             </div>
 
-            {/* Mission & Vision */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold text-gray-900">Mission</h3>
-                
+
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     Mission Title
@@ -305,7 +299,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
 
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold text-gray-900">Vision</h3>
-                
+
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     Vision Title
@@ -336,10 +330,9 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
               </div>
             </div>
 
-            {/* Images Upload */}
             <div className="space-y-4">
               <h3 className="text-lg font-semibold text-gray-900">Gallery Images</h3>
-              
+
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Upload New Images
@@ -397,10 +390,9 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
               )}
             </div>
 
-            {/* Journey Timeline */}
             <div className="space-y-4">
               <h3 className="text-lg font-semibold text-gray-900">Our Journey</h3>
-              
+
               <div className="space-y-3">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <input
@@ -429,7 +421,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                     <span>Add Milestone</span>
                   </button>
                 </div>
-                
+
                 <textarea
                   value={journeyItem.description}
                   onChange={(e) => setJourneyItem({...journeyItem, description: e.target.value})}
@@ -466,10 +458,9 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
               )}
             </div>
 
-            {/* Why Choose Us */}
             <div className="space-y-4">
               <h3 className="text-lg font-semibold text-gray-900">Why Choose Us</h3>
-              
+
               <div className="space-y-3">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <input
@@ -498,7 +489,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                     <span>Add Feature</span>
                   </button>
                 </div>
-                
+
                 <textarea
                   value={whyChooseUsItem.description}
                   onChange={(e) => setWhyChooseUsItem({...whyChooseUsItem, description: e.target.value})}
@@ -537,10 +528,9 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
               )}
             </div>
 
-            {/* Board of Directors */}
             <div className="space-y-4">
               <h3 className="text-lg font-semibold text-gray-900">Board of Directors</h3>
-              
+
               <div className="space-y-3">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <input
@@ -560,7 +550,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                     disabled={loading}
                   />
                 </div>
-                
+
                 <textarea
                   value={boardMember.description}
                   onChange={(e) => setBoardMember({...boardMember, description: e.target.value})}
@@ -569,7 +559,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                   placeholder="Bio/Description"
                   disabled={loading}
                 />
-                
+
                 <div className="flex items-center space-x-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -583,7 +573,7 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
                       disabled={loading}
                     />
                   </div>
-                  
+
                   <button
                     type="button"
                     onClick={addBoardMember}
@@ -636,7 +626,6 @@ const AboutFormModal = ({ isOpen, onClose, onSubmit, aboutContent }) => {
               )}
             </div>
 
-            {/* Status Toggle */}
             <div className="pt-4 border-t border-gray-200">
               <label className="flex items-center space-x-3">
                 <input

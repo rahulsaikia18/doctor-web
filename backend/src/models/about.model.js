@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+﻿const mongoose = require('mongoose');
 
 const journeySchema = new mongoose.Schema({
   year: {
@@ -38,7 +38,7 @@ const boardOfDirectorsSchema = new mongoose.Schema({
 });
 
 const aboutSchema = new mongoose.Schema({
-  // Hero Section
+
   title: {
     type: String,
     required: [true, 'Title is required'],
@@ -52,8 +52,7 @@ const aboutSchema = new mongoose.Schema({
     type: String,
     required: [true, 'Description is required']
   },
-  
-  // Mission & Vision
+
   missionTitle: {
     type: String,
     trim: true,
@@ -66,14 +65,12 @@ const aboutSchema = new mongoose.Schema({
     default: 'Our Vision'
   },
   visionDescription: String,
-  
-  // Images
+
   images: [{
     type: String,
     default: []
   }],
-  
-  // Sections
+
   journey: {
     type: [journeySchema],
     default: []
@@ -86,8 +83,7 @@ const aboutSchema = new mongoose.Schema({
     type: [boardOfDirectorsSchema],
     default: []
   },
-  
-  // Status
+
   isActive: {
     type: Boolean,
     default: true

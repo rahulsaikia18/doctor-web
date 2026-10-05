@@ -1,7 +1,7 @@
-import api from './pubAPI';
+﻿import api from './pubAPI';
 
 const userApi = {
-  // ==================== PROFILE ====================
+
   getProfile: async () => {
     try {
       const response = await api.get('/user/profile');
@@ -26,7 +26,6 @@ const userApi = {
     }
   },
 
-  // ==================== ADDRESSES ====================
   getAddresses: async () => {
     try {
       const response = await api.get('/user/addresses');
@@ -75,7 +74,6 @@ const userApi = {
     }
   },
 
-  // ==================== MEMBERS ====================
   getMembers: async () => {
     try {
       const response = await api.get('/user/members');
@@ -124,7 +122,6 @@ const userApi = {
     }
   },
 
-  // ==================== ORDERS ====================
   getOrders: async () => {
     try {
       const response = await api.get('/user/orders');
@@ -149,7 +146,6 @@ const userApi = {
     }
   },
 
-  // ==================== REPORTS ====================
   getReports: async () => {
     try {
       const response = await api.get('/user/reports');
@@ -162,7 +158,6 @@ const userApi = {
     }
   },
 
-  // Download report (returns blob)
   downloadReport: async (orderId, reportId) => {
     try {
       const response = await api.get(`/user/reports/download/${orderId}/${reportId}`, {
@@ -177,7 +172,6 @@ const userApi = {
     }
   },
 
-  // ==================== DASHBOARD ====================
   getDashboardStats: async () => {
     try {
       const response = await api.get('/user/dashboard');
@@ -190,7 +184,6 @@ const userApi = {
     }
   },
 
-  // ==================== CHANGE PASSWORD ====================
   changePassword: async (data) => {
     try {
       const response = await api.post('/user/change-password', data);
@@ -203,7 +196,6 @@ const userApi = {
     }
   },
 
-  // ==================== HOME COLLECTION ====================
   submitHomeCollection: async (data) => {
     try {
       const response = await api.post('/user/home-collection', data);

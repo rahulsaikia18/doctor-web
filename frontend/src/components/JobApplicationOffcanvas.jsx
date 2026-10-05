@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import { X, Upload } from "lucide-react";
 import toast from "react-hot-toast";
 import axios from "axios";
@@ -70,7 +70,7 @@ const JobApplicationOffcanvas = ({ isOpen, onClose, job }) => {
       if (response.data.success) {
         toast.success("Application submitted successfully!");
         onClose();
-        // Reset form
+
         setFormData({
           legalName: "",
           email: "",
@@ -95,13 +95,12 @@ const JobApplicationOffcanvas = ({ isOpen, onClose, job }) => {
 
   return (
     <>
-      {/* Blurred Backdrop */}
-      <div 
+
+      <div
         className={`fixed inset-0 bg-white/40 backdrop-blur-md z-[9998] transition-all duration-500 ease-out ${isOpen ? "opacity-100" : "opacity-0 pointer-events-none"}`}
         onClick={onClose}
       />
-      
-      {/* Sliding Form */}
+
       <div className={`fixed inset-y-0 right-0 max-w-md w-full h-full bg-white shadow-[0_0_50px_rgba(0,0,0,0.15)] z-[9999] transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col ${isOpen ? "translate-x-0" : "translate-x-full"}`}>
         <div className="flex justify-between items-center p-6 border-b border-gray-100">
           <h2 className="text-xl font-bold text-gray-900">Apply Now</h2>

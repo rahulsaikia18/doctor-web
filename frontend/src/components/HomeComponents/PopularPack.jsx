@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+﻿import React, { useState, useEffect, useRef } from "react";
 import { Heart, ChevronLeft, ChevronRight, ShoppingCart, CheckCircle, Package, FlaskConical } from "lucide-react";
 import packageApi from "../../services/packageApi";
 import api from "../../services/api";
@@ -53,7 +53,6 @@ function PopularPack() {
     }
   };
 
-  // Auto scroll
   useEffect(() => {
     if (isPaused || loading || packages.length === 0) return;
     const interval = setInterval(() => {
@@ -93,7 +92,6 @@ function PopularPack() {
     if (packageId) navigate(`/package/${packageId}`);
   };
 
-  // Skeleton loader
   if (loading) {
     return (
       <section className="py-16 bg-gradient-to-b from-white to-blue-50/50">
@@ -139,7 +137,7 @@ function PopularPack() {
       onMouseLeave={() => setIsPaused(false)}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
+
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
             <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Best Sellers</span>
@@ -159,7 +157,6 @@ function PopularPack() {
           </div>
         </div>
 
-        {/* Body Organs Filter */}
         {organs.length > 0 && (
           <div className="mb-8">
             <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">Filter by Body Organ</p>
@@ -192,7 +189,6 @@ function PopularPack() {
           </div>
         )}
 
-        {/* Scroll Container */}
         <div
           ref={scrollContainerRef}
           className="flex overflow-x-auto gap-5 pb-4"
@@ -208,7 +204,7 @@ function PopularPack() {
                 key={id}
                 className="flex-shrink-0 w-72 bg-white rounded-2xl shadow-sm hover:shadow-xl border border-gray-100 overflow-hidden transition-all duration-300 hover:-translate-y-1 group flex flex-col"
               >
-                {/* Image */}
+
                 <div className="relative h-44 bg-gradient-to-br from-blue-50 to-indigo-100 overflow-hidden">
                   {pkg.image ? (
                     <img
@@ -237,7 +233,6 @@ function PopularPack() {
                   </button>
                 </div>
 
-                {/* Content */}
                 <div className="p-5 flex flex-col flex-1">
                   <h3
                     className="font-bold text-gray-900 text-base mb-3 line-clamp-2 leading-snug hover:text-blue-600 cursor-pointer transition-colors"
@@ -246,14 +241,12 @@ function PopularPack() {
                     {pkg.title || pkg.name}
                   </h3>
 
-                  {/* Stats */}
                   <div className="flex gap-2 mb-4 flex-wrap">
                     {pkg.tests && <span className="px-2.5 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full">{Array.isArray(pkg.tests) ? pkg.tests.length : pkg.tests} Tests</span>}
                     {pkg.parameters && <span className="px-2.5 py-1 bg-indigo-50 text-indigo-700 text-xs font-semibold rounded-full">{Array.isArray(pkg.parameters) ? pkg.parameters.length : pkg.parameters} Params</span>}
                     {pkg.gender && <span className="px-2.5 py-1 bg-purple-50 text-purple-700 text-xs font-semibold rounded-full">{pkg.gender}</span>}
                   </div>
 
-                  {/* Price */}
                   <div className="mb-4 mt-auto">
                     <div className="flex items-baseline gap-2">
                       <span className="text-2xl font-extrabold text-blue-600">{pkg.discountedPrice || `₹${pkg.price || 0}`}</span>
@@ -262,7 +255,6 @@ function PopularPack() {
                     {pkg.discount && <p className="text-green-600 text-sm font-semibold">Save {pkg.discount}</p>}
                   </div>
 
-                  {/* Buttons */}
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       onClick={() => handleDetails(pkg.link || pkg._id || pkg.id)}

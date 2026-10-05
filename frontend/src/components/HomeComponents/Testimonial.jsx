@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+﻿import React, { useEffect, useRef, useState } from "react";
 import { Star, Quote, ChevronLeft, ChevronRight, Loader2, X, Send } from "lucide-react";
 import api from "../../services/api";
 
@@ -9,14 +9,12 @@ function Testimonial() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [submitLoading, setSubmitLoading] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState(null);
   const [formData, setFormData] = useState({ name: '', designation: '', rating: 5, comment: '' });
 
-  // Format date for display
   const formatDateForDisplay = (dateString) => {
     if (!dateString) return "Recently";
 
@@ -37,7 +35,6 @@ function Testimonial() {
     }
   };
 
-  // Generate avatar based on name initials
   const generateAvatar = (name) => {
     const initials = name ? name.charAt(0).toUpperCase() : "U";
     const colors = [
@@ -58,7 +55,6 @@ function Testimonial() {
     );
   };
 
-  // Fetch testimonials from API
   const fetchTestimonials = async () => {
     try {
       setLoading(true);
@@ -66,7 +62,6 @@ function Testimonial() {
 
       console.log("Fetching testimonials from API...");
 
-      // Your current endpoint - based on your backend code
       const response = await api.get("/public/testimonials");
 
       console.log("API Response:", response.data);
@@ -76,11 +71,9 @@ function Testimonial() {
 
         console.log("Testimonials received:", testimonialsData.length);
 
-        // Format testimonials for the component
         const formattedTestimonials = testimonialsData.map((testimonial) => {
           let avatarComponent;
 
-          // Check if testimonial has an image
           if (testimonial.image && testimonial.image.trim() !== "") {
             avatarComponent = (
               <div className="w-12 h-12 rounded-full overflow-hidden mr-4">
@@ -89,7 +82,7 @@ function Testimonial() {
                   alt={testimonial.name}
                   className="w-full h-full object-cover"
                   onError={(e) => {
-                    // If image fails to load, generate avatar from name
+
                     e.target.style.display = "none";
                     const parent = e.target.parentElement;
                     const name = testimonial.name || "Customer";
@@ -109,7 +102,7 @@ function Testimonial() {
               </div>
             );
           } else {
-            // No image, generate avatar from name
+
             avatarComponent = generateAvatar(testimonial.name);
           }
 
@@ -117,7 +110,7 @@ function Testimonial() {
             id: testimonial._id,
             name: testimonial.name || "Anonymous",
             role: testimonial.designation || "Customer",
-            location: "India", // Add location to your model if needed
+            location: "India",
             rating: testimonial.rating || 5,
             content: testimonial.comment || "",
             avatar: avatarComponent,
@@ -140,7 +133,6 @@ function Testimonial() {
         err.message || "Unable to load testimonials. Please try again later.",
       );
 
-      // Set empty state
       setTestimonials([]);
     } finally {
       setLoading(false);
@@ -175,14 +167,12 @@ function Testimonial() {
     }
   };
 
-  // Handle manual navigation
   const scrollLeft = () => {
     if (scrollContainerRef.current && testimonials.length > 0) {
       const container = scrollContainerRef.current;
       const cardWidth = container.clientWidth / 3;
       container.scrollBy({ left: -cardWidth, behavior: "smooth" });
 
-      // Update current index
       setCurrentIndex((prev) => {
         const newIndex = prev - 1;
         return newIndex < 0 ? testimonials.length - 1 : newIndex;
@@ -196,7 +186,6 @@ function Testimonial() {
       const cardWidth = container.clientWidth / 3;
       container.scrollBy({ left: cardWidth, behavior: "smooth" });
 
-      // Update current index
       setCurrentIndex((prev) => {
         const newIndex = prev + 1;
         return newIndex >= testimonials.length ? 0 : newIndex;
@@ -204,7 +193,6 @@ function Testimonial() {
     }
   };
 
-  // Handle dot click
   const handleDotClick = (index) => {
     if (scrollContainerRef.current && testimonials.length > 0) {
       const container = scrollContainerRef.current;
@@ -217,12 +205,10 @@ function Testimonial() {
     }
   };
 
-  // Fetch testimonials on component mount
   useEffect(() => {
     fetchTestimonials();
   }, []);
 
-  // Loading state
   if (loading && testimonials.length === 0) {
     return (
       <section className="py-16 bg-gradient-to-b from-white to-blue-50">
@@ -246,7 +232,6 @@ function Testimonial() {
     );
   }
 
-  // Error state
   if (error) {
     return (
       <section className="py-16 bg-gradient-to-b from-white to-blue-50">
@@ -271,7 +256,6 @@ function Testimonial() {
     );
   }
 
-  // No testimonials state
   if (testimonials.length === 0 && !loading) {
     return (
       <section className="py-16 bg-gradient-to-b from-white to-blue-50">
@@ -298,7 +282,6 @@ function Testimonial() {
           </div>
         </div>
 
-        {/* Feedback Modal (for empty state) */}
         {isModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
             <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden relative">
@@ -309,7 +292,7 @@ function Testimonial() {
                 >
                   <X className="h-6 w-6" />
                 </button>
-                
+
                 <div className="text-center mb-6">
                   <div className="inline-flex items-center justify-center w-12 h-12 bg-blue-100 rounded-full mb-3">
                     <Star className="h-6 w-6 text-blue-600" />
@@ -333,7 +316,7 @@ function Testimonial() {
                         {submitError}
                       </div>
                     )}
-                    
+
                     <div>
                       <label className="block text-sm font-semibold text-gray-700 mb-1">Your Name *</label>
                       <input
@@ -414,7 +397,7 @@ function Testimonial() {
   return (
     <section className="py-16 bg-gradient-to-b from-white to-blue-50">
       <div className="container mx-auto px-4">
-        {/* Header */}
+
         <div className="text-center mb-12">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
             <Quote className="h-8 w-8 text-blue-600" />
@@ -439,9 +422,8 @@ function Testimonial() {
             </button>
           </div>
 
-          {/* Horizontal Scrolling Container */}
         <div className="relative">
-          {/* Navigation Buttons - Only show if we have more than 1 testimonial */}
+
           {testimonials.length > 1 && (
             <>
               <button
@@ -462,13 +444,12 @@ function Testimonial() {
             </>
           )}
 
-          {/* Scrolling Container */}
           <div
             ref={scrollContainerRef}
             className="flex overflow-x-auto py-4 scrollbar-hide"
             style={{ scrollBehavior: "smooth" }}
           >
-            {/* Testimonials Row - NO DUPLICATION */}
+
             <div className="flex space-x-6 px-4">
               {testimonials.map((testimonial, index) => (
                 <div
@@ -476,12 +457,11 @@ function Testimonial() {
                   className="flex-shrink-0 w-80 md:w-96"
                 >
                   <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 h-full hover:shadow-xl transition-shadow duration-300">
-                    {/* Quote Icon */}
+
                     <div className="mb-4">
                       <Quote className="h-8 w-8 text-blue-500/20" />
                     </div>
 
-                    {/* Rating and Verified Badge */}
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center">
                         {[...Array(5)].map((_, i) => (
@@ -501,12 +481,10 @@ function Testimonial() {
                       )}
                     </div>
 
-                    {/* Testimonial Content */}
                     <p className="text-gray-600 mb-6 leading-relaxed italic line-clamp-3">
                       "{testimonial.content}"
                     </p>
 
-                    {/* User Info */}
                     <div className="flex items-center">
                       {testimonial.avatar}
                       <div>
@@ -537,7 +515,6 @@ function Testimonial() {
             </div>
           </div>
 
-          {/* Side Fades - Only show if we have testimonials */}
           {testimonials.length > 0 && (
             <>
               <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-blue-50 to-transparent pointer-events-none"></div>
@@ -546,7 +523,6 @@ function Testimonial() {
           )}
         </div>
 
-        {/* Dots Indicator - Only show if we have more than 1 testimonial */}
         {testimonials.length > 1 && (
           <div className="flex justify-center space-x-2 mt-8">
             {testimonials.map((_, index) => (
@@ -565,7 +541,6 @@ function Testimonial() {
         )}
         </div>
 
-        {/* Feedback Modal */}
         {isModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
             <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden relative">
@@ -576,7 +551,7 @@ function Testimonial() {
                 >
                   <X className="h-6 w-6" />
                 </button>
-                
+
                 <div className="text-center mb-6">
                   <div className="inline-flex items-center justify-center w-12 h-12 bg-blue-100 rounded-full mb-3">
                     <Star className="h-6 w-6 text-blue-600" />
@@ -600,7 +575,7 @@ function Testimonial() {
                         {submitError}
                       </div>
                     )}
-                    
+
                     <div>
                       <label className="block text-sm font-semibold text-gray-700 mb-1">Your Name *</label>
                       <input
@@ -675,7 +650,6 @@ function Testimonial() {
           </div>
         )}
 
-        {/* Custom CSS */}
         <style>{`
         .scrollbar-hide {
           -ms-overflow-style: none;

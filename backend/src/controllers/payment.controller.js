@@ -1,4 +1,4 @@
-// src/controllers/payment.controller.js
+﻿
 const Order = require('../models/order.model');
 const User = require('../models/user.model');
 const Coupon = require('../models/coupon.model');
@@ -8,16 +8,14 @@ const razorpayService = require('../services/razorpay.service');
 exports.createOrder = async (req, res) => {
   try {
     const { items, address, schedule, member, couponCode, customerName, customerPhone } = req.body;
-    
-    // Validate items
+
     if (!items || !Array.isArray(items) || items.length === 0) {
       return res.status(400).json({
         success: false,
         message: 'At least one item is required'
       });
     }
-    
-    // Validate address if home collection
+
     if (schedule && schedule.type === 'home') {
       if (!address || !address.addressLine1) {
         return res.status(400).json({
@@ -26,13 +24,12 @@ exports.createOrder = async (req, res) => {
         });
       }
     }
-    
-    // Calculate total amount with validation
+
     let totalAmount = 0;
     for (const item of items) {
-      // Sanitize price — strip any currency symbols/commas in case frontend sends formatted string
+
       const priceNum = Number(String(item.price || 0).replace(/[^0-9.-]+/g, '')) || 0;
-      item.price = priceNum; // normalize in-place
+      item.price = priceNum;
       if (!priceNum || priceNum <= 0) {
         return res.status(400).json({
           success: false,
@@ -61,11 +58,9 @@ exports.createOrder = async (req, res) => {
     }
 
     let finalAmount = Math.max(0, totalAmount - discount);
-    
-    // Generate Order ID
+
     const orderId = `ORD_${Date.now()}_${req.user.id.substring(req.user.id.length - 4)}`;
 
-    // Create order in database
     const order = new Order({
       orderId,
       user: req.user.id,
@@ -88,21 +83,21 @@ exports.createOrder = async (req, res) => {
         status: 'pending'
       }
     });
-    
+
     await order.save();
 
     if (appliedCoupon) {
       appliedCoupon.usedCount += 1;
       await appliedCoupon.save();
     }
-    
+
     let razorpayOrder = null;
     let razorpayError = null;
 
     try {
-      // Create Razorpay order
+
       const orderDataForRzp = {
-        amount: finalAmount,           // razorpayService converts to paise internally
+        amount: finalAmount,
         currency: 'INR',
         receipt: order.orderId,
         notes: {
@@ -115,19 +110,16 @@ exports.createOrder = async (req, res) => {
 
       razorpayOrder = await razorpayService.createOrder(orderDataForRzp);
 
-      // Update order with Razorpay order ID
       order.payment.razorpayOrderId = razorpayOrder.id;
       order.payment.method = 'razorpay';
       await order.save();
 
     } catch (rzpError) {
-      // Log the Razorpay error but don't fail the whole request.
-      // The order is saved; payment gateway just couldn't be initiated.
+
       razorpayError = rzpError.message || 'Payment gateway unavailable';
       console.error('Razorpay API error:', razorpayError);
     }
 
-    // Generate audit log
     console.log(`Order created: ${order.orderId} for user: ${req.user.id}`);
 
     const responsePayload = {
@@ -144,14 +136,13 @@ exports.createOrder = async (req, res) => {
 
     if (razorpayOrder) {
       responsePayload.razorpayOrder = {
-        orderId: razorpayOrder.id,        // rzp order id (e.g. order_XXXX)
-        amount: razorpayOrder.amount,     // amount in paise
+        orderId: razorpayOrder.id,
+        amount: razorpayOrder.amount,
         currency: razorpayOrder.currency,
-        keyId: process.env.RAZORPAY_KEY_ID  // send key_id to frontend
+        keyId: process.env.RAZORPAY_KEY_ID
       };
     }
 
-    // Surface the Razorpay error to the frontend so it can show it
     if (razorpayError) {
       responsePayload.razorpayError = razorpayError;
     }
@@ -170,47 +161,44 @@ exports.createOrder = async (req, res) => {
 exports.verifyPayment = async (req, res) => {
   try {
     const { orderId, razorpayOrderId, razorpayPaymentId, razorpaySignature } = req.body;
-    
+
     if (!orderId || !razorpayOrderId || !razorpayPaymentId || !razorpaySignature) {
       return res.status(400).json({
         success: false,
         message: 'Missing payment verification parameters'
       });
     }
-    
-    // Find order by our internal orderId
-    const order = await Order.findOne({ 
+
+    const order = await Order.findOne({
       orderId,
-      user: req.user.id 
+      user: req.user.id
     });
-    
+
     if (!order) {
       return res.status(404).json({
         success: false,
         message: 'Order not found or unauthorized'
       });
     }
-    
-    // Verify Razorpay payment signature
+
     const isValid = razorpayService.verifySignature(razorpayOrderId, razorpayPaymentId, razorpaySignature);
-    
+
     if (!isValid) {
       return res.status(400).json({
         success: false,
         message: 'Invalid payment signature. Payment verification failed.'
       });
     }
-    
-    // Update order
+
     order.payment.status = 'completed';
     order.payment.razorpayOrderId = razorpayOrderId;
     order.payment.razorpayPaymentId = razorpayPaymentId;
     order.payment.razorpaySignature = razorpaySignature;
     order.status = 'confirmed';
     order.payment.completedAt = new Date();
-    
+
     await order.save();
-    
+
     res.status(200).json({
       success: true,
       message: 'Payment verified and order confirmed successfully',
@@ -234,19 +222,19 @@ exports.verifyPayment = async (req, res) => {
 exports.getPaymentStatus = async (req, res) => {
   try {
     const { orderId } = req.params;
-    
-    const order = await Order.findOne({ 
+
+    const order = await Order.findOne({
       orderId,
-      user: req.user.id 
+      user: req.user.id
     }).select('orderId status payment.finalAmount payment.status payment.razorpayOrderId payment.razorpayPaymentId');
-    
+
     if (!order) {
       return res.status(404).json({
         success: false,
         message: 'Order not found'
       });
     }
-    
+
     res.status(200).json({
       success: true,
       order: {
@@ -271,18 +259,18 @@ exports.getOrderHistory = async (req, res) => {
   try {
     const { page = 1, limit = 10, status } = req.query;
     const skip = (page - 1) * limit;
-    
+
     const filter = { user: req.user.id };
     if (status) filter.status = status;
-    
+
     const orders = await Order.find(filter)
       .select('orderId status finalAmount items payment.status createdAt')
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(parseInt(limit));
-    
+
     const total = await Order.countDocuments(filter);
-    
+
     res.status(200).json({
       success: true,
       count: orders.length,
@@ -304,33 +292,30 @@ exports.cancelOrder = async (req, res) => {
   try {
     const { orderId } = req.params;
     const { reason } = req.body;
-    
-    const order = await Order.findOne({ 
+
+    const order = await Order.findOne({
       orderId,
-      user: req.user.id 
+      user: req.user.id
     });
-    
+
     if (!order) {
       return res.status(404).json({
         success: false,
         message: 'Order not found'
       });
     }
-    
-    // Check if order can be cancelled
+
     if (!['pending', 'confirmed'].includes(order.status)) {
       return res.status(400).json({
         success: false,
         message: `Order cannot be cancelled in ${order.status} status`
       });
     }
-    
-    // Update order status
+
     order.status = 'cancelled';
     order.cancellationReason = reason;
     order.cancelledAt = new Date();
-    
-    // Initiate refund if payment was completed
+
     if (order.payment.status === 'completed' && order.payment.razorpayPaymentId) {
       try {
         const refund = await razorpayService.initiateRefund(
@@ -338,16 +323,16 @@ exports.cancelOrder = async (req, res) => {
           order.finalAmount,
           reason || 'Customer requested cancellation'
         );
-        
+
         order.payment.refundId = refund.id;
         order.payment.refundStatus = refund.status;
       } catch (refundError) {
         console.error('Refund initiation failed:', refundError);
       }
     }
-    
+
     await order.save();
-    
+
     res.status(200).json({
       success: true,
       message: 'Order cancelled successfully',
@@ -369,34 +354,33 @@ exports.cancelOrder = async (req, res) => {
 exports.getRefundStatus = async (req, res) => {
   try {
     const { orderId } = req.params;
-    
-    const order = await Order.findOne({ 
+
+    const order = await Order.findOne({
       orderId,
-      user: req.user.id 
+      user: req.user.id
     }).select('orderId payment.razorpayPaymentId payment.refundId payment.refundStatus');
-    
+
     if (!order) {
       return res.status(404).json({
         success: false,
         message: 'Order not found'
       });
     }
-    
+
     if (!order.payment.refundId) {
       return res.status(404).json({
         success: false,
         message: 'No refund found for this order'
       });
     }
-    
-    // Fetch refund details from Razorpay
+
     const refund = await razorpayService.getRefund(order.payment.razorpayPaymentId, order.payment.refundId);
-    
+
     res.status(200).json({
       success: true,
       refund: {
         id: refund.id,
-        amount: refund.amount / 100,  // convert paise back to rupees
+        amount: refund.amount / 100,
         status: refund.status,
         createdAt: new Date(refund.created_at * 1000)
       }

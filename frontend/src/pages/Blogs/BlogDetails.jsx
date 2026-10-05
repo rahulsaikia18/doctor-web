@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useParams, Link } from "react-router-dom";
 import { Calendar, ArrowLeft } from "lucide-react";
@@ -54,18 +54,18 @@ const BlogDetails = () => {
 
   return (
     <div className="min-h-screen bg-white pb-20">
-      {/* Article Header & Hero Image */}
+
       <div className="w-full">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12 text-center">
           <Link to="/blogs" className="inline-flex items-center text-sm font-semibold text-blue-600 hover:text-blue-800 mb-8 transition-colors">
             <ArrowLeft className="w-4 h-4 mr-2" /> Back to all articles
           </Link>
-          
+
           <div className="flex items-center justify-center text-sm text-gray-500 mb-4 font-medium uppercase tracking-wide">
             <Calendar className="w-4 h-4 mr-2" />
             {formatDate(blog.createdAt)}
           </div>
-          
+
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-8">
             {blog.title}
           </h1>
@@ -82,10 +82,9 @@ const BlogDetails = () => {
         </div>
       </div>
 
-      {/* Article Content */}
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed space-y-6">
-          {/* If the description contains newlines, render them nicely */}
+
           {blog.description.split('\n').map((paragraph, idx) => (
             <p key={idx} className="text-[1.125rem]">
               {paragraph}

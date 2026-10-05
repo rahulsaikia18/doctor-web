@@ -1,4 +1,4 @@
-// src/components/common/TestFormModal.jsx
+﻿
 import React, { useState, useEffect } from "react";
 import {
   XMarkIcon,
@@ -29,7 +29,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
     numberOfParameters: "",
     parameters: "[]",
     organs: [],
-    // image: null,
+
   });
 
   const [previewImage, setPreviewImage] = useState(null);
@@ -52,7 +52,6 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
     }));
   };
 
-  // Common categories for suggestions
   const commonCategories = [
     "Blood Test",
     "Thyroid Test",
@@ -68,7 +67,6 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
     "Genetic Test",
   ];
 
-  // Common sample types
   const sampleTypes = [
     "Blood",
     "Urine",
@@ -81,7 +79,6 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
     "Other",
   ];
 
-  // Report times
   const reportTimes = [
     "Same day",
     "24 hours",
@@ -209,7 +206,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     if (file) {
-      // Validate file type
+
       const validTypes = [
         "image/jpeg",
         "image/jpg",
@@ -225,7 +222,6 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
         return;
       }
 
-      // Validate file size (5MB max)
       if (file.size > 5 * 1024 * 1024) {
         setErrors({
           ...errors,
@@ -237,7 +233,6 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
       setFormData({ ...formData, image: file });
       setErrors({ ...errors, image: null });
 
-      // Create preview
       const reader = new FileReader();
       reader.onloadend = () => {
         setPreviewImage(reader.result);
@@ -263,20 +258,18 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
     try {
       setLoading(true);
 
-      // Create FormData for file upload
       const formDataToSend = new FormData();
 
-      // Append all fields
       Object.keys(formData).forEach((key) => {
         if (key === "image") {
-          // Only handle image if it's a File (new upload) or explicitly set to empty string (removed)
+
           if (formData.image instanceof File) {
             formDataToSend.append(key, formData.image);
           } else if (formData.image === "" && mode === "edit") {
-            // Image removed during edit
+
             formDataToSend.append(key, "");
           }
-          // If image is undefined/null/empty object, don't append anything
+
         } else if (key === "organs") {
           formDataToSend.append(key, JSON.stringify(formData.organs || []));
         } else if (key === "parameters" && formData[key]) {
@@ -292,14 +285,14 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
       });
 
       await onSubmit(formDataToSend);
-      // Add this at the beginning of handleSubmit:
+
       console.log("🚀 formData before submit:", formData);
       console.log("🚀 formData.image type:", typeof formData.image);
       console.log("🚀 formData.image value:", formData.image);
       onClose();
     } catch (error) {
       console.error("Form submission error:", error);
-      // Error handling is done in parent component
+
     } finally {
       setLoading(false);
     }
@@ -356,7 +349,7 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-6">
-          {/* Basic Information Section */}
+
           <div className="bg-gray-50  rounded-lg p-6">
             <h3 className="text-lg font-semibold text-gray-900  mb-4 flex items-center gap-2">
               <BeakerIcon className="h-5 w-5" />
@@ -364,9 +357,9 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
             </h3>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Left Column - Image & Title */}
+
               <div className="space-y-6">
-                {/* Image Upload */}
+
                 <div>
                   <label className="block text-sm font-medium text-gray-700  mb-2">
                     Test Image
@@ -445,7 +438,6 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                   </div>
                 </div>
 
-                {/* Title */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700  mb-2">
                     Test Title *
@@ -470,7 +462,6 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                   )}
                 </div>
 
-                {/* Category */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700  mb-2">
                     Category *
@@ -522,9 +513,8 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                 </div>
               </div>
 
-              {/* Right Column - Pricing & Details */}
               <div className="space-y-6">
-                {/* Price Fields */}
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700  mb-2">
@@ -611,7 +601,6 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                   </div>
                 </div>
 
-                {/* Preparation Time & Sample Type */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700  mb-2">
@@ -665,7 +654,6 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                   </div>
                 </div>
 
-                {/* Report Time & Number of Parameters */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700  mb-2">
@@ -708,7 +696,6 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
                   </div>
                 </div>
 
-                {/* Status Checkboxes */}
                 <div className="flex flex-wrap gap-6">
                   <div className="flex items-center">
                     <input
@@ -756,7 +743,6 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
               </div>
             </div>
 
-          {/* Body Organs Section */}
           {allOrgans.length > 0 && (
             <div className="bg-gray-50 rounded-lg p-6">
               <h3 className="text-lg font-semibold text-gray-900 mb-1">Body Organs</h3>
@@ -782,7 +768,6 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
             </div>
           )}
 
-          {/* Description Section */}
           <div className="bg-gray-50  rounded-lg p-6">
             <h3 className="text-lg font-semibold text-gray-900  mb-4">
               Description
@@ -802,7 +787,6 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
             </p>
           </div>
 
-          {/* Parameters Section */}
           <div className="bg-gray-50  rounded-lg p-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-semibold text-gray-900 ">
@@ -853,9 +837,8 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
             </div>
           </div>
 
-          {/* Additional Information Section */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Inclusions */}
+
             <div className="bg-gray-50  rounded-lg p-6">
               <h3 className="text-lg font-semibold text-gray-900  mb-4 flex items-center gap-2">
                 <InformationCircleIcon className="h-5 w-5" />
@@ -897,7 +880,6 @@ const TestFormModal = ({ isOpen, onClose, onSubmit, test, mode = "add" }) => {
               </p>
             </div>
 
-            {/* Instructions */}
             <div className="bg-gray-50  rounded-lg p-6">
               <h3 className="text-lg font-semibold text-gray-900  mb-4 flex items-center gap-2">
                 <QuestionMarkCircleIcon className="h-5 w-5" />
@@ -921,7 +903,6 @@ Instruction 3"
             </div>
           </div>
 
-          {/* Form Actions */}
           <div className="pt-6 border-t border-gray-200  flex justify-end space-x-4">
             <button
               type="button"

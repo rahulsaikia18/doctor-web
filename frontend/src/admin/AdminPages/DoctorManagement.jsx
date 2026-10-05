@@ -1,4 +1,4 @@
-// src/pages/admin/DoctorManagement.jsx
+﻿
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { toast } from 'react-hot-toast';
@@ -48,45 +48,34 @@ const DoctorManagement = () => {
   const [doctorToDelete, setDoctorToDelete] = useState(null);
   const [totalPages, setTotalPages] = useState(1);
   const [totalDoctors, setTotalDoctors] = useState(0);
-  
-  // Filters
+
   const [searchTerm, setSearchTerm] = useState('');
   const [specializationFilter, setSpecializationFilter] = useState('all');
   const [availabilityFilter, setAvailabilityFilter] = useState('all');
   const [popularFilter, setPopularFilter] = useState('all');
   const [stateFilter, setStateFilter] = useState('all');
-  
-  // Pagination
+
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(15);
-  
-  // Sorting
+
   const [sortField, setSortField] = useState('name');
   const [sortOrder, setSortOrder] = useState('asc');
 
-  // Fetch doctors and states on component mount
   useEffect(() => {
     fetchDoctors();
     fetchStates();
   }, []);
 
-  // Fetch doctors when pagination or sorting changes
   useEffect(() => {
     if (currentPage || sortField || sortOrder) {
       fetchDoctors();
     }
   }, [currentPage, sortField, sortOrder]);
 
-  // Filter doctors when search or filters change
   useEffect(() => {
     filterDoctors();
   }, [searchTerm, specializationFilter, availabilityFilter, popularFilter, stateFilter, doctors]);
 
-  // ==================== API FUNCTIONS ====================
-
-  /**
-   * Fetch all doctors from the API with pagination and sorting
-   */
   const fetchDoctors = async () => {
     try {
       setLoading(true);
@@ -98,7 +87,7 @@ const DoctorManagement = () => {
           order: sortOrder
         }
       });
-      
+
       if (response.data.success) {
         setDoctors(response.data.doctors || []);
         setFilteredDoctors(response.data.doctors || []);
@@ -115,9 +104,6 @@ const DoctorManagement = () => {
     }
   };
 
-  /**
-   * Fetch all states for the state filter dropdown
-   */
   const fetchStates = async () => {
     try {
       const response = await api.get('/admin/states');
@@ -130,9 +116,6 @@ const DoctorManagement = () => {
     }
   };
 
-  /**
-   * Fetch detailed information for a specific doctor
-   */
   const fetchDoctorDetails = async (doctorId) => {
     try {
       const response = await api.get(`/admin/doctors/${doctorId}`);
@@ -146,14 +129,10 @@ const DoctorManagement = () => {
     }
   };
 
-  /**
-   * Add a new doctor to the system
-   */
   const handleAddDoctor = async (formData, imageFile) => {
     try {
       const formDataToSend = new FormData();
-      
-      // Append form data
+
       Object.keys(formData).forEach(key => {
         if (key === 'languages' || key === 'cities') {
           formDataToSend.append(key, JSON.stringify(formData[key]));
@@ -161,18 +140,17 @@ const DoctorManagement = () => {
           formDataToSend.append(key, formData[key]);
         }
       });
-      
-      // Append image file if exists
+
       if (imageFile) {
         formDataToSend.append('doctorImage', imageFile);
       }
-      
+
       const response = await api.post('/admin/doctors', formDataToSend, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
       });
-      
+
       if (response.data.success) {
         toast.success('Doctor added successfully');
         setShowAddModal(false);
@@ -186,14 +164,10 @@ const DoctorManagement = () => {
     }
   };
 
-  /**
-   * Update an existing doctor's information
-   */
   const handleUpdateDoctor = async (doctorId, formData, imageFile) => {
     try {
       const formDataToSend = new FormData();
-      
-      // Append form data
+
       Object.keys(formData).forEach(key => {
         if (key === 'languages' || key === 'cities') {
           formDataToSend.append(key, JSON.stringify(formData[key]));
@@ -201,18 +175,17 @@ const DoctorManagement = () => {
           formDataToSend.append(key, formData[key]);
         }
       });
-      
-      // Append image file if exists
+
       if (imageFile) {
         formDataToSend.append('doctorImage', imageFile);
       }
-      
+
       const response = await api.put(`/admin/doctors/${doctorId}`, formDataToSend, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
       });
-      
+
       if (response.data.success) {
         toast.success('Doctor updated successfully');
         setShowEditModal(false);
@@ -229,9 +202,6 @@ const DoctorManagement = () => {
     }
   };
 
-  /**
-   * Delete a doctor from the system
-   */
   const handleDeleteDoctor = async () => {
     try {
       const response = await api.delete(`/admin/doctors/${doctorToDelete._id}`);
@@ -247,59 +217,46 @@ const DoctorManagement = () => {
     }
   };
 
-  // ==================== UTILITY FUNCTIONS ====================
-
-  /**
-   * Filter doctors based on search term and filters
-   */
   const filterDoctors = () => {
     let filtered = [...doctors];
-    
-    // Search filter
+
     if (searchTerm) {
       filtered = filtered.filter(doctor =>
         doctor.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
         doctor.specialization?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        doctor.languages?.some(lang => 
+        doctor.languages?.some(lang =>
           lang.toLowerCase().includes(searchTerm.toLowerCase())
         )
       );
     }
-    
-    // Specialization filter
+
     if (specializationFilter !== 'all') {
-      filtered = filtered.filter(doctor => 
+      filtered = filtered.filter(doctor =>
         doctor.specialization === specializationFilter
       );
     }
-    
-    // Availability filter
+
     if (availabilityFilter !== 'all') {
-      filtered = filtered.filter(doctor => 
+      filtered = filtered.filter(doctor =>
         availabilityFilter === 'available' ? doctor.isAvailable : !doctor.isAvailable
       );
     }
-    
-    // Popular filter
+
     if (popularFilter !== 'all') {
-      filtered = filtered.filter(doctor => 
+      filtered = filtered.filter(doctor =>
         popularFilter === 'popular' ? doctor.isPopular : !doctor.isPopular
       );
     }
-    
-    // State filter
+
     if (stateFilter !== 'all') {
-      filtered = filtered.filter(doctor => 
+      filtered = filtered.filter(doctor =>
         doctor.state?._id === stateFilter || doctor.state === stateFilter
       );
     }
-    
+
     setFilteredDoctors(filtered);
   };
 
-  /**
-   * Handle sorting of doctors table
-   */
   const handleSort = (field) => {
     if (sortField === field) {
       setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
@@ -310,41 +267,26 @@ const DoctorManagement = () => {
     setCurrentPage(1);
   };
 
-  /**
-   * Open edit modal with doctor data
-   */
   const handleEditClick = (doctor) => {
     setSelectedDoctor(doctor);
     setShowEditModal(true);
   };
 
-  /**
-   * Open add doctor modal
-   */
   const handleAddClick = () => {
     setSelectedDoctor(null);
     setShowAddModal(true);
   };
 
-  /**
-   * Open delete confirmation modal
-   */
   const handleDeleteClick = (doctor) => {
     setDoctorToDelete(doctor);
     setShowDeleteModal(true);
   };
 
-  /**
-   * Get unique specializations from doctors list
-   */
   const getSpecializations = () => {
     const specializations = new Set(doctors.map(d => d.specialization).filter(Boolean));
     return Array.from(specializations);
   };
 
-  /**
-   * Format currency for display
-   */
   const formatCurrency = (amount) => {
     if (!amount) return '₹0';
     return new Intl.NumberFormat('en-IN', {
@@ -354,33 +296,24 @@ const DoctorManagement = () => {
     }).format(amount);
   };
 
-  /**
-   * Get status color based on availability
-   */
   const getStatusColor = (isAvailable) => {
-    return isAvailable 
-      ? 'bg-green-100 text-green-800' 
+    return isAvailable
+      ? 'bg-green-100 text-green-800'
       : 'bg-red-100 text-red-800';
   };
 
-  /**
-   * Get popular badge color
-   */
   const getPopularColor = (isPopular) => {
-    return isPopular 
-      ? 'bg-yellow-100 text-yellow-800' 
+    return isPopular
+      ? 'bg-yellow-100 text-yellow-800'
       : 'bg-gray-100 text-gray-800';
   };
 
-  /**
-   * Render star rating
-   */
   const renderStars = (rating) => {
     if (!rating) rating = 0;
     const stars = [];
     const fullStars = Math.floor(rating);
     const hasHalfStar = rating % 1 >= 0.5;
-    
+
     for (let i = 0; i < 5; i++) {
       if (i < fullStars) {
         stars.push(<StarIconSolid key={i} className="h-4 w-4 text-yellow-500" />);
@@ -390,11 +323,9 @@ const DoctorManagement = () => {
         stars.push(<StarIcon key={i} className="h-4 w-4 text-gray-300" />);
       }
     }
-    
+
     return stars;
   };
-
-  // ==================== COMPUTED VALUES ====================
 
   const statCards = useMemo(() => [
     {
@@ -420,7 +351,7 @@ const DoctorManagement = () => {
     },
     {
       title: 'Avg. Consultation Fee',
-      value: doctors.length > 0 
+      value: doctors.length > 0
         ? formatCurrency(doctors.reduce((sum, doc) => sum + (doc.consultationFee || 0), 0) / doctors.length)
         : '₹0',
       icon: CurrencyRupeeIcon,
@@ -431,19 +362,17 @@ const DoctorManagement = () => {
 
   const specializations = useMemo(() => getSpecializations(), [doctors]);
 
-  // ==================== RENDER FUNCTIONS ====================
-
   const renderTableRow = (doctor) => (
-    <tr 
-      key={doctor._id} 
+    <tr
+      key={doctor._id}
       className="hover:bg-gray-50 transition-colors duration-150"
     >
       <td className="px-6 py-4">
         <div className="flex items-center">
           <div className="h-12 w-12 flex-shrink-0 rounded-lg overflow-hidden bg-gray-200">
             {doctor.image ? (
-              <img 
-                src={`${AppUrl}${doctor.image}`} 
+              <img
+                src={`${AppUrl}${doctor.image}`}
                 alt={doctor.name}
                 className="h-full w-full object-cover"
                 onError={(e) => {
@@ -561,8 +490,6 @@ const DoctorManagement = () => {
     </tr>
   );
 
-  // ==================== LOADING STATE ====================
-
   if (loading && !doctors.length) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -571,25 +498,23 @@ const DoctorManagement = () => {
     );
   }
 
-  // ==================== MAIN RENDER ====================
-
   return (
     <div className="space-y-6">
-      {/* Header */}
+
       <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Doctor Management</h1>
           <p className="text-gray-600">Manage all doctors and their details</p>
         </div>
         <div className="flex space-x-3 mt-4 md:mt-0">
-          <button 
+          <button
             onClick={handleAddClick}
             className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium flex items-center space-x-2 transition-colors"
           >
             <UserPlusIcon className="h-5 w-5" />
             <span>Add Doctor</span>
           </button>
-          <button 
+          <button
             onClick={fetchDoctors}
             disabled={loading}
             className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center space-x-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
@@ -600,17 +525,15 @@ const DoctorManagement = () => {
         </div>
       </div>
 
-      {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {statCards.map((stat, index) => (
           <StatCard key={index} {...stat} />
         ))}
       </div>
 
-      {/* Filters and Search */}
       <div className="bg-white rounded-xl p-6 border border-gray-200">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-          {/* Search */}
+
           <div className="relative">
             <MagnifyingGlassIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
             <input
@@ -622,7 +545,6 @@ const DoctorManagement = () => {
             />
           </div>
 
-          {/* Specialization Filter */}
           <select
             value={specializationFilter}
             onChange={(e) => setSpecializationFilter(e.target.value)}
@@ -634,7 +556,6 @@ const DoctorManagement = () => {
             ))}
           </select>
 
-          {/* Availability Filter */}
           <select
             value={availabilityFilter}
             onChange={(e) => setAvailabilityFilter(e.target.value)}
@@ -645,7 +566,6 @@ const DoctorManagement = () => {
             <option value="unavailable">Unavailable</option>
           </select>
 
-          {/* Popular Filter */}
           <select
             value={popularFilter}
             onChange={(e) => setPopularFilter(e.target.value)}
@@ -656,7 +576,6 @@ const DoctorManagement = () => {
             <option value="not-popular">Not Popular</option>
           </select>
 
-          {/* State Filter */}
           <select
             value={stateFilter}
             onChange={(e) => setStateFilter(e.target.value)}
@@ -670,21 +589,20 @@ const DoctorManagement = () => {
         </div>
       </div>
 
-      {/* Doctors Table */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <button 
+                  <button
                     onClick={() => handleSort('name')}
                     className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Doctor</span>
                     {sortField === 'name' && (
-                      sortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
+                      sortOrder === 'asc' ?
+                      <ChevronUpIcon className="h-4 w-4" /> :
                       <ChevronDownIcon className="h-4 w-4" />
                     )}
                   </button>
@@ -693,27 +611,27 @@ const DoctorManagement = () => {
                   Specialization
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <button 
+                  <button
                     onClick={() => handleSort('experience')}
                     className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Experience</span>
                     {sortField === 'experience' && (
-                      sortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
+                      sortOrder === 'asc' ?
+                      <ChevronUpIcon className="h-4 w-4" /> :
                       <ChevronDownIcon className="h-4 w-4" />
                     )}
                   </button>
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <button 
+                  <button
                     onClick={() => handleSort('consultationFee')}
                     className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Fee</span>
                     {sortField === 'consultationFee' && (
-                      sortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
+                      sortOrder === 'asc' ?
+                      <ChevronUpIcon className="h-4 w-4" /> :
                       <ChevronDownIcon className="h-4 w-4" />
                     )}
                   </button>
@@ -744,7 +662,6 @@ const DoctorManagement = () => {
           </table>
         </div>
 
-        {/* Pagination */}
         {totalPages > 1 && (
           <Pagination
             currentPage={currentPage}
@@ -756,7 +673,6 @@ const DoctorManagement = () => {
         )}
       </div>
 
-      {/* Add Doctor Modal */}
       <DoctorFormModal
         isOpen={showAddModal}
         onClose={() => setShowAddModal(false)}
@@ -765,7 +681,6 @@ const DoctorManagement = () => {
         mode="add"
       />
 
-      {/* Edit Doctor Modal */}
       <DoctorFormModal
         isOpen={showEditModal}
         onClose={() => setShowEditModal(false)}
@@ -775,7 +690,6 @@ const DoctorManagement = () => {
         mode="edit"
       />
 
-      {/* Doctor Details Modal */}
       {selectedDoctor && (
         <DoctorDetailsModal
           isOpen={showDoctorDetails}
@@ -787,7 +701,6 @@ const DoctorManagement = () => {
         />
       )}
 
-      {/* Delete Confirmation Modal */}
       <ConfirmModal
         isOpen={showDeleteModal}
         onClose={() => {

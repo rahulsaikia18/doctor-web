@@ -1,4 +1,4 @@
-// src/pages/admin/StateAndCity.jsx
+﻿
 import React, { useState, useEffect, useMemo } from 'react';
 import { toast } from 'react-hot-toast';
 import {
@@ -34,18 +34,15 @@ const StateAndCity = () => {
   const [showEditModal, setShowEditModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [stateToDelete, setStateToDelete] = useState(null);
-  
-  // Filters
+
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
-  
-  // Pagination
+
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalStates, setTotalStates] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(15);
-  
-  // Sorting
+
   const [sortField, setSortField] = useState('name');
   const [SortOrder, setSortOrder] = useState('asc');
 
@@ -56,8 +53,6 @@ const StateAndCity = () => {
   useEffect(() => {
     filterStates();
   }, [searchTerm, statusFilter, states]);
-
-  // ==================== API FUNCTIONS ====================
 
   const fetchStates = async () => {
     try {
@@ -70,7 +65,7 @@ const StateAndCity = () => {
           order: SortOrder
         }
       });
-      
+
       if (response.data.success) {
         setStates(response.data.states || []);
         setFilteredStates(response.data.states || []);
@@ -134,28 +129,24 @@ const StateAndCity = () => {
     }
   };
 
-  // ==================== UTILITY FUNCTIONS ====================
-
   const filterStates = () => {
     let filtered = [...states];
-    
-    // Search filter
+
     if (searchTerm) {
       filtered = filtered.filter(state =>
         state.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        state.cities?.some(city => 
+        state.cities?.some(city =>
           city.name?.toLowerCase().includes(searchTerm.toLowerCase())
         )
       );
     }
-    
-    // Status filter
+
     if (statusFilter !== 'all') {
-      filtered = filtered.filter(state => 
+      filtered = filtered.filter(state =>
         statusFilter === 'active' ? state.isActive : !state.isActive
       );
     }
-    
+
     setFilteredStates(filtered);
   };
 
@@ -183,14 +174,14 @@ const StateAndCity = () => {
     try {
       const state = states.find(s => s._id === stateId);
       if (!state) return;
-      
+
       const updatedCities = [...state.cities];
       updatedCities[cityIndex].isActive = !updatedCities[cityIndex].isActive;
-      
+
       const response = await api.put(`/admin/states/${stateId}`, {
         cities: updatedCities
       });
-      
+
       if (response.data.success) {
         toast.success('City status updated successfully');
         fetchStates();
@@ -202,16 +193,14 @@ const StateAndCity = () => {
   };
 
   const getStatusColor = (isActive) => {
-    return isActive 
-      ? 'bg-green-100 text-green-800' 
+    return isActive
+      ? 'bg-green-100 text-green-800'
       : 'bg-red-100 text-red-800';
   };
 
   const getActiveCitiesCount = (state) => {
     return state.cities?.filter(city => city.isActive).length || 0;
   };
-
-  // ==================== COMPUTED VALUES ====================
 
   const statCards = useMemo(() => [
     {
@@ -244,8 +233,6 @@ const StateAndCity = () => {
     }
   ], [states, totalStates]);
 
-  // ==================== RENDER FUNCTIONS ====================
-
   const renderTableRow = (state) => (
     <tr key={state._id} className="hover:bg-gray-50 transition-colors">
       <td className="px-6 py-4">
@@ -266,8 +253,8 @@ const StateAndCity = () => {
       <td className="px-6 py-4">
         <div className="flex flex-wrap gap-1 max-w-xs">
           {state.cities?.slice(0, 4).map((city, index) => (
-            <span 
-              key={index} 
+            <span
+              key={index}
               className={`inline-flex items-center px-2 py-1 rounded text-xs ${city.isActive ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}`}
             >
               {city.name}
@@ -330,8 +317,6 @@ const StateAndCity = () => {
     </tr>
   );
 
-  // ==================== LOADING STATE ====================
-
   if (loading && !states.length) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -340,25 +325,23 @@ const StateAndCity = () => {
     );
   }
 
-  // ==================== MAIN RENDER ====================
-
   return (
     <div className="space-y-6">
-      {/* Header */}
+
       <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">State & City Management</h1>
           <p className="text-gray-600">Manage states and cities for service areas</p>
         </div>
         <div className="flex space-x-3 mt-4 md:mt-0">
-          <button 
+          <button
             onClick={() => setShowAddModal(true)}
             className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium flex items-center space-x-2 transition-colors"
           >
             <PlusIcon className="h-5 w-5" />
             <span>Add State</span>
           </button>
-          <button 
+          <button
             onClick={fetchStates}
             disabled={loading}
             className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center space-x-2 transition-colors disabled:opacity-50"
@@ -369,17 +352,15 @@ const StateAndCity = () => {
         </div>
       </div>
 
-      {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {statCards.map((stat, index) => (
           <StatCard key={index} {...stat} />
         ))}
       </div>
 
-      {/* Filters and Search */}
       <div className="bg-white rounded-xl p-6 border border-gray-200">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Search */}
+
           <div className="relative">
             <MagnifyingGlassIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
             <input
@@ -391,7 +372,6 @@ const StateAndCity = () => {
             />
           </div>
 
-          {/* Status Filter */}
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
@@ -402,7 +382,6 @@ const StateAndCity = () => {
             <option value="inactive">Inactive Only</option>
           </select>
 
-          {/* Sort Options */}
           <select
             value={sortField}
             onChange={(e) => {
@@ -418,21 +397,20 @@ const StateAndCity = () => {
         </div>
       </div>
 
-      {/* States Table */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <button 
+                  <button
                     onClick={() => handleSort('name')}
                     className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>State</span>
                     {sortField === 'name' && (
-                      SortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
+                      SortOrder === 'asc' ?
+                      <ChevronUpIcon className="h-4 w-4" /> :
                       <ChevronDownIcon className="h-4 w-4" />
                     )}
                   </button>
@@ -469,7 +447,6 @@ const StateAndCity = () => {
           </table>
         </div>
 
-        {/* Pagination */}
         {totalPages > 1 && (
           <div className="px-6 py-4 border-t border-gray-200">
             <div className="flex items-center justify-between">
@@ -502,7 +479,6 @@ const StateAndCity = () => {
         )}
       </div>
 
-      {/* Add State Modal */}
       <StateFormModal
         isOpen={showAddModal}
         onClose={() => setShowAddModal(false)}
@@ -510,7 +486,6 @@ const StateAndCity = () => {
         mode="add"
       />
 
-      {/* Edit State Modal */}
       <StateFormModal
         isOpen={showEditModal}
         onClose={() => setShowEditModal(false)}
@@ -519,7 +494,6 @@ const StateAndCity = () => {
         mode="edit"
       />
 
-      {/* Delete Confirmation Modal */}
       <ConfirmModal
         isOpen={showDeleteModal}
         onClose={() => {

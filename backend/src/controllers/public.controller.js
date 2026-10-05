@@ -1,4 +1,4 @@
-// src/controllers/public.controller.js
+﻿
 const State = require('../models/state.model');
 const Doctor = require('../models/doctor.model');
 const Test = require('../models/test.model');
@@ -8,21 +8,19 @@ const Prescription = require('../models/prescription.model');
 const About = require('../models/about.model');
 const Branch = require('../models/branch.model');
 
-// Get active about page content (for website)
 exports.getAboutContent = async (req, res) => {
   try {
     const about = await About.findOne({ isActive: true }).lean();
-    
+
     if (!about) {
       return res.status(404).json({
         success: false,
         message: 'About page not found or inactive'
       });
     }
-    
-    // Format images with full URLs
+
     const formattedAbout = { ...about };
-    
+
     if (formattedAbout.images && formattedAbout.images.length > 0) {
       formattedAbout.images = formattedAbout.images.map(image => {
         if (image && !image.startsWith('http')) {
@@ -31,8 +29,7 @@ exports.getAboutContent = async (req, res) => {
         return image;
       });
     }
-    
-    // Format board of directors images
+
     if (formattedAbout.boardOfDirectors && formattedAbout.boardOfDirectors.length > 0) {
       formattedAbout.boardOfDirectors = formattedAbout.boardOfDirectors.map(member => {
         if (member.image && !member.image.startsWith('http')) {
@@ -44,12 +41,12 @@ exports.getAboutContent = async (req, res) => {
         return member;
       });
     }
-    
+
     res.status(200).json({
       success: true,
       about: formattedAbout
     });
-    
+
   } catch (error) {
     console.error('Error fetching about content:', error);
     res.status(500).json({
@@ -59,22 +56,21 @@ exports.getAboutContent = async (req, res) => {
     });
   }
 };
-// Get popular tests for homepage
+
 exports.getPopularTests = async (req, res) => {
   try {
     const { limit = 12 } = req.query;
-    
-    const tests = await Test.find({ 
+
+    const tests = await Test.find({
       isActive: true,
-      isPopular: true 
+      isPopular: true
     })
     .sort({ createdAt: -1 })
     .limit(parseInt(limit))
     .lean();
-    
-    // Format tests for frontend
+
     const formattedTests = tests.map(test => {
-      // Get full image URL
+
       let imageUrl = getDefaultTestIcon(test.category);
       if (test.image) {
         if (test.image.startsWith('http')) {
@@ -85,18 +81,16 @@ exports.getPopularTests = async (req, res) => {
           imageUrl = `/uploads/${test.image}`;
         }
       }
-      
-      // Calculate discount
+
       let discount = 0;
       let discountedPrice = test.price;
       if (test.discountedPrice && test.price && test.discountedPrice < test.price) {
         discount = Math.round(((test.price - test.discountedPrice) / test.price) * 100);
         discountedPrice = test.discountedPrice;
       }
-      
-      // Get category badge color
+
       const categoryColor = getCategoryColor(test.category);
-      
+
       return {
         id: test._id.toString(),
         title: test.title,
@@ -116,13 +110,13 @@ exports.getPopularTests = async (req, res) => {
         isPopular: test.isPopular || false
       };
     });
-    
+
     res.status(200).json({
       success: true,
       count: formattedTests.length,
       tests: formattedTests
     });
-    
+
   } catch (error) {
     console.error('Error fetching popular tests:', error);
     res.status(500).json({
@@ -133,32 +127,29 @@ exports.getPopularTests = async (req, res) => {
   }
 };
 
-// Get all tests with filters (for Test.jsx page)
 exports.getAllTests = async (req, res) => {
   try {
-    const { 
-      category = 'all', 
-      page = 1, 
-      limit = 12, 
+    const {
+      category = 'all',
+      page = 1,
+      limit = 12,
       search,
-      sort = 'popular', 
+      sort = 'popular',
       minPrice,
       maxPrice,
       organId
     } = req.query;
-    
+
     const filter = { isActive: true };
-    
+
     if (organId) {
       filter.organs = organId;
     }
-    
-    // Category filter
+
     if (category && category !== 'all') {
       filter.category = { $regex: new RegExp(category, 'i') };
     }
-    
-    // Search filter
+
     if (search && search.trim() !== '') {
       filter.$or = [
         { title: { $regex: search, $options: 'i' } },
@@ -167,8 +158,7 @@ exports.getAllTests = async (req, res) => {
         { sampleType: { $regex: search, $options: 'i' } }
       ];
     }
-    
-    // Price filter
+
     const priceFilter = {};
     if (minPrice && !isNaN(minPrice)) {
       priceFilter.$gte = parseFloat(minPrice);
@@ -179,8 +169,7 @@ exports.getAllTests = async (req, res) => {
     if (Object.keys(priceFilter).length > 0) {
       filter.price = priceFilter;
     }
-    
-    // Sorting
+
     let sortQuery = {};
     switch(sort) {
       case 'price-low':
@@ -200,10 +189,9 @@ exports.getAllTests = async (req, res) => {
         sortQuery = { isPopular: -1, createdAt: -1 };
         break;
     }
-    
+
     const skip = (parseInt(page) - 1) * parseInt(limit);
-    
-    // Get tests with pagination
+
     const [tests, total] = await Promise.all([
       Test.find(filter)
         .sort(sortQuery)
@@ -212,14 +200,12 @@ exports.getAllTests = async (req, res) => {
         .lean(),
       Test.countDocuments(filter)
     ]);
-    
-    // Get unique categories from ALL active tests
-    const allCategories = await Test.distinct('category', { 
+
+    const allCategories = await Test.distinct('category', {
       isActive: true,
-      category: { $ne: null, $ne: '' } 
+      category: { $ne: null, $ne: '' }
     });
-    
-    // Format categories for frontend
+
     const categories = [
       {
         id: 'all',
@@ -231,13 +217,12 @@ exports.getAllTests = async (req, res) => {
         id: category.toLowerCase(),
         name: category,
         icon: getDefaultTestIcon(category),
-        count: 0 // Will be populated in frontend
+        count: 0
       }))
     ];
-    
-    // Format tests for frontend
+
     const formattedTests = tests.map(test => {
-      // Get full image URL
+
       let imageUrl = getDefaultTestIcon(test.category);
       if (test.image) {
         if (test.image.startsWith('http')) {
@@ -246,15 +231,14 @@ exports.getAllTests = async (req, res) => {
           imageUrl = `${req.protocol}://${req.get('host')}${test.image}`;
         }
       }
-      
-      // Calculate discount
+
       let discount = 0;
       let discountedPrice = test.price;
       if (test.discountedPrice && test.price && test.discountedPrice < test.price) {
         discount = Math.round(((test.price - test.discountedPrice) / test.price) * 100);
         discountedPrice = test.discountedPrice;
       }
-      
+
       return {
         id: test._id.toString(),
         name: test.title,
@@ -275,23 +259,21 @@ exports.getAllTests = async (req, res) => {
         instructions: test.instructions ? test.instructions.split('\n') : []
       };
     });
-    
-    // Get category counts
+
     const categoryCounts = await Test.aggregate([
       { $match: { isActive: true, category: { $ne: null, $ne: '' } } },
       { $group: { _id: '$category', count: { $sum: 1 } } }
     ]);
-    
-    // Update category counts
+
     categories.forEach(cat => {
       if (cat.id !== 'all') {
-        const found = categoryCounts.find(c => 
+        const found = categoryCounts.find(c =>
           c._id.toLowerCase() === cat.id.toLowerCase()
         );
         cat.count = found ? found.count : 0;
       }
     });
-    
+
     res.status(200).json({
       success: true,
       count: formattedTests.length,
@@ -309,7 +291,7 @@ exports.getAllTests = async (req, res) => {
         organId: organId || ''
       }
     });
-    
+
   } catch (error) {
     console.error('Error fetching tests:', error);
     res.status(500).json({
@@ -320,31 +302,28 @@ exports.getAllTests = async (req, res) => {
   }
 };
 
-// Get single test by ID or slug
 exports.getTestById = async (req, res) => {
   try {
     const { id } = req.params;
-    
-    // Check if ID is a valid ObjectId
+
     const isObjectId = /^[0-9a-fA-F]{24}$/.test(id);
-    
+
     let test;
     if (isObjectId) {
-      // Find by ID
+
       test = await Test.findOne({ _id: id, isActive: true }).lean();
     } else {
-      // Find by slug
+
       test = await Test.findOne({ slug: id, isActive: true }).lean();
     }
-    
+
     if (!test) {
       return res.status(404).json({
         success: false,
         message: 'Test not found'
       });
     }
-    
-    // Get full image URL
+
     let imageUrl = getDefaultTestIcon(test.category);
     if (test.image) {
       if (test.image.startsWith('http')) {
@@ -355,8 +334,7 @@ exports.getTestById = async (req, res) => {
         imageUrl = `/uploads/${test.image}`;
       }
     }
-    
-    // Calculate discount
+
     let discount = 0;
     let discountedPrice = test.price;
     let savings = 0;
@@ -365,19 +343,16 @@ exports.getTestById = async (req, res) => {
       discountedPrice = test.discountedPrice;
       savings = test.price - test.discountedPrice;
     }
-    
-    // Format parameters
+
     const parameters = test.parameters || [];
-    
-    // Format inclusions and exclusions
-    const inclusions = test.inclusions ? 
+
+    const inclusions = test.inclusions ?
       test.inclusions.split(',').map(item => item.trim()).filter(item => item) : [];
-    const exclusions = test.exclusions ? 
+    const exclusions = test.exclusions ?
       test.exclusions.split(',').map(item => item.trim()).filter(item => item) : [];
-    const instructions = test.instructions ? 
+    const instructions = test.instructions ?
       test.instructions.split('\n').map(item => item.trim()).filter(item => item) : [];
-    
-    // Get related tests (same category)
+
     const relatedTests = await Test.find({
       _id: { $ne: test._id },
       category: test.category,
@@ -390,14 +365,14 @@ exports.getTestById = async (req, res) => {
       title: t.title,
       price: t.discountedPrice || t.price,
       originalPrice: t.price,
-      discount: t.discountedPrice && t.price ? 
+      discount: t.discountedPrice && t.price ?
         Math.round(((t.price - t.discountedPrice) / t.price) * 100) : 0,
-      image: t.image ? 
-        (t.image.startsWith('http') ? t.image : (t.image.startsWith('/') ? t.image : `/uploads/${t.image}`)) : 
+      image: t.image ?
+        (t.image.startsWith('http') ? t.image : (t.image.startsWith('/') ? t.image : `/uploads/${t.image}`)) :
         getDefaultTestIcon(t.category),
       slug: t.slug
     })));
-    
+
     const formattedTest = {
       id: test._id.toString(),
       title: test.title,
@@ -425,12 +400,12 @@ exports.getTestById = async (req, res) => {
       metaKeywords: test.metaKeywords || [test.category, test.sampleType, 'diagnostic test'],
       relatedTests: relatedTests
     };
-    
+
     res.status(200).json({
       success: true,
       test: formattedTest
     });
-    
+
   } catch (error) {
     console.error('Error fetching test:', error);
     res.status(500).json({
@@ -441,7 +416,6 @@ exports.getTestById = async (req, res) => {
   }
 };
 
-// Helper functions
 function getDefaultTestIcon(category) {
   return null;
 }
@@ -459,60 +433,56 @@ function getCategoryColor(category) {
     'Bone': 'bg-gray-100 text-gray-700',
     'General': 'bg-gray-100 text-gray-700'
   };
-  
+
   if (!category) return colors.General;
-  
+
   const normalizedCategory = category.toLowerCase();
   for (const [key, color] of Object.entries(colors)) {
     if (normalizedCategory.includes(key.toLowerCase())) {
       return color;
     }
   }
-  
+
   return colors.General;
 }
-// Get popular packages
+
 exports.getPopularPackages = async (req, res) => {
   try {
     const { limit = 10 } = req.query;
-    
-    const packages = await Package.find({ 
+
+    const packages = await Package.find({
       isActive: true,
-      isPopular: true 
+      isPopular: true
     })
       .populate('tests.test')
       .limit(parseInt(limit))
       .sort({ createdAt: -1 });
-    
-    // Get base URL for absolute image paths
+
     const baseUrl = `${req.protocol}://${req.get('host')}`;
-    
-    // Format packages for frontend
+
     const formattedPackages = packages.map(pkg => {
-      // Create absolute image URL
-      let imageUrl = null; 
+
+      let imageUrl = null;
       if (pkg.image) {
         if (pkg.image.startsWith('http')) {
-          imageUrl = pkg.image; // Already absolute URL
+          imageUrl = pkg.image;
         } else if (pkg.image.startsWith('/')) {
-          imageUrl = pkg.image; // Convert relative to absolute
+          imageUrl = pkg.image;
         } else {
-          imageUrl = `/uploads/${pkg.image}`; // Filename only
+          imageUrl = `/uploads/${pkg.image}`;
         }
       }
-      
-      // Calculate discount percentage
+
       let discountPercentage = '0%';
       if (pkg.originalPrice && pkg.price && pkg.originalPrice > pkg.price) {
         discountPercentage = `${Math.round(((pkg.originalPrice - pkg.price) / pkg.originalPrice) * 100)}%`;
       }
-      
-      // Format Indian rupee
+
       const formatIndianRupee = (amount) => {
         if (!amount) return '₹0';
         return '₹' + amount.toLocaleString('en-IN');
       };
-      
+
       return {
         id: pkg._id.toString(),
         title: pkg.name,
@@ -529,7 +499,7 @@ exports.getPopularPackages = async (req, res) => {
         link: `/package/${pkg._id}`
       };
     });
-    
+
     res.status(200).json({
       success: true,
       count: formattedPackages.length,
@@ -545,12 +515,11 @@ exports.getPopularPackages = async (req, res) => {
   }
 };
 
-// Get all packages
 exports.getPackages = async (req, res) => {
   try {
     const { category, organId, page = 1, limit = 10 } = req.query;
     const filter = { isActive: true };
-    
+
     if (category && category !== 'all') {
       filter.category = category;
     }
@@ -558,40 +527,37 @@ exports.getPackages = async (req, res) => {
     if (organId) {
       filter.organs = organId;
     }
-    
+
     const skip = (page - 1) * limit;
-    
+
     const packages = await Package.find(filter)
       .populate('tests.test')
       .skip(skip)
       .limit(parseInt(limit))
       .sort({ isPopular: -1, name: 1 });
-    
+
     const total = await Package.countDocuments(filter);
-    
-    // Get base URL for absolute image paths
+
     const baseUrl = `${req.protocol}://${req.get('host')}`;
-    
-    // Format packages for frontend
+
     const formattedPackages = packages.map(pkg => {
-      // Create absolute image URL
-      let imageUrl = null; 
+
+      let imageUrl = null;
       if (pkg.image) {
         if (pkg.image.startsWith('http')) {
-          imageUrl = pkg.image; // Already absolute URL
+          imageUrl = pkg.image;
         } else if (pkg.image.startsWith('/')) {
-          imageUrl = pkg.image; // Convert relative to absolute
+          imageUrl = pkg.image;
         } else {
-          imageUrl = `/uploads/${pkg.image}`; // Filename only
+          imageUrl = `/uploads/${pkg.image}`;
         }
       }
-      
-      // Calculate discount percentage
+
       let discount = 0;
       if (pkg.originalPrice && pkg.price && pkg.originalPrice > pkg.price) {
         discount = Math.round(((pkg.originalPrice - pkg.price) / pkg.originalPrice) * 100);
       }
-      
+
       return {
         id: pkg._id.toString(),
         name: pkg.name,
@@ -607,7 +573,7 @@ exports.getPackages = async (req, res) => {
         isPopular: pkg.isPopular
       };
     });
-    
+
     res.status(200).json({
       success: true,
       count: packages.length,
@@ -626,11 +592,10 @@ exports.getPackages = async (req, res) => {
   }
 };
 
-// Create new testimonial (public feedback)
 exports.createTestimonial = async (req, res) => {
   try {
     const { name, rating, comment, designation } = req.body;
-    
+
     if (!name || !rating || !comment) {
       return res.status(400).json({
         success: false,
@@ -643,7 +608,7 @@ exports.createTestimonial = async (req, res) => {
       rating: Number(rating),
       comment,
       designation: designation || 'Customer',
-      isActive: true, // Make it active by default as requested
+      isActive: true,
       verified: false,
       featured: false
     });
@@ -662,13 +627,13 @@ exports.createTestimonial = async (req, res) => {
     });
   }
 };
-// Get all active states
+
 exports.getStates = async (req, res) => {
   try {
     const states = await State.find({ isActive: true })
       .select('name cities')
       .sort({ name: 1 });
-    
+
     res.status(200).json({
       success: true,
       count: states.length,
@@ -683,20 +648,19 @@ exports.getStates = async (req, res) => {
   }
 };
 
-// Get cities by state
 exports.getCities = async (req, res) => {
   try {
     const state = await State.findById(req.params.stateId);
-    
+
     if (!state) {
       return res.status(404).json({
         success: false,
         message: 'State not found'
       });
     }
-    
+
     const cities = state.cities.filter(city => city.isActive).map(city => city.name);
-    
+
     res.status(200).json({
       success: true,
       cities
@@ -710,13 +674,11 @@ exports.getCities = async (req, res) => {
   }
 };
 
-// Search functionality
 exports.search = async (req, res) => {
   try {
     const { query, state, type } = req.query;
     let results = {};
-    
-    // Search doctors
+
     if (!type || type === 'doctor') {
       const doctorFilter = {};
       if (query) {
@@ -729,13 +691,12 @@ exports.search = async (req, res) => {
         doctorFilter.state = state;
       }
       doctorFilter.isAvailable = true;
-      
+
       results.doctors = await Doctor.find(doctorFilter)
         .populate('state', 'name')
         .limit(10);
     }
-    
-    // Search tests
+
     if (!type || type === 'test') {
       const testFilter = {};
       if (query) {
@@ -744,11 +705,10 @@ exports.search = async (req, res) => {
           { category: { $regex: query, $options: 'i' } }
         ];
       }
-      
+
       results.tests = await Test.find(testFilter).limit(10);
     }
-    
-    // Search packages
+
     if (!type || type === 'package') {
       const packageFilter = {};
       if (query) {
@@ -757,10 +717,10 @@ exports.search = async (req, res) => {
           { category: { $regex: query, $options: 'i' } }
         ];
       }
-      
+
       results.packages = await Package.find(packageFilter).limit(10);
     }
-    
+
     res.status(200).json({
       success: true,
       results
@@ -774,16 +734,15 @@ exports.search = async (req, res) => {
   }
 };
 
-// Get all doctors
 exports.getDoctors = async (req, res) => {
   try {
     const { state, city, specialization, page = 1, limit = 10, search } = req.query;
     const filter = { isAvailable: true };
-    
+
     if (state) filter.state = state;
     if (city) filter.cities = city;
     if (specialization) filter.specialization = specialization;
-    
+
     if (search && search.trim() !== '') {
       filter.$or = [
         { name: { $regex: search, $options: 'i' } },
@@ -791,17 +750,17 @@ exports.getDoctors = async (req, res) => {
         { 'languages': { $regex: search, $options: 'i' } }
       ];
     }
-    
+
     const skip = (page - 1) * limit;
-    
+
     const doctors = await Doctor.find(filter)
       .populate('state', 'name')
       .skip(skip)
       .limit(parseInt(limit))
       .sort({ isPopular: -1, name: 1 });
-    
+
     const total = await Doctor.countDocuments(filter);
-    
+
     res.status(200).json({
       success: true,
       count: doctors.length,
@@ -819,19 +778,18 @@ exports.getDoctors = async (req, res) => {
   }
 };
 
-// Get doctor by ID
 exports.getDoctorById = async (req, res) => {
   try {
     const doctor = await Doctor.findById(req.params.id)
       .populate('state', 'name');
-    
+
     if (!doctor) {
       return res.status(404).json({
         success: false,
         message: 'Doctor not found'
       });
     }
-    
+
     res.status(200).json({
       success: true,
       doctor
@@ -845,23 +803,22 @@ exports.getDoctorById = async (req, res) => {
   }
 };
 
-// Get all tests
 exports.getTests = async (req, res) => {
   try {
     const { category, page = 1, limit = 10 } = req.query;
     const filter = {};
-    
+
     if (category) filter.category = category;
-    
+
     const skip = (page - 1) * limit;
-    
+
     const tests = await Test.find(filter)
       .skip(skip)
       .limit(parseInt(limit))
       .sort({ isPopular: -1, title: 1 });
-    
+
     const total = await Test.countDocuments(filter);
-    
+
     res.status(200).json({
       success: true,
       count: tests.length,
@@ -878,24 +835,24 @@ exports.getTests = async (req, res) => {
     });
   }
 };
-// Get all packages
+
 exports.getPackages = async (req, res) => {
   try {
     const { category, page = 1, limit = 10 } = req.query;
     const filter = {};
-    
+
     if (category) filter.category = category;
-    
+
     const skip = (page - 1) * limit;
-    
+
     const packages = await Package.find(filter)
       .populate('tests.test')
       .skip(skip)
       .limit(parseInt(limit))
       .sort({ isPopular: -1, name: 1 });
-    
+
     const total = await Package.countDocuments(filter);
-    
+
     res.status(200).json({
       success: true,
       count: packages.length,
@@ -913,19 +870,18 @@ exports.getPackages = async (req, res) => {
   }
 };
 
-// Get package by ID
 exports.getPackageById = async (req, res) => {
   try {
     const package = await Package.findById(req.params.id)
       .populate('tests.test');
-    
+
     if (!package) {
       return res.status(404).json({
         success: false,
         message: 'Package not found'
       });
     }
-    
+
     res.status(200).json({
       success: true,
       package
@@ -939,32 +895,29 @@ exports.getPackageById = async (req, res) => {
   }
 };
 
-// Get testimonials (placeholder - create Testimonial model later)
 exports.getAllTestimonials = async (req, res) => {
   try {
-    // Get ALL testimonials (no pagination, no filters)
+
     const testimonials = await Testimonial.find({ isActive: true })
       .sort({ order: 1, createdAt: -1 })
       .lean();
-    
-    // Format testimonials with full image URLs
+
     const formattedTestimonials = testimonials.map(testimonial => {
       const testimonialObj = { ...testimonial };
-      
-      // Add full image URL
+
       if (testimonialObj.image && !testimonialObj.image.startsWith('http')) {
         testimonialObj.image = `${req.protocol}://${req.get('host')}${testimonialObj.image}`;
       }
-      
+
       return testimonialObj;
     });
-    
+
     res.status(200).json({
       success: true,
       count: testimonials.length,
       testimonials: formattedTestimonials
     });
-    
+
   } catch (error) {
     console.error('Error fetching all testimonials:', error);
     res.status(500).json({
@@ -975,7 +928,6 @@ exports.getAllTestimonials = async (req, res) => {
   }
 };
 
-// Get about content (placeholder)
 exports.getAboutContent = async (req, res) => {
   try {
     const aboutContent = {
@@ -986,7 +938,7 @@ exports.getAboutContent = async (req, res) => {
         { year: '2010', title: 'Founded', description: 'Started our journey' }
       ]
     };
-    
+
     res.status(200).json({
       success: true,
       about: aboutContent
@@ -1000,13 +952,12 @@ exports.getAboutContent = async (req, res) => {
   }
 };
 
-// Get active branches created through the admin panel
 exports.getBranches = async (req, res) => {
   try {
     const branches = await Branch.find({ isActive: true })
       .sort({ createdAt: -1 })
       .lean();
-    
+
     res.status(200).json({
       success: true,
       count: branches.length,
@@ -1022,18 +973,17 @@ exports.getBranches = async (req, res) => {
   }
 };
 
-// Upload prescription
 exports.uploadPrescription = async (req, res) => {
   try {
     const { name, email, phoneNumber, city, notes } = req.body;
-    
+
     if (!req.file) {
       return res.status(400).json({
         success: false,
         message: 'Prescription file is required'
       });
     }
-    
+
     const prescription = new Prescription({
       name,
       email,
@@ -1043,9 +993,9 @@ exports.uploadPrescription = async (req, res) => {
       prescriptionFile: `/uploads/prescriptions/${req.file.filename}`,
       status: 'new'
     });
-    
+
     await prescription.save();
-    
+
     res.status(201).json({
       success: true,
       message: 'Prescription uploaded successfully',
@@ -1060,14 +1010,10 @@ exports.uploadPrescription = async (req, res) => {
   }
 };
 
-// Submit home collection request
 exports.submitHomeCollection = async (req, res) => {
   try {
     const { name, phoneNumber, city } = req.body;
-    
-    // TODO: Implement OTP verification
-    // For now, just return success
-    
+
     res.status(200).json({
       success: true,
       message: 'Home collection request submitted successfully',
@@ -1087,7 +1033,6 @@ exports.submitHomeCollection = async (req, res) => {
   }
 };
 
-// Get privacy policy
 exports.getPrivacyPolicy = async (req, res) => {
   try {
     const policy = {
@@ -1095,7 +1040,7 @@ exports.getPrivacyPolicy = async (req, res) => {
       content: 'Your privacy is important to us...',
       updatedAt: new Date()
     };
-    
+
     res.status(200).json({
       success: true,
       policy
@@ -1109,7 +1054,6 @@ exports.getPrivacyPolicy = async (req, res) => {
   }
 };
 
-// Get terms and conditions
 exports.getTerms = async (req, res) => {
   try {
     const terms = {
@@ -1117,7 +1061,7 @@ exports.getTerms = async (req, res) => {
       content: 'Please read these terms carefully...',
       updatedAt: new Date()
     };
-    
+
     res.status(200).json({
       success: true,
       terms
@@ -1131,7 +1075,6 @@ exports.getTerms = async (req, res) => {
   }
 };
 
-// Get disclaimer
 exports.getDisclaimer = async (req, res) => {
   try {
     const disclaimer = {
@@ -1139,7 +1082,7 @@ exports.getDisclaimer = async (req, res) => {
       content: 'The information provided on this website...',
       updatedAt: new Date()
     };
-    
+
     res.status(200).json({
       success: true,
       disclaimer

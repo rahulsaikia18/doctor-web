@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { login, updateProfile, closeAuthModal } from '../redux/slices/authSlice';
 import { sendOTP, verifyOTP } from '../firebase/firebaseConfig';
@@ -20,10 +20,9 @@ const AuthModal = () => {
   const navigate = useNavigate();
   const { isAuthModalOpen, error, user } = useSelector((state) => state.auth);
 
-  const [activeTab, setActiveTab] = useState('login'); // 'login' or 'register'
-  const [step, setStep] = useState(1); // 1: Phone/Details, 2: OTP, 3: Complete Profile (if needed)
+  const [activeTab, setActiveTab] = useState('login');
+  const [step, setStep] = useState(1);
 
-  // Form states
   const [phoneNumber, setPhoneNumber] = useState('');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -45,7 +44,6 @@ const AuthModal = () => {
     return () => clearTimeout(timer);
   }, [countdown]);
 
-  // Reset state when modal closes
   useEffect(() => {
     if (!isAuthModalOpen) {
       setStep(1);
@@ -114,14 +112,14 @@ const AuthModal = () => {
           toast.success('Authentication successful!');
 
           if (activeTab === 'register') {
-            // Update profile with details collected in step 1
+
             await dispatch(updateProfile({ fullName, email })).unwrap();
             dispatch(closeAuthModal());
             navigate(loggedInUser.role === 'admin' ? '/admin/dashboard' : '/dashboard');
           } else {
-            // Login flow: check if missing details
+
             if (!loggedInUser.fullName) {
-              setStep(3); // Switch to Complete Profile step
+              setStep(3);
             } else {
               dispatch(closeAuthModal());
               navigate(loggedInUser.role === 'admin' ? '/admin/dashboard' : '/dashboard');
@@ -166,22 +164,19 @@ const AuthModal = () => {
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-      {/* Backdrop */}
-      <div 
+
+      <div
         className="fixed inset-0 bg-gray-900/40 backdrop-blur-sm transition-opacity"
         onClick={() => dispatch(closeAuthModal())}
       ></div>
 
-      {/* Modal Content - Glassmorphism */}
       <div className="relative w-full max-w-md bg-white/95 backdrop-blur-xl border border-white/60 rounded-3xl shadow-2xl p-6 sm:p-8 transform transition-all overflow-hidden my-auto">
-        
-        {/* Decorative elements */}
+
         <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 via-blue-400 to-indigo-500"></div>
         <div className="absolute -top-24 -right-24 w-48 h-48 bg-blue-100/50 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-indigo-100/50 rounded-full blur-3xl pointer-events-none"></div>
 
-        {/* Close Button */}
-        <button 
+        <button
           type="button"
           onClick={() => dispatch(closeAuthModal())}
           className="absolute top-4 right-4 p-2 text-gray-500 hover:text-gray-800 bg-white/80 hover:bg-white rounded-full transition-colors z-[100] shadow-sm border border-gray-200 cursor-pointer"
@@ -189,7 +184,6 @@ const AuthModal = () => {
           <XMarkIcon className="h-5 w-5" />
         </button>
 
-        {/* Header */}
         <div className="text-center mb-6 relative z-10">
           <div className="mx-auto h-16 w-auto flex items-center justify-center mb-4">
             <img src={logo} alt="Dupleix Diagnostic Centre" className="h-full w-auto rounded-lg drop-shadow-sm" />
@@ -202,7 +196,6 @@ const AuthModal = () => {
           </p>
         </div>
 
-        {/* Error Display */}
         {error && (
           <div className="mb-4 bg-red-50 border-l-4 border-red-500 rounded-lg p-3 text-sm text-red-700 relative z-10 shadow-sm">
             {error}
@@ -211,10 +204,9 @@ const AuthModal = () => {
 
         <div id="recaptcha-container" ref={recaptchaContainerRef} className="relative z-10"></div>
 
-        {/* Steps Logic */}
         {step === 1 && (
           <div className="relative z-10 space-y-6">
-            {/* Tabs */}
+
             <div className="flex p-1 bg-gray-100/80 backdrop-blur-md rounded-xl border border-gray-200/50">
               <button
                 type="button"

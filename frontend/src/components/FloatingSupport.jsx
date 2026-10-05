@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
 
 const FloatingSupport = () => {
@@ -11,21 +11,21 @@ const FloatingSupport = () => {
       name: 'WhatsApp',
       icon: <i className="fab fa-whatsapp text-2xl"></i>,
       color: 'bg-green-500 hover:bg-green-600',
-      href: 'https://wa.me/919831188370', // Replace with actual WhatsApp number
+      href: 'https://wa.me/919831188370',
       textColor: 'text-white'
     },
     {
       name: 'Instagram',
       icon: <i className="fab fa-instagram text-2xl"></i>,
       color: 'bg-pink-500 hover:bg-pink-600',
-      href: 'https://www.instagram.com/dupleixdiagnostics?utm_source=qr', // Replace with actual profile
+      href: 'https://www.instagram.com/dupleixdiagnostics?utm_source=qr',
       textColor: 'text-white'
     },
     {
       name: 'Facebook',
       icon: <i className="fab fa-facebook-f text-2xl"></i>,
       color: 'bg-blue-600 hover:bg-blue-700',
-      href: 'https://www.facebook.com/share/18gxfBKyCc/?mibextid=wwXIfr', // Replace with actual page
+      href: 'https://www.facebook.com/share/18gxfBKyCc/?mibextid=wwXIfr',
       textColor: 'text-white'
     },
     {
@@ -39,8 +39,8 @@ const FloatingSupport = () => {
 
   return (
     <div className="fixed bottom-24 lg:bottom-6 left-6 z-50 flex flex-col items-start space-y-4 pointer-events-none">
-      {/* Options Menu */}
-      <div 
+
+      <div
         className={`flex flex-col space-y-3 transition-all duration-300 ease-in-out origin-bottom-left ${
           isOpen ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto' : 'opacity-0 scale-90 translate-y-8 pointer-events-none'
         }`}
@@ -59,7 +59,6 @@ const FloatingSupport = () => {
         ))}
       </div>
 
-      {/* Main Toggle Button */}
       <button
         onClick={toggleOpen}
         className={`pointer-events-auto flex items-center justify-center h-14 rounded-full shadow-2xl bg-blue-600 hover:bg-blue-700 text-white transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-blue-300 ${

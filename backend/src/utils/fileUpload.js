@@ -1,15 +1,13 @@
-// src/utils/fileUpload.js
+﻿
 const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
 
-// Ensure upload directory exists
 const uploadDir = path.join(__dirname, "../../uploads");
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }
 
-// Create specific directories
 const directories = [
   "tests",
   "doctors",
@@ -33,7 +31,6 @@ const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     let folder = "general";
 
-    // Determine folder based on fieldname and route
     if (
       file.fieldname === "doctorImage" ||
       (req.originalUrl.includes("/doctors") && file.fieldname === "image")
@@ -81,7 +78,7 @@ const storage = multer.diskStorage({
 });
 
 const fileFilter = (req, file, cb) => {
-  // Allowed file types
+
   const allowedTypes = {
     "image/jpeg": "jpg",
     "image/jpg": "jpg",
@@ -108,7 +105,7 @@ const fileFilter = (req, file, cb) => {
 const upload = multer({
   storage: storage,
   limits: {
-    fileSize: 10 * 1024 * 1024, // 10MB limit
+    fileSize: 10 * 1024 * 1024,
   },
   fileFilter: fileFilter,
 });

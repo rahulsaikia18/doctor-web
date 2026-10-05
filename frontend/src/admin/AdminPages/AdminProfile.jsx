@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   User,
   Phone,
@@ -21,7 +21,7 @@ const AdminProfile = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [rawUser, setRawUser] = useState(null);
-  
+
   const [displayUser, setDisplayUser] = useState({
     name: '',
     email: '',
@@ -29,7 +29,7 @@ const AdminProfile = () => {
     dateOfBirth: '',
     gender: ''
   });
-  
+
   const [editData, setEditData] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -136,7 +136,7 @@ const AdminProfile = () => {
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
-      {/* Page Header */}
+
       <div className="flex justify-between items-end">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Admin Profile</h1>
@@ -145,7 +145,7 @@ const AdminProfile = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left Column - User Avatar & Basic Info */}
+
         <div className="lg:col-span-1 space-y-6">
           <div className="bg-white rounded-xl p-6 border border-gray-200">
             <div className="flex flex-col items-center mb-6">
@@ -168,7 +168,6 @@ const AdminProfile = () => {
               </div>
             </div>
 
-            {/* Edit Profile Button */}
             <div className="mb-6">
               {!isEditing ? (
                 <button
@@ -210,7 +209,6 @@ const AdminProfile = () => {
           </div>
         </div>
 
-        {/* Right Column - User Details */}
         <div className="lg:col-span-2">
           <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
             <div className="border-b border-gray-100 px-6 py-4 bg-gray-50/50">
@@ -219,7 +217,7 @@ const AdminProfile = () => {
 
             <div className="p-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Phone Number - Read Only */}
+
                 <div className="space-y-1.5">
                   <label className="flex items-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
                     <Phone size={14} className="mr-1.5" />
@@ -230,7 +228,6 @@ const AdminProfile = () => {
                   </div>
                 </div>
 
-                {/* Email Address */}
                 <div className="space-y-1.5">
                   <label className="flex items-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
                     <Mail size={14} className="mr-1.5" />
@@ -251,7 +248,6 @@ const AdminProfile = () => {
                   )}
                 </div>
 
-                {/* Date of Birth */}
                 <div className="space-y-1.5">
                   <label className="flex items-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
                     <Calendar size={14} className="mr-1.5" />
@@ -271,7 +267,6 @@ const AdminProfile = () => {
                   )}
                 </div>
 
-                {/* Gender */}
                 <div className="space-y-1.5">
                   <label className="flex items-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
                     <User size={14} className="mr-1.5" />
@@ -295,7 +290,6 @@ const AdminProfile = () => {
                 </div>
               </div>
 
-              {/* Additional Info (Read-only) */}
               <div className="mt-8 pt-6 border-t border-gray-100">
                 <h3 className="text-sm font-semibold text-gray-900 mb-4">Account Security & Activity</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

@@ -1,4 +1,4 @@
-// src/components/admin/TestimonialFormModal.jsx
+﻿
 import React, { useState, useEffect } from 'react';
 import { XMarkIcon, StarIcon, PhotoIcon, CloudArrowUpIcon } from '@heroicons/react/24/outline';
 import { StarIcon as StarIconSolid } from '@heroicons/react/24/solid';
@@ -12,7 +12,7 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
     designation: '',
     isActive: true
   });
-  
+
   const [imagePreview, setImagePreview] = useState(null);
   const [imageFile, setImageFile] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -89,18 +89,17 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    // Validation
+
     if (!formData.name.trim()) {
       alert('Customer name is required');
       return;
     }
-    
+
     if (!formData.comment.trim()) {
       alert('Testimonial comment is required');
       return;
     }
-    
+
     if (formData.rating < 1 || formData.rating > 5) {
       alert('Rating must be between 1 and 5');
       return;
@@ -138,7 +137,7 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Name */}
+
               <div>
                 <label className="block text-sm font-medium text-gray-700  mb-2">
                   Customer Name *
@@ -154,7 +153,6 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
                 />
               </div>
 
-              {/* Designation */}
               <div>
                 <label className="block text-sm font-medium text-gray-700  mb-2">
                   Designation/Title
@@ -170,7 +168,6 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
               </div>
             </div>
 
-            {/* Rating */}
             <div>
               <label className="block text-sm font-medium text-gray-700  mb-2">
                 Rating *
@@ -183,7 +180,6 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
               </div>
             </div>
 
-            {/* Comment */}
             <div>
               <label className="block text-sm font-medium text-gray-700  mb-2">
                 Testimonial Comment *
@@ -199,7 +195,6 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
               />
             </div>
 
-            {/* Image Upload */}
             <div>
               <label className="block text-sm font-medium text-gray-700  mb-2">
                 Profile Image
@@ -207,9 +202,9 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
               <div className="flex items-center space-x-4">
                 {imagePreview ? (
                   <div className="relative">
-                    <img 
-                      src={imagePreview} 
-                      alt="Preview" 
+                    <img
+                      src={imagePreview}
+                      alt="Preview"
                       className="h-32 w-32 rounded-full object-cover"
                     />
                     <button
@@ -252,7 +247,6 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
               </div>
             </div>
 
-            {/* Status */}
             <div className="flex items-center">
               <input
                 type="checkbox"
@@ -267,15 +261,14 @@ const TestimonialFormModal = ({ isOpen, onClose, onSubmit, testimonial, mode = '
               </label>
             </div>
 
-            {/* Preview */}
             <div className="mt-4 p-4 bg-gray-50  rounded-lg">
               <h4 className="text-sm font-medium text-gray-700  mb-2">Preview</h4>
               <div className="flex items-start space-x-4">
                 <div className="flex-shrink-0">
                   {imagePreview ? (
-                    <img 
-                      src={imagePreview} 
-                      alt="Preview" 
+                    <img
+                      src={imagePreview}
+                      alt="Preview"
                       className="h-16 w-16 rounded-full object-cover"
                     />
                   ) : (

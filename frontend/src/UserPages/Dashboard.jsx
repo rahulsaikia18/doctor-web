@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   ShoppingBag,
   Download,
@@ -119,7 +119,7 @@ function Dashboard() {
 
   return (
     <div className="space-y-8">
-      {/* Welcome Banner */}
+
       <div className="relative overflow-hidden bg-gradient-to-br from-[#0f1c3f] via-[#1a3166] to-[#1e4080] rounded-2xl p-6 lg:p-8 text-white shadow-xl">
         <div className="absolute top-0 right-0 w-48 h-48 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
         <div className="absolute bottom-0 left-1/3 w-32 h-32 bg-white/5 rounded-full translate-y-1/2" />

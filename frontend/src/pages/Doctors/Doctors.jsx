@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+﻿import React, { useState, useEffect, useCallback } from 'react';
 import Layout from "../../Layout/Layout";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from 'react-redux';
@@ -24,7 +24,6 @@ const Doctors = () => {
   const [cities, setCities] = useState([]);
   const [addedIds, setAddedIds] = useState(new Set());
 
-  // Filters
   const [searchParams] = useSearchParams();
   const urlSearch = searchParams.get('search') || '';
 
@@ -40,7 +39,6 @@ const Doctors = () => {
   const [showOnlineOnly, setShowOnlineOnly] = useState(false);
   const [showAvailableOnly, setShowAvailableOnly] = useState(false);
 
-  // Pagination
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalDoctors, setTotalDoctors] = useState(0);
@@ -56,7 +54,7 @@ const Doctors = () => {
       dispatch(openAuthModal());
       return;
     }
-    // Add to cart and redirect to checkout
+
     handleAddToCart(doctor);
     navigate('/cart');
   };
@@ -88,10 +86,10 @@ const Doctors = () => {
       const response = await api.get('/public/doctors', { params: { limit: 1000 } });
       if (response.data.success) {
         const docs = response.data.doctors || [];
-        
+
         const uniqueSpecs = [...new Set(docs.map(d => d.specialization).filter(Boolean))];
         setSpecializations(['All Doctors', ...uniqueSpecs]);
-        
+
         const stateMap = new Map();
         docs.forEach(d => {
           if (d.state && d.state._id) {
@@ -104,7 +102,7 @@ const Doctors = () => {
             }
           }
         });
-        
+
         const extractedStates = Array.from(stateMap.values()).map(s => ({
           _id: s._id,
           name: s.name,
@@ -163,7 +161,6 @@ const Doctors = () => {
     <Layout>
       <div className="min-h-screen bg-slate-50">
 
-        {/* Hero Banner */}
         <div className="bg-white pt-10 pb-16 border-b border-gray-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 className="text-4xl md:text-5xl font-extrabold text-[#00008B] mb-4">
@@ -174,10 +171,9 @@ const Doctors = () => {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
-          {/* Filters Panel */}
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8">
             <div className="flex flex-col lg:flex-row gap-6">
-              {/* Specialization Pills */}
+
               <div className="flex-1">
                 <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">
                   <Filter className="h-3.5 w-3.5 inline mr-1" /> Specialization
@@ -199,7 +195,6 @@ const Doctors = () => {
                 </div>
               </div>
 
-              {/* Sort + Location */}
               <div className="flex flex-col gap-3 min-w-56">
                 <div>
                   <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">Sort By</label>
@@ -242,7 +237,6 @@ const Doctors = () => {
               </div>
             </div>
 
-            {/* Toggle Filters */}
             <div className="flex flex-wrap items-center gap-4 mt-5 pt-5 border-t border-gray-100">
               <label className="flex items-center gap-3 cursor-pointer group">
                 <div
@@ -276,7 +270,6 @@ const Doctors = () => {
             </div>
           </div>
 
-          {/* Results */}
           {loading && doctors.length === 0 ? (
             <div className="flex items-center justify-center py-32">
               <div className="text-center">
@@ -317,7 +310,7 @@ const Doctors = () => {
                       key={id}
                       className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col"
                     >
-                      {/* Doctor Photo Header */}
+
                       <div className="relative h-48 bg-gradient-to-br from-blue-100 via-indigo-50 to-purple-100 overflow-hidden">
                         {doctor.image ? (
                           <img
@@ -339,7 +332,6 @@ const Doctors = () => {
                         </div>
                         <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
 
-                        {/* Status badges */}
                         <div className="absolute top-3 left-3 flex flex-col gap-1.5">
                           {doctor.isAvailable && (
                             <span className="inline-flex items-center gap-1 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
@@ -370,12 +362,10 @@ const Doctors = () => {
                         )}
                       </div>
 
-                      {/* Content */}
                       <div className="p-5 flex flex-col flex-1">
                         <h3 className="font-bold text-gray-900 text-base leading-snug mb-0.5">{doctor.name}</h3>
                         <p className="text-blue-600 font-semibold text-sm mb-2">{doctor.specialization}</p>
 
-                        {/* Rating + Experience */}
                         <div className="flex items-center gap-3 mb-3">
                           <div className="flex items-center gap-1">
                             {renderStars(doctor.rating)}
@@ -388,7 +378,6 @@ const Doctors = () => {
                           </span>
                         </div>
 
-                        {/* Languages */}
                         {doctor.languages?.length > 0 && (
                           <div className="flex flex-wrap gap-1 mb-3">
                             {doctor.languages.slice(0, 2).map((lang, i) => (
@@ -402,7 +391,6 @@ const Doctors = () => {
                           </div>
                         )}
 
-                        {/* Fee */}
                         <div className="mt-auto pt-3 border-t border-gray-100">
                           <div className="flex items-center justify-between mb-3">
                             <div>
@@ -418,7 +406,6 @@ const Doctors = () => {
                             )}
                           </div>
 
-                          {/* Action Buttons */}
                           <div className="grid grid-cols-2 gap-2">
                             <button
                               onClick={() => handleBookNow(doctor)}
@@ -455,7 +442,6 @@ const Doctors = () => {
                 })}
               </div>
 
-              {/* Pagination */}
               {totalPages > 1 && (
                 <div className="flex justify-center mt-10">
                   <div className="flex items-center gap-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-2">
@@ -493,7 +479,6 @@ const Doctors = () => {
             </>
           )}
 
-          {/* Trust Badges */}
           <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="flex items-center gap-4 p-5 bg-blue-50 border border-blue-100 rounded-2xl">
               <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">

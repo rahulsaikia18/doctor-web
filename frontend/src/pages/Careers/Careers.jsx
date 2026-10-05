@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { MapPin, Briefcase, Calendar, Users, Clock } from "lucide-react";
 import JobApplicationOffcanvas from "../../components/JobApplicationOffcanvas";
@@ -18,7 +18,7 @@ const Careers = () => {
         const response = await axios.get(`${AppUrl}/api/public/jobs`);
         if (response.data.success) {
           setJobs(response.data.data);
-          // Jobs will be collapsed by default since expandedJobs won't have truthy keys
+
         }
       } catch (error) {
         console.error("Error fetching jobs:", error);
@@ -46,7 +46,7 @@ const Careers = () => {
     const options = { day: "numeric", month: "short", year: "numeric" };
     const date = new Date(dateString);
     const formatted = date.toLocaleDateString("en-US", options);
-    // Add ordinal suffix logic if needed, simple version below:
+
     const day = date.getDate();
     const nth = (d) => {
       if (d > 3 && d < 21) return "th";

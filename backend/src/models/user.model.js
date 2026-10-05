@@ -1,4 +1,4 @@
-// src/models/user.model.js
+﻿
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
@@ -67,7 +67,6 @@ const userSchema = new mongoose.Schema({
   timestamps: true
 });
 
-// Generate JWT Token
 userSchema.methods.generateAuthToken = function() {
   return jwt.sign(
     { id: this._id, phoneNumber: this.phoneNumber, role: this.role },

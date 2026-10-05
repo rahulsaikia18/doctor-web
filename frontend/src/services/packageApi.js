@@ -1,10 +1,10 @@
-import axios from 'axios';
+﻿import axios from 'axios';
 import { AppUrl } from '../lib/AppUrl';
 
 const API_BASE_URL =  `${AppUrl}/api`;
 
 const packageApi = {
-  // Fetch popular packages
+
   getPopularPackages: async (limit = 10) => {
     try {
       const response = await axios.get(`${API_BASE_URL}/public/packages/popular`, {
@@ -26,7 +26,6 @@ const packageApi = {
     }
   },
 
-  // Fetch all packages with filters
   getAllPackages: async (params = {}) => {
     try {
       const response = await axios.get(`${API_BASE_URL}/public/packages`, { params });
@@ -46,7 +45,6 @@ const packageApi = {
     }
   },
 
-  // Fetch package by ID
   getPackageById: async (id) => {
     try {
       const response = await axios.get(`${API_BASE_URL}/public/packages/${id}`);
@@ -57,10 +55,9 @@ const packageApi = {
     }
   },
 
-  // Fetch categories
   getCategories: async () => {
     try {
-      // This would need a separate endpoint or you can extract from packages
+
       const response = await axios.get(`${API_BASE_URL}/public/packages`);
       const packages = response.data.packages || [];
       const categories = [...new Set(packages.map(p => p.category).filter(Boolean))];

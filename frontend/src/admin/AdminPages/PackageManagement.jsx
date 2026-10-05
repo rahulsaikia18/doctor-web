@@ -1,4 +1,4 @@
-// src/pages/admin/PackageManagement.jsx (Updated)
+﻿
 import React, { useState, useEffect, useMemo } from "react";
 import { toast } from "react-hot-toast";
 import {
@@ -40,19 +40,16 @@ const PackageManagement = () => {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [packageToDelete, setPackageToDelete] = useState(null);
 
-  // Filters
   const [searchTerm, setSearchTerm] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [popularFilter, setPopularFilter] = useState("all");
 
-  // Pagination
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalPackages, setTotalPackages] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(15);
 
-  // Sorting
   const [sortField, setSortField] = useState("name");
   const [sortOrder, setSortOrder] = useState("asc");
 
@@ -64,8 +61,6 @@ const PackageManagement = () => {
   useEffect(() => {
     filterPackages();
   }, [searchTerm, categoryFilter, statusFilter, popularFilter, packages]);
-
-  // ==================== API FUNCTIONS ====================
 
   const fetchPackages = async () => {
     try {
@@ -176,12 +171,9 @@ const PackageManagement = () => {
     }
   };
 
-  // ==================== UTILITY FUNCTIONS ====================
-
   const filterPackages = () => {
     let filtered = [...packages];
 
-    // Search filter
     if (searchTerm) {
       filtered = filtered.filter(
         (pkg) =>
@@ -191,19 +183,16 @@ const PackageManagement = () => {
       );
     }
 
-    // Category filter
     if (categoryFilter !== "all") {
       filtered = filtered.filter((pkg) => pkg.category === categoryFilter);
     }
 
-    // Status filter
     if (statusFilter !== "all") {
       filtered = filtered.filter((pkg) =>
         statusFilter === "active" ? pkg.isActive : !pkg.isActive,
       );
     }
 
-    // Popular filter
     if (popularFilter !== "all") {
       filtered = filtered.filter((pkg) =>
         popularFilter === "popular" ? pkg.isPopular : !pkg.isPopular,
@@ -261,8 +250,6 @@ const PackageManagement = () => {
     return { savings, percentage: Math.round(percentage) };
   };
 
-  // ==================== COMPUTED VALUES ====================
-
   const statCards = useMemo(
     () => [
       {
@@ -304,8 +291,6 @@ const PackageManagement = () => {
   );
 
   const categories = useMemo(() => getCategories(), [packages]);
-
-  // ==================== RENDER FUNCTIONS ====================
 
   const renderTableRow = (pkg) => {
     const savings = pkg.originalPrice
@@ -421,12 +406,10 @@ const PackageManagement = () => {
     );
   };
 
-  // ==================== FILTERS COMPONENT ====================
-
   const renderFilters = () => (
     <div className="bg-white rounded-xl p-6 border border-gray-200">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        {/* Search */}
+
         <div className="relative">
           <MagnifyingGlassIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
           <input
@@ -438,7 +421,6 @@ const PackageManagement = () => {
           />
         </div>
 
-        {/* Category Filter */}
         <select
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
@@ -452,7 +434,6 @@ const PackageManagement = () => {
           ))}
         </select>
 
-        {/* Status Filter */}
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
@@ -463,7 +444,6 @@ const PackageManagement = () => {
           <option value="inactive">Inactive Only</option>
         </select>
 
-        {/* Popular Filter */}
         <select
           value={popularFilter}
           onChange={(e) => setPopularFilter(e.target.value)}
@@ -477,11 +457,9 @@ const PackageManagement = () => {
     </div>
   );
 
-  // ==================== MAIN RENDER ====================
-
   return (
     <div className="space-y-6">
-      {/* Header */}
+
       <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">
@@ -512,17 +490,14 @@ const PackageManagement = () => {
         </div>
       </div>
 
-      {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {statCards.map((stat, index) => (
           <StatCard key={index} {...stat} />
         ))}
       </div>
 
-      {/* Filters */}
       {renderFilters()}
 
-      {/* Packages Table */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
@@ -602,7 +577,6 @@ const PackageManagement = () => {
           </table>
         </div>
 
-        {/* Pagination */}
         {totalPages > 1 && (
           <div className="px-6 py-4 border-t border-gray-200">
             <div className="flex items-center justify-between">
@@ -645,7 +619,6 @@ const PackageManagement = () => {
         )}
       </div>
 
-      {/* Add Package Modal */}
       <PackageFormModal
         isOpen={showAddModal}
         onClose={() => setShowAddModal(false)}
@@ -654,7 +627,6 @@ const PackageManagement = () => {
         mode="add"
       />
 
-      {/* Edit Package Modal */}
       <PackageFormModal
         isOpen={showEditModal}
         onClose={() => setShowEditModal(false)}
@@ -666,7 +638,6 @@ const PackageManagement = () => {
         mode="edit"
       />
 
-      {/* Delete Confirmation Modal */}
       <ConfirmModal
         isOpen={showDeleteModal}
         onClose={() => {

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import { ShoppingCart, FlaskConical, Star, Home, Shield, Clock, Loader2, AlertCircle, CheckCircle } from "lucide-react";
 import Layout from "../../Layout/Layout";
 import { testApi } from "../../services/testApi";
@@ -19,7 +19,6 @@ export default function Test() {
   const [error, setError] = useState(null);
   const [addedIds, setAddedIds] = useState(new Set());
 
-  // Organs
   const [organs, setOrgans] = useState([]);
   const [selectedOrgan, setSelectedOrgan] = useState(null);
 
@@ -72,7 +71,7 @@ export default function Test() {
   return (
     <Layout>
       <div className="min-h-screen bg-slate-50">
-        {/* Hero */}
+
         <div className="bg-white pt-10 pb-8 border-b border-gray-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
             <h1 className="text-4xl md:text-5xl font-extrabold text-[#00008B] mb-6">Diagnostic Tests</h1>
@@ -83,7 +82,6 @@ export default function Test() {
           </div>
         </div>
 
-        {/* Body Organs Filter */}
         {organs.length > 0 && (
           <div className="bg-white border-b border-gray-100">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -119,7 +117,7 @@ export default function Test() {
         )}
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          {/* Category Pills */}
+
           <div className="flex flex-wrap gap-2 mb-8">
             {categories.map(cat => (
               <button key={cat.id} onClick={() => setFilter(cat.id)}
@@ -130,7 +128,6 @@ export default function Test() {
             ))}
           </div>
 
-          {/* Results header */}
           <div className="flex items-center justify-between mb-6">
             <p className="text-gray-500 font-medium">
               <span className="text-gray-900 font-bold text-lg">{tests.length}</span> tests found
@@ -199,7 +196,6 @@ export default function Test() {
             </div>
           )}
 
-          {/* Trust */}
           <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[{ icon: Shield, title: "NABL Accredited", desc: "Highest quality standards", color: "blue" }, { icon: Clock, title: "Fast Reports", desc: "Results in 24 hours", color: "cyan" }, { icon: Home, title: "Home Collection", desc: "Free sample pickup", color: "green" }].map(({ icon: Icon, title, desc, color }) => (
               <div key={title} className={`flex items-center gap-4 p-5 bg-white border border-gray-100 rounded-2xl shadow-sm`}>

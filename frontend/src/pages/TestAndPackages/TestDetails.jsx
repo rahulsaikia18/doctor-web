@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   FlaskConical, ShoppingCart, Clock, Shield, Home, CheckCircle,
@@ -73,7 +73,7 @@ export default function TestDetails() {
   return (
     <Layout>
       <div className="min-h-screen bg-gray-50">
-        {/* Breadcrumb */}
+
         <div className="bg-white border-b border-gray-100">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <button onClick={() => navigate("/tests")} className="flex items-center gap-2 text-blue-600 hover:text-blue-800 font-medium text-sm transition-colors">
@@ -84,9 +84,9 @@ export default function TestDetails() {
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Main Info */}
+
             <div className="lg:col-span-2 space-y-6">
-              {/* Header Card */}
+
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
                 <div className="flex items-start gap-6">
                   <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-100 flex items-center justify-center flex-shrink-0">
@@ -106,7 +106,6 @@ export default function TestDetails() {
                 </div>
               </div>
 
-              {/* Quick Info Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 {[
                   { label: "Sample Type", value: test.sampleType || "Blood", icon: FlaskConical, color: "blue" },
@@ -124,7 +123,6 @@ export default function TestDetails() {
                 ))}
               </div>
 
-              {/* Instructions */}
               {test.preparationInstructions && (
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
                   <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"><Info className="h-5 w-5 text-blue-500" /> Preparation Instructions</h2>
@@ -132,7 +130,6 @@ export default function TestDetails() {
                 </div>
               )}
 
-              {/* Inclusions / Exclusions */}
               {(test.inclusions?.length > 0 || test.exclusions?.length > 0) && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {test.inclusions?.length > 0 && (
@@ -154,7 +151,6 @@ export default function TestDetails() {
                 </div>
               )}
 
-              {/* Parameters Table */}
               {test.parameters?.length > 0 && (
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                   <div className="p-6 border-b border-gray-100">
@@ -185,7 +181,6 @@ export default function TestDetails() {
               )}
             </div>
 
-            {/* Sticky Sidebar */}
             <div className="lg:col-span-1">
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sticky top-32">
                 <div className="mb-4">
@@ -222,7 +217,6 @@ export default function TestDetails() {
             </div>
           </div>
 
-          {/* Related Tests */}
           {test.relatedTests?.length > 0 && (
             <div className="mt-12">
               <h2 className="text-2xl font-bold text-gray-900 mb-6">Related Tests</h2>

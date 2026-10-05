@@ -1,7 +1,5 @@
-const Job = require('../models/job.model');
+﻿const Job = require('../models/job.model');
 const JobApplication = require('../models/jobApplication.model');
-
-// --- Admin Controllers ---
 
 exports.createJob = async (req, res) => {
   try {
@@ -57,8 +55,6 @@ exports.getAllApplications = async (req, res) => {
     res.status(500).json({ success: false, message: error.message });
   }
 };
-
-// --- Public Controllers ---
 
 exports.getAllJobs = async (req, res) => {
   try {

@@ -1,4 +1,4 @@
-const Organ = require('../models/organ.model');
+﻿const Organ = require('../models/organ.model');
 const fs = require('fs');
 const path = require('path');
 
@@ -11,7 +11,6 @@ const getImageUrl = (req, filename) => {
   return `${req.protocol}://${req.get('host')}${filename}`;
 };
 
-// Get all organs (Admin)
 exports.getAllOrgansAdmin = async (req, res) => {
   try {
     const organs = await Organ.find().sort({ createdAt: -1 });
@@ -25,7 +24,6 @@ exports.getAllOrgansAdmin = async (req, res) => {
   }
 };
 
-// Get active organs (Public)
 exports.getAllOrgansPublic = async (req, res) => {
   try {
     const organs = await Organ.find({ isActive: true }).sort({ name: 1 });
@@ -39,7 +37,6 @@ exports.getAllOrgansPublic = async (req, res) => {
   }
 };
 
-// Add new organ (Admin)
 exports.addOrgan = async (req, res) => {
   try {
     const { name, isActive } = req.body;
@@ -65,12 +62,11 @@ exports.addOrgan = async (req, res) => {
   }
 };
 
-// Update organ (Admin)
 exports.updateOrgan = async (req, res) => {
   try {
     const { id } = req.params;
     const { name, isActive } = req.body;
-    
+
     let organ = await Organ.findById(id);
     if (!organ) {
       return res.status(404).json({ success: false, message: 'Organ not found' });
@@ -80,7 +76,7 @@ exports.updateOrgan = async (req, res) => {
     if (isActive !== undefined) updateData.isActive = isActive;
 
     if (req.file) {
-      // Delete old image
+
       if (organ.image) {
         const imagePath = path.join(__dirname, '../../uploads', organ.image.replace('/uploads/', ''));
         if (fs.existsSync(imagePath)) {
@@ -101,7 +97,6 @@ exports.updateOrgan = async (req, res) => {
   }
 };
 
-// Delete organ (Admin)
 exports.deleteOrgan = async (req, res) => {
   try {
     const { id } = req.params;

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import logo from '../assets/logo.jpg';
 import { useDispatch, useSelector } from 'react-redux';
@@ -12,14 +12,13 @@ const DiscountModal = () => {
   const location = useLocation();
 
   useEffect(() => {
-    // Only show if we are on the home page and not authenticated
+
     if (location.pathname !== '/' || isAuthenticated) return;
 
-    // Add a slight delay for better UX
     const timer = setTimeout(() => {
       setIsOpen(true);
     }, 2000);
-    
+
     return () => clearTimeout(timer);
   }, [isAuthenticated, location.pathname]);
 
@@ -34,15 +33,15 @@ const DiscountModal = () => {
         >
           <XMarkIcon className="h-6 w-6" />
         </button>
-        
+
         <div className="px-8 pt-10 pb-8 text-center flex flex-col items-center">
           <img src={logo} alt="Dupleix Diagnostics" className="h-16 w-auto mb-6 object-contain" />
-          
+
           <h2 className="text-4xl font-black text-gray-900 mb-3 tracking-tight">Wait!</h2>
           <p className="text-gray-600 mb-8 font-medium text-lg leading-snug">
             We want to give you <span className="font-extrabold text-blue-600">10% discount</span> on your first order.
           </p>
-          
+
           <button
             onClick={() => {
               setIsOpen(false);

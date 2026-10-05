@@ -1,4 +1,4 @@
-// src/components/admin/StateFormModal.jsx
+﻿
 import React, { useState, useEffect } from 'react';
 import { XMarkIcon, PlusIcon, TrashIcon } from '@heroicons/react/24/outline';
 
@@ -8,7 +8,7 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
     isActive: true,
     cities: []
   });
-  
+
   const [cityInput, setCityInput] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -54,8 +54,8 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
   const toggleCityStatus = (cityName) => {
     setFormData({
       ...formData,
-      cities: formData.cities.map(city => 
-        city.name === cityName 
+      cities: formData.cities.map(city =>
+        city.name === cityName
           ? { ...city, isActive: !city.isActive }
           : city
       )
@@ -64,8 +64,7 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    // Validation
+
     if (!formData.name.trim()) {
       alert('State name is required');
       return;
@@ -110,7 +109,7 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {/* State Name */}
+
             <div>
               <label className="block text-sm font-medium text-gray-700  mb-2">
                 State Name *
@@ -126,13 +125,11 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
               />
             </div>
 
-            {/* Cities Management */}
             <div>
               <label className="block text-sm font-medium text-gray-700  mb-2">
                 Cities *
               </label>
-              
-              {/* Add City Input */}
+
               <div className="flex gap-2 mb-4">
                 <input
                   type="text"
@@ -154,7 +151,6 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
                 </button>
               </div>
 
-              {/* Cities List */}
               <div className="space-y-2 max-h-64 overflow-y-auto">
                 {formData.cities.length === 0 ? (
                   <div className="text-center py-4 text-gray-500 ">
@@ -162,8 +158,8 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
                   </div>
                 ) : (
                   formData.cities.map((city, index) => (
-                    <div 
-                      key={index} 
+                    <div
+                      key={index}
                       className="flex items-center justify-between p-3 bg-gray-50  rounded-lg"
                     >
                       <div className="flex items-center space-x-3">
@@ -171,8 +167,8 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
                           type="button"
                           onClick={() => toggleCityStatus(city.name)}
                           className={`w-8 h-5 flex items-center rounded-full p-1 ${
-                            city.isActive 
-                              ? 'bg-green-500 justify-end' 
+                            city.isActive
+                              ? 'bg-green-500 justify-end'
                               : 'bg-gray-300  justify-start'
                           }`}
                           disabled={loading}
@@ -180,15 +176,15 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
                           <div className="w-3 h-3 bg-white rounded-full"></div>
                         </button>
                         <span className={`text-sm font-medium ${
-                          city.isActive 
-                            ? 'text-gray-900 ' 
+                          city.isActive
+                            ? 'text-gray-900 '
                             : 'text-gray-500 '
                         }`}>
                           {city.name}
                         </span>
                         <span className={`text-xs px-2 py-1 rounded ${
-                          city.isActive 
-                            ? 'bg-green-100 text-green-800  ' 
+                          city.isActive
+                            ? 'bg-green-100 text-green-800  '
                             : 'bg-red-100 text-red-800  '
                         }`}>
                           {city.isActive ? 'Active' : 'Inactive'}
@@ -208,7 +204,6 @@ const StateFormModal = ({ isOpen, onClose, onSubmit, state, mode = 'add' }) => {
               </div>
             </div>
 
-            {/* Status */}
             <div className="flex items-center">
               <input
                 type="checkbox"

@@ -1,4 +1,4 @@
-// src/components/admin/DoctorFormModal.jsx
+﻿
 import React, { useState, useEffect } from 'react';
 import { PhotoIcon, CloudArrowUpIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { AppUrl } from '../../lib/AppUrl';
@@ -16,13 +16,12 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
     cities: [],
     rating: 0
   });
-  
+
   const [languageInput, setLanguageInput] = useState('');
   const [imagePreview, setImagePreview] = useState(null);
   const [imageFile, setImageFile] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  // Derive city list from the currently selected state
   const availableCities = React.useMemo(() => {
     if (!formData.state) return [];
     const found = states.find(s => s._id === formData.state);
@@ -123,8 +122,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    // Validation
+
     if (!formData.name.trim()) {
       alert('Doctor name is required');
       return;
@@ -178,7 +176,7 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Name */}
+
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Doctor Name *
@@ -194,7 +192,6 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                 />
               </div>
 
-              {/* Specialization */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Specialization *
@@ -210,7 +207,6 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                 />
               </div>
 
-              {/* Experience */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Experience (Years) *
@@ -228,7 +224,6 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                 />
               </div>
 
-              {/* Consultation Fee */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Consultation Fee (₹) *
@@ -246,7 +241,6 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                 />
               </div>
 
-              {/* State */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   State
@@ -264,7 +258,6 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
                 </select>
               </div>
 
-              {/* Rating */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Rating (0-5)
@@ -283,7 +276,6 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
               </div>
             </div>
 
-            {/* Languages */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Languages
@@ -324,7 +316,6 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
               </div>
             </div>
 
-            {/* Cities - Multi-checkbox from selected state */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Cities {formData.state ? `(${availableCities.length} available)` : '— select a state first'}
@@ -368,7 +359,6 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
               )}
             </div>
 
-            {/* Image Upload */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Doctor Image
@@ -376,9 +366,9 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
               <div className="flex items-center space-x-4">
                 {imagePreview ? (
                   <div className="relative">
-                    <img 
-                      src={imagePreview} 
-                      alt="Preview" 
+                    <img
+                      src={imagePreview}
+                      alt="Preview"
                       className="h-32 w-32 rounded-lg object-cover"
                     />
                     <button
@@ -421,7 +411,6 @@ const DoctorFormModal = ({ isOpen, onClose, onSubmit, doctor, states = [], mode 
               </div>
             </div>
 
-            {/* Checkboxes */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="flex items-center">
                 <input

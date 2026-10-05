@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { Stethoscope, Clock, Shield, ChevronLeft, ChevronRight, Activity, Loader2, ShoppingCart, CheckCircle, FlaskConical } from 'lucide-react';
 import { testApi } from '../../services/testApi';
 import api from '../../services/api';
@@ -49,7 +49,6 @@ function BookTest() {
     }
   };
 
-  // Auto scroll
   useEffect(() => {
     if (isPaused || loading || tests.length === 0) return;
     const interval = setInterval(() => {
@@ -142,7 +141,7 @@ function BookTest() {
       onMouseLeave={() => setIsPaused(false)}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
+
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
             <span className="text-cyan-600 font-semibold text-sm uppercase tracking-widest">Diagnostics</span>
@@ -162,7 +161,6 @@ function BookTest() {
           </div>
         </div>
 
-        {/* Body Organs Filter */}
         {organs.length > 0 && (
           <div className="mb-8">
             <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">Filter by Body Organ</p>
@@ -195,7 +193,6 @@ function BookTest() {
           </div>
         )}
 
-        {/* Features strip */}
         <div className="flex flex-wrap gap-4 mb-8">
           {[
             { Icon: Stethoscope, label: 'Expert Doctors', color: 'blue' },
@@ -209,7 +206,6 @@ function BookTest() {
           ))}
         </div>
 
-        {/* Scroll Container */}
         <div
           ref={scrollContainerRef}
           className="flex overflow-x-auto gap-5 pb-4"
@@ -224,7 +220,7 @@ function BookTest() {
                 key={test.id}
                 className="flex-shrink-0 w-72 bg-white rounded-2xl shadow-sm hover:shadow-xl border border-gray-100 overflow-hidden transition-all duration-300 hover:-translate-y-1 group flex flex-col"
               >
-                {/* Image area */}
+
                 <div className="relative h-44 bg-gradient-to-br from-cyan-50 via-blue-50 to-indigo-100 overflow-hidden">
                   {(test.icon || test.image) ? (
                     <img
@@ -260,7 +256,6 @@ function BookTest() {
                   )}
                 </div>
 
-                {/* Content */}
                 <div className="p-5 flex flex-col flex-1">
                   <h3
                     className="font-bold text-gray-900 text-base mb-3 line-clamp-2 leading-snug hover:text-cyan-600 cursor-pointer transition-colors flex-1"
@@ -274,7 +269,6 @@ function BookTest() {
                     <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{test.reportTime || '24h'}</span>
                   </div>
 
-                  {/* Price */}
                   <div className="mb-4">
                     <div className="flex items-baseline gap-2">
                       <span className="text-2xl font-extrabold text-cyan-600">{formatPrice(test.discountedPrice)}</span>
@@ -287,7 +281,6 @@ function BookTest() {
                     )}
                   </div>
 
-                  {/* Buttons */}
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       onClick={() => navigate(`/tests/${test.id}`)}

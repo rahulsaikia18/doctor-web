@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 
 function StepIndicator({ steps, currentStep }) {
   return (
@@ -9,10 +9,10 @@ function StepIndicator({ steps, currentStep }) {
             <div
               className={`
                 w-8 h-8 rounded-full flex items-center justify-center font-semibold text-sm
-                ${index < currentStep 
-                  ? 'bg-green-600 text-white' 
-                  : index === currentStep 
-                    ? 'bg-blue-600 text-white ring-4 ring-blue-200' 
+                ${index < currentStep
+                  ? 'bg-green-600 text-white'
+                  : index === currentStep
+                    ? 'bg-blue-600 text-white ring-4 ring-blue-200'
                     : 'bg-gray-200 text-gray-600'}
               `}
             >

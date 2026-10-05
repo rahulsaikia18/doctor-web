@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+﻿const mongoose = require('mongoose');
 
 const testSchema = new mongoose.Schema({
   title: {
@@ -99,7 +99,6 @@ const testSchema = new mongoose.Schema({
   toObject: { virtuals: true }
 });
 
-// Virtual for discount percentage
 testSchema.virtual('discountPercentage').get(function() {
   if (this.discountedPrice && this.price && this.discountedPrice < this.price) {
     return Math.round(((this.price - this.discountedPrice) / this.price) * 100);
@@ -107,7 +106,6 @@ testSchema.virtual('discountPercentage').get(function() {
   return 0;
 });
 
-// Generate slug before saving
 testSchema.pre('save', function(next) {
   if (this.title && (!this.slug || this.isModified('title'))) {
     this.slug = this.title
@@ -119,7 +117,6 @@ testSchema.pre('save', function(next) {
   next();
 });
 
-// Index for better query performance
 testSchema.index({ title: 'text', description: 'text', category: 'text' });
 testSchema.index({ category: 1 });
 testSchema.index({ isActive: 1 });

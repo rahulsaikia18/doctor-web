@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
-import { 
-  Users, 
-  UserPlus, 
-  Phone, 
-  User, 
-  Mail, 
-  Calendar, 
-  Edit2, 
-  Trash2, 
+﻿import React, { useState } from 'react';
+import {
+  Users,
+  UserPlus,
+  Phone,
+  User,
+  Mail,
+  Calendar,
+  Edit2,
+  Trash2,
   MoreVertical,
   Search,
   Filter,
@@ -18,10 +18,7 @@ import {
 } from 'lucide-react';
 
 function Members() {
-  // State for members list
-  // const [members, setMembers] = useState([]);
-  // Uncomment below to see members with sample data
- 
+
   const [members, setMembers] = useState([
     {
       id: 1,
@@ -57,15 +54,12 @@ function Members() {
       status: 'Active'
     }
   ]);
-  
 
-  // State for add member modal
   const [showAddModal, setShowAddModal] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterRelation, setFilterRelation] = useState('all');
   const [selectedMember, setSelectedMember] = useState(null);
 
-  // Form state
   const [formData, setFormData] = useState({
     name: '',
     relation: '',
@@ -75,15 +69,12 @@ function Members() {
     age: ''
   });
 
-  // Relations options
   const relations = [
     'Self', 'Father', 'Mother', 'Spouse', 'Son', 'Daughter', 'Brother', 'Sister', 'Other'
   ];
 
-  // Gender options
   const genders = ['Male', 'Female', 'Other'];
 
-  // Handle form input change
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({
@@ -92,10 +83,9 @@ function Members() {
     }));
   };
 
-  // Handle add member
   const handleAddMember = (e) => {
     e.preventDefault();
-    
+
     if (!formData.name || !formData.relation || !formData.phone || !formData.gender) {
       alert('Please fill in all required fields');
       return;
@@ -120,26 +110,23 @@ function Members() {
     setShowAddModal(false);
   };
 
-  // Handle delete member
   const handleDeleteMember = (id) => {
     if (window.confirm('Are you sure you want to delete this member?')) {
       setMembers(prev => prev.filter(member => member.id !== id));
     }
   };
 
-  // Filter members
   const filteredMembers = members.filter(member => {
-    const matchesSearch = 
+    const matchesSearch =
       member.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       member.phone.includes(searchTerm) ||
       (member.email && member.email.toLowerCase().includes(searchTerm.toLowerCase()));
-    
+
     const matchesRelation = filterRelation === 'all' || member.relation === filterRelation;
-    
+
     return matchesSearch && matchesRelation;
   });
 
-  // Relation badge component
   const RelationBadge = ({ relation }) => {
     const colors = {
       'Self': 'bg-blue-100 text-blue-800',
@@ -162,14 +149,14 @@ function Members() {
 
   return (
     <div className="p-4 lg:p-6">
-      {/* Page Header */}
+
       <div className="mb-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl lg:text-3xl font-bold text-gray-800">Family Members</h1>
             <p className="text-gray-600 mt-2">Manage your family members for quick bookings</p>
           </div>
-          <button 
+          <button
             onClick={() => setShowAddModal(true)}
             className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
           >
@@ -179,7 +166,6 @@ function Members() {
         </div>
       </div>
 
-      {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
         <div className="bg-white p-4 rounded-xl shadow border border-gray-200">
           <div className="flex items-center justify-between">
@@ -225,10 +211,9 @@ function Members() {
         </div>
       </div>
 
-      {/* Search and Filters */}
       <div className="mb-6 bg-white rounded-xl p-4 shadow border border-gray-200">
         <div className="flex flex-col md:flex-row gap-4">
-          {/* Search Bar */}
+
           <div className="flex-1">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
@@ -242,7 +227,6 @@ function Members() {
             </div>
           </div>
 
-          {/* Relation Filter */}
           <div className="flex items-center space-x-4">
             <div className="flex items-center">
               <Filter size={20} className="text-gray-500 mr-2" />
@@ -261,7 +245,6 @@ function Members() {
         </div>
       </div>
 
-      {/* Empty State */}
       {members.length === 0 ? (
         <div className="bg-white rounded-xl p-8 shadow-lg border border-gray-200">
           <div className="text-center py-12">
@@ -272,7 +255,7 @@ function Members() {
             <p className="text-gray-600 mb-6 max-w-md mx-auto">
               You haven't added any family members yet. Add members for quick and easy bookings.
             </p>
-            <button 
+            <button
               onClick={() => setShowAddModal(true)}
               className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
             >
@@ -292,11 +275,11 @@ function Members() {
                     <div>
                       <div className="flex items-center mb-2">
                         <div className={`w-12 h-12 rounded-full flex items-center justify-center mr-3 ${
-                          member.gender === 'Female' ? 'bg-pink-100' : 
+                          member.gender === 'Female' ? 'bg-pink-100' :
                           member.gender === 'Male' ? 'bg-blue-100' : 'bg-gray-100'
                         }`}>
                           <User size={24} className={
-                            member.gender === 'Female' ? 'text-pink-600' : 
+                            member.gender === 'Female' ? 'text-pink-600' :
                             member.gender === 'Male' ? 'text-blue-600' : 'text-gray-600'
                           } />
                         </div>
@@ -308,7 +291,7 @@ function Members() {
                         </div>
                       </div>
                     </div>
-                    <button 
+                    <button
                       onClick={() => setSelectedMember(selectedMember?.id === member.id ? null : member)}
                       className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
                     >
@@ -322,7 +305,7 @@ function Members() {
                       <Phone size={16} className="mr-3 text-gray-400" />
                       <span>{member.phone}</span>
                     </div>
-                    
+
                     {member.email && (
                       <div className="flex items-center text-gray-600">
                         <Mail size={16} className="mr-3 text-gray-400" />
@@ -335,7 +318,7 @@ function Members() {
                         <User size={16} className="mr-3 text-gray-400" />
                         <span>{member.gender}</span>
                       </div>
-                      
+
                       {member.age && (
                         <div className="flex items-center text-gray-600">
                           <Calendar size={16} className="mr-2 text-gray-400" />
@@ -356,9 +339,9 @@ function Members() {
                       <button className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Edit">
                         <Edit2 size={16} />
                       </button>
-                      <button 
+                      <button
                         onClick={() => handleDeleteMember(member.id)}
-                        className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors" 
+                        className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                         title="Delete"
                       >
                         <Trash2 size={16} />
@@ -395,7 +378,7 @@ function Members() {
                   <h3 className="text-lg font-bold text-gray-800">Add Family Member</h3>
                   <p className="text-sm text-gray-600 mt-1">Add a new member to your family list</p>
                 </div>
-                <button 
+                <button
                   onClick={() => setShowAddModal(false)}
                   className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
                 >

@@ -1,9 +1,8 @@
-// src/redux/slices/adminSlice.js
+﻿
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 import { API_BASE } from '../../lib/AppUrl';
 
-// Get dashboard stats
 export const getDashboardStats = createAsyncThunk(
   'admin/getDashboardStats',
   async (_, { rejectWithValue, getState }) => {
@@ -19,7 +18,6 @@ export const getDashboardStats = createAsyncThunk(
   }
 );
 
-// Get states
 export const getStates = createAsyncThunk(
   'admin/getStates',
   async (_, { rejectWithValue, getState }) => {
@@ -35,7 +33,6 @@ export const getStates = createAsyncThunk(
   }
 );
 
-// Get doctors
 export const getDoctors = createAsyncThunk(
   'admin/getDoctors',
   async (_, { rejectWithValue, getState }) => {
@@ -73,7 +70,7 @@ const adminSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      // Dashboard Stats
+
       .addCase(getDashboardStats.pending, (state) => {
         state.loading = true;
       })
@@ -87,7 +84,7 @@ const adminSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       })
-      // States
+
       .addCase(getStates.pending, (state) => {
         state.loading = true;
       })
@@ -99,7 +96,7 @@ const adminSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       })
-      // Doctors
+
       .addCase(getDoctors.pending, (state) => {
         state.loading = true;
       })

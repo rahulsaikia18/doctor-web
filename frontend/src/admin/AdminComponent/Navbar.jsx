@@ -1,16 +1,15 @@
-// src/components/Layout/Navbar.jsx
+﻿
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout } from '../../redux/slices/authSlice';
 import { toggleSidebar } from '../../redux/slices/uiSlice';
-import { 
-  UserCircleIcon, 
-  Bars3Icon, 
+import {
+  UserCircleIcon,
+  Bars3Icon,
   MagnifyingGlassIcon,
   ArrowRightOnRectangleIcon,
   ChevronDownIcon
 } from '@heroicons/react/24/outline';
-
 
 const Navbar = () => {
   const dispatch = useDispatch();
@@ -32,7 +31,7 @@ const Navbar = () => {
             >
               <Bars3Icon className="h-6 w-6" />
             </button>
-            
+
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
               <MagnifyingGlassIcon className="h-5 w-5 text-gray-400" />
@@ -60,13 +59,12 @@ const Navbar = () => {
                     </p>
                     <p className="text-xs text-gray-500 leading-none mt-0.5">{user?.role}</p>
                   </div>
-                  <ChevronDownIcon 
-                    className={`h-4 w-4 text-gray-500 transition-transform duration-300 ${showUserMenu ? 'rotate-180' : 'rotate-0'}`} 
+                  <ChevronDownIcon
+                    className={`h-4 w-4 text-gray-500 transition-transform duration-300 ${showUserMenu ? 'rotate-180' : 'rotate-0'}`}
                   />
                 </div>
               </button>
 
-              {/* Smooth Dropdown Animation */}
               <div className={`absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-gray-100 z-50 origin-top-right transition-all duration-200 ease-out ${showUserMenu ? 'transform scale-100 opacity-100 pointer-events-auto' : 'transform scale-95 opacity-0 pointer-events-none'}`}>
                   <div className="p-4 border-b border-gray-200">
                     <p className="text-sm font-medium text-gray-900">

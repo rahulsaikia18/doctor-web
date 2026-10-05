@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
-import { 
-  Upload, 
-  FileText, 
-  Image, 
-  User, 
-  Mail, 
-  Phone, 
-  MapPin, 
+﻿import React, { useState } from 'react';
+import {
+  Upload,
+  FileText,
+  Image,
+  User,
+  Mail,
+  Phone,
+  MapPin,
   CheckCircle,
   AlertCircle,
   X,
@@ -30,90 +30,79 @@ function Prescription() {
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [errors, setErrors] = useState({});
 
-  // Supported file types
   const allowedFileTypes = ['.doc', '.docx', '.pdf', '.jpeg', '.jpg', '.png'];
-  const maxFileSize = 5 * 1024 * 1024; // 5MB in bytes
+  const maxFileSize = 5 * 1024 * 1024;
 
-  // Handle form input change
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
     setFormData(prev => ({
       ...prev,
       [name]: type === 'checkbox' ? checked : value
     }));
-    
-    // Clear error for this field
+
     if (errors[name]) {
       setErrors(prev => ({ ...prev, [name]: '' }));
     }
   };
 
-  // Handle file upload
   const handleFileChange = (e) => {
     const file = e.target.files[0];
-    
+
     if (file) {
-      // Validate file type
+
       const fileExtension = '.' + file.name.split('.').pop().toLowerCase();
       if (!allowedFileTypes.includes(fileExtension)) {
         setErrors(prev => ({ ...prev, file: 'Invalid file type. Please upload .doc, .pdf, .jpeg, .jpg, or .png files.' }));
         return;
       }
-      
-      // Validate file size
+
       if (file.size > maxFileSize) {
         setErrors(prev => ({ ...prev, file: 'File size exceeds 5MB limit.' }));
         return;
       }
-      
+
       setUploadedFile(file);
       setFormData(prev => ({ ...prev, file: file }));
-      
-      // Clear any file errors
+
       if (errors.file) {
         setErrors(prev => ({ ...prev, file: '' }));
       }
     }
   };
 
-  // Handle file removal
   const handleRemoveFile = () => {
     setUploadedFile(null);
     setFormData(prev => ({ ...prev, file: null }));
   };
 
-  // Validate form
   const validateForm = () => {
     const newErrors = {};
-    
+
     if (!formData.name.trim()) newErrors.name = 'Name is required';
     if (!formData.email.trim()) newErrors.email = 'Email is required';
     else if (!/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = 'Email is invalid';
-    
+
     if (!formData.mobile.trim()) newErrors.mobile = 'Mobile number is required';
     else if (!/^\d{10}$/.test(formData.mobile)) newErrors.mobile = 'Mobile number must be 10 digits';
-    
+
     if (!formData.city.trim()) newErrors.city = 'City is required';
     if (!formData.file) newErrors.file = 'Please upload a prescription file';
     if (!formData.termsAccepted) newErrors.termsAccepted = 'You must accept the terms';
-    
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  // Handle form submission
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     if (validateForm()) {
       setIsSubmitting(true);
-      
-      // Simulate API call
+
       setTimeout(() => {
         setIsSubmitting(false);
         setSubmitSuccess(true);
-        
-        // Reset form after success
+
         setTimeout(() => {
           setFormData({
             name: '',
@@ -130,10 +119,9 @@ function Prescription() {
     }
   };
 
-  // Get file icon based on type
   const getFileIcon = (fileName) => {
     if (!fileName) return <FileText size={24} className="text-gray-400" />;
-    
+
     const ext = fileName.split('.').pop().toLowerCase();
     if (['pdf'].includes(ext)) return <FileText size={24} className="text-red-500" />;
     if (['jpg', 'jpeg', 'png'].includes(ext)) return <Image size={24} className="text-blue-500" />;
@@ -141,7 +129,6 @@ function Prescription() {
     return <FileText size={24} className="text-gray-400" />;
   };
 
-  // Format file size
   const formatFileSize = (bytes) => {
     if (bytes < 1024) return bytes + ' bytes';
     else if (bytes < 1048576) return (bytes / 1024).toFixed(2) + ' KB';
@@ -152,7 +139,7 @@ function Prescription() {
     <Layout>
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-gray-50 p-4 lg:p-8">
       <div className="max-w-6xl mx-auto">
-        {/* Success Message */}
+
         {submitSuccess && (
           <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
             <div className="flex items-center">
@@ -168,7 +155,7 @@ function Prescription() {
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Left Column - Information */}
+
           <div className="bg-white rounded-2xl p-8 shadow-xl">
             <div className="mb-8">
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 mb-4">
@@ -180,7 +167,6 @@ function Prescription() {
               </p>
             </div>
 
-            {/* Benefits */}
             <div className="space-y-6 mb-8">
               <div className="flex items-start">
                 <div className="bg-green-100 p-2 rounded-lg mr-4">
@@ -213,7 +199,6 @@ function Prescription() {
               </div>
             </div>
 
-            {/* Support Info */}
             <div className="bg-blue-50 rounded-xl p-6">
               <h3 className="font-semibold text-gray-800 mb-2">Need Assistance?</h3>
               <p className="text-gray-600 mb-3">Our support team is here to help you 24/7</p>
@@ -224,10 +209,9 @@ function Prescription() {
             </div>
           </div>
 
-          {/* Right Column - Form */}
           <div className="bg-white rounded-2xl p-8 shadow-xl">
             <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Name Field */}
+
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   <div className="flex items-center">
@@ -246,7 +230,6 @@ function Prescription() {
                 {errors.name && <p className="text-red-600 text-sm mt-1">{errors.name}</p>}
               </div>
 
-              {/* Email Field */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   <div className="flex items-center">
@@ -265,7 +248,6 @@ function Prescription() {
                 {errors.email && <p className="text-red-600 text-sm mt-1">{errors.email}</p>}
               </div>
 
-              {/* Mobile Field */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   <div className="flex items-center">
@@ -289,8 +271,7 @@ function Prescription() {
                 </div>
                 {errors.mobile && <p className="text-red-600 text-sm mt-1">{errors.mobile}</p>}
               </div>
-                    
-              {/* City Field */}
+
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   <div className="flex items-center">
@@ -309,12 +290,11 @@ function Prescription() {
                 {errors.city && <p className="text-red-600 text-sm mt-1">{errors.city}</p>}
               </div>
 
-              {/* File Upload Section */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Upload Prescription *
                 </label>
-                
+
                 {uploadedFile ? (
                   <div className="border-2 border-dashed border-green-300 bg-green-50 rounded-lg p-4">
                     <div className="flex items-center justify-between">
@@ -363,11 +343,10 @@ function Prescription() {
                     </p>
                   </>
                 )}
-                
+
                 {errors.file && <p className="text-red-600 text-sm mt-2">{errors.file}</p>}
               </div>
 
-              {/* Terms Checkbox */}
               <div className="bg-gray-50 rounded-lg p-4">
                 <div className="flex items-start">
                   <input
@@ -388,13 +367,12 @@ function Prescription() {
                 {errors.termsAccepted && <p className="text-red-600 text-sm mt-2">{errors.termsAccepted}</p>}
               </div>
 
-              {/* Submit Button */}
               <button
                 type="submit"
                 disabled={isSubmitting}
                 className={`w-full py-4 px-6 rounded-lg font-semibold text-white transition-colors ${
-                  isSubmitting 
-                    ? 'bg-blue-400 cursor-not-allowed' 
+                  isSubmitting
+                    ? 'bg-blue-400 cursor-not-allowed'
                     : 'bg-blue-600 hover:bg-blue-700'
                 }`}
               >
@@ -411,7 +389,6 @@ function Prescription() {
                 )}
               </button>
 
-              {/* Security Note */}
               <div className="text-center pt-4 border-t border-gray-200">
                 <div className="flex items-center justify-center text-gray-500 text-sm">
                   <Shield size={14} className="mr-2" />
@@ -422,7 +399,6 @@ function Prescription() {
           </div>
         </div>
 
-        {/* Additional Info Section */}
         <div className="mt-8 bg-white rounded-2xl p-8 shadow-xl">
           <h2 className="text-2xl font-bold text-gray-800 mb-6">How It Works</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+﻿import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { getDashboardStats } from '../../redux/slices/adminSlice';
 import { useNavigate } from 'react-router-dom';
@@ -35,7 +35,6 @@ ChartJS.register(
   BarElement, Title, Tooltip, Legend, ArcElement, Filler
 );
 
-// ── helpers ─────────────────────────────────────────────────────────────────
 const statusColor = {
   completed: 'bg-green-100 text-green-700',
   processing: 'bg-blue-100 text-blue-700',
@@ -45,7 +44,6 @@ const statusColor = {
 
 const fmt = (n) => (n ?? 0).toLocaleString('en-IN');
 
-// ── StatCard ─────────────────────────────────────────────────────────────────
 function StatCard({ title, value, subtitle, icon: Icon, gradient, loading }) {
   return (
     <div className={`rounded-2xl p-5 text-white bg-gradient-to-br ${gradient} shadow-lg`}>
@@ -67,7 +65,6 @@ function StatCard({ title, value, subtitle, icon: Icon, gradient, loading }) {
   );
 }
 
-// ── Main Component ────────────────────────────────────────────────────────────
 const AdminDashboard = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -75,7 +72,6 @@ const AdminDashboard = () => {
 
   useEffect(() => { dispatch(getDashboardStats()); }, [dispatch]);
 
-  // ── Revenue chart ─────────────────────────────────────────────
   const revenueChartData = {
     labels: charts?.revenue?.labels || ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
     datasets: [
@@ -108,7 +104,6 @@ const AdminDashboard = () => {
     ],
   };
 
-  // ── Order status pie ──────────────────────────────────────────
   const orderStatusData = {
     labels: charts?.orderStatus?.labels || ['Completed','Processing','Pending','Cancelled'],
     datasets: [{
@@ -119,7 +114,6 @@ const AdminDashboard = () => {
     }],
   };
 
-  // ── Top tests bar ─────────────────────────────────────────────
   const topTestsChartData = {
     labels: charts?.topTests?.labels?.length ? charts.topTests.labels : ['No data'],
     datasets: [{
@@ -146,7 +140,6 @@ const AdminDashboard = () => {
   return (
     <div className="space-y-6 pb-8">
 
-      {/* ── Stat Cards ─────────────────────────────────────────── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <StatCard loading={loading} title="Total Users"    value={fmt(stats?.totalUsers)}    subtitle="Registered accounts"   icon={UserGroupIcon}     gradient="from-blue-500 to-blue-700" />
         <StatCard loading={loading} title="Total Orders"   value={fmt(stats?.totalOrders)}   subtitle={`${fmt(stats?.pendingOrders)} pending`} icon={ShoppingCartIcon} gradient="from-violet-500 to-violet-700" />
@@ -161,7 +154,6 @@ const AdminDashboard = () => {
         <StatCard loading={loading} title="Packages"       value={fmt(stats?.totalPackages)} subtitle="Available"             icon={CubeIcon}          gradient="from-teal-500 to-teal-700" />
       </div>
 
-      {/* ── Order status summary row ────────────────────────────── */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
           { label: 'Completed',  val: stats?.completedOrders,  icon: CheckCircleIcon, cls: 'text-green-600 bg-green-50 border-green-200' },
@@ -179,10 +171,8 @@ const AdminDashboard = () => {
         ))}
       </div>
 
-      {/* ── Charts Row 1 ───────────────────────────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-        {/* Revenue (7 days) */}
         <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
           <h3 className="text-base font-bold text-gray-800 mb-4">Revenue – Last 7 Days</h3>
           {loading ? <div className="h-60 bg-gray-100 animate-pulse rounded-xl" /> : (
@@ -192,7 +182,6 @@ const AdminDashboard = () => {
           )}
         </div>
 
-        {/* Orders (7 days) */}
         <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
           <h3 className="text-base font-bold text-gray-800 mb-4">Orders – Last 7 Days</h3>
           {loading ? <div className="h-60 bg-gray-100 animate-pulse rounded-xl" /> : (
@@ -203,10 +192,8 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      {/* ── Charts Row 2 ───────────────────────────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-        {/* Order Status Pie */}
         <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
           <h3 className="text-base font-bold text-gray-800 mb-4">Order Status Breakdown</h3>
           {loading ? <div className="h-60 bg-gray-100 animate-pulse rounded-xl" /> : (
@@ -216,7 +203,6 @@ const AdminDashboard = () => {
           )}
         </div>
 
-        {/* Top Tests Bar */}
         <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
           <h3 className="text-base font-bold text-gray-800 mb-4">Top Performing Tests</h3>
           {loading ? <div className="h-60 bg-gray-100 animate-pulse rounded-xl" /> : (
@@ -234,7 +220,6 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      {/* ── Recent Orders Table ─────────────────────────────────── */}
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <h3 className="text-base font-bold text-gray-800">Recent Orders</h3>
@@ -290,7 +275,6 @@ const AdminDashboard = () => {
         )}
       </div>
 
-      {/* ── Quick Actions ───────────────────────────────────────── */}
       <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
         <h3 className="text-base font-bold text-gray-800 mb-4">Quick Actions</h3>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">

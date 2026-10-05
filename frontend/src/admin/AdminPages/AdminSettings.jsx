@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Settings, Bell, Shield, Globe, Palette, Save, RefreshCw } from 'lucide-react';
 import toast from 'react-hot-toast';
 import axios from 'axios';
@@ -39,24 +39,21 @@ const ToggleSwitch = ({ label, description, checked, onChange }) => (
 
 const AdminSettings = () => {
   const [settings, setSettings] = useState({
-    // Notifications
+
     emailNotifications: true,
     orderAlerts: true,
     newUserAlerts: false,
     reportAlerts: true,
 
-    // Security
     twoFactorAuth: false,
     sessionTimeout: '60',
     loginAlerts: true,
 
-    // Site
     maintenanceMode: false,
     siteName: 'Dupleix Diagnostics',
     supportEmail: 'dupleixdiagnostics@gmail.com',
     supportPhone: '+91-234-567-890',
 
-    // Payments
     razorpayMode: 'test',
     currency: 'INR',
     taxRate: '18',
@@ -96,7 +93,7 @@ const AdminSettings = () => {
 
   return (
     <div className="space-y-6 max-w-3xl">
-      {/* Header */}
+
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Settings</h1>
@@ -112,7 +109,6 @@ const AdminSettings = () => {
         </button>
       </div>
 
-      {/* General */}
       <SettingsSection title="General" icon={Globe}>
         <div className="space-y-4">
           <div>
@@ -153,7 +149,6 @@ const AdminSettings = () => {
         </div>
       </SettingsSection>
 
-      {/* Notifications */}
       <SettingsSection title="Notifications" icon={Bell}>
         <div className="space-y-4">
           <ToggleSwitch
@@ -185,7 +180,6 @@ const AdminSettings = () => {
         </div>
       </SettingsSection>
 
-      {/* Security */}
       <SettingsSection title="Security" icon={Shield}>
         <div className="space-y-4">
           <ToggleSwitch
@@ -211,7 +205,6 @@ const AdminSettings = () => {
         </div>
       </SettingsSection>
 
-      {/* Payment */}
       <SettingsSection title="Payment Gateway" icon={Palette}>
         <div className="space-y-4">
           <div>

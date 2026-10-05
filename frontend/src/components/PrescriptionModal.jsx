@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { X, Upload, FileText, Phone, User, CheckCircle, Loader2 } from 'lucide-react';
 import { useDispatch, useSelector } from 'react-redux';
 import { togglePrescriptionModal } from '../redux/slices/uiSlice';
@@ -66,12 +66,11 @@ export default function PrescriptionModal() {
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 overflow-y-auto" onClick={e => e.target === e.currentTarget && close()}>
-      {/* Dimmed Backdrop */}
+
       <div className="fixed inset-0 bg-black/40 backdrop-blur-sm transition-opacity" onClick={close} />
 
-      {/* Modal Content - Pure White Theme */}
       <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden animate-[fadeInScale_0.3s_ease-out] z-10 my-8">
-        {/* Header */}
+
         <div className="bg-white border-b border-gray-100 px-6 py-5 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <div className="relative shrink-0">
@@ -101,7 +100,7 @@ export default function PrescriptionModal() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
-              {/* File Upload Zone */}
+
               <div
                 onDragOver={e => { e.preventDefault(); setDrag(true); }}
                 onDragLeave={() => setDrag(false)}
@@ -136,7 +135,6 @@ export default function PrescriptionModal() {
                 )}
               </div>
 
-              {/* Form fields */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-gray-700 text-xs font-bold mb-1.5 ml-1 uppercase tracking-wide">Your Name</label>

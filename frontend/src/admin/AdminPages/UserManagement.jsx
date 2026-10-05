@@ -1,4 +1,4 @@
-// src/pages/admin/UserManagement.jsx
+﻿
 import React, { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { toast } from 'react-hot-toast';
@@ -37,24 +37,20 @@ const UserManagement = () => {
   const [showEditModal, setShowEditModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [userToDelete, setUserToDelete] = useState(null);
-  
-  // Filters
+
   const [searchTerm, setSearchTerm] = useState('');
   const [roleFilter, setRoleFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
   const [dateFilter, setDateFilter] = useState('all');
-  
-  // Pagination
+
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalUsers, setTotalUsers] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(20);
-  
-  // Sorting
+
   const [sortField, setSortField] = useState('createdAt');
   const [sortOrder, setSortOrder] = useState('desc');
-  
-  // Edit form
+
   const [editForm, setEditForm] = useState({
     fullName: '',
     email: '',
@@ -64,13 +60,11 @@ const UserManagement = () => {
 
   const { user: currentAdmin } = useSelector((state) => state.auth);
 
-  // Fetch users on component mount and when filters change
   useEffect(() => {
     fetchUsers();
     fetchUserStats();
   }, [currentPage, roleFilter, statusFilter, dateFilter, sortField, sortOrder]);
 
-  // Filter users when search term changes
   useEffect(() => {
     if (searchTerm) {
       const filtered = users.filter(user =>
@@ -87,7 +81,7 @@ const UserManagement = () => {
   const fetchUsers = async () => {
     try {
       setLoading(true);
-      
+
       const params = {
         page: currentPage,
         limit: itemsPerPage,
@@ -98,9 +92,9 @@ const UserManagement = () => {
         sortBy: sortField,
         order: sortOrder
       };
-      
+
       const response = await api.get('/admin/users', { params });
-      
+
       if (response.data.success) {
         setUsers(response.data.users || []);
         setFilteredUsers(response.data.users || []);
@@ -243,18 +237,17 @@ const UserManagement = () => {
   };
 
   const getStatusColor = (isActive) => {
-    return isActive 
-      ? 'bg-green-100 text-green-800  ' 
+    return isActive
+      ? 'bg-green-100 text-green-800  '
       : 'bg-red-100 text-red-800  ';
   };
 
   const getRoleColor = (role) => {
-    return role === 'admin' 
-      ? 'bg-purple-100 text-purple-800  ' 
+    return role === 'admin'
+      ? 'bg-purple-100 text-purple-800  '
       : 'bg-blue-100 text-blue-800  ';
   };
 
-  // Stats cards data
   const statCards = [
     {
       title: 'Total Users',
@@ -295,7 +288,7 @@ const UserManagement = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
+
       <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 ">User Management</h1>
@@ -306,7 +299,7 @@ const UserManagement = () => {
             <UserPlusIcon className="h-5 w-5" />
             <span>Add User</span>
           </button>
-          <button 
+          <button
             onClick={fetchUsers}
             className="px-4 py-2 border border-gray-300  rounded-lg hover:bg-gray-50  flex items-center space-x-2"
           >
@@ -316,7 +309,6 @@ const UserManagement = () => {
         </div>
       </div>
 
-      {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {statCards.map((stat, index) => (
           <div key={index} className="bg-white  rounded-xl p-6 border border-gray-200  shadow-sm">
@@ -341,10 +333,9 @@ const UserManagement = () => {
         ))}
       </div>
 
-      {/* Filters and Search */}
       <div className="bg-white  rounded-xl p-6 border border-gray-200 ">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          {/* Search */}
+
           <div className="relative">
             <MagnifyingGlassIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
             <input
@@ -356,7 +347,6 @@ const UserManagement = () => {
             />
           </div>
 
-          {/* Role Filter */}
           <select
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value)}
@@ -367,7 +357,6 @@ const UserManagement = () => {
             <option value="admin">Admins</option>
           </select>
 
-          {/* Status Filter */}
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
@@ -378,7 +367,6 @@ const UserManagement = () => {
             <option value="inactive">Inactive</option>
           </select>
 
-          {/* Date Filter */}
           <select
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value)}
@@ -392,21 +380,20 @@ const UserManagement = () => {
         </div>
       </div>
 
-      {/* Users Table */}
       <div className="bg-white  rounded-xl border border-gray-200  overflow-hidden">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200 ">
             <thead className="bg-gray-50 ">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500  uppercase tracking-wider">
-                  <button 
+                  <button
                     onClick={() => handleSort('fullName')}
                     className="flex items-center space-x-1 hover:text-gray-700 "
                   >
                     <span>User</span>
                     {sortField === 'fullName' && (
-                      sortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
+                      sortOrder === 'asc' ?
+                      <ChevronUpIcon className="h-4 w-4" /> :
                       <ChevronDownIcon className="h-4 w-4" />
                     )}
                   </button>
@@ -415,14 +402,14 @@ const UserManagement = () => {
                   Contact Info
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500  uppercase tracking-wider">
-                  <button 
+                  <button
                     onClick={() => handleSort('createdAt')}
                     className="flex items-center space-x-1 hover:text-gray-700 "
                   >
                     <span>Registration</span>
                     {sortField === 'createdAt' && (
-                      sortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
+                      sortOrder === 'asc' ?
+                      <ChevronUpIcon className="h-4 w-4" /> :
                       <ChevronDownIcon className="h-4 w-4" />
                     )}
                   </button>
@@ -455,8 +442,8 @@ const UserManagement = () => {
                 </tr>
               ) : (
                 filteredUsers.map((user) => (
-                  <tr 
-                    key={user._id} 
+                  <tr
+                    key={user._id}
                     className="hover:bg-gray-50  transition-colors duration-150"
                   >
                     <td className="px-6 py-4 whitespace-nowrap">
@@ -556,7 +543,6 @@ const UserManagement = () => {
           </table>
         </div>
 
-        {/* Pagination */}
         {totalPages > 1 && (
           <div className="px-6 py-4 border-t border-gray-200 ">
             <div className="flex items-center justify-between">
@@ -589,7 +575,6 @@ const UserManagement = () => {
         )}
       </div>
 
-      {/* User Details Modal */}
       {showUserDetails && selectedUser && (
         <div className="fixed inset-0 backdrop-blur-lg bg-opacity-50 flex items-center justify-center p-4 z-50">
           <div className="bg-white  rounded-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
@@ -605,7 +590,7 @@ const UserManagement = () => {
               </div>
 
               <div className="space-y-6">
-                {/* Basic Info */}
+
                 <div className="bg-gray-50  rounded-lg p-4">
                   <h3 className="text-lg font-semibold text-gray-900  mb-4">Basic Information</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -636,7 +621,6 @@ const UserManagement = () => {
                   </div>
                 </div>
 
-                {/* Addresses */}
                 {selectedUser.addresses && selectedUser.addresses.length > 0 && (
                   <div className="bg-gray-50  rounded-lg p-4">
                     <h3 className="text-lg font-semibold text-gray-900  mb-4">Addresses</h3>
@@ -662,7 +646,6 @@ const UserManagement = () => {
                   </div>
                 )}
 
-                {/* Family Members */}
                 {selectedUser.members && selectedUser.members.length > 0 && (
                   <div className="bg-gray-50  rounded-lg p-4">
                     <h3 className="text-lg font-semibold text-gray-900  mb-4">Family Members</h3>
@@ -683,7 +666,6 @@ const UserManagement = () => {
                   </div>
                 )}
 
-                {/* Recent Orders */}
                 {selectedUser.orders && selectedUser.orders.length > 0 && (
                   <div className="bg-gray-50  rounded-lg p-4">
                     <h3 className="text-lg font-semibold text-gray-900  mb-4">Recent Orders</h3>
@@ -709,7 +691,6 @@ const UserManagement = () => {
                   </div>
                 )}
 
-                {/* Recent Prescriptions */}
                 {selectedUser.prescriptions && selectedUser.prescriptions.length > 0 && (
                   <div className="bg-gray-50  rounded-lg p-4">
                     <h3 className="text-lg font-semibold text-gray-900  mb-4">Recent Prescriptions</h3>
@@ -758,13 +739,12 @@ const UserManagement = () => {
         </div>
       )}
 
-      {/* Edit User Modal */}
       {showEditModal && selectedUser && (
         <div className="fixed inset-0 backdrop-blur-md bg-opacity-50 flex items-center justify-center p-4 z-50">
           <div className="bg-white  rounded-xl w-full max-w-md">
             <div className="p-6">
               <h2 className="text-xl font-bold text-gray-900  mb-6">Edit User</h2>
-              
+
               <form onSubmit={handleUpdateUser} className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700  mb-2">
@@ -841,7 +821,6 @@ const UserManagement = () => {
         </div>
       )}
 
-      {/* Delete Confirmation Modal */}
       {showDeleteModal && userToDelete && (
         <div className="fixed inset-0 backdrop-blur-md bg-opacity-50 flex items-center justify-center p-4 z-50">
           <div className="bg-white  rounded-xl w-full max-w-md">
@@ -849,13 +828,13 @@ const UserManagement = () => {
               <div className="flex items-center justify-center mb-4">
                 <ExclamationTriangleIcon className="h-12 w-12 text-red-500" />
               </div>
-              
+
               <h2 className="text-xl font-bold text-gray-900  text-center mb-2">
                 Deactivate User
               </h2>
-              
+
               <p className="text-gray-600  text-center mb-6">
-                Are you sure you want to deactivate {userToDelete.fullName || 'this user'}? 
+                Are you sure you want to deactivate {userToDelete.fullName || 'this user'}?
                 This action cannot be undone.
               </p>
 

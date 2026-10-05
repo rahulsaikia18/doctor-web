@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { MapPin, Plus, Trash2, Edit2, CheckCircle, XCircle, Loader2, Phone, Mail, Clock } from 'lucide-react';
 import axios from 'axios';
 import { AppUrl } from '../../lib/AppUrl';
@@ -60,7 +60,6 @@ export default function BranchManagement() {
         </button>
       </div>
 
-      {/* Stats Row */}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6">
         <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4">
           <p className="text-blue-600 text-sm font-semibold">Total Branches</p>
@@ -76,7 +75,6 @@ export default function BranchManagement() {
         </div>
       </div>
 
-      {/* Branch Cards */}
       {loading ? (
         <div className="flex items-center justify-center py-20"><Loader2 className="h-10 w-10 text-blue-600 animate-spin" /></div>
       ) : branches.length === 0 ? (
@@ -121,7 +119,6 @@ export default function BranchManagement() {
         </div>
       )}
 
-      {/* Form Modal */}
       {showForm && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={e => e.target === e.currentTarget && setShowForm(false)}>
           <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">

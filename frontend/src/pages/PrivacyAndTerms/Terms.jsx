@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import Layout from "../../Layout/Layout";
 
 export default function Terms() {
@@ -7,7 +7,7 @@ export default function Terms() {
       <div className="bg-slate-50 min-h-screen py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-gray-100">
           <h1 className="text-3xl md:text-4xl font-extrabold text-[#00008B] mb-8 text-center">Terms of Use</h1>
-          
+
           <div className="prose prose-blue max-w-none text-gray-600">
             <p className="mb-6 text-lg">
               These terms of use (this "Agreement") set forth the standards of use of <strong>www.dupleixdiagnostics.online</strong> located at <strong>www.dupleixdiagnostics.online</strong> and all of its associated pages and websites. The link www.dupleixdiagnostics.online and all such associated pages and websites are collectively referred to herein as the "Website."

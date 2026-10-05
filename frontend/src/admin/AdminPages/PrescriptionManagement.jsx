@@ -1,4 +1,4 @@
-// src/pages/admin/PrescriptionManagement.jsx
+﻿
 import React, { useState, useEffect, useMemo } from 'react';
 import { toast } from 'react-hot-toast';
 import {
@@ -31,19 +31,16 @@ const PrescriptionManagement = () => {
   const [selectedPrescription, setSelectedPrescription] = useState(null);
   const [showDetailsModal, setShowDetailsModal] = useState(false);
   const [showUpdateModal, setShowUpdateModal] = useState(false);
-  
-  // Filters
+
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [dateFilter, setDateFilter] = useState('all');
-  
-  // Pagination
+
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalPrescriptions, setTotalPrescriptions] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(15);
-  
-  // Sorting
+
   const [sortField, setSortField] = useState('createdAt');
   const [SortOrder, setSortOrder] = useState('desc');
 
@@ -54,8 +51,6 @@ const PrescriptionManagement = () => {
   useEffect(() => {
     filterPrescriptions();
   }, [searchTerm, statusFilter, dateFilter, prescriptions]);
-
-  // ==================== API FUNCTIONS ====================
 
   const fetchPrescriptions = async () => {
     try {
@@ -69,7 +64,7 @@ const PrescriptionManagement = () => {
           order: SortOrder
         }
       });
-      
+
       if (response.data.success) {
         setPrescriptions(response.data.prescriptions || []);
         setFilteredPrescriptions(response.data.prescriptions || []);
@@ -92,7 +87,7 @@ const PrescriptionManagement = () => {
         status,
         notes
       });
-      
+
       if (response.data.success) {
         toast.success('Prescription status updated successfully');
         fetchPrescriptions();
@@ -106,12 +101,9 @@ const PrescriptionManagement = () => {
     }
   };
 
-  // ==================== UTILITY FUNCTIONS ====================
-
   const filterPrescriptions = () => {
     let filtered = [...prescriptions];
-    
-    // Search filter
+
     if (searchTerm) {
       filtered = filtered.filter(prescription =>
         prescription.user?.phoneNumber?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -119,42 +111,40 @@ const PrescriptionManagement = () => {
         prescription.prescriptionId?.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
-    
-    // Status filter
+
     if (statusFilter !== 'all') {
-      filtered = filtered.filter(prescription => 
+      filtered = filtered.filter(prescription =>
         prescription.status === statusFilter
       );
     }
-    
-    // Date filter
+
     if (dateFilter !== 'all') {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      
+
       switch(dateFilter) {
         case 'today':
-          filtered = filtered.filter(prescription => 
+          filtered = filtered.filter(prescription =>
             new Date(prescription.createdAt) >= today
           );
           break;
         case 'week':
           const weekAgo = new Date();
           weekAgo.setDate(weekAgo.getDate() - 7);
-          filtered = filtered.filter(prescription => 
+          filtered = filtered.filter(prescription =>
             new Date(prescription.createdAt) >= weekAgo
           );
           break;
         case 'month':
           const monthAgo = new Date();
           monthAgo.setMonth(monthAgo.getMonth() - 1);
-          filtered = filtered.filter(prescription => 
+          filtered = filtered.filter(prescription =>
             new Date(prescription.createdAt) >= monthAgo
           );
           break;
       }
     }
-    
+
     setFilteredPrescriptions(filtered);
   };
 
@@ -207,8 +197,6 @@ const PrescriptionManagement = () => {
     return icons[status] || DocumentTextIcon;
   };
 
-  // ==================== COMPUTED VALUES ====================
-
   const statusOptions = [
     'new', 'pending', 'processing', 'reviewed', 'approved', 'rejected'
   ];
@@ -230,8 +218,8 @@ const PrescriptionManagement = () => {
     },
     {
       title: 'Approved Today',
-      value: prescriptions.filter(p => 
-        p.status === 'approved' && 
+      value: prescriptions.filter(p =>
+        p.status === 'approved' &&
         new Date(p.updatedAt).toDateString() === new Date().toDateString()
       ).length,
       icon: CheckCircleIcon,
@@ -247,11 +235,9 @@ const PrescriptionManagement = () => {
     }
   ], [prescriptions, totalPrescriptions]);
 
-  // ==================== RENDER FUNCTIONS ====================
-
   const renderTableRow = (prescription) => {
     const StatusIcon = getStatusIcon(prescription.status);
-    
+
     return (
       <tr key={prescription._id} className="hover:bg-gray-50 transition-colors">
         <td className="px-6 py-4">
@@ -322,8 +308,6 @@ const PrescriptionManagement = () => {
     </tr>
   );
 
-  // ==================== LOADING STATE ====================
-
   if (loading && !prescriptions.length) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -332,18 +316,16 @@ const PrescriptionManagement = () => {
     );
   }
 
-  // ==================== MAIN RENDER ====================
-
   return (
     <div className="space-y-6">
-      {/* Header */}
+
       <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Prescription Management</h1>
           <p className="text-gray-600">Manage and review all prescriptions</p>
         </div>
         <div className="flex space-x-3 mt-4 md:mt-0">
-          <button 
+          <button
             onClick={fetchPrescriptions}
             disabled={loading}
             className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center space-x-2 transition-colors disabled:opacity-50"
@@ -354,17 +336,15 @@ const PrescriptionManagement = () => {
         </div>
       </div>
 
-      {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {statCards.map((stat, index) => (
           <StatCard key={index} {...stat} />
         ))}
       </div>
 
-      {/* Filters and Search */}
       <div className="bg-white rounded-xl p-6 border border-gray-200">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Search */}
+
           <div className="relative">
             <MagnifyingGlassIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
             <input
@@ -376,7 +356,6 @@ const PrescriptionManagement = () => {
             />
           </div>
 
-          {/* Status Filter */}
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
@@ -390,7 +369,6 @@ const PrescriptionManagement = () => {
             ))}
           </select>
 
-          {/* Date Filter */}
           <select
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value)}
@@ -404,21 +382,20 @@ const PrescriptionManagement = () => {
         </div>
       </div>
 
-      {/* Prescriptions Table */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <button 
+                  <button
                     onClick={() => handleSort('createdAt')}
                     className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Prescription ID & Date</span>
                     {sortField === 'createdAt' && (
-                      SortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
+                      SortOrder === 'asc' ?
+                      <ChevronUpIcon className="h-4 w-4" /> :
                       <ChevronDownIcon className="h-4 w-4" />
                     )}
                   </button>
@@ -458,7 +435,6 @@ const PrescriptionManagement = () => {
           </table>
         </div>
 
-        {/* Pagination */}
         {totalPages > 1 && (
           <div className="px-6 py-4 border-t border-gray-200">
             <div className="flex items-center justify-between">
@@ -491,7 +467,6 @@ const PrescriptionManagement = () => {
         )}
       </div>
 
-      {/* Prescription Details Modal */}
       <PrescriptionDetailsModal
         isOpen={showDetailsModal}
         onClose={() => setShowDetailsModal(false)}

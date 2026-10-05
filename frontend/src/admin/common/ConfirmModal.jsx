@@ -1,17 +1,17 @@
-// src/components/common/ConfirmModal.jsx
+﻿
 import React from 'react';
 import { ExclamationTriangleIcon, XMarkIcon } from '@heroicons/react/24/outline';
 
-const ConfirmModal = ({ 
-  isOpen, 
-  onClose, 
-  onConfirm, 
-  title, 
-  message, 
-  confirmText = 'Confirm', 
+const ConfirmModal = ({
+  isOpen,
+  onClose,
+  onConfirm,
+  title,
+  message,
+  confirmText = 'Confirm',
   cancelText = 'Cancel',
   confirmColor = 'red',
-  icon: Icon = ExclamationTriangleIcon 
+  icon: Icon = ExclamationTriangleIcon
 }) => {
   if (!isOpen) return null;
 
@@ -42,11 +42,11 @@ const ConfirmModal = ({
               <XMarkIcon className="h-6 w-6" />
             </button>
           </div>
-          
+
           <p className="text-gray-600 mb-6">
             {message}
           </p>
-          
+
           <div className="flex justify-end space-x-3">
             <button
               onClick={onClose}

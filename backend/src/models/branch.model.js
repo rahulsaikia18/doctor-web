@@ -1,4 +1,4 @@
-// src/models/branch.model.js
+﻿
 const mongoose = require('mongoose');
 
 const branchSchema = new mongoose.Schema({

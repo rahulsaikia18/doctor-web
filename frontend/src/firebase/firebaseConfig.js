@@ -1,4 +1,4 @@
-// firebaseConfig.js
+﻿
 import { initializeApp } from "firebase/app";
 import {
   getAuth,
@@ -18,7 +18,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 
-// SINGLE verifier per page load
 let recaptchaVerifier;
 
 const getRecaptchaVerifier = () => {
@@ -56,7 +55,7 @@ export const sendOTP = async (phoneNumber) => {
     console.error("Send OTP Error:", error);
     if (recaptchaVerifier) {
       recaptchaVerifier.clear();
-      recaptchaVerifier = null; // Force re-creation on next attempt
+      recaptchaVerifier = null;
     }
     return { success: false, error: error.message };
   }

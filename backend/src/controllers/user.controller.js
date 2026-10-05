@@ -1,16 +1,13 @@
-// src/controllers/user.controller.js
+﻿
 const User = require('../models/user.model');
 const Order = require('../models/order.model');
 const mongoose = require('mongoose');
 const homeCollectionModel = require('../models/homeCollection.model');
 
-
-// Submit home collection request
 exports.submitHomeCollection = async (req, res) => {
   try {
     const { name, mobile, city, authorize } = req.body;
 
-    // Validation (optional – you already validated on frontend)
     if (!name || !mobile || !city) {
       return res.status(400).json({
         success: false,
@@ -18,14 +15,12 @@ exports.submitHomeCollection = async (req, res) => {
       });
     }
 
-    // Create new home collection entry
     const homeCollection = new homeCollectionModel({
-      user: req.user.id,          // from auth middleware
+      user: req.user.id,
       name: name.trim(),
       phoneNumber: mobile.trim(),
       city: city.trim(),
-      // authorize flag can be stored if needed; we'll store as a note or ignore
-      // You could add a field 'consentGiven' if you modify the model
+
     });
 
     await homeCollection.save();
@@ -43,7 +38,7 @@ exports.submitHomeCollection = async (req, res) => {
     });
   }
 };
-// Get user profile
+
 exports.getProfile = async (req, res) => {
   try {
     const user = await User.findById(req.user.id)
@@ -56,14 +51,14 @@ exports.getProfile = async (req, res) => {
         path: 'members',
         match: { isActive: true }
       });
-    
+
     if (!user) {
       return res.status(404).json({
         success: false,
         message: 'User not found'
       });
     }
-    
+
     res.status(200).json({
       success: true,
       user: {
@@ -88,12 +83,10 @@ exports.getProfile = async (req, res) => {
   }
 };
 
-// Update profile
 exports.updateProfile = async (req, res) => {
   try {
     const { email, fullName, dateOfBirth, gender } = req.body;
-    
-    // Validate email format
+
     if (email) {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(email)) {
@@ -103,17 +96,16 @@ exports.updateProfile = async (req, res) => {
         });
       }
     }
-    
+
     const user = await User.findById(req.user.id);
-    
+
     if (!user) {
       return res.status(404).json({
         success: false,
         message: 'User not found'
       });
     }
-    
-    // Update fields if provided
+
     if (email) user.email = email.toLowerCase().trim();
     if (fullName) user.fullName = fullName.trim();
     if (dateOfBirth) {
@@ -135,9 +127,9 @@ exports.updateProfile = async (req, res) => {
       }
       user.gender = gender.toLowerCase();
     }
-    
+
     await user.save();
-    
+
     res.status(200).json({
       success: true,
       message: 'Profile updated successfully',
@@ -165,35 +157,32 @@ exports.updateProfile = async (req, res) => {
   }
 };
 
-// Add address
 exports.addAddress = async (req, res) => {
   try {
-    const { 
-      addressLine1, 
-      addressLine2, 
-      city, 
-      state, 
-      locality, 
-      pincode, 
-      addressType 
+    const {
+      addressLine1,
+      addressLine2,
+      city,
+      state,
+      locality,
+      pincode,
+      addressType
     } = req.body;
-    
-    // Validation
+
     if (!addressLine1 || !city || !state || !pincode) {
       return res.status(400).json({
         success: false,
         message: 'Address line 1, city, state, and pincode are required'
       });
     }
-    
+
     if (!['home', 'work', 'other'].includes(addressType)) {
       return res.status(400).json({
         success: false,
         message: 'Invalid address type'
       });
     }
-    
-    // Validate pincode (6 digits for India)
+
     const pincodeRegex = /^\d{6}$/;
     if (!pincodeRegex.test(pincode)) {
       return res.status(400).json({
@@ -201,16 +190,16 @@ exports.addAddress = async (req, res) => {
         message: 'Invalid pincode format'
       });
     }
-    
+
     const user = await User.findById(req.user.id);
-    
+
     if (!user) {
       return res.status(404).json({
         success: false,
         message: 'User not found'
       });
     }
-    
+
     const newAddress = {
       addressLine1: addressLine1.trim(),
       addressLine2: addressLine2 ? addressLine2.trim() : '',
@@ -221,10 +210,10 @@ exports.addAddress = async (req, res) => {
       addressType,
       isDefault: user.addresses.length === 0
     };
-    
+
     user.addresses.push(newAddress);
     await user.save();
-    
+
     res.status(201).json({
       success: true,
       message: 'Address added successfully',
@@ -239,21 +228,20 @@ exports.addAddress = async (req, res) => {
   }
 };
 
-// Get addresses
 exports.getAddresses = async (req, res) => {
   try {
     const user = await User.findById(req.user.id)
       .select('addresses');
-    
+
     if (!user) {
       return res.status(404).json({
         success: false,
         message: 'User not found'
       });
     }
-    
+
     const activeAddresses = user.addresses.filter(addr => addr.isActive !== false);
-    
+
     res.status(200).json({
       success: true,
       count: activeAddresses.length,
@@ -268,13 +256,11 @@ exports.getAddresses = async (req, res) => {
   }
 };
 
-// Update address
 exports.updateAddress = async (req, res) => {
   try {
     const { id } = req.params;
     const updateData = req.body;
-    
-    // Validate pincode if provided
+
     if (updateData.pincode) {
       const pincodeRegex = /^\d{6}$/;
       if (!pincodeRegex.test(updateData.pincode)) {
@@ -284,43 +270,41 @@ exports.updateAddress = async (req, res) => {
         });
       }
     }
-    
+
     const user = await User.findById(req.user.id);
-    
+
     if (!user) {
       return res.status(404).json({
         success: false,
         message: 'User not found'
       });
     }
-    
+
     const addressIndex = user.addresses.findIndex(
       addr => addr._id.toString() === id
     );
-    
+
     if (addressIndex === -1) {
       return res.status(404).json({
         success: false,
         message: 'Address not found'
       });
     }
-    
-    // Update address fields
+
     Object.keys(updateData).forEach(key => {
       if (key !== 'isDefault' && user.addresses[addressIndex][key] !== undefined) {
         user.addresses[addressIndex][key] = updateData[key];
       }
     });
-    
-    // Handle default address
+
     if (updateData.isDefault === true) {
       user.addresses.forEach((addr, index) => {
         addr.isDefault = index === addressIndex;
       });
     }
-    
+
     await user.save();
-    
+
     res.status(200).json({
       success: true,
       message: 'Address updated successfully',
@@ -335,32 +319,30 @@ exports.updateAddress = async (req, res) => {
   }
 };
 
-// Delete address
 exports.deleteAddress = async (req, res) => {
   try {
     const { id } = req.params;
-    
+
     const user = await User.findById(req.user.id);
-    
+
     if (!user) {
       return res.status(404).json({
         success: false,
         message: 'User not found'
       });
     }
-    
+
     const addressIndex = user.addresses.findIndex(
       addr => addr._id.toString() === id
     );
-    
+
     if (addressIndex === -1) {
       return res.status(404).json({
         success: false,
         message: 'Address not found'
       });
     }
-    
-    // Check if this is the only address
+
     const activeAddresses = user.addresses.filter(addr => addr.isActive !== false);
     if (activeAddresses.length <= 1) {
       return res.status(400).json({
@@ -368,11 +350,9 @@ exports.deleteAddress = async (req, res) => {
         message: 'Cannot delete the only address'
       });
     }
-    
-    // Mark as inactive instead of deleting
+
     user.addresses[addressIndex].isActive = false;
-    
-    // If deleting default address, set another address as default
+
     if (user.addresses[addressIndex].isDefault) {
       const newDefaultIndex = user.addresses.findIndex(
         (addr, idx) => idx !== addressIndex && addr.isActive !== false
@@ -381,9 +361,9 @@ exports.deleteAddress = async (req, res) => {
         user.addresses[newDefaultIndex].isDefault = true;
       }
     }
-    
+
     await user.save();
-    
+
     res.status(200).json({
       success: true,
       message: 'Address deleted successfully'
@@ -397,20 +377,17 @@ exports.deleteAddress = async (req, res) => {
   }
 };
 
-// Add member
 exports.addMember = async (req, res) => {
   try {
     const { fullName, relation, mobileNumber, email, gender, age } = req.body;
-    
-    // Validation
+
     if (!fullName || !relation || !mobileNumber || !gender || !age) {
       return res.status(400).json({
         success: false,
         message: 'Full name, relation, mobile number, gender, and age are required'
       });
     }
-    
-    // Validate mobile number
+
     const mobileRegex = /^[6-9]\d{9}$/;
     if (!mobileRegex.test(mobileNumber)) {
       return res.status(400).json({
@@ -418,8 +395,7 @@ exports.addMember = async (req, res) => {
         message: 'Invalid mobile number format'
       });
     }
-    
-    // Validate email if provided
+
     if (email) {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(email)) {
@@ -429,8 +405,7 @@ exports.addMember = async (req, res) => {
         });
       }
     }
-    
-    // Validate relation
+
     const validRelations = ['self', 'spouse', 'child', 'parent', 'other'];
     if (!validRelations.includes(relation.toLowerCase())) {
       return res.status(400).json({
@@ -438,16 +413,14 @@ exports.addMember = async (req, res) => {
         message: 'Invalid relation'
       });
     }
-    
-    // Validate gender
+
     if (!['male', 'female', 'other'].includes(gender.toLowerCase())) {
       return res.status(400).json({
         success: false,
         message: 'Invalid gender value'
       });
     }
-    
-    // Validate age
+
     const ageNum = parseInt(age);
     if (isNaN(ageNum) || ageNum < 0 || ageNum > 120) {
       return res.status(400).json({
@@ -455,28 +428,27 @@ exports.addMember = async (req, res) => {
         message: 'Invalid age'
       });
     }
-    
+
     const user = await User.findById(req.user.id);
-    
+
     if (!user) {
       return res.status(404).json({
         success: false,
         message: 'User not found'
       });
     }
-    
-    // Check if member already exists with same mobile number
+
     const existingMember = user.members.find(
       member => member.mobileNumber === mobileNumber
     );
-    
+
     if (existingMember) {
       return res.status(400).json({
         success: false,
         message: 'Member with this mobile number already exists'
       });
     }
-    
+
     const newMember = {
       fullName: fullName.trim(),
       relation: relation.toLowerCase(),
@@ -486,10 +458,10 @@ exports.addMember = async (req, res) => {
       age: ageNum,
       isActive: true
     };
-    
+
     user.members.push(newMember);
     await user.save();
-    
+
     res.status(201).json({
       success: true,
       message: 'Member added successfully',
@@ -504,21 +476,20 @@ exports.addMember = async (req, res) => {
   }
 };
 
-// Get members
 exports.getMembers = async (req, res) => {
   try {
     const user = await User.findById(req.user.id)
       .select('members');
-    
+
     if (!user) {
       return res.status(404).json({
         success: false,
         message: 'User not found'
       });
     }
-    
+
     const activeMembers = user.members.filter(member => member.isActive !== false);
-    
+
     res.status(200).json({
       success: true,
       count: activeMembers.length,
@@ -533,13 +504,11 @@ exports.getMembers = async (req, res) => {
   }
 };
 
-// Update member
 exports.updateMember = async (req, res) => {
   try {
     const { id } = req.params;
     const updateData = req.body;
-    
-    // Validate mobile number if provided
+
     if (updateData.mobileNumber) {
       const mobileRegex = /^[6-9]\d{9}$/;
       if (!mobileRegex.test(updateData.mobileNumber)) {
@@ -549,44 +518,42 @@ exports.updateMember = async (req, res) => {
         });
       }
     }
-    
+
     const user = await User.findById(req.user.id);
-    
+
     if (!user) {
       return res.status(404).json({
         success: false,
         message: 'User not found'
       });
     }
-    
+
     const memberIndex = user.members.findIndex(
       member => member._id.toString() === id
     );
-    
+
     if (memberIndex === -1) {
       return res.status(404).json({
         success: false,
         message: 'Member not found'
       });
     }
-    
-    // Update member fields
+
     Object.keys(updateData).forEach(key => {
       if (user.members[memberIndex][key] !== undefined) {
         user.members[memberIndex][key] = updateData[key];
       }
     });
-    
-    // Normalize certain fields
+
     if (updateData.email) {
       user.members[memberIndex].email = updateData.email.toLowerCase().trim();
     }
     if (updateData.fullName) {
       user.members[memberIndex].fullName = updateData.fullName.trim();
     }
-    
+
     await user.save();
-    
+
     res.status(200).json({
       success: true,
       message: 'Member updated successfully',
@@ -601,49 +568,46 @@ exports.updateMember = async (req, res) => {
   }
 };
 
-// Delete member
 exports.deleteMember = async (req, res) => {
   try {
     const { id } = req.params;
-    
+
     const user = await User.findById(req.user.id);
-    
+
     if (!user) {
       return res.status(404).json({
         success: false,
         message: 'User not found'
       });
     }
-    
+
     const memberIndex = user.members.findIndex(
       member => member._id.toString() === id
     );
-    
+
     if (memberIndex === -1) {
       return res.status(404).json({
         success: false,
         message: 'Member not found'
       });
     }
-    
-    // Check if this member has any active orders
+
     const activeOrders = await Order.countDocuments({
       user: req.user.id,
       'member.mobileNumber': user.members[memberIndex].mobileNumber,
       status: { $in: ['confirmed', 'processing'] }
     });
-    
+
     if (activeOrders > 0) {
       return res.status(400).json({
         success: false,
         message: 'Cannot delete member with active orders'
       });
     }
-    
-    // Mark as inactive
+
     user.members[memberIndex].isActive = false;
     await user.save();
-    
+
     res.status(200).json({
       success: true,
       message: 'Member deleted successfully'
@@ -657,23 +621,22 @@ exports.deleteMember = async (req, res) => {
   }
 };
 
-// Get orders
 exports.getOrders = async (req, res) => {
   try {
     const { page = 1, limit = 10, status } = req.query;
     const skip = (page - 1) * limit;
-    
+
     const filter = { user: req.user.id };
     if (status) filter.status = status;
-    
+
     const orders = await Order.find(filter)
       .select('orderId status finalAmount items member schedule address payment.status createdAt')
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(parseInt(limit));
-    
+
     const total = await Order.countDocuments(filter);
-    
+
     res.status(200).json({
       success: true,
       count: orders.length,
@@ -691,25 +654,24 @@ exports.getOrders = async (req, res) => {
   }
 };
 
-// Get order by ID
 exports.getOrderById = async (req, res) => {
   try {
     const { id } = req.params;
-    
+
     const order = await Order.findOne({
       _id: id,
       user: req.user.id
     })
     .populate('items.itemId', 'name title')
     .select('-__v');
-    
+
     if (!order) {
       return res.status(404).json({
         success: false,
         message: 'Order not found'
       });
     }
-    
+
     res.status(200).json({
       success: true,
       order
@@ -723,12 +685,11 @@ exports.getOrderById = async (req, res) => {
   }
 };
 
-// Get reports
 exports.getReports = async (req, res) => {
   try {
     const { page = 1, limit = 10 } = req.query;
     const skip = (page - 1) * limit;
-    
+
     const ordersWithReports = await Order.find({
       user: req.user.id,
       'reports.0': { $exists: true }
@@ -736,8 +697,7 @@ exports.getReports = async (req, res) => {
     .select('orderId reports')
     .skip(skip)
     .limit(parseInt(limit));
-    
-    // Extract and flatten reports
+
     const reports = [];
     ordersWithReports.forEach(order => {
       order.reports.forEach(report => {
@@ -747,16 +707,15 @@ exports.getReports = async (req, res) => {
         });
       });
     });
-    
-    // Sort by upload date
+
     reports.sort((a, b) => new Date(b.uploadedAt) - new Date(a.uploadedAt));
-    
+
     const totalReports = await Order.aggregate([
       { $match: { user: new mongoose.Types.ObjectId(req.user.id) } },
       { $project: { reportCount: { $size: "$reports" } } },
       { $group: { _id: null, total: { $sum: "$reportCount" } } }
     ]);
-    
+
     res.status(200).json({
       success: true,
       count: reports.length,
@@ -774,33 +733,31 @@ exports.getReports = async (req, res) => {
   }
 };
 
-// Download report
 exports.downloadReport = async (req, res) => {
   try {
     const { orderId, reportId } = req.params;
-    
+
     const order = await Order.findOne({
       orderId,
       user: req.user.id
     });
-    
+
     if (!order) {
       return res.status(404).json({
         success: false,
         message: 'Order not found'
       });
     }
-    
+
     const report = order.reports.id(reportId);
-    
+
     if (!report) {
       return res.status(404).json({
         success: false,
         message: 'Report not found'
       });
     }
-    
-    // Return report file URL
+
     res.status(200).json({
       success: true,
       report: {
@@ -819,11 +776,10 @@ exports.downloadReport = async (req, res) => {
   }
 };
 
-// Get dashboard stats for user
 exports.getDashboardStats = async (req, res) => {
   try {
     const userId = req.user.id;
-    
+
     const [
       totalOrders,
       pendingOrders,
@@ -840,20 +796,19 @@ exports.getDashboardStats = async (req, res) => {
         { $project: { reportCount: { $size: "$reports" } } },
         { $group: { _id: null, total: { $sum: "$reportCount" } } }
       ]),
-      User.findById(userId).select('members').then(user => 
+      User.findById(userId).select('members').then(user =>
         user && user.members ? user.members.filter(m => m.isActive !== false).length : 0
       ),
-      User.findById(userId).select('addresses').then(user => 
+      User.findById(userId).select('addresses').then(user =>
         user && user.addresses ? user.addresses.length : 0
       )
     ]);
-    
-    // Get recent orders
+
     const recentOrders = await Order.find({ user: userId })
       .select('orderId status finalAmount createdAt')
       .sort({ createdAt: -1 })
       .limit(5);
-    
+
     res.status(200).json({
       success: true,
       stats: {
@@ -875,14 +830,10 @@ exports.getDashboardStats = async (req, res) => {
   }
 };
 
-// Change password (if using password-based auth)
 exports.changePassword = async (req, res) => {
   try {
     const { currentPassword, newPassword } = req.body;
-    
-    // For phone-based auth, this might not be needed
-    // Implement if you add password-based login
-    
+
     res.status(200).json({
       success: true,
       message: 'Password changed successfully'

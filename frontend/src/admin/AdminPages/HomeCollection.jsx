@@ -1,12 +1,12 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import axios from 'axios';
 import { API_BASE } from '../../lib/AppUrl';
-import { 
-  ClockIcon, 
-  UserIcon, 
-  PhoneIcon, 
-  MapPinIcon, 
+import {
+  ClockIcon,
+  UserIcon,
+  PhoneIcon,
+  MapPinIcon,
   CalendarIcon,
   CheckCircleIcon,
   XCircleIcon,
@@ -28,7 +28,6 @@ const HomeCollections = () => {
   const [statusFilter, setStatusFilter] = useState('');
   const [updatingId, setUpdatingId] = useState(null);
 
-  // Status options with colors and icons
   const statusOptions = [
     { value: 'pending', label: 'Pending', color: 'bg-yellow-100 text-yellow-800', icon: ClockIcon },
     { value: 'confirmed', label: 'Confirmed', color: 'bg-green-100 text-green-800', icon: CheckCircleIcon },
@@ -64,7 +63,7 @@ const HomeCollections = () => {
 
   useEffect(() => {
     fetchCollections(1, statusFilter);
-  }, [statusFilter]); // Refetch when filter changes
+  }, [statusFilter]);
 
   const handleStatusChange = async (id, newStatus) => {
     setUpdatingId(id);
@@ -75,7 +74,7 @@ const HomeCollections = () => {
         { headers: { Authorization: `Bearer ${token}` } }
       );
       toast.success('Status updated');
-      // Update local state
+
       setCollections(prev =>
         prev.map(item =>
           item._id === id ? { ...item, status: newStatus } : item
@@ -123,13 +122,12 @@ const HomeCollections = () => {
 
   return (
     <div className="p-6">
-      {/* Header */}
+
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900">Home Collection Requests</h1>
         <p className="text-gray-600 mt-2">Manage and track all home collection bookings</p>
       </div>
 
-      {/* Filters */}
       <div className="mb-6 flex flex-wrap gap-4 items-center justify-between">
         <div className="flex gap-2">
           <select
@@ -148,7 +146,6 @@ const HomeCollections = () => {
         </div>
       </div>
 
-      {/* Table */}
       <div className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
@@ -221,7 +218,6 @@ const HomeCollections = () => {
           </table>
         </div>
 
-        {/* Pagination */}
         {pagination.totalPages > 1 && (
           <div className="px-6 py-4 bg-white border-t border-gray-200 flex items-center justify-between">
             <div className="text-sm text-gray-700">

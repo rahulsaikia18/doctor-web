@@ -1,7 +1,7 @@
-import api from './pubAPI'; // assuming you have an axios instance configured
+﻿import api from './pubAPI';
 
 const publicApi = {
-  // Get all active states
+
   getStates: async () => {
     try {
       const response = await api.get('/public/states');
@@ -12,7 +12,6 @@ const publicApi = {
     }
   },
 
-  // Get cities by state ID
   getCities: async (stateId) => {
     try {
       const response = await api.get(`/public/cities/${stateId}`);
@@ -23,7 +22,6 @@ const publicApi = {
     }
   },
 
-  // Search across tests, packages, doctors
   search: async (query, state, type) => {
     try {
       const response = await api.get('/public/search', { params: { query, state, type } });
@@ -34,7 +32,6 @@ const publicApi = {
     }
   },
 
-  // Get all doctors with filters
   getDoctors: async (params = {}) => {
     try {
       const response = await api.get('/public/doctors', { params });
@@ -45,7 +42,6 @@ const publicApi = {
     }
   },
 
-  // Get doctor by ID
   getDoctorById: async (id) => {
     try {
       const response = await api.get(`/public/doctors/${id}`);
@@ -56,7 +52,6 @@ const publicApi = {
     }
   },
 
-  // Get all tests with filters (for Test page)
   getAllTests: async (params = {}) => {
     try {
       const response = await api.get('/public/tests/all', { params });
@@ -67,7 +62,6 @@ const publicApi = {
     }
   },
 
-  // Get test by ID or slug
   getTestById: async (id) => {
     try {
       const response = await api.get(`/public/tests/${id}`);
@@ -78,7 +72,6 @@ const publicApi = {
     }
   },
 
-  // Get popular tests for homepage
   getPopularTests: async (limit = 12) => {
     try {
       const response = await api.get('/public/tests/popular', { params: { limit } });
@@ -89,7 +82,6 @@ const publicApi = {
     }
   },
 
-  // Get all packages
   getPackages: async (params = {}) => {
     try {
       const response = await api.get('/public/packages', { params });
@@ -100,7 +92,6 @@ const publicApi = {
     }
   },
 
-  // Get package by ID
   getPackageById: async (id) => {
     try {
       const response = await api.get(`/public/packages/${id}`);
@@ -111,7 +102,6 @@ const publicApi = {
     }
   },
 
-  // Get popular packages for homepage
   getPopularPackages: async (limit = 10) => {
     try {
       const response = await api.get('/public/packages/popular', { params: { limit } });
@@ -122,7 +112,6 @@ const publicApi = {
     }
   },
 
-  // Get all testimonials
   getAllTestimonials: async () => {
     try {
       const response = await api.get('/public/testimonials');
@@ -133,7 +122,6 @@ const publicApi = {
     }
   },
 
-  // Get about content
   getAboutContent: async () => {
     try {
       const response = await api.get('/public/about');
@@ -144,7 +132,6 @@ const publicApi = {
     }
   },
 
-  // Get branches
   getBranches: async () => {
     try {
       const response = await api.get('/public/branches');
@@ -155,7 +142,6 @@ const publicApi = {
     }
   },
 
-  // Upload prescription
   uploadPrescription: async (formData) => {
     try {
       const response = await api.post('/public/prescriptions', formData, {
@@ -168,7 +154,6 @@ const publicApi = {
     }
   },
 
-  // Submit home collection request
   submitHomeCollection: async (data) => {
     try {
       const response = await api.post('/public/home-collection', data);
@@ -179,7 +164,6 @@ const publicApi = {
     }
   },
 
-  // Get privacy policy
   getPrivacyPolicy: async () => {
     try {
       const response = await api.get('/public/privacy-policy');
@@ -190,7 +174,6 @@ const publicApi = {
     }
   },
 
-  // Get terms
   getTerms: async () => {
     try {
       const response = await api.get('/public/terms');
@@ -201,7 +184,6 @@ const publicApi = {
     }
   },
 
-  // Get disclaimer
   getDisclaimer: async () => {
     try {
       const response = await api.get('/public/disclaimer');

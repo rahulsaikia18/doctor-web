@@ -1,17 +1,17 @@
-import React from 'react';
+﻿import React from 'react';
 
 function PackageDetails({ packageData, onNext }) {
   return (
     <div className="bg-white rounded-lg shadow-lg p-6">
       <h2 className="text-2xl font-bold mb-4">Package Details</h2>
-      
+
       <div className="mb-6">
         <h3 className="text-xl font-semibold text-gray-900 mb-2">
           {packageData.name}
         </h3>
-        
+
         <p className="text-gray-600 mb-4">{packageData.description}</p>
-        
+
         <div className="grid grid-cols-3 gap-4 mb-4">
           <div className="text-center p-3 bg-blue-50 rounded-lg">
             <div className="text-2xl font-bold text-blue-700">{packageData.profiles || 0}</div>
@@ -26,7 +26,7 @@ function PackageDetails({ packageData, onNext }) {
             <div className="text-xs text-gray-600">Parameters</div>
           </div>
         </div>
-        
+
         <div className="flex items-baseline gap-2 mb-6">
           <del className="text-gray-400 text-sm">
             ₹{packageData.originalPrice?.toLocaleString()}
@@ -40,14 +40,14 @@ function PackageDetails({ packageData, onNext }) {
             </span>
           )}
         </div>
-        
+
         <div className="space-y-2 text-sm text-gray-600">
           <p><span className="font-medium">Sample Type:</span> {packageData.sampleType || 'Blood'}</p>
           <p><span className="font-medium">Report Time:</span> {packageData.reportTime || '24 hours'}</p>
           <p><span className="font-medium">Preparation Time:</span> {packageData.preparationTime || '8-10 hours fasting'}</p>
         </div>
       </div>
-      
+
       <button
         onClick={onNext}
         className="w-full py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold"

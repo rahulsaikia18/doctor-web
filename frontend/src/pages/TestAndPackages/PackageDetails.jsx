@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   Package, ShoppingCart, Clock, Shield, Home, CheckCircle,
@@ -49,8 +49,6 @@ export default function PackageDetails() {
     setTimeout(() => setAdded(false), 2000);
   };
 
-
-
   if (loading) return (
     <Layout>
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
@@ -78,7 +76,7 @@ export default function PackageDetails() {
   return (
     <Layout>
       <div className="min-h-screen bg-gray-50">
-        {/* Breadcrumb */}
+
         <div className="bg-white border-b border-gray-100">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <button onClick={() => navigate("/packages")} className="flex items-center gap-2 text-blue-600 hover:text-blue-800 font-medium text-sm transition-colors">
@@ -89,9 +87,9 @@ export default function PackageDetails() {
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Main Content */}
+
             <div className="lg:col-span-2 space-y-6">
-              {/* Header Card */}
+
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                 {pkg.image && (
                   <div className="h-56 overflow-hidden bg-gradient-to-br from-blue-50 to-indigo-100">
@@ -114,7 +112,6 @@ export default function PackageDetails() {
                 </div>
               </div>
 
-              {/* Stats Grid */}
               <div className="grid grid-cols-3 gap-4">
                 {[
                   { label: "Profiles", value: pkg.profiles || 0, icon: Users, color: "blue" },
@@ -131,7 +128,6 @@ export default function PackageDetails() {
                 ))}
               </div>
 
-              {/* Benefits */}
               {pkg.benefits?.length > 0 && (
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
                   <h2 className="text-lg font-bold text-gray-900 mb-4">Package Benefits</h2>
@@ -146,7 +142,6 @@ export default function PackageDetails() {
                 </div>
               )}
 
-              {/* Suitable For */}
               {pkg.suitableFor?.length > 0 && (
                 <div className="bg-blue-50 border border-blue-100 rounded-2xl p-6">
                   <h2 className="text-lg font-bold text-blue-900 mb-3 flex items-center gap-2"><Users className="h-5 w-5" /> Suitable For</h2>
@@ -158,7 +153,6 @@ export default function PackageDetails() {
                 </div>
               )}
 
-              {/* Conditions */}
               {pkg.conditions && (
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
                   <h2 className="text-lg font-bold text-gray-900 mb-3">Conditions Covered</h2>
@@ -166,7 +160,6 @@ export default function PackageDetails() {
                 </div>
               )}
 
-              {/* Tests List */}
               {pkg.tests?.length > 0 && (
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                   <div className="p-6 border-b border-gray-100">
@@ -187,7 +180,6 @@ export default function PackageDetails() {
               )}
             </div>
 
-            {/* Sticky Sidebar */}
             <div className="lg:col-span-1">
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sticky top-32">
                 <div className="mb-5">

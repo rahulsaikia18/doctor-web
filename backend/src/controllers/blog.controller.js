@@ -1,8 +1,6 @@
-const Blog = require('../models/blog.model');
+﻿const Blog = require('../models/blog.model');
 const fs = require('fs');
 const path = require('path');
-
-// --- Admin Controllers ---
 
 exports.createBlog = async (req, res) => {
   try {
@@ -17,7 +15,7 @@ exports.createBlog = async (req, res) => {
 
     const blog = new Blog(blogData);
     await blog.save();
-    
+
     res.status(201).json({ success: true, data: blog });
   } catch (error) {
     res.status(400).json({ success: false, message: error.message });
@@ -36,10 +34,10 @@ exports.getAllBlogsAdmin = async (req, res) => {
 exports.updateBlog = async (req, res) => {
   try {
     let updateData = { ...req.body };
-    
+
     if (req.file) {
       updateData.imageUrl = `/uploads/blogs/${req.file.filename}`;
-      // Optionally delete old image
+
       const oldBlog = await Blog.findById(req.params.id);
       if (oldBlog && oldBlog.imageUrl) {
         const oldImagePath = path.join(__dirname, '../..', oldBlog.imageUrl);
@@ -57,7 +55,7 @@ exports.updateBlog = async (req, res) => {
     if (!blog) {
       return res.status(404).json({ success: false, message: 'Blog not found' });
     }
-    
+
     res.status(200).json({ success: true, data: blog });
   } catch (error) {
     res.status(400).json({ success: false, message: error.message });
@@ -71,7 +69,6 @@ exports.deleteBlog = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Blog not found' });
     }
 
-    // Delete associated image
     if (blog.imageUrl) {
       const imagePath = path.join(__dirname, '../..', blog.imageUrl);
       if (fs.existsSync(imagePath)) {
@@ -84,8 +81,6 @@ exports.deleteBlog = async (req, res) => {
     res.status(500).json({ success: false, message: error.message });
   }
 };
-
-// --- Public Controllers ---
 
 exports.getAllBlogs = async (req, res) => {
   try {

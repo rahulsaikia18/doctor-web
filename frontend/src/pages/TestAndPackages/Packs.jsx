@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import { ShoppingCart, Package, Star, Home, Shield, Clock, Loader2, AlertCircle, CheckCircle, FlaskConical } from "lucide-react";
 import Layout from "../../Layout/Layout";
 import packageApi from "../../services/packageApi";
@@ -19,7 +19,6 @@ export default function Packs() {
   const [error, setError] = useState(null);
   const [addedIds, setAddedIds] = useState(new Set());
 
-  // Organs
   const [organs, setOrgans] = useState([]);
   const [selectedOrgan, setSelectedOrgan] = useState(null);
 
@@ -74,7 +73,7 @@ export default function Packs() {
   return (
     <Layout>
       <div className="min-h-screen bg-slate-50">
-        {/* Hero Banner */}
+
         <div className="bg-white pt-10 pb-8 border-b border-gray-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 className="text-4xl md:text-5xl font-extrabold text-[#00008B] mb-4">Health Packages</h1>
@@ -82,7 +81,6 @@ export default function Packs() {
           </div>
         </div>
 
-        {/* Body Organs Filter */}
         {organs.length > 0 && (
           <div className="bg-white border-b border-gray-100">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -118,7 +116,7 @@ export default function Packs() {
         )}
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          {/* Count */}
+
           <div className="flex items-center justify-between mb-6">
             <p className="text-gray-500 font-medium">
               <span className="text-gray-900 font-bold text-lg">{packages.length}</span> packages found
@@ -146,7 +144,7 @@ export default function Packs() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {packages.map(pkg => (
                 <div key={pkg.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col">
-                  {/* Image */}
+
                   <div className="relative h-52 overflow-hidden bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
                     {pkg.image ? (
                       <img src={pkg.image} alt={pkg.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -167,7 +165,6 @@ export default function Packs() {
                   <div className="p-5 flex flex-col flex-1">
                     <h3 className="font-bold text-gray-900 text-lg mb-3 line-clamp-2 leading-snug">{pkg.name}</h3>
 
-                    {/* Stats */}
                     <div className="grid grid-cols-3 gap-2 mb-4">
                       {[{ label: "Profiles", value: pkg.profiles, color: "blue" }, { label: "Tests", value: pkg.tests, color: "green" }, { label: "Params", value: pkg.parameters, color: "purple" }].map(s => (
                         <div key={s.label} className={`text-center p-2 bg-${s.color}-50 rounded-xl`}>
@@ -177,7 +174,6 @@ export default function Packs() {
                       ))}
                     </div>
 
-                    {/* Price */}
                     <div className="mb-4 mt-auto">
                       <div className="flex items-baseline gap-2">
                         <span className="text-2xl font-extrabold text-blue-600">₹{pkg.price.toLocaleString("en-IN")}</span>
@@ -186,7 +182,6 @@ export default function Packs() {
                       {pkg.mrp > pkg.price && <p className="text-green-600 text-sm font-semibold">Save ₹{(pkg.mrp - pkg.price).toLocaleString("en-IN")}</p>}
                     </div>
 
-                    {/* Buttons - 2 buttons */}
                     <div className="grid grid-cols-2 gap-2">
                       <button onClick={() => navigate(`/package/${pkg.id}`)}
                         className="py-2.5 border-2 border-blue-500 text-blue-600 rounded-xl font-semibold text-xs hover:bg-blue-50 transition-colors">
@@ -203,7 +198,6 @@ export default function Packs() {
             </div>
           )}
 
-          {/* Trust Banner */}
           <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[{ icon: Shield, title: "NABL Accredited", desc: "Certified quality labs", color: "blue" }, { icon: Clock, title: "Same Day Reports", desc: "Fast turnaround times", color: "green" }, { icon: Home, title: "Free Home Collection", desc: "At your doorstep", color: "purple" }].map(({ icon: Icon, title, desc, color }) => (
               <div key={title} className={`flex items-center gap-4 p-5 bg-${color}-50 border border-${color}-100 rounded-2xl`}>

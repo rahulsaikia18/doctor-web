@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+﻿import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import Home from "./pages/Home/Home";
 import Test from "./pages/TestAndPackages/Test";
 import Packs from "./pages/TestAndPackages/Packs";
@@ -68,7 +68,7 @@ function AppContent() {
   return (
     <>
       <ScrollToTop />
-      {/* <GlobalBannerModal/> */}
+
       <DiscountModal />
       <AuthModal />
       {!isAdminRoute && <FloatingSupport />}
@@ -105,7 +105,6 @@ function AppContent() {
           <Route path="/reports" element={<DownloadReports />} />
         </Route>
 
-        {/* Admin Dashboard Routes */}
         <Route element={<Layout />}>
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/users" element={<UserManagement />} />
@@ -123,17 +122,16 @@ function AppContent() {
           <Route path="/admin/jobs" element={<ManageJobs />} />
           <Route path="/admin/job-applications" element={<JobApplications />} />
           <Route path="/admin/blogs" element={<ManageBlogs />} />
-          {/* <Route path="/admin/analytics" element={<AdminAnalytics />} /> */}
+
           <Route path="/admin/notifications" element={<Notification />} />
           <Route path="/admin/settings" element={<AdminSettings />} />
           <Route path="/admin/profile" element={<AdminProfile />} />
 
-          {/* Content Management Sub-routes */}
           <Route path="/admin/content/about" element={<AdminContentAbout />} />
           <Route path="/admin/content/testimonials" element={<AdminContentTestimonials />} />
           <Route path="/admin/organs" element={<OrganManagement />} />
           <Route path="/admin/content/home" element={<AdminContentHome />} />
-          {/* <Route path="/admin/content/legal" element={<AdminContentLegal />} /> */}
+
         </Route>
 
         <Route path="*" element={<NotFound />} />

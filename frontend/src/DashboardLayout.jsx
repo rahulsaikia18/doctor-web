@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import { Outlet, NavLink, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import {
@@ -42,7 +42,7 @@ function Sidebar({ collapsed, onClose }) {
       className={`flex flex-col h-full bg-gradient-to-b from-[#0f1c3f] to-[#1a3166] text-white shadow-2xl
         transition-all duration-300`}
     >
-      {/* Brand / close (mobile) */}
+
       <div className="flex items-center justify-between px-5 py-5 border-b border-white/10">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-blue-400/20 flex items-center justify-center">
@@ -60,7 +60,6 @@ function Sidebar({ collapsed, onClose }) {
         )}
       </div>
 
-      {/* User Info */}
       <div className="px-5 py-4 border-b border-white/10">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-blue-400 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
@@ -73,7 +72,6 @@ function Sidebar({ collapsed, onClose }) {
         </div>
       </div>
 
-      {/* Nav links */}
       <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
         {menuItems.map(({ id, label, icon: Icon, path }) => (
           <NavLink
@@ -100,10 +98,8 @@ function Sidebar({ collapsed, onClose }) {
           </NavLink>
         ))}
 
-        {/* Divider */}
         <div className="my-3 border-t border-white/10" />
 
-        {/* Go to Home */}
         <NavLink
           to="/"
           onClick={onClose}
@@ -113,7 +109,6 @@ function Sidebar({ collapsed, onClose }) {
           <span>Go to Home</span>
         </NavLink>
 
-        {/* Book Test */}
         <NavLink
           to="/tests"
           onClick={onClose}
@@ -124,7 +119,6 @@ function Sidebar({ collapsed, onClose }) {
         </NavLink>
       </nav>
 
-      {/* Logout */}
       <div className="px-3 py-4 border-t border-white/10">
         <button
           onClick={handleLogout}
@@ -146,29 +140,27 @@ function DashboardLayout() {
       <Navbar />
 
       <div className="flex flex-1 overflow-hidden pt-20 lg:pt-40">
-        {/* Desktop Sidebar (always visible lg+) */}
+
         <div className="hidden lg:flex lg:flex-col lg:w-64 lg:flex-shrink-0 sticky top-0 h-[calc(100vh-80px)] lg:h-[calc(100vh-160px)]">
           <Sidebar />
         </div>
 
-        {/* Mobile Sidebar Overlay */}
         {sidebarOpen && (
           <div className="fixed inset-0 z-50 lg:hidden flex">
-            {/* Backdrop */}
+
             <div
               className="absolute inset-0 bg-black/50 backdrop-blur-sm"
               onClick={() => setSidebarOpen(false)}
             />
-            {/* Drawer */}
+
             <div className="relative w-72 flex-shrink-0 flex flex-col h-full z-10">
               <Sidebar onClose={() => setSidebarOpen(false)} />
             </div>
           </div>
         )}
 
-        {/* Main Content */}
         <main className="flex-1 overflow-y-auto">
-          {/* Mobile top bar */}
+
           <div className="lg:hidden flex items-center gap-3 px-4 py-3 bg-white border-b border-gray-200 shadow-sm sticky top-0 z-30">
             <button
               onClick={() => setSidebarOpen(true)}

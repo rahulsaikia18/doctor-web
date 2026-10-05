@@ -1,4 +1,4 @@
-// src/components/admin/TimeSlotFormModal.jsx
+﻿
 import React, { useState, useEffect } from 'react';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 
@@ -12,7 +12,7 @@ const TimeSlotFormModal = ({ isOpen, onClose, onSubmit, timeSlot, mode = 'add' }
     isAvailable: true,
     duration: '1 hour'
   });
-  
+
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -47,23 +47,22 @@ const TimeSlotFormModal = ({ isOpen, onClose, onSubmit, timeSlot, mode = 'add' }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    // Validation
+
     if (!formData.date) {
       alert('Date is required');
       return;
     }
-    
+
     if (!formData.startTime || !formData.endTime) {
       alert('Start and end time are required');
       return;
     }
-    
+
     if (formData.startTime >= formData.endTime) {
       alert('End time must be after start time');
       return;
     }
-    
+
     if (formData.maxBookings < 1) {
       alert('Maximum bookings must be at least 1');
       return;
@@ -112,7 +111,7 @@ const TimeSlotFormModal = ({ isOpen, onClose, onSubmit, timeSlot, mode = 'add' }
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Date */}
+
               <div>
                 <label className="block text-sm font-medium text-gray-700  mb-2">
                   Date *
@@ -128,7 +127,6 @@ const TimeSlotFormModal = ({ isOpen, onClose, onSubmit, timeSlot, mode = 'add' }
                 />
               </div>
 
-              {/* Slot Type */}
               <div>
                 <label className="block text-sm font-medium text-gray-700  mb-2">
                   Slot Type *
@@ -147,7 +145,6 @@ const TimeSlotFormModal = ({ isOpen, onClose, onSubmit, timeSlot, mode = 'add' }
                 </select>
               </div>
 
-              {/* Start Time */}
               <div>
                 <label className="block text-sm font-medium text-gray-700  mb-2">
                   Start Time *
@@ -162,7 +159,6 @@ const TimeSlotFormModal = ({ isOpen, onClose, onSubmit, timeSlot, mode = 'add' }
                 />
               </div>
 
-              {/* End Time */}
               <div>
                 <label className="block text-sm font-medium text-gray-700  mb-2">
                   End Time *
@@ -177,7 +173,6 @@ const TimeSlotFormModal = ({ isOpen, onClose, onSubmit, timeSlot, mode = 'add' }
                 />
               </div>
 
-              {/* Max Bookings */}
               <div>
                 <label className="block text-sm font-medium text-gray-700  mb-2">
                   Maximum Bookings *
@@ -194,7 +189,6 @@ const TimeSlotFormModal = ({ isOpen, onClose, onSubmit, timeSlot, mode = 'add' }
                 />
               </div>
 
-              {/* Duration */}
               <div>
                 <label className="block text-sm font-medium text-gray-700  mb-2">
                   Slot Duration
@@ -213,7 +207,6 @@ const TimeSlotFormModal = ({ isOpen, onClose, onSubmit, timeSlot, mode = 'add' }
               </div>
             </div>
 
-            {/* Status */}
             <div className="flex items-center">
               <input
                 type="checkbox"
@@ -228,7 +221,6 @@ const TimeSlotFormModal = ({ isOpen, onClose, onSubmit, timeSlot, mode = 'add' }
               </label>
             </div>
 
-            {/* Time Slot Preview */}
             <div className="mt-4 p-4 bg-blue-50 /20 rounded-lg">
               <h4 className="text-sm font-medium text-blue-700  mb-2">Time Slot Preview</h4>
               <div className="text-sm text-blue-600 ">

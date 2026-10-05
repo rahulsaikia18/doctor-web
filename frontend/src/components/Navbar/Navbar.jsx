@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import {
   Search,
   Phone,
@@ -31,7 +31,6 @@ const setGoogleTranslateCookie = (languageCode) => {
   const cookieValue = `/en/${languageCode}`;
   document.cookie = `googtrans=${cookieValue}; path=/; SameSite=Lax`;
 
-  // Google Translate can create a domain-scoped cookie in production.
   if (window.location.hostname.includes(".")) {
     document.cookie = `googtrans=${cookieValue}; path=/; domain=.${window.location.hostname}; SameSite=Lax`;
   }
@@ -116,7 +115,7 @@ function Navbar() {
 
   const handleGlobalSearch = (e) => {
     if (e.key === 'Enter' && searchQuery.trim()) {
-      // Navigate to doctors page with search query
+
       navigate(`/doctors?search=${encodeURIComponent(searchQuery.trim())}`);
       setIsMobileSearchOpen(false);
     }
@@ -130,7 +129,6 @@ function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Prevent scroll when menu is open
   useEffect(() => {
     if (isMobileMenuOpen) {
       document.body.style.overflow = "hidden";
@@ -157,7 +155,6 @@ function Navbar() {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLanguageCode);
     setLanguage(nextLanguageLabel);
 
-    // Returning to the source language is most reliable after a refresh.
     if (!applyGoogleTranslation(nextLanguageCode) || nextLanguageCode === "en") {
       window.location.reload();
     }
@@ -202,12 +199,12 @@ function Navbar() {
       <div id={GOOGLE_TRANSLATE_ELEMENT_ID} className="hidden" aria-hidden="true" />
       <nav
         className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 border-b ${
-          scrolled 
-            ? "bg-gray-100/90 backdrop-blur-xl shadow-lg border-gray-200/50" 
+          scrolled
+            ? "bg-gray-100/90 backdrop-blur-xl shadow-lg border-gray-200/50"
             : "bg-gray-50/80 backdrop-blur-md border-gray-200/30"
         }`}
       >
-        {/* Top bar with quick actions */}
+
         <div className="hidden lg:flex justify-between items-center px-8 py-1.5 bg-blue-900/90 backdrop-blur-md text-white text-sm border-b border-gray-200/50">
           <div className="flex items-center space-x-6">
             <span className="flex items-center space-x-2">
@@ -235,7 +232,7 @@ function Navbar() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
-            {/* Logo */}
+
             <div className="flex-shrink-0 flex items-center cursor-pointer" onClick={() => navigate("/")}>
               <img src={logo} alt="Dupleix Diagnostic Centre" className="h-12 w-auto mr-3 rounded" />
               <div className="flex flex-col drop-shadow-sm">
@@ -244,7 +241,6 @@ function Navbar() {
               </div>
             </div>
 
-            {/* Desktop Search */}
             <div className="hidden lg:flex flex-1 max-w-xl ml-8 relative group">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                 <Search className="h-5 w-5 text-gray-500 group-focus-within:text-blue-600 transition-colors" />
@@ -270,9 +266,8 @@ function Navbar() {
               </div>
             </div>
 
-            {/* Desktop Actions */}
             <div className="hidden lg:flex items-center space-x-3 ml-8">
-              
+
               <button
                 onClick={handleSupport}
                 className="flex items-center space-x-2 px-4 py-2 rounded-full text-green-600 bg-transparent hover:bg-green-50 border-2 border-green-500 font-semibold transition-all shadow-sm group"
@@ -347,7 +342,6 @@ function Navbar() {
               )}
             </div>
 
-            {/* Mobile/Tablet Toggles */}
             <div className="flex items-center space-x-3 lg:hidden">
               <button
                 onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
@@ -355,7 +349,7 @@ function Navbar() {
               >
                 <Search className="h-6 w-6" />
               </button>
-              {/* Note: Hamburger is removed here, we use bottom tab bar for menu on mobile now. But let's keep it as an option or maybe hide it? Actually, having both is fine, but bottom bar is easier to reach. Let's keep it for tablet. */}
+
               <button
                 onClick={() => setIsMobileMenuOpen(true)}
                 className="p-2 text-gray-800 bg-white/30 backdrop-blur-md rounded-full shadow-sm hover:bg-white/50 transition-colors border border-white/20 hidden md:block lg:hidden"
@@ -366,7 +360,6 @@ function Navbar() {
           </div>
         </div>
 
-        {/* Desktop Navigation Links */}
         <div className="hidden lg:block border-t border-gray-200/50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex justify-end items-center space-x-8 py-3">
@@ -394,8 +387,7 @@ function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Expandable Search */}
-        <div 
+        <div
           className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out bg-white/80 backdrop-blur-xl border-b border-white/40 ${
             isMobileSearchOpen ? "max-h-24 opacity-100" : "max-h-0 opacity-0"
           }`}
@@ -412,7 +404,7 @@ function Navbar() {
                 className="w-full pl-10 pr-12 py-3 bg-white/70 backdrop-blur-md border border-white/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:bg-white transition-all shadow-sm placeholder-gray-500"
                 autoFocus={isMobileSearchOpen}
               />
-              <button 
+              <button
                 onClick={() => setIsMobileSearchOpen(false)}
                 className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-gray-200/50 hover:bg-gray-200 text-gray-600 transition-colors"
               >
@@ -423,20 +415,16 @@ function Navbar() {
         </div>
       </nav>
 
-      {/* Spacer for fixed navbar */}
-      <div className="h-20 lg:h-32 hidden" /> {/* Hidden to allow hero overlap, each page should manage top padding if not hero */}
+      <div className="h-20 lg:h-32 hidden" />
 
-      {/* Off-canvas Mobile Menu (Sidebar) */}
-      {/* Overlay */}
-      <div 
+      <div
         className={`fixed inset-0 bg-gray-900/40 backdrop-blur-sm z-[50] lg:hidden transition-opacity duration-300 ${
           isMobileMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
         onClick={() => setIsMobileMenuOpen(false)}
       />
 
-      {/* Glassmorphism Sidebar */}
-      <div 
+      <div
         className={`fixed top-0 right-0 h-full w-[85%] max-w-sm bg-white/80 backdrop-blur-2xl border-l border-white/50 z-[60] lg:hidden shadow-[-10px_0_30px_rgba(0,0,0,0.1)] transform transition-transform duration-300 ease-in-out flex flex-col ${
           isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
@@ -446,7 +434,7 @@ function Navbar() {
               <img src={logo} alt="Logo" className="h-8 w-auto mr-2 rounded" />
               <span className="text-lg font-bold text-gray-900 drop-shadow-sm">Menu</span>
           </div>
-          <button 
+          <button
             onClick={() => setIsMobileMenuOpen(false)}
             className="p-2 bg-white/50 text-gray-800 hover:bg-white/80 rounded-full transition-colors shadow-sm border border-white/60"
           >
@@ -454,8 +442,8 @@ function Navbar() {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-6 pb-24"> {/* Extra padding for bottom bar */}
-          {/* Auth Section */}
+        <div className="flex-1 overflow-y-auto px-5 py-6 pb-24">
+
           <div className="mb-8">
             {isAuthenticated ? (
               <div className="bg-white/50 backdrop-blur-md rounded-2xl p-4 border border-white/60 shadow-sm">
@@ -505,7 +493,6 @@ function Navbar() {
             )}
           </div>
 
-          {/* Quick Actions removed from here as they are in bottom bar now, but can keep for tablet */}
           <div className="hidden md:grid grid-cols-2 gap-3 mb-8">
              <button
                 onClick={handleDownloadClick}
@@ -516,7 +503,7 @@ function Navbar() {
                 </div>
                 <span className="text-xs font-bold text-gray-800">Get Reports</span>
               </button>
-              
+
               <button
                 onClick={() => { setIsMobileMenuOpen(false); dispatch(togglePrescriptionModal(true)); }}
                 className="flex flex-col items-center justify-center p-4 bg-white/50 backdrop-blur-md rounded-2xl border border-white/60 hover:bg-white/80 transition-colors shadow-sm group"
@@ -528,7 +515,6 @@ function Navbar() {
               </button>
           </div>
 
-          {/* Nav Links */}
           <div className="space-y-1 bg-white/30 p-3 rounded-2xl border border-white/40 shadow-sm backdrop-blur-sm">
             <h3 className="text-xs font-black text-gray-500 uppercase tracking-wider mb-3 px-2">Navigation</h3>
             {navLinks.map((link, index) => (
@@ -549,7 +535,6 @@ function Navbar() {
           </div>
         </div>
 
-        {/* Footer Actions */}
         <div className="p-5 bg-white/40 backdrop-blur-lg border-t border-white/50 mt-auto space-y-3 pb-safe">
           <button
             onClick={toggleLanguage}
@@ -563,7 +548,7 @@ function Navbar() {
               {language === "English" ? "বাংলা" : "English"}
             </span>
           </button>
-          
+
           <button
             onClick={handleCall}
             className="flex items-center justify-center space-x-2 w-full p-3.5 bg-green-500/90 backdrop-blur-md hover:bg-green-600 text-white rounded-xl font-bold transition-colors shadow-lg shadow-green-500/30 border border-green-500/50"
@@ -574,10 +559,9 @@ function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Bottom Tab Bar (App-like Navigation) */}
       <div className="lg:hidden fixed bottom-0 left-0 w-full bg-white/70 backdrop-blur-2xl border-t border-white/50 shadow-[0_-10px_30px_rgba(0,0,0,0.1)] z-40 flex justify-around items-center pt-2 pb-safe px-2">
-        <button 
-          onClick={() => { navigate('/'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} 
+        <button
+          onClick={() => { navigate('/'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
           className="flex flex-col items-center p-2 text-gray-700 hover:text-blue-600 transition-colors flex-1"
         >
           <div className="p-1.5 bg-white/50 rounded-xl mb-1 shadow-sm border border-white/60">
@@ -585,8 +569,8 @@ function Navbar() {
           </div>
           <span className="text-[10px] font-bold">Home</span>
         </button>
-        <button 
-          onClick={() => navigate('/cart')} 
+        <button
+          onClick={() => navigate('/cart')}
           className="flex flex-col items-center p-2 text-gray-700 hover:text-blue-600 transition-colors flex-1 relative"
         >
           <div className="p-1.5 bg-white/50 rounded-xl mb-1 shadow-sm border border-white/60">
@@ -606,8 +590,8 @@ function Navbar() {
           </div>
           <span className="text-[10px] font-bold">Upload</span>
         </button>
-        <button 
-          onClick={() => setIsMobileMenuOpen(true)} 
+        <button
+          onClick={() => setIsMobileMenuOpen(true)}
           className="flex flex-col items-center p-2 text-gray-700 hover:text-blue-600 transition-colors flex-1"
         >
           <div className="p-1.5 bg-blue-600 text-white rounded-xl mb-1 shadow-md border border-blue-500/50">

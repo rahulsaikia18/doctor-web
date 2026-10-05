@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+﻿const mongoose = require('mongoose');
 
 const testimonialSchema = new mongoose.Schema({
   name: {
@@ -47,7 +47,6 @@ const testimonialSchema = new mongoose.Schema({
   timestamps: true
 });
 
-// Create index for better performance
 testimonialSchema.index({ isActive: 1, rating: -1, createdAt: -1 });
 testimonialSchema.index({ name: 'text', comment: 'text', designation: 'text' });
 

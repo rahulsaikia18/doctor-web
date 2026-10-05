@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   User,
   Phone,
@@ -20,9 +20,9 @@ function Profile() {
   const { token } = useSelector((state) => state.auth);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  // Raw user data from API
+
   const [rawUser, setRawUser] = useState(null);
-  // Display-friendly user data
+
   const [displayUser, setDisplayUser] = useState({
     name: '',
     email: '',
@@ -31,11 +31,10 @@ function Profile() {
     dateOfBirth: '',
     gender: ''
   });
-  // Data for editing (a copy of rawUser with defaults)
+
   const [editData, setEditData] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
 
-  // Fetch profile on mount
   useEffect(() => {
     fetchProfile();
   }, []);
@@ -49,13 +48,11 @@ function Profile() {
       const { user } = response.data;
       setRawUser(user);
 
-      // Format address
       const primaryAddress = user.addresses?.find(addr => addr.isDefault) || user.addresses?.[0];
       const addressString = primaryAddress
         ? `${primaryAddress.addressLine1}, ${primaryAddress.city}, ${primaryAddress.state} - ${primaryAddress.pincode}`
         : 'No address added';
 
-      // Set display values (user-friendly formatting)
       setDisplayUser({
         name: user.fullName || user.phoneNumber,
         email: user.email || '',
@@ -76,19 +73,17 @@ function Profile() {
     }
   };
 
-  // Start editing: copy raw data into editData (with defaults)
   const handleEditClick = () => {
     if (!rawUser) return;
     setEditData({
       fullName: rawUser.fullName || rawUser.phoneNumber || '',
       email: rawUser.email || '',
       dateOfBirth: rawUser.dateOfBirth ? rawUser.dateOfBirth.split('T')[0] : '',
-      gender: rawUser.gender || 'male' // default to male if not set
+      gender: rawUser.gender || 'male'
     });
     setIsEditing(true);
   };
 
-  // Handle input changes in edit mode
   const handleInputChange = (field, value) => {
     setEditData(prev => ({
       ...prev,
@@ -96,14 +91,13 @@ function Profile() {
     }));
   };
 
-  // Save changes
   const handleSaveClick = async () => {
-    // Build payload only with fields that have changed (optional, but we send all)
+
     const payload = {
       fullName: editData.fullName,
       email: editData.email,
       dateOfBirth: editData.dateOfBirth,
-      gender: editData.gender.toLowerCase() // ensure lowercase
+      gender: editData.gender.toLowerCase()
     };
 
     try {
@@ -111,7 +105,7 @@ function Profile() {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success('Profile updated successfully!');
-      // Refresh profile to get latest data
+
       await fetchProfile();
       setIsEditing(false);
     } catch (err) {
@@ -149,17 +143,17 @@ function Profile() {
 
   return (
     <div className="p-4 lg:p-6">
-      {/* Page Header */}
+
       <div className="mb-8">
         <h1 className="text-2xl lg:text-3xl font-bold text-gray-800">Profile</h1>
         <p className="text-gray-600 mt-2">Manage your personal information</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left Column - User Avatar & Basic Info */}
+
         <div className="lg:col-span-1">
           <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-200">
-            {/* User Avatar */}
+
             <div className="flex flex-col items-center mb-6">
               <div className="w-32 h-32 rounded-full bg-gradient-to-r from-blue-600 to-blue-400 flex items-center justify-center mb-4">
                 <User size={48} className="text-white" />
@@ -180,7 +174,6 @@ function Profile() {
               </div>
             </div>
 
-            {/* Edit Profile Button */}
             <div className="mb-6">
               {!isEditing ? (
                 <button
@@ -210,7 +203,6 @@ function Profile() {
               )}
             </div>
 
-            {/* Account Status */}
             <div className="bg-blue-50 rounded-lg p-4">
               <div className="flex items-center mb-2">
                 <CheckCircle size={20} className="text-blue-600 mr-2" />
@@ -222,19 +214,17 @@ function Profile() {
           </div>
         </div>
 
-        {/* Right Column - User Details */}
         <div className="lg:col-span-2">
           <div className="bg-white rounded-xl shadow-lg border border-gray-200">
-            {/* Header */}
+
             <div className="border-b border-gray-200 p-6">
               <h2 className="text-xl font-bold text-gray-800">Personal Information</h2>
               <p className="text-gray-600 text-sm mt-1">Update your personal details</p>
             </div>
 
-            {/* User Details Form */}
             <div className="p-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Phone Number - Read Only */}
+
                 <div className="space-y-2">
                   <label className="flex items-center text-sm font-medium text-gray-700">
                     <Phone size={16} className="mr-2" />
@@ -245,7 +235,6 @@ function Profile() {
                   </div>
                 </div>
 
-                {/* Email Address */}
                 <div className="space-y-2">
                   <label className="flex items-center text-sm font-medium text-gray-700">
                     <Mail size={16} className="mr-2" />
@@ -266,7 +255,6 @@ function Profile() {
                   )}
                 </div>
 
-                {/* Address - Display only (no edit) */}
                 <div className="md:col-span-2 space-y-2">
                   <label className="flex items-center text-sm font-medium text-gray-700">
                     <MapPin size={16} className="mr-2" />
@@ -277,7 +265,6 @@ function Profile() {
                   </div>
                 </div>
 
-                {/* Date of Birth */}
                 <div className="space-y-2">
                   <label className="flex items-center text-sm font-medium text-gray-700">
                     <Calendar size={16} className="mr-2" />
@@ -297,7 +284,6 @@ function Profile() {
                   )}
                 </div>
 
-                {/* Gender */}
                 <div className="space-y-2">
                   <label className="flex items-center text-sm font-medium text-gray-700">
                     <User size={16} className="mr-2" />
@@ -321,7 +307,6 @@ function Profile() {
                 </div>
               </div>
 
-              {/* Additional Info (Read-only) */}
               <div className="mt-8 pt-6 border-t border-gray-200">
                 <h3 className="text-lg font-semibold text-gray-800 mb-4">Additional Information</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -1,15 +1,13 @@
-const Booking = require('../models/booking.model');
+﻿const Booking = require('../models/booking.model');
 const Package = require('../models/package.model');
 const User = require('../models/user.model');
 const razorpayService = require('../services/razorpay.service');
 
-// Initiate booking – create pending booking & get Razorpay order
 exports.initiateBooking = async (req, res) => {
   try {
     const { packageId, memberId, addressId, slotDate, slotTime } = req.body;
     const userId = req.user.id;
 
-    // Fetch package, user, member, address
     const pkg = await Package.findById(packageId);
     if (!pkg) return res.status(404).json({ success: false, message: 'Package not found' });
 
@@ -21,7 +19,6 @@ exports.initiateBooking = async (req, res) => {
     const amount = pkg.discountedPrice || pkg.price;
     const internalOrderId = `BOOK_${Date.now()}_${userId.slice(-4)}`;
 
-    // Create Razorpay order
     const razorpayOrder = await razorpayService.createOrder({
       amount,
       currency: 'INR',
@@ -34,7 +31,6 @@ exports.initiateBooking = async (req, res) => {
       }
     });
 
-    // Save booking
     const booking = new Booking({
       user: userId,
       package: packageId,
@@ -52,7 +48,7 @@ exports.initiateBooking = async (req, res) => {
       order: {
         orderId: internalOrderId,
         razorpayOrderId: razorpayOrder.id,
-        amount: razorpayOrder.amount,   // in paise
+        amount: razorpayOrder.amount,
         currency: razorpayOrder.currency,
         keyId: process.env.RAZORPAY_KEY_ID,
         prefill: {
@@ -68,12 +64,10 @@ exports.initiateBooking = async (req, res) => {
   }
 };
 
-// Confirm booking after successful payment (signature verified on frontend via Razorpay callback)
 exports.confirmBooking = async (req, res) => {
   try {
     const { orderId, razorpayOrderId, razorpayPaymentId, razorpaySignature } = req.body;
 
-    // Verify signature
     if (razorpayOrderId && razorpayPaymentId && razorpaySignature) {
       const isValid = razorpayService.verifySignature(razorpayOrderId, razorpayPaymentId, razorpaySignature);
       if (!isValid) {
@@ -100,10 +94,9 @@ exports.confirmBooking = async (req, res) => {
   }
 };
 
-// Get available slots (mock implementation)
 exports.getAvailableSlots = async (req, res) => {
   const { date } = req.query;
-  // In real app, query database for slots already booked
+
   const slots = [
     '09:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
     '02:00 PM', '03:00 PM', '04:00 PM', '05:00 PM'

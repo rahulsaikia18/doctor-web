@@ -1,4 +1,4 @@
-// src/pages/admin/TimeManagement.jsx
+﻿
 import React, { useState, useEffect, useMemo } from 'react';
 import { toast } from 'react-hot-toast';
 import {
@@ -34,19 +34,16 @@ const TimeManagement = () => {
   const [showEditModal, setShowEditModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [timeSlotToDelete, setTimeSlotToDelete] = useState(null);
-  
-  // Filters
+
   const [searchDate, setSearchDate] = useState('');
   const [slotTypeFilter, setSlotTypeFilter] = useState('all');
   const [availabilityFilter, setAvailabilityFilter] = useState('all');
-  
-  // Pagination
+
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalTimeSlots, setTotalTimeSlots] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(15);
-  
-  // Sorting
+
   const [sortField, setSortField] = useState('date');
   const [SortOrder, setSortOrder] = useState('asc');
 
@@ -57,8 +54,6 @@ const TimeManagement = () => {
   useEffect(() => {
     filterTimeSlots();
   }, [searchDate, slotTypeFilter, availabilityFilter, timeSlots]);
-
-  // ==================== API FUNCTIONS ====================
 
   const fetchTimeSlots = async () => {
     try {
@@ -72,7 +67,7 @@ const TimeManagement = () => {
           order: SortOrder
         }
       });
-      
+
       if (response.data.success) {
         setTimeSlots(response.data.timeSlots || []);
         setFilteredTimeSlots(response.data.timeSlots || []);
@@ -136,33 +131,28 @@ const TimeManagement = () => {
     }
   };
 
-  // ==================== UTILITY FUNCTIONS ====================
-
   const filterTimeSlots = () => {
     let filtered = [...timeSlots];
-    
-    // Date filter
+
     if (searchDate) {
       const searchDateObj = new Date(searchDate);
-      filtered = filtered.filter(slot => 
+      filtered = filtered.filter(slot =>
         new Date(slot.date).toDateString() === searchDateObj.toDateString()
       );
     }
-    
-    // Slot type filter
+
     if (slotTypeFilter !== 'all') {
-      filtered = filtered.filter(slot => 
+      filtered = filtered.filter(slot =>
         slot.slotType === slotTypeFilter
       );
     }
-    
-    // Availability filter
+
     if (availabilityFilter !== 'all') {
-      filtered = filtered.filter(slot => 
+      filtered = filtered.filter(slot =>
         availabilityFilter === 'available' ? slot.isAvailable : !slot.isAvailable
       );
     }
-    
+
     setFilteredTimeSlots(filtered);
   };
 
@@ -190,11 +180,11 @@ const TimeManagement = () => {
     try {
       const timeSlot = timeSlots.find(s => s._id === timeSlotId);
       if (!timeSlot) return;
-      
+
       const response = await api.put(`/admin/timeslots/${timeSlotId}`, {
         isAvailable: !timeSlot.isAvailable
       });
-      
+
       if (response.data.success) {
         toast.success('Time slot availability updated');
         fetchTimeSlots();
@@ -223,8 +213,8 @@ const TimeManagement = () => {
   };
 
   const getStatusColor = (isAvailable) => {
-    return isAvailable 
-      ? 'bg-green-100 text-green-800' 
+    return isAvailable
+      ? 'bg-green-100 text-green-800'
       : 'bg-red-100 text-red-800';
   };
 
@@ -237,8 +227,6 @@ const TimeManagement = () => {
     };
     return colors[slotType] || 'bg-gray-100 text-gray-800';
   };
-
-  // ==================== COMPUTED VALUES ====================
 
   const slotTypeOptions = ['morning', 'afternoon', 'evening', 'night'];
 
@@ -266,7 +254,7 @@ const TimeManagement = () => {
     },
     {
       title: 'Avg. Bookings per Slot',
-      value: timeSlots.length > 0 
+      value: timeSlots.length > 0
         ? (timeSlots.reduce((total, slot) => total + (slot.bookings || 0), 0) / timeSlots.length).toFixed(1)
         : '0',
       icon: UsersIcon,
@@ -274,8 +262,6 @@ const TimeManagement = () => {
       description: 'Average bookings'
     }
   ], [timeSlots, totalTimeSlots]);
-
-  // ==================== RENDER FUNCTIONS ====================
 
   const renderTableRow = (slot) => (
     <tr key={slot._id} className="hover:bg-gray-50 transition-colors">
@@ -305,10 +291,10 @@ const TimeManagement = () => {
           {slot.bookings || 0} / {slot.maxBookings || 10}
         </div>
         <div className="w-full bg-gray-200 rounded-full h-2">
-          <div 
+          <div
             className="bg-blue-600 h-2 rounded-full"
-            style={{ 
-              width: `${Math.min((slot.bookings || 0) / (slot.maxBookings || 10) * 100, 100)}%` 
+            style={{
+              width: `${Math.min((slot.bookings || 0) / (slot.maxBookings || 10) * 100, 100)}%`
             }}
           ></div>
         </div>
@@ -323,7 +309,7 @@ const TimeManagement = () => {
           <button
             onClick={() => toggleAvailability(slot._id)}
             className={`p-1 rounded ${
-              slot.isAvailable 
+              slot.isAvailable
                 ? 'text-red-600 hover:text-red-900 hover:bg-red-50'
                 : 'text-green-600 hover:text-green-900 hover:bg-green-50'
             } transition-colors`}
@@ -364,8 +350,6 @@ const TimeManagement = () => {
     </tr>
   );
 
-  // ==================== LOADING STATE ====================
-
   if (loading && !timeSlots.length) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -374,25 +358,23 @@ const TimeManagement = () => {
     );
   }
 
-  // ==================== MAIN RENDER ====================
-
   return (
     <div className="space-y-6">
-      {/* Header */}
+
       <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Time Slot Management</h1>
           <p className="text-gray-600">Manage appointment time slots</p>
         </div>
         <div className="flex space-x-3 mt-4 md:mt-0">
-          <button 
+          <button
             onClick={() => setShowAddModal(true)}
             className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium flex items-center space-x-2 transition-colors"
           >
             <PlusIcon className="h-5 w-5" />
             <span>Add Time Slot</span>
           </button>
-          <button 
+          <button
             onClick={fetchTimeSlots}
             disabled={loading}
             className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center space-x-2 transition-colors disabled:opacity-50"
@@ -403,17 +385,15 @@ const TimeManagement = () => {
         </div>
       </div>
 
-      {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {statCards.map((stat, index) => (
           <StatCard key={index} {...stat} />
         ))}
       </div>
 
-      {/* Filters and Search */}
       <div className="bg-white rounded-xl p-6 border border-gray-200">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          {/* Date Search */}
+
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Search by Date
@@ -426,7 +406,6 @@ const TimeManagement = () => {
             />
           </div>
 
-          {/* Slot Type Filter */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Slot Type
@@ -445,7 +424,6 @@ const TimeManagement = () => {
             </select>
           </div>
 
-          {/* Availability Filter */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Availability
@@ -461,7 +439,6 @@ const TimeManagement = () => {
             </select>
           </div>
 
-          {/* Sort Options */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Sort By
@@ -483,60 +460,59 @@ const TimeManagement = () => {
         </div>
       </div>
 
-      {/* Time Slots Table */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <button 
+                  <button
                     onClick={() => handleSort('date')}
                     className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Date</span>
                     {sortField === 'date' && (
-                      SortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
+                      SortOrder === 'asc' ?
+                      <ChevronUpIcon className="h-4 w-4" /> :
                       <ChevronDownIcon className="h-4 w-4" />
                     )}
                   </button>
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <button 
+                  <button
                     onClick={() => handleSort('slotType')}
                     className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Slot Type</span>
                     {sortField === 'slotType' && (
-                      SortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
+                      SortOrder === 'asc' ?
+                      <ChevronUpIcon className="h-4 w-4" /> :
                       <ChevronDownIcon className="h-4 w-4" />
                     )}
                   </button>
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <button 
+                  <button
                     onClick={() => handleSort('startTime')}
                     className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Time Range</span>
                     {sortField === 'startTime' && (
-                      SortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
+                      SortOrder === 'asc' ?
+                      <ChevronUpIcon className="h-4 w-4" /> :
                       <ChevronDownIcon className="h-4 w-4" />
                     )}
                   </button>
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <button 
+                  <button
                     onClick={() => handleSort('bookings')}
                     className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Bookings</span>
                     {sortField === 'bookings' && (
-                      SortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
+                      SortOrder === 'asc' ?
+                      <ChevronUpIcon className="h-4 w-4" /> :
                       <ChevronDownIcon className="h-4 w-4" />
                     )}
                   </button>
@@ -567,7 +543,6 @@ const TimeManagement = () => {
           </table>
         </div>
 
-        {/* Pagination */}
         {totalPages > 1 && (
           <div className="px-6 py-4 border-t border-gray-200">
             <div className="flex items-center justify-between">
@@ -600,7 +575,6 @@ const TimeManagement = () => {
         )}
       </div>
 
-      {/* Add Time Slot Modal */}
       <TimeSlotFormModal
         isOpen={showAddModal}
         onClose={() => setShowAddModal(false)}
@@ -608,7 +582,6 @@ const TimeManagement = () => {
         mode="add"
       />
 
-      {/* Edit Time Slot Modal */}
       <TimeSlotFormModal
         isOpen={showEditModal}
         onClose={() => setShowEditModal(false)}
@@ -617,7 +590,6 @@ const TimeManagement = () => {
         mode="edit"
       />
 
-      {/* Delete Confirmation Modal */}
       <ConfirmModal
         isOpen={showDeleteModal}
         onClose={() => {

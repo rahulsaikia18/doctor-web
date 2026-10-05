@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   ClipboardList, Search, ChevronDown, ChevronUp, Package,
   FlaskConical, Stethoscope, Calendar, MapPin, CreditCard,
@@ -10,7 +10,6 @@ import { useNavigate } from 'react-router-dom';
 import userApi from '../services/userApi';
 import toast from 'react-hot-toast';
 
-/* ─── Helpers ─────────────────────────────────────────── */
 const statusConfig = {
   pending:    { label: 'Pending',    icon: Clock,        color: 'text-amber-600',  bg: 'bg-amber-50  border-amber-200' },
   confirmed:  { label: 'Confirmed',  icon: CheckCircle,  color: 'text-blue-600',   bg: 'bg-blue-50   border-blue-200'  },
@@ -48,7 +47,6 @@ function formatPrice(amount) {
   return '₹' + Number(amount).toLocaleString('en-IN');
 }
 
-/* ─── Order Card ─────────────────────────────────────── */
 function OrderCard({ order }) {
   const [expanded, setExpanded] = useState(false);
 
@@ -58,7 +56,7 @@ function OrderCard({ order }) {
 
   return (
     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden">
-      {/* Header row */}
+
       <div
         className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 cursor-pointer select-none"
         onClick={() => setExpanded(v => !v)}
@@ -85,7 +83,6 @@ function OrderCard({ order }) {
         </div>
       </div>
 
-      {/* Items preview (always visible) */}
       <div className="px-5 pb-4 border-t border-gray-50">
         <div className="flex flex-wrap gap-2 mt-3">
           {(order.items || []).slice(0, 3).map((item, i) => {
@@ -106,11 +103,10 @@ function OrderCard({ order }) {
         </div>
       </div>
 
-      {/* Expanded details */}
       {expanded && (
         <div className="border-t border-gray-100 bg-gray-50/50">
           <div className="p-5 space-y-5">
-            {/* All items */}
+
             <div>
               <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Order Items</p>
               <div className="space-y-2">
@@ -135,7 +131,6 @@ function OrderCard({ order }) {
               </div>
             </div>
 
-            {/* Price breakdown */}
             <div className="bg-white rounded-xl border border-gray-100 p-4">
               <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Price Breakdown</p>
               <div className="space-y-2 text-sm">
@@ -156,7 +151,6 @@ function OrderCard({ order }) {
               </div>
             </div>
 
-            {/* Schedule & Address */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {order.schedule && (
                 <div className="bg-white rounded-xl border border-gray-100 p-4">
@@ -201,7 +195,6 @@ function OrderCard({ order }) {
               )}
             </div>
 
-            {/* Customer info */}
             {order.customerInfo && (
               <div className="bg-white rounded-xl border border-gray-100 p-4">
                 <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Customer Details</p>
@@ -222,7 +215,6 @@ function OrderCard({ order }) {
               </div>
             )}
 
-            {/* Payment info */}
             <div className="bg-white rounded-xl border border-gray-100 p-4">
               <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Payment</p>
               <div className="flex flex-wrap gap-4 text-sm text-gray-700">
@@ -245,7 +237,6 @@ function OrderCard({ order }) {
   );
 }
 
-/* ─── Main Page ──────────────────────────────────────── */
 export default function Orders() {
   const navigate = useNavigate();
   const [orders, setOrders] = useState([]);
@@ -285,7 +276,7 @@ export default function Orders() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
+
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-gray-900 flex items-center gap-2">
@@ -304,9 +295,8 @@ export default function Orders() {
         </button>
       </div>
 
-      {/* Filters */}
       <div className="flex flex-wrap gap-3">
-        {/* Search */}
+
         <div className="relative flex-1 min-w-[200px]">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
           <input
@@ -318,7 +308,6 @@ export default function Orders() {
           />
         </div>
 
-        {/* Status filter */}
         <div className="flex flex-wrap gap-2">
           {['all', 'pending', 'confirmed', 'processing', 'completed', 'cancelled'].map(s => (
             <button
@@ -336,7 +325,6 @@ export default function Orders() {
         </div>
       </div>
 
-      {/* Content */}
       {loading ? (
         <div className="flex flex-col items-center justify-center py-20 text-gray-400">
           <Loader2 size={40} className="animate-spin mb-4 text-blue-500" />

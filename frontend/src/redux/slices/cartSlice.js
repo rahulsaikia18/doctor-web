@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+﻿import { createSlice } from '@reduxjs/toolkit';
 
 const loadCartState = () => {
   try {
@@ -17,7 +17,7 @@ const saveCartState = (state) => {
     const serializedState = JSON.stringify(state);
     localStorage.setItem('cart', serializedState);
   } catch (err) {
-    // Ignore write errors
+
   }
 };
 
@@ -37,13 +37,13 @@ export const cartSlice = createSlice({
     addToCart: (state, action) => {
       const { id, type, name, price, image } = action.payload;
       const existingItem = state.items.find((item) => item.id === id && item.type === type);
-      
+
       if (existingItem) {
         existingItem.quantity += 1;
       } else {
         state.items.push({ id, type, name, price, image, quantity: 1 });
       }
-      
+
       state.total = calculateTotal(state.items);
       saveCartState(state);
     },
@@ -56,11 +56,11 @@ export const cartSlice = createSlice({
     updateQuantity: (state, action) => {
       const { id, type, quantity } = action.payload;
       const existingItem = state.items.find((item) => item.id === id && item.type === type);
-      
+
       if (existingItem && quantity > 0) {
         existingItem.quantity = quantity;
       }
-      
+
       state.total = calculateTotal(state.items);
       saveCartState(state);
     },

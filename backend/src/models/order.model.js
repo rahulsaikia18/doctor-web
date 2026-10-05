@@ -1,4 +1,4 @@
-// src/models/order.model.js
+﻿
 const mongoose = require('mongoose');
 
 const orderSchema = new mongoose.Schema({
@@ -109,7 +109,6 @@ const orderSchema = new mongoose.Schema({
   timestamps: true
 });
 
-// Generate order ID
 orderSchema.pre('save', async function(next) {
   if (!this.orderId) {
     const date = new Date();

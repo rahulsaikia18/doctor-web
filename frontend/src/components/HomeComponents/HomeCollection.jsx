@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { MapPin, ShieldCheck, CheckCircle, Clock, Calendar, User, Phone, X } from 'lucide-react';
 import { useSelector, useDispatch } from 'react-redux';
 import axios from 'axios';
@@ -9,10 +9,9 @@ import { openAuthModal } from '../../redux/slices/authSlice';
 function HomeCollection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const dispatch = useDispatch();
-  
+
   const { token, isAuthenticated, user } = useSelector((state) => state.auth);
 
-  // Booking Form State
   const [formData, setFormData] = useState({
     name: '',
     mobile: '',
@@ -100,7 +99,7 @@ function HomeCollection() {
     <section className="py-16 bg-blue-50/50">
       <div className="container mx-auto px-4 max-w-5xl">
         <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-blue-100 flex flex-col md:flex-row items-center justify-between gap-12">
-          
+
           <div className="flex-1">
             <h2 className="text-3xl md:text-5xl font-extrabold text-[#0B1528] mb-4">
               Home Collection Services
@@ -108,7 +107,7 @@ function HomeCollection() {
             <p className="text-[#4A5568] text-lg md:text-xl leading-relaxed mb-8 max-w-2xl">
               Get your tests done from the comfort of your home. Our trained phlebotomists will visit you at your preferred time across all major cities in India.
             </p>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-8 mb-10">
               <div className="flex items-start gap-4">
                 <div className="mt-1">
@@ -136,7 +135,7 @@ function HomeCollection() {
               </div>
             </div>
 
-            <button 
+            <button
               onClick={handleBookClick}
               className="bg-[#0B1528] hover:bg-blue-900 text-white font-semibold text-lg py-4 px-10 rounded-xl transition-all shadow-md hover:shadow-xl transform hover:-translate-y-1"
             >
@@ -146,16 +145,15 @@ function HomeCollection() {
         </div>
       </div>
 
-      {/* Glassmorphism Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div 
-            className="absolute inset-0 bg-gray-900/40 backdrop-blur-md transition-opacity" 
+          <div
+            className="absolute inset-0 bg-gray-900/40 backdrop-blur-md transition-opacity"
             onClick={() => setIsModalOpen(false)}
           ></div>
-          
+
           <div className="relative w-full max-w-md bg-white/90 backdrop-blur-2xl rounded-3xl shadow-[0_8px_40px_rgba(0,0,0,0.12)] border border-white p-6 md:p-8 animate-in fade-in zoom-in duration-300">
-            <button 
+            <button
               onClick={() => setIsModalOpen(false)}
               className="absolute top-4 right-4 p-2 text-gray-500 hover:text-gray-800 hover:bg-gray-100 rounded-full transition-colors"
             >
@@ -172,7 +170,7 @@ function HomeCollection() {
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  {/* Name Field */}
+
                   <div>
                     <label className="block text-xs font-bold text-gray-700 mb-1.5 uppercase tracking-wide">
                       Full Name *
@@ -193,7 +191,6 @@ function HomeCollection() {
                     {errors.name && <p className="mt-1.5 text-xs font-semibold text-red-500">{errors.name}</p>}
                   </div>
 
-                  {/* Mobile Field */}
                   <div>
                     <label className="block text-xs font-bold text-gray-700 mb-1.5 uppercase tracking-wide">
                       Mobile Number *
@@ -215,7 +212,6 @@ function HomeCollection() {
                     {errors.mobile && <p className="mt-1.5 text-xs font-semibold text-red-500">{errors.mobile}</p>}
                   </div>
 
-                  {/* City Field */}
                   <div>
                     <label className="block text-xs font-bold text-gray-700 mb-1.5 uppercase tracking-wide">
                       City *
@@ -240,7 +236,6 @@ function HomeCollection() {
                     {errors.city && <p className="mt-1.5 text-xs font-semibold text-red-500">{errors.city}</p>}
                   </div>
 
-                  {/* Authorization Checkbox */}
                   <div className="pt-2">
                     <div className={`p-3 rounded-xl border ${
                       errors.authorize ? 'border-red-300 bg-red-50' : 'border-gray-200 bg-gray-50/50'
@@ -256,8 +251,8 @@ function HomeCollection() {
                           />
                           <div
                             className={`w-4 h-4 rounded-md border flex items-center justify-center transition-all ${
-                              formData.authorize 
-                                ? 'bg-blue-600 border-blue-600 shadow-sm' 
+                              formData.authorize
+                                ? 'bg-blue-600 border-blue-600 shadow-sm'
                                 : 'border-gray-300 group-hover:border-blue-400 bg-white'
                             }`}
                           >
@@ -272,7 +267,6 @@ function HomeCollection() {
                     {errors.authorize && <p className="mt-1.5 text-xs font-semibold text-red-500">{errors.authorize}</p>}
                   </div>
 
-                  {/* Submit Button */}
                   <div className="pt-4">
                     <button
                       type="submit"

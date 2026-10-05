@@ -1,4 +1,4 @@
-// src/components/admin/ReportUploadModal.jsx
+﻿
 import React, { useState } from 'react';
 import { XMarkIcon, CloudArrowUpIcon, DocumentTextIcon } from '@heroicons/react/24/outline';
 import api from '../../services/api';
@@ -10,7 +10,7 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
     description: '',
     phoneNumber: ''
   });
-  
+
   const [file, setFile] = useState(null);
   const [fileName, setFileName] = useState('');
   const [loading, setLoading] = useState(false);
@@ -35,13 +35,12 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
   const handleFileChange = (e) => {
     const selectedFile = e.target.files[0];
     if (selectedFile) {
-      // Validate file size (max 10MB)
+
       if (selectedFile.size > 10 * 1024 * 1024) {
         alert('File size should be less than 10MB');
         return;
       }
-      
-      // Validate file type
+
       const allowedTypes = [
         'application/pdf',
         'image/jpeg',
@@ -52,12 +51,12 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
         'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
         'text/plain'
       ];
-      
+
       if (!allowedTypes.includes(selectedFile.type)) {
         alert('Please upload a valid file (PDF, Image, Word, or Text)');
         return;
       }
-      
+
       setFile(selectedFile);
       setFileName(selectedFile.name);
     }
@@ -65,13 +64,12 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    // Validation
+
     if (!formData.phoneNumber.trim()) {
       alert('Phone Number is required');
       return;
     }
-    
+
     if (!file) {
       alert('Please select a file to upload');
       return;
@@ -118,7 +116,7 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Phone Number */}
+
             <div>
               <label className="block text-sm font-medium text-gray-700  mb-2">
                 Phone Number * (Auto-fills Order ID & Sends WhatsApp)
@@ -135,7 +133,6 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
               />
             </div>
 
-            {/* Order ID */}
             <div>
               <label className="block text-sm font-medium text-gray-700  mb-2">
                 Order ID (Optional)
@@ -151,7 +148,6 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
               />
             </div>
 
-            {/* Report Title */}
             <div>
               <label className="block text-sm font-medium text-gray-700  mb-2">
                 Report Title (Optional)
@@ -166,7 +162,6 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
               />
             </div>
 
-            {/* Description */}
             <div>
               <label className="block text-sm font-medium text-gray-700  mb-2">
                 Description (Optional)
@@ -181,12 +176,11 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
               />
             </div>
 
-            {/* File Upload */}
             <div>
               <label className="block text-sm font-medium text-gray-700  mb-2">
                 Report File *
               </label>
-              
+
               <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300  border-dashed rounded-lg hover:border-gray-400  transition-colors">
                 <div className="space-y-1 text-center">
                   {file ? (
@@ -239,7 +233,6 @@ const ReportUploadModal = ({ isOpen, onClose, onSubmit }) => {
               </div>
             </div>
 
-            {/* Accepted Formats Info */}
             <div className="bg-blue-50 /20 p-4 rounded-lg">
               <h4 className="text-sm font-medium text-blue-700  mb-2">Accepted Formats:</h4>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">

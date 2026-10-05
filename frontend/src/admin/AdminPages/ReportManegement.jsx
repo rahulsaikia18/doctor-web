@@ -1,4 +1,4 @@
-// src/pages/admin/ReportManagement.jsx
+﻿
 import React, { useState, useEffect, useMemo } from 'react';
 import { toast } from 'react-hot-toast';
 import {
@@ -34,19 +34,16 @@ const ReportManagement = () => {
   const [showUploadModal, setShowUploadModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [reportToDelete, setReportToDelete] = useState(null);
-  
-  // Filters
+
   const [searchTerm, setSearchTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
   const [dateFilter, setDateFilter] = useState('all');
-  
-  // Pagination
+
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalReports, setTotalReports] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(15);
-  
-  // Sorting
+
   const [sortField, setSortField] = useState('uploadedAt');
   const [SortOrder, setSortOrder] = useState('desc');
 
@@ -58,8 +55,6 @@ const ReportManagement = () => {
     filterReports();
   }, [searchTerm, typeFilter, dateFilter, reports]);
 
-  // ==================== API FUNCTIONS ====================
-
   const fetchReports = async () => {
     try {
       setLoading(true);
@@ -69,7 +64,7 @@ const ReportManagement = () => {
           limit: itemsPerPage
         }
       });
-      
+
       if (response.data.success) {
         const allReports = response.data.reports || [];
         setReports(allReports);
@@ -95,13 +90,13 @@ const ReportManagement = () => {
       formDataToSend.append('description', formData.description);
       if (formData.phoneNumber) formDataToSend.append('phoneNumber', formData.phoneNumber);
       formDataToSend.append('report', file);
-      
+
       const response = await api.post('/admin/reports/upload', formDataToSend, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
       });
-      
+
       if (response.data.success) {
         toast.success('Report uploaded successfully');
         setShowUploadModal(false);
@@ -120,7 +115,7 @@ const ReportManagement = () => {
       const response = await fetch(`${AppUrl}${reportUrl}`);
       if (!response.ok) throw new Error('Network response was not ok');
       const blob = await response.blob();
-      
+
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
@@ -140,7 +135,7 @@ const ReportManagement = () => {
       toast.error('Invalid report data for deletion');
       return;
     }
-    
+
     try {
       const response = await api.delete(`/admin/reports/${reportToDelete.orderId}/${reportToDelete._id}`);
       if (response.data.success) {
@@ -155,12 +150,9 @@ const ReportManagement = () => {
     }
   };
 
-  // ==================== UTILITY FUNCTIONS ====================
-
   const filterReports = () => {
     let filtered = [...reports];
-    
-    // Search filter
+
     if (searchTerm) {
       filtered = filtered.filter(report =>
         report.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -168,8 +160,7 @@ const ReportManagement = () => {
         report.patientName?.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
-    
-    // Type filter (based on file extension)
+
     if (typeFilter !== 'all') {
       filtered = filtered.filter(report => {
         const extension = report.fileUrl?.split('.').pop().toLowerCase();
@@ -181,35 +172,34 @@ const ReportManagement = () => {
         }
       });
     }
-    
-    // Date filter
+
     if (dateFilter !== 'all') {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      
+
       switch(dateFilter) {
         case 'today':
-          filtered = filtered.filter(report => 
+          filtered = filtered.filter(report =>
             new Date(report.uploadedAt) >= today
           );
           break;
         case 'week':
           const weekAgo = new Date();
           weekAgo.setDate(weekAgo.getDate() - 7);
-          filtered = filtered.filter(report => 
+          filtered = filtered.filter(report =>
             new Date(report.uploadedAt) >= weekAgo
           );
           break;
         case 'month':
           const monthAgo = new Date();
           monthAgo.setMonth(monthAgo.getMonth() - 1);
-          filtered = filtered.filter(report => 
+          filtered = filtered.filter(report =>
             new Date(report.uploadedAt) >= monthAgo
           );
           break;
       }
     }
-    
+
     setFilteredReports(filtered);
   };
 
@@ -248,8 +238,6 @@ const ReportManagement = () => {
     return 'bg-gray-100 text-gray-800';
   };
 
-  // ==================== COMPUTED VALUES ====================
-
   const statCards = useMemo(() => [
     {
       title: 'Total Reports',
@@ -260,7 +248,7 @@ const ReportManagement = () => {
     },
     {
       title: 'Reports Today',
-      value: reports.filter(r => 
+      value: reports.filter(r =>
         new Date(r.uploadedAt).toDateString() === new Date().toDateString()
       ).length,
       icon: ClockIcon,
@@ -276,7 +264,7 @@ const ReportManagement = () => {
     },
     {
       title: 'Image Reports',
-      value: reports.filter(r => 
+      value: reports.filter(r =>
         r.fileUrl?.match(/\.(jpg|jpeg|png|gif)$/i)
       ).length,
       icon: DocumentArrowUpIcon,
@@ -284,8 +272,6 @@ const ReportManagement = () => {
       description: 'Image format'
     }
   ], [reports, totalReports]);
-
-  // ==================== RENDER FUNCTIONS ====================
 
   const renderTableRow = (report) => (
     <tr key={report._id || report.fileUrl} className="hover:bg-gray-50 transition-colors">
@@ -378,8 +364,6 @@ const ReportManagement = () => {
     </tr>
   );
 
-  // ==================== LOADING STATE ====================
-
   if (loading && !reports.length) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -388,25 +372,23 @@ const ReportManagement = () => {
     );
   }
 
-  // ==================== MAIN RENDER ====================
-
   return (
     <div className="space-y-6">
-      {/* Header */}
+
       <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Report Management</h1>
           <p className="text-gray-600">Manage and view all medical reports</p>
         </div>
         <div className="flex space-x-3 mt-4 md:mt-0">
-          <button 
+          <button
             onClick={() => setShowUploadModal(true)}
             className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium flex items-center space-x-2 transition-colors"
           >
             <DocumentArrowUpIcon className="h-5 w-5" />
             <span>Upload Report</span>
           </button>
-          <button 
+          <button
             onClick={fetchReports}
             disabled={loading}
             className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center space-x-2 transition-colors disabled:opacity-50"
@@ -417,17 +399,15 @@ const ReportManagement = () => {
         </div>
       </div>
 
-      {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {statCards.map((stat, index) => (
           <StatCard key={index} {...stat} />
         ))}
       </div>
 
-      {/* Filters and Search */}
       <div className="bg-white rounded-xl p-6 border border-gray-200">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Search */}
+
           <div className="relative">
             <MagnifyingGlassIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
             <input
@@ -439,7 +419,6 @@ const ReportManagement = () => {
             />
           </div>
 
-          {/* File Type Filter */}
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
@@ -451,7 +430,6 @@ const ReportManagement = () => {
             <option value="document">Documents Only</option>
           </select>
 
-          {/* Date Filter */}
           <select
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value)}
@@ -465,21 +443,20 @@ const ReportManagement = () => {
         </div>
       </div>
 
-      {/* Reports Table */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <button 
+                  <button
                     onClick={() => handleSort('title')}
                     className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Report Title</span>
                     {sortField === 'title' && (
-                      SortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
+                      SortOrder === 'asc' ?
+                      <ChevronUpIcon className="h-4 w-4" /> :
                       <ChevronDownIcon className="h-4 w-4" />
                     )}
                   </button>
@@ -494,14 +471,14 @@ const ReportManagement = () => {
                   File Type
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <button 
+                  <button
                     onClick={() => handleSort('uploadedAt')}
                     className="flex items-center space-x-1 hover:text-gray-700 transition-colors"
                   >
                     <span>Upload Date</span>
                     {sortField === 'uploadedAt' && (
-                      SortOrder === 'asc' ? 
-                      <ChevronUpIcon className="h-4 w-4" /> : 
+                      SortOrder === 'asc' ?
+                      <ChevronUpIcon className="h-4 w-4" /> :
                       <ChevronDownIcon className="h-4 w-4" />
                     )}
                   </button>
@@ -529,7 +506,6 @@ const ReportManagement = () => {
           </table>
         </div>
 
-        {/* Pagination */}
         {totalPages > 1 && (
           <div className="px-6 py-4 border-t border-gray-200">
             <div className="flex items-center justify-between">
@@ -562,14 +538,12 @@ const ReportManagement = () => {
         )}
       </div>
 
-      {/* Report Upload Modal */}
       <ReportUploadModal
         isOpen={showUploadModal}
         onClose={() => setShowUploadModal(false)}
         onSubmit={handleUploadReport}
       />
 
-      {/* Delete Confirmation Modal */}
       <ConfirmModal
         isOpen={showDeleteModal}
         onClose={() => {

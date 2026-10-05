@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import Layout from "../../Layout/Layout";
 import publicApi from "../../services/publicApi";
 import {
@@ -37,7 +37,6 @@ export default function Branches() {
     <Layout>
       <div className="min-h-screen bg-white">
 
-        {/* Hero */}
         <div className="bg-white pt-10 pb-16 border-b border-gray-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 className="text-4xl md:text-5xl font-extrabold text-[#00008B] mb-4">
@@ -46,7 +45,6 @@ export default function Branches() {
           </div>
         </div>
 
-        {/* Content */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
           {loading ? (
@@ -78,11 +76,11 @@ export default function Branches() {
                   key={branch._id}
                   className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col"
                 >
-                  {/* Color accent top bar */}
+
                   <div className="h-1.5 bg-gradient-to-r from-blue-500 to-indigo-500" />
 
                   <div className="p-6 flex flex-col flex-1">
-                    {/* Header */}
+
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-start gap-3">
                         <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center flex-shrink-0 border border-blue-100 group-hover:bg-blue-600 transition-colors">
@@ -101,7 +99,6 @@ export default function Branches() {
                       </span>
                     </div>
 
-                    {/* Details */}
                     <div className="space-y-2.5 flex-1">
                       {branch.address && (
                         <div className="flex items-start gap-2.5">
@@ -147,7 +144,6 @@ export default function Branches() {
                       )}
                     </div>
 
-                    {/* Features */}
                     <div className="mt-4 pt-4 border-t border-gray-100">
                       <div className="flex flex-wrap gap-2">
                         {["NABL Accredited", "Home Collection", "Digital Reports"].map(feat => (
@@ -158,7 +154,6 @@ export default function Branches() {
                       </div>
                     </div>
 
-                    {/* CTA */}
                     <button
                       onClick={() => (branch.contactNumber || branch.phone) && window.open(`tel:${branch.contactNumber || branch.phone}`)}
                       className="mt-4 w-full py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-xl shadow-md shadow-blue-500/20 transition-all flex items-center justify-center gap-2 text-sm"
@@ -171,7 +166,6 @@ export default function Branches() {
             </div>
           )}
 
-          {/* Trust Section */}
           <div className="mt-16 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl p-8 md:p-12 text-center">
             <h3 className="text-2xl md:text-3xl font-extrabold text-white mb-4">
               Can't Find a Branch Near You?

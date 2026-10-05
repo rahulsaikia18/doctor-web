@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import userApi from '../../services/userApi';
 import AddMemberModal from './AddMemberModal';
 import AddAddressModal from './AddAddressModal';
@@ -51,8 +51,7 @@ function SelectMemberAddress({ onNext, onBack, selectedMember, setSelectedMember
   return (
     <div className="bg-white p-6 rounded-lg shadow">
       <h2 className="text-2xl font-bold mb-6">Select Member & Address</h2>
-      
-      {/* Members */}
+
       <div className="mb-8">
         <div className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold">Select Member</h3>
@@ -73,7 +72,6 @@ function SelectMemberAddress({ onNext, onBack, selectedMember, setSelectedMember
         </div>
       </div>
 
-      {/* Addresses */}
       <div className="mb-8">
         <div className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold">Select Address</h3>

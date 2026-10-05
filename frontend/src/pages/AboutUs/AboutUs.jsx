@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import Layout from "../../Layout/Layout";
 import {
   Shield, Award, Users, Clock, CheckCircle, Star,
@@ -117,7 +117,6 @@ const AboutUs = () => {
     <Layout>
       <div className="min-h-screen">
 
-        {/* Hero Section */}
         <div className="relative bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 pt-10 pb-24 overflow-hidden">
           <div className="absolute inset-0 opacity-10">
             <div className="absolute top-10 right-20 w-96 h-96 bg-blue-300 rounded-full blur-3xl" />
@@ -171,7 +170,6 @@ const AboutUs = () => {
           </div>
         </div>
 
-        {/* Stats Strip */}
         <div className="bg-white shadow-lg border-b border-gray-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-0">
             <div className="grid grid-cols-2 md:grid-cols-4 -mt-8 gap-4">
@@ -193,7 +191,6 @@ const AboutUs = () => {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          {/* Mission Section */}
           <section className="py-20">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               <div>
@@ -231,7 +228,6 @@ const AboutUs = () => {
             </div>
           </section>
 
-          {/* Why Choose Us */}
           <section className="py-16">
             <div className="text-center mb-12">
               <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Our Advantage</span>
@@ -258,7 +254,6 @@ const AboutUs = () => {
             </div>
           </section>
 
-          {/* Board of Directors */}
           <section className="py-16">
             <div className="text-center mb-12">
               <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Leadership</span>
@@ -297,7 +292,6 @@ const AboutUs = () => {
             </div>
           </section>
 
-          {/* Journey Timeline */}
           <section className="py-16">
             <div className="text-center mb-12">
               <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Our Story</span>

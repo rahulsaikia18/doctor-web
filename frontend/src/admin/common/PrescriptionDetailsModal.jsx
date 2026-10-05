@@ -1,4 +1,4 @@
-// src/components/admin/PrescriptionDetailsModal.jsx
+﻿
 import React, { useState } from 'react';
 import { AppUrl } from '../../lib/AppUrl';
 import {
@@ -13,10 +13,10 @@ import {
   XCircleIcon
 } from '@heroicons/react/24/outline';
 
-const PrescriptionDetailsModal = ({ 
-  isOpen, 
-  onClose, 
-  prescription, 
+const PrescriptionDetailsModal = ({
+  isOpen,
+  onClose,
+  prescription,
   onStatusUpdate,
   formatDate,
   getStatusColor
@@ -69,7 +69,7 @@ const PrescriptionDetailsModal = ({
           </div>
 
           <div className="space-y-6">
-            {/* Prescription Summary */}
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-gray-50  p-4 rounded-lg">
                 <h3 className="text-sm font-medium text-gray-500  mb-2">Patient Information</h3>
@@ -122,15 +122,14 @@ const PrescriptionDetailsModal = ({
               </div>
             </div>
 
-            {/* Uploaded Prescription */}
             {prescription.prescriptionFile && (
               <div>
                 <h3 className="text-lg font-semibold text-gray-900  mb-4">Uploaded Prescription Document</h3>
                 <div className="bg-gray-50  p-4 rounded-lg">
                   <div className="flex items-center space-x-4">
-                    <a 
-                      href={getFileUrl(prescription.prescriptionFile)} 
-                      target="_blank" 
+                    <a
+                      href={getFileUrl(prescription.prescriptionFile)}
+                      target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
                     >
@@ -148,9 +147,9 @@ const PrescriptionDetailsModal = ({
                   </div>
                   {prescription.prescriptionFile.match(/\.(jpg|jpeg|png|gif)$/i) && (
                     <div className="mt-4 cursor-pointer" onClick={() => setIsImageOpen(true)}>
-                      <img 
-                        src={getFileUrl(prescription.prescriptionFile)} 
-                        alt="Prescription Preview" 
+                      <img
+                        src={getFileUrl(prescription.prescriptionFile)}
+                        alt="Prescription Preview"
                         className="max-w-full h-auto rounded shadow-sm border border-gray-200  hover:opacity-90 transition-opacity"
                         style={{ maxHeight: '300px' }}
                       />
@@ -160,7 +159,6 @@ const PrescriptionDetailsModal = ({
               </div>
             )}
 
-            {/* Diagnosis & Symptoms */}
             {(prescription.diagnosis || prescription.symptoms) && (
               <div>
                 <h3 className="text-lg font-semibold text-gray-900  mb-4">Medical Information</h3>
@@ -181,7 +179,6 @@ const PrescriptionDetailsModal = ({
               </div>
             )}
 
-            {/* Medications */}
             {prescription.medications && prescription.medications.length > 0 && (
               <div>
                 <h3 className="text-lg font-semibold text-gray-900  mb-4">Medications</h3>
@@ -245,7 +242,6 @@ const PrescriptionDetailsModal = ({
               </div>
             )}
 
-            {/* Instructions & Notes */}
             {prescription.instructions && (
               <div>
                 <h3 className="text-lg font-semibold text-gray-900  mb-4">Doctor's Instructions</h3>
@@ -325,19 +321,19 @@ const PrescriptionDetailsModal = ({
 
       {/* Full Screen Image Overlay */}
       {isImageOpen && prescription.prescriptionFile?.match(/\.(jpg|jpeg|png|gif)$/i) && (
-        <div 
+        <div
           className="fixed inset-0 bg-black/90 z-[60] flex items-center justify-center p-4 cursor-zoom-out"
           onClick={() => setIsImageOpen(false)}
         >
-          <button 
+          <button
             onClick={() => setIsImageOpen(false)}
             className="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors bg-black/50 p-2 rounded-full"
           >
             <XMarkIcon className="h-8 w-8" />
           </button>
-          <img 
-            src={getFileUrl(prescription.prescriptionFile)} 
-            alt="Prescription Full" 
+          <img
+            src={getFileUrl(prescription.prescriptionFile)}
+            alt="Prescription Full"
             className="max-w-full max-h-full object-contain cursor-default"
             onClick={(e) => e.stopPropagation()}
           />

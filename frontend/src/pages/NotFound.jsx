@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Layout from "../Layout/Layout";
 
@@ -6,11 +6,9 @@ const NotFound = () => {
   const [particles, setParticles] = useState([]);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Create floating particles
   useEffect(() => {
     setIsLoaded(true);
-    
-    // Create floating animation particles
+
     const newParticles = Array.from({ length: 50 }, (_, i) => ({
       id: i,
       size: Math.random() * 3 + 1,
@@ -21,7 +19,6 @@ const NotFound = () => {
     }));
     setParticles(newParticles);
 
-    // Animation loop for particles
     const interval = setInterval(() => {
       setParticles(prev => prev.map(p => ({
         ...p,
@@ -36,7 +33,7 @@ const NotFound = () => {
   return (
     <Layout>
       <div className="min-h-[80vh] flex items-center justify-center p-4 relative overflow-hidden">
-        {/* Background Particles */}
+
         <div className="absolute inset-0">
           {particles.map(particle => (
             <div
@@ -53,14 +50,12 @@ const NotFound = () => {
           ))}
         </div>
 
-        {/* Animated Background Elements */}
         <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
         <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-purple-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse delay-1000"></div>
 
         <div className="relative z-10 max-w-4xl w-full">
           <div className={`text-center transition-all duration-1000 transform ${isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
-            
-            {/* Animated 404 Number */}
+
             <div className="relative mb-8">
               <div className="text-[200px] md:text-[280px] font-bold tracking-tighter leading-none">
                 <span className="relative inline-block">
@@ -72,15 +67,13 @@ const NotFound = () => {
                 <span className="text-purple-600 animate-pulse">0</span>
                 <span className="text-green-600 animate-bounce delay-300">4</span>
               </div>
-              
-              {/* Floating elements around numbers */}
+
               <div className="absolute top-10 left-1/4 animate-float text-4xl">🔬</div>
               <div className="absolute top-20 right-1/4 animate-float text-4xl" style={{ animationDelay: '1s' }}>💉</div>
               <div className="absolute bottom-20 left-1/3 animate-float text-4xl" style={{ animationDelay: '2s' }}>🧪</div>
               <div className="absolute bottom-10 right-1/3 animate-float text-4xl" style={{ animationDelay: '1.5s' }}>🩺</div>
             </div>
 
-            {/* Error Message */}
             <div className="mb-10">
               <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4 animate-fade-in-up">
                 Page Not Found
@@ -93,7 +86,6 @@ const NotFound = () => {
               </p>
             </div>
 
-            {/* Animated Search Icon */}
             <div className="mb-8 animate-pulse">
               <div className="inline-flex items-center justify-center w-20 h-20 bg-blue-50 rounded-full">
                 <div className="relative">
@@ -103,7 +95,6 @@ const NotFound = () => {
               </div>
             </div>
 
-            {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style={{ animationDelay: '0.9s' }}>
               <Link
                 to="/"
@@ -123,7 +114,6 @@ const NotFound = () => {
               </button>
             </div>
 
-            {/* Additional Help */}
             <div className="mt-12 pt-8 border-t border-gray-200 animate-fade-in-up" style={{ animationDelay: '1.2s' }}>
               <p className="text-gray-600 mb-4">You can also:</p>
               <div className="flex flex-wrap justify-center gap-6">
@@ -144,7 +134,6 @@ const NotFound = () => {
           </div>
         </div>
 
-        {/* Animated DNA Strand */}
         <div className="absolute bottom-0 right-0 w-64 h-64 opacity-10">
           <svg viewBox="0 0 200 200" className="w-full h-full animate-spin-slow">
             <path
@@ -162,7 +151,6 @@ const NotFound = () => {
         </div>
       </div>
 
-      {/* CSS Animations */}
       <style>{`
         @keyframes float {
           0%, 100% {

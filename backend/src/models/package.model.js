@@ -1,4 +1,4 @@
-// src/models/package.model.js
+﻿
 const mongoose = require('mongoose');
 
 const packageSchema = new mongoose.Schema({
@@ -64,7 +64,6 @@ const packageSchema = new mongoose.Schema({
   timestamps: true
 });
 
-// Calculate discount percentage before saving
 packageSchema.pre('save', function(next) {
   if (this.originalPrice && this.price) {
     this.discountPercentage = Math.round(((this.originalPrice - this.price) / this.originalPrice) * 100);

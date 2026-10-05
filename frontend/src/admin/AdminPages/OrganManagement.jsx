@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { toast } from 'react-hot-toast';
 import {
   PlusIcon,
@@ -39,7 +39,7 @@ const OrganManagement = () => {
     if (organ) {
       setSelectedOrgan(organ);
       setFormData({ name: organ.name, isActive: organ.isActive, image: null });
-      setImagePreview(organ.image || null); // backend now returns full URL
+      setImagePreview(organ.image || null);
     } else {
       setSelectedOrgan(null);
       setFormData({ name: '', isActive: true, image: null });
@@ -177,7 +177,6 @@ const OrganManagement = () => {
         </div>
       )}
 
-      {/* Add/Edit Modal */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md">

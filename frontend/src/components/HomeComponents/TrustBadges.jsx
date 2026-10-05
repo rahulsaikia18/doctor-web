@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { AppUrl } from '../../lib/AppUrl';
 import cmcImage from './img/cmc.jpeg';
@@ -29,13 +29,12 @@ function TrustBadges() {
     };
     fetchSettings();
   }, []);
-  // Duplicate certificates for seamless infinite scroll
+
   const scrollItems = [...certificates, ...certificates];
 
   return (
     <section className="relative py-20 overflow-hidden bg-gradient-to-b from-slate-50 via-white to-blue-50/30">
 
-      {/* Subtle dot pattern */}
       <div
         className="absolute inset-0 opacity-40 pointer-events-none"
         style={{
@@ -44,12 +43,10 @@ function TrustBadges() {
         }}
       />
 
-      {/* Top accent line */}
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-60" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4">
 
-        {/* Heading */}
         <div className="text-center mb-14">
           <span className="inline-block text-xs font-bold tracking-[0.25em] uppercase text-blue-600 mb-3">
             Our Credentials
@@ -67,13 +64,12 @@ function TrustBadges() {
           </div>
         </div>
 
-        {/* ───── Marquee: Right-to-Left scrolling ───── */}
         <div className="trust-marquee-wrapper">
           <div className="trust-marquee-track">
             {scrollItems.map((cert, index) => (
               <div key={`${cert.id}-${index}`} className="trust-marquee-card group">
                 <div className="trust-card-inner">
-                  {/* Shine sweep on hover */}
+
                   <div className="cert-shine absolute inset-0 -translate-x-full z-10" />
 
                   <img

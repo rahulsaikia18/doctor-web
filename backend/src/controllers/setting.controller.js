@@ -1,6 +1,5 @@
-const Setting = require('../models/setting.model');
+﻿const Setting = require('../models/setting.model');
 
-// Get all settings or a specific setting by key
 exports.getSettings = async (req, res) => {
   try {
     const { key } = req.query;
@@ -19,30 +18,28 @@ exports.getSettings = async (req, res) => {
   }
 };
 
-// Create or update a setting
 exports.updateSetting = async (req, res) => {
   try {
     const { key, value } = req.body;
     if (!key) {
       return res.status(400).json({ success: false, message: 'Key is required' });
     }
-    
+
     const setting = await Setting.findOneAndUpdate(
       { key },
       { value },
       { new: true, upsert: true }
     );
-    
+
     res.status(200).json({ success: true, data: setting });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
 };
 
-// Update multiple settings at once
 exports.updateMultipleSettings = async (req, res) => {
   try {
-    const settings = req.body; // Expecting an object of key-value pairs
+    const settings = req.body;
     if (!settings || typeof settings !== 'object') {
       return res.status(400).json({ success: false, message: 'Invalid payload' });
     }

@@ -1,4 +1,4 @@
-// src/components/admin/OrderDetailsModal.jsx
+﻿
 import React, { useState } from 'react';
 import {
   XMarkIcon,
@@ -13,10 +13,10 @@ import {
   CheckCircleIcon
 } from '@heroicons/react/24/outline';
 
-const OrderDetailsModal = ({ 
-  isOpen, 
-  onClose, 
-  order, 
+const OrderDetailsModal = ({
+  isOpen,
+  onClose,
+  order,
   onStatusUpdate,
   formatCurrency,
   formatDate,
@@ -59,7 +59,7 @@ const OrderDetailsModal = ({
           </div>
 
           <div className="space-y-6">
-            {/* Order Summary */}
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="bg-gray-50 p-4 rounded-lg">
                 <h3 className="text-sm font-medium text-gray-500 mb-2">Order Information</h3>
@@ -79,8 +79,8 @@ const OrderDetailsModal = ({
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-gray-600">Payment:</span>
                     <span className={`px-2 py-1 text-xs font-semibold rounded-full ${
-                      order.payment?.status === 'completed' 
-                        ? 'bg-green-100 text-green-800' 
+                      order.payment?.status === 'completed'
+                        ? 'bg-green-100 text-green-800'
                         : 'bg-red-100 text-red-800'
                     }`}>
                       {order.payment?.status === 'completed' ? 'Paid' : 'Pending'}
@@ -130,7 +130,6 @@ const OrderDetailsModal = ({
               </div>
             </div>
 
-            {/* Order Items */}
             <div>
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Order Items</h3>
               <div className="overflow-x-auto">
@@ -189,7 +188,6 @@ const OrderDetailsModal = ({
               </div>
             </div>
 
-            {/* Shipping Address */}
             {order.shippingAddress && (
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-4">Shipping Address</h3>
@@ -212,7 +210,6 @@ const OrderDetailsModal = ({
               </div>
             )}
 
-            {/* Status Update */}
             <div>
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Update Order Status</h3>
               <div className="flex items-center space-x-4">
@@ -238,7 +235,6 @@ const OrderDetailsModal = ({
               </div>
             </div>
 
-            {/* Notes */}
             {order.notes && (
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-4">Order Notes</h3>

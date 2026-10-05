@@ -1,4 +1,4 @@
-// src/models/legal.model.js
+﻿
 const mongoose = require('mongoose');
 
 const legalSchema = new mongoose.Schema({

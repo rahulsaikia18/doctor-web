@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { login } from '../redux/slices/authSlice';
 import { useNavigate } from 'react-router-dom';
@@ -27,7 +27,6 @@ const LoginForm = ({ onSuccess }) => {
 
   const recaptchaContainerRef = useRef(null);
 
-  // Countdown timer
   useEffect(() => {
     let timer;
     if (countdown > 0) {
@@ -49,7 +48,7 @@ const LoginForm = ({ onSuccess }) => {
       if (result.success) {
         setConfirmationResult(result.confirmationResult);
         setShowOtp(true);
-        setCountdown(60); // 60 seconds countdown
+        setCountdown(60);
         toast.success('OTP sent successfully!');
       } else {
         toast.error(`Failed to send OTP: ${result.error}`);
@@ -79,7 +78,7 @@ const LoginForm = ({ onSuccess }) => {
       const verificationResult = await verifyOTP(confirmationResult, otp);
 
       if (verificationResult.success) {
-        // Send the Firebase ID token to your backend
+
         const result = await dispatch(login({
           idToken: verificationResult.idToken
         }));
@@ -130,7 +129,7 @@ const LoginForm = ({ onSuccess }) => {
   };
 
   const handleKeyPress = (e) => {
-    // Only allow numbers
+
     if (!/[0-9]/.test(e.key)) {
       e.preventDefault();
     }
@@ -144,17 +143,15 @@ const LoginForm = ({ onSuccess }) => {
 
   return (
     <div className="w-full space-y-6">
-      {/* Error Display */}
+
       {error && (
         <div className="bg-red-50 border-l-4 border-red-500 rounded-lg p-3">
           <p className="text-sm text-red-700">{error}</p>
         </div>
       )}
 
-      {/* reCAPTCHA Container (invisible) */}
       <div id="recaptcha-container" ref={recaptchaContainerRef}></div>
 
-      {/* Phone Number Input */}
       {!showOtp ? (
         <div className="space-y-4">
           <div>
@@ -208,7 +205,7 @@ const LoginForm = ({ onSuccess }) => {
           </button>
         </div>
       ) : (
-        /* OTP Input Section */
+
         <form onSubmit={handleVerifyOTP} className="space-y-4">
           <div>
             <div className="flex items-center justify-between mb-1">

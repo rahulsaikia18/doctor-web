@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -118,7 +118,7 @@ export default function CartPage() {
       const razorpayError = res.data.razorpayError;
 
       if (razorpayError) {
-        // Payment gateway failed — order is saved, but we couldn't create Razorpay order
+
         toast.error(`⚠️ Payment gateway error: ${razorpayError}`, { duration: 8000 });
         console.error('Razorpay error from backend:', razorpayError);
         return;
@@ -129,7 +129,6 @@ export default function CartPage() {
         return;
       }
 
-      // Load Razorpay SDK
       const isLoaded = await loadRazorpayScript();
 
       if (!isLoaded || !window.Razorpay) {
@@ -138,24 +137,22 @@ export default function CartPage() {
         return;
       }
 
-      // Close modal before opening Razorpay popup
       setShowCheckout(false);
 
-      // Open Razorpay checkout modal
       const options = {
         key: razorpayData.keyId,
-        amount: razorpayData.amount,         // in paise
+        amount: razorpayData.amount,
         currency: razorpayData.currency || 'INR',
         name: 'Dupleix Diagnostics',
         description: `Lab Test Booking (${items.length} item${items.length !== 1 ? 's' : ''})`,
-        order_id: razorpayData.orderId,      // Razorpay order_XXXX id
+        order_id: razorpayData.orderId,
         prefill: {
           name: checkoutForm.name,
           contact: checkoutForm.phone,
         },
         theme: { color: '#2563EB' },
         handler: async function (response) {
-          // Payment successful — verify signature on backend
+
           try {
             await axios.post(
               `${AppUrl}/api/payment/verify-payment`,
@@ -167,7 +164,7 @@ export default function CartPage() {
               },
               { headers: { Authorization: `Bearer ${token}` } }
             );
-            // Payment verified & order confirmed in DB — go straight to success
+
             dispatch(clearCart());
             toast.success('🎉 Payment successful! Booking confirmed.');
             navigate('/booking-success');
@@ -225,7 +222,7 @@ export default function CartPage() {
     <Layout>
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/40 to-indigo-50/40 pt-6 pb-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header */}
+
           <div className="mb-8 pt-4">
             <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-blue-600 hover:text-blue-700 font-semibold mb-4 group">
               <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" /> Back
@@ -235,7 +232,7 @@ export default function CartPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Cart Items */}
+
             <div className="lg:col-span-2 space-y-4">
               {items.map(item => {
                 const Icon = typeIcon[item.type] || FlaskConical;
@@ -295,9 +292,8 @@ export default function CartPage() {
               </button>
             </div>
 
-            {/* Order Summary */}
             <div className="space-y-4">
-              {/* Coupon */}
+
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
                 <h3 className="font-bold text-gray-800 mb-3 flex items-center gap-2">
                   <Tag className="h-4 w-4 text-blue-600" /> Apply Coupon
@@ -334,7 +330,6 @@ export default function CartPage() {
                 {couponError && <p className="text-red-500 text-xs mt-2 font-medium">{couponError}</p>}
               </div>
 
-              {/* Price Summary */}
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
                 <h3 className="font-bold text-gray-800 mb-4">Order Summary</h3>
                 <div className="space-y-3">
@@ -373,11 +368,10 @@ export default function CartPage() {
             </div>
           </div>
 
-          {/* ─── Why Choose Us ─── */}
           <div className="mt-10 mb-4 bg-white rounded-2xl border border-gray-100 shadow-sm px-6 py-8">
             <h2 className="text-center text-xl font-bold text-gray-800 mb-8">Why Choose Dupleix Diagnostic Centre?</h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-              {/* Card 1 */}
+
               <div className="flex flex-col items-center text-center gap-3">
                 <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center">
                   <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -387,7 +381,7 @@ export default function CartPage() {
                 </div>
                 <p className="text-sm font-semibold text-gray-700 leading-snug">100% Honest Pricing</p>
               </div>
-              {/* Card 2 */}
+
               <div className="flex flex-col items-center text-center gap-3">
                 <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center">
                   <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>

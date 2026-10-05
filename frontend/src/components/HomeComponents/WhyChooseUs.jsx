@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import {
   Award,
   Shield,
@@ -58,9 +58,9 @@ function WhyChooseUs() {
 
   return (
     <section className="py-12 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
-      {/* Background Square Pattern */}
+
       <div className="absolute inset-0 opacity-[0.03]">
-        {/* Grid of squares */}
+
         <div
           className="absolute inset-0"
           style={{
@@ -72,14 +72,13 @@ function WhyChooseUs() {
           }}
         ></div>
 
-        {/* Floating squares */}
         <div className="absolute top-1/4 left-1/4 w-32 h-32 border border-gray-300/20 rounded-lg transform -translate-x-16 -translate-y-16"></div>
         <div className="absolute top-3/4 right-1/4 w-24 h-24 border border-gray-300/20 rounded-lg transform translate-x-12 translate-y-12"></div>
         <div className="absolute bottom-1/4 left-3/4 w-20 h-20 border border-gray-300/20 rounded-lg transform -translate-x-10 translate-y-10"></div>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
-        {/* Header */}
+
         <div className="text-center mb-10">
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
             Why Choose <span className="text-blue-900">Dupleix Diagnostic Centre</span>
@@ -89,7 +88,6 @@ function WhyChooseUs() {
           </p>
         </div>
 
-        {/* Features Grid - 3 cards per line on mobile */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {features.map((feature) => (
             <div
@@ -97,7 +95,7 @@ function WhyChooseUs() {
               className="group bg-white/80 backdrop-blur-sm rounded-lg border border-gray-200/50 hover:border-blue-900/30 transition-all duration-300 hover:shadow-md hover:-translate-y-1"
             >
               <div className="p-4 h-full flex flex-col">
-                {/* Icon with gray low opacity background */}
+
                 <div className="mb-3">
                   <div className="w-12 h-12 rounded-lg bg-gray-100/50 flex items-center justify-center group-hover:bg-blue-50/50 transition-colors duration-300">
                     <div className="relative">
@@ -107,17 +105,14 @@ function WhyChooseUs() {
                   </div>
                 </div>
 
-                {/* Title */}
                 <h3 className="text-sm font-semibold text-gray-900 mb-2 group-hover:text-blue-900 transition-colors duration-300 line-clamp-2">
                   {feature.title}
                 </h3>
 
-                {/* Description */}
                 <p className="text-xs text-gray-600 leading-relaxed flex-1">
                   {feature.description}
                 </p>
 
-                {/* Bottom indicator */}
                 <div className="mt-3 pt-3 border-t border-gray-100 group-hover:border-blue-900/20 transition-colors duration-300">
                   <div className="flex items-center justify-between">
                     <div className="text-xs font-medium text-blue-900/60">

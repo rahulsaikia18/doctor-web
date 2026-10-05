@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import { toast } from 'react-hot-toast';
 import {
   ShoppingBagIcon,
@@ -28,23 +28,19 @@ const OrderManagement = () => {
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [showDetails, setShowDetails] = useState(false);
 
-  // Filters
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [paymentFilter, setPaymentFilter] = useState('all');
   const [dateFilter, setDateFilter] = useState('all');
 
-  // Pagination
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalOrders, setTotalOrders] = useState(0);
   const [itemsPerPage] = useState(15);
 
-  // Sorting
   const [sortField, setSortField] = useState('createdAt');
   const [sortOrder, setSortOrder] = useState('desc');
 
-  // Stats
   const [stats, setStats] = useState({
     totalOrders: 0,
     pendingOrders: 0,
@@ -73,7 +69,6 @@ const OrderManagement = () => {
         setTotalOrders(response.data.total);
         setTotalPages(response.data.totalPages);
 
-        // Revenue stats come from all matching orders, not only the current page.
         const total = response.data.total;
         const pending = response.data.stats?.pendingOrders || 0;
         const revenue = response.data.stats?.totalRevenue || 0;
@@ -122,7 +117,7 @@ const OrderManagement = () => {
 
   const filteredOrders = useMemo(() => {
     return orders.filter(order => {
-      // Search filter
+
       const matchesSearch = searchTerm === '' ||
         order.orderId?.toLowerCase().includes(searchTerm.toLowerCase()) ||
         order.customerInfo?.phone?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -130,11 +125,9 @@ const OrderManagement = () => {
         order.user?.phoneNumber?.toLowerCase().includes(searchTerm.toLowerCase()) ||
         order.user?.fullName?.toLowerCase().includes(searchTerm.toLowerCase());
 
-      // Payment filter
       const matchesPayment = paymentFilter === 'all' ||
         (paymentFilter === 'paid' ? order.payment?.status === 'completed' : order.payment?.status !== 'completed');
 
-      // Date filter
       let matchesDate = true;
       if (dateFilter !== 'all') {
         const orderDate = new Date(order.createdAt);
@@ -227,7 +220,7 @@ const OrderManagement = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
+
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Order Management</h1>
@@ -243,14 +236,12 @@ const OrderManagement = () => {
         </button>
       </div>
 
-      {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {statCards.map((stat, idx) => (
           <StatCard key={idx} {...stat} />
         ))}
       </div>
 
-      {/* Filters */}
       <div className="bg-white rounded-xl p-6 border border-gray-200">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div className="relative">
@@ -301,7 +292,6 @@ const OrderManagement = () => {
         </div>
       </div>
 
-      {/* Orders Table */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
@@ -404,7 +394,6 @@ const OrderManagement = () => {
           </table>
         </div>
 
-        {/* Pagination */}
         {totalPages > 1 && (
           <div className="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
             <div className="text-sm text-gray-700">
@@ -431,7 +420,6 @@ const OrderManagement = () => {
         )}
       </div>
 
-      {/* Order Details Modal */}
       {showDetails && selectedOrder && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
@@ -444,7 +432,7 @@ const OrderManagement = () => {
               </div>
 
               <div className="space-y-6">
-                {/* Order Summary */}
+
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="bg-gray-50 p-4 rounded">
                     <h3 className="text-sm font-medium text-gray-500 mb-2">Order Info</h3>
@@ -471,7 +459,6 @@ const OrderManagement = () => {
                   </div>
                 </div>
 
-                {/* Order Items */}
                 <div>
                   <h3 className="font-semibold mb-2">Items</h3>
                   <table className="min-w-full divide-y divide-gray-200 border">
@@ -498,7 +485,6 @@ const OrderManagement = () => {
                   </table>
                 </div>
 
-                {/* Shipping Address */}
                 {selectedOrder.shippingAddress && (
                   <div>
                     <h3 className="font-semibold mb-2">Shipping Address</h3>
@@ -510,7 +496,6 @@ const OrderManagement = () => {
                   </div>
                 )}
 
-                {/* Update Status */}
                 <div>
                   <h3 className="font-semibold mb-2">Update Status</h3>
                   <div className="flex space-x-2">

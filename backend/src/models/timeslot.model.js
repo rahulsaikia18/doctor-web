@@ -1,4 +1,4 @@
-// src/models/timeslot.model.js
+﻿
 const mongoose = require('mongoose');
 
 const timeSlotSchema = new mongoose.Schema({

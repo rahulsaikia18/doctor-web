@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import bookingApi from "../../services/bookingApi";
 import { loadRazorpayScript } from "../../utils/razorpayLoader";
 
@@ -17,7 +17,6 @@ function Payment({
     try {
       setLoading(true);
 
-      // Step 1 – Initiate booking and get Razorpay order details
       let order = bookingOrder;
       if (!order) {
         const res = await bookingApi.initiateBooking({
@@ -38,7 +37,6 @@ function Payment({
         }
       }
 
-      // Step 2 – Load Razorpay SDK
       const isLoaded = await loadRazorpayScript();
 
       if (!isLoaded || !window.Razorpay) {
@@ -47,14 +45,13 @@ function Payment({
         return;
       }
 
-      // Step 3 – Open Razorpay checkout modal
       const options = {
-        key: order.keyId,                   // Razorpay Key ID from backend
-        amount: order.amount,               // in paise (backend already sends paise)
+        key: order.keyId,
+        amount: order.amount,
         currency: order.currency || "INR",
         name: "Dupleix Diagnostics",
         description: `Booking: ${packageData.name}`,
-        order_id: order.razorpayOrderId,    // rzp order_XXXX id
+        order_id: order.razorpayOrderId,
         prefill: order.prefill || {
           name: selectedMember.fullName,
           email: "",
@@ -62,7 +59,7 @@ function Payment({
         },
         theme: { color: "#2563EB" },
         handler: async function (response) {
-          // Step 4 – Payment successful; confirm booking on backend
+
           try {
             const confirmRes = await bookingApi.confirmBooking({
               orderId: order.orderId,
@@ -106,7 +103,7 @@ function Payment({
     <div className="bg-white p-6 rounded-lg shadow">
       <h2 className="text-2xl font-bold mb-6">Payment</h2>
       <div className="grid md:grid-cols-2 gap-8">
-        {/* Summary */}
+
         <div className="bg-gray-50 p-4 rounded-lg">
           <h3 className="font-semibold text-lg mb-4">Booking Summary</h3>
           <div className="space-y-2">
@@ -131,7 +128,6 @@ function Payment({
           </div>
         </div>
 
-        {/* Payment button */}
         <div className="flex flex-col items-center justify-center">
           <button
             onClick={handlePay}

@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import Layout from "../../Layout/Layout";
 
 export default function Privacy() {
@@ -7,7 +7,7 @@ export default function Privacy() {
       <div className="bg-slate-50 min-h-screen py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-gray-100">
           <h1 className="text-3xl md:text-4xl font-extrabold text-[#00008B] mb-8 text-center">Privacy Policy</h1>
-          
+
           <div className="prose prose-blue max-w-none text-gray-600">
             <p className="mb-6 text-lg">
               <strong>Dupleix Diagnostic Centre</strong> ("we", "our", or "us") is committed to protecting the privacy of our users, including patients, healthcare professionals, and field staff. This Privacy Policy describes how we collect, use, and protect your personal information when you use our website, mobile applications, and services.

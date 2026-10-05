@@ -1,4 +1,4 @@
-const Razorpay = require('razorpay');
+﻿const Razorpay = require('razorpay');
 const crypto = require('crypto');
 
 const razorpay = new Razorpay({
@@ -6,14 +6,10 @@ const razorpay = new Razorpay({
   key_secret: process.env.RAZORPAY_KEY_SECRET,
 });
 
-/**
- * Create a Razorpay order
- * @param {Object} orderData - { amount (in paise), currency, receipt, notes }
- */
 exports.createOrder = async (orderData) => {
   try {
     const options = {
-      amount: Math.round(orderData.amount * 100), // Razorpay expects amount in paise
+      amount: Math.round(orderData.amount * 100),
       currency: orderData.currency || 'INR',
       receipt: orderData.receipt,
       notes: orderData.notes || {},
@@ -26,10 +22,6 @@ exports.createOrder = async (orderData) => {
   }
 };
 
-/**
- * Verify Razorpay payment signature (HMAC-SHA256)
- * Returns true if signature is valid, false otherwise.
- */
 exports.verifySignature = (razorpayOrderId, razorpayPaymentId, razorpaySignature) => {
   const body = razorpayOrderId + '|' + razorpayPaymentId;
   const expectedSignature = crypto
@@ -39,39 +31,24 @@ exports.verifySignature = (razorpayOrderId, razorpayPaymentId, razorpaySignature
   return expectedSignature === razorpaySignature;
 };
 
-/**
- * Fetch a Razorpay order by ID
- */
 exports.getOrder = async (razorpayOrderId) => {
   const order = await razorpay.orders.fetch(razorpayOrderId);
   return order;
 };
 
-/**
- * Fetch a Razorpay payment by ID
- */
 exports.getPayment = async (razorpayPaymentId) => {
   const payment = await razorpay.payments.fetch(razorpayPaymentId);
   return payment;
 };
 
-/**
- * Initiate a refund for a payment
- * @param {string} razorpayPaymentId
- * @param {number} amount - refund amount in rupees (will be converted to paise)
- * @param {string} notes - optional reason
- */
 exports.initiateRefund = async (razorpayPaymentId, amount, notes) => {
   const refund = await razorpay.payments.refund(razorpayPaymentId, {
-    amount: Math.round(amount * 100), // paise
+    amount: Math.round(amount * 100),
     notes: { reason: notes || 'Customer requested cancellation' },
   });
   return refund;
 };
 
-/**
- * Fetch a refund by ID
- */
 exports.getRefund = async (razorpayPaymentId, refundId) => {
   const refund = await razorpay.payments.fetchRefund(razorpayPaymentId, refundId);
   return refund;

@@ -1,4 +1,4 @@
-// src/components/admin/PackageFormModal.jsx (Updated)
+﻿
 import React, { useState, useEffect } from "react";
 import { XMarkIcon, CheckIcon, PhotoIcon, TrashIcon } from "@heroicons/react/24/outline";
 import api from "../../services/api";
@@ -132,7 +132,6 @@ const PackageFormModal = ({
   const handleSubmit = async (e) => {
   e.preventDefault();
 
-  // ================= VALIDATION =================
   if (!formData.name.trim()) {
     alert("Package name is required");
     return;
@@ -159,10 +158,8 @@ const PackageFormModal = ({
   try {
     setLoading(true);
 
-    // ================= FORM DATA =================
     const submitData = new FormData();
 
-    // ---------- STRING / BOOLEAN ----------
     submitData.append("name", formData.name.trim());
     submitData.append("description", formData.description || "");
     submitData.append("category", formData.category || "");
@@ -170,14 +167,12 @@ const PackageFormModal = ({
     submitData.append("isActive", formData.isActive);
     submitData.append("isPopular", formData.isPopular);
 
-    // ---------- NUMBERS (APPEND ONCE) ----------
     submitData.append("price", Number(formData.price));
     submitData.append("originalPrice", Number(formData.originalPrice || 0));
     submitData.append("profiles", Number(formData.profiles || 0));
     submitData.append("testCount", Number(formData.testCount || 0));
     submitData.append("parameterCount", Number(formData.parameterCount || 0));
 
-    // ---------- ARRAYS ----------
     submitData.append(
       "benefits",
       JSON.stringify(
@@ -196,7 +191,6 @@ const PackageFormModal = ({
       )
     );
 
-    // ---------- TESTS ----------
     submitData.append(
       "tests",
       JSON.stringify(
@@ -207,15 +201,12 @@ const PackageFormModal = ({
       )
     );
 
-    // ---------- ORGANS ----------
     submitData.append("organs", JSON.stringify(formData.organs || []));
 
-    // ---------- IMAGE ----------
     if (imageFile) {
       submitData.append("image", imageFile);
     }
 
-    // ================= SUBMIT =================
     await onSubmit(submitData);
     onClose();
 
@@ -226,7 +217,6 @@ const PackageFormModal = ({
     setLoading(false);
   }
 };
-
 
   const filteredTests = tests.filter(
     (test) =>
@@ -269,7 +259,7 @@ const PackageFormModal = ({
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Image Upload Section */}
+
             <div>
               <label className="block text-sm font-medium text-gray-700  mb-2">
                 Package Image
@@ -320,7 +310,7 @@ const PackageFormModal = ({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Name */}
+
               <div className="md:col-span-2">
                 <label className="block text-sm font-medium text-gray-700  mb-2">
                   Package Name *
@@ -338,7 +328,6 @@ const PackageFormModal = ({
                 />
               </div>
 
-              {/* Category */}
               <div>
                 <label className="block text-sm font-medium text-gray-700  mb-2">
                   Category *
@@ -356,7 +345,6 @@ const PackageFormModal = ({
                 />
               </div>
 
-              {/* Suitable For */}
               <div>
                 <label className="block text-sm font-medium text-gray-700  mb-2">
                   Suitable For (comma-separated)
@@ -373,7 +361,6 @@ const PackageFormModal = ({
                 />
               </div>
 
-              {/* Package Price */}
               <div>
                 <label className="block text-sm font-medium text-gray-700  mb-2">
                   Package Price (₹) *
@@ -393,7 +380,6 @@ const PackageFormModal = ({
                 />
               </div>
 
-              {/* Original Price */}
               <div>
                 <label className="block text-sm font-medium text-gray-700  mb-2">
                   Original Price (₹)
@@ -412,7 +398,6 @@ const PackageFormModal = ({
                 />
               </div>
 
-              {/* Profiles Count */}
               <div>
                 <label className="block text-sm font-medium text-gray-700  mb-2">
                   Number of Profiles
@@ -430,7 +415,6 @@ const PackageFormModal = ({
                 />
               </div>
 
-              {/* Test Count */}
               <div>
                 <label className="block text-sm font-medium text-gray-700  mb-2">
                   Number of Tests
@@ -448,7 +432,6 @@ const PackageFormModal = ({
                 />
               </div>
 
-              {/* Parameter Count */}
               <div>
                 <label className="block text-sm font-medium text-gray-700  mb-2">
                   Number of Parameters
@@ -467,7 +450,6 @@ const PackageFormModal = ({
               </div>
             </div>
 
-            {/* Description */}
             <div>
               <label className="block text-sm font-medium text-gray-700  mb-2">
                 Description
@@ -484,13 +466,11 @@ const PackageFormModal = ({
               />
             </div>
 
-            {/* Test Selection */}
             <div>
               <label className="block text-sm font-medium text-gray-700  mb-2">
                 Select Tests *
               </label>
 
-              {/* Test Search */}
               <div className="mb-4">
                 <input
                   type="text"
@@ -502,7 +482,6 @@ const PackageFormModal = ({
                 />
               </div>
 
-              {/* Selected Tests Summary */}
               {selectedTests.length > 0 && (
                 <div className="mb-4 p-3 bg-blue-50 /20 rounded-lg">
                   <div className="flex justify-between items-center mb-2">
@@ -523,7 +502,6 @@ const PackageFormModal = ({
                 </div>
               )}
 
-              {/* Tests List */}
               <div className="max-h-64 overflow-y-auto border border-gray-200  rounded-lg">
                 {filteredTests.length === 0 ? (
                   <div className="p-4 text-center text-gray-500 ">
@@ -564,7 +542,6 @@ const PackageFormModal = ({
               </div>
             </div>
 
-            {/* Benefits */}
             <div>
               <label className="block text-sm font-medium text-gray-700  mb-2">
                 Benefits (comma-separated)
@@ -581,7 +558,6 @@ const PackageFormModal = ({
               />
             </div>
 
-            {/* Conditions */}
             <div>
               <label className="block text-sm font-medium text-gray-700  mb-2">
                 Conditions & Terms
@@ -598,7 +574,6 @@ const PackageFormModal = ({
               />
             </div>
 
-            {/* Status Checkboxes */}
             <div className="flex space-x-6">
               <div className="flex items-center">
                 <input
@@ -638,7 +613,6 @@ const PackageFormModal = ({
               </div>
             </div>
 
-            {/* Body Organs */}
             {allOrgans.length > 0 && (
               <div className="bg-gray-50 rounded-lg p-4">
                 <h4 className="text-sm font-semibold text-gray-700 mb-3">Body Organs</h4>

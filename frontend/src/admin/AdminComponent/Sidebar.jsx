@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { toggleSidebar } from '../../redux/slices/uiSlice';
@@ -110,11 +110,7 @@ const menuItems = [
       { title: 'Home Content', path: '/admin/content/home' }
     ]
   },
-  // {
-  //   title: 'Settings',
-  //   icon: Settings,
-  //   path: '/admin/settings'
-  // }
+
 ];
 
 const SidebarItem = ({ item, isCollapsed }) => {
@@ -201,17 +197,17 @@ const SidebarItem = ({ item, isCollapsed }) => {
 const Sidebar = () => {
   const { sidebarOpen } = useSelector((state) => state.ui);
   const dispatch = useDispatch();
-  // Use sidebarOpen as "expanded" — false = collapsed icon mode
+
   const isCollapsed = !sidebarOpen;
 
   return (
     <>
-      {/* Sidebar */}
+
       <aside
         className={`fixed left-0 top-0 h-full bg-white border-r border-gray-200 z-30 flex flex-col transition-all duration-300 shadow-sm
           ${isCollapsed ? 'w-16' : 'w-64'}`}
       >
-        {/* Brand Header */}
+
         <div className={`flex items-center h-16 border-b border-gray-100 flex-shrink-0 ${isCollapsed ? 'justify-center px-2' : 'px-4 gap-3'}`}>
           <div className="h-8 w-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
             <span className="text-white font-bold text-sm">D</span>
@@ -224,7 +220,6 @@ const Sidebar = () => {
           )}
         </div>
 
-        {/* Collapse Toggle */}
         <button
           onClick={() => dispatch(toggleSidebar())}
           className={`absolute -right-3 top-[72px] h-6 w-6 bg-white border border-gray-200 rounded-full flex items-center justify-center shadow-sm hover:bg-gray-50 transition-colors z-40`}
@@ -235,7 +230,6 @@ const Sidebar = () => {
           }
         </button>
 
-        {/* Nav Items */}
         <nav className="flex-1 overflow-y-auto py-4 px-2 space-y-0.5">
           {!isCollapsed && (
             <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-3">Main Menu</p>
@@ -245,7 +239,6 @@ const Sidebar = () => {
           ))}
         </nav>
 
-        {/* Footer */}
         {!isCollapsed && (
           <div className="p-4 border-t border-gray-100 flex-shrink-0">
             <div className="flex items-center gap-3 px-2 py-2 rounded-lg bg-gray-50">

@@ -1,6 +1,5 @@
-const axios = require('axios');
+﻿const axios = require('axios');
 
-// const CF_API_URL = process.env.CASHFREE_API_URL || 'https://api.cashfree.com/pg';
 const CF_API_URL = process.env.CASHFREE_API_URL || 'https://sandbox.cashfree.com/pg';
 const CF_APP_ID = process.env.CASHFREE_APP_ID;
 const CF_SECRET_KEY = process.env.CASHFREE_SECRET_KEY;

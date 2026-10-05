@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import Modal from './Modal';
 import publicApi from '../../services/publicApi';
 
-// Static fallback data for Assam
 const ASSAM_STATIC = {
   _id: 'static-assam',
   name: 'Assam',
@@ -23,10 +22,10 @@ function AddAddressModal({ isOpen, onClose, onAdd }) {
     if (isOpen) {
       publicApi.getStates().then(res => {
         let statesList = res.success ? res.states : [];
-        // Check if Assam is already in the list
+
         const hasAssam = statesList.some(s => s.name === 'Assam');
         if (!hasAssam) {
-          // Add static Assam
+
           statesList = [...statesList, ASSAM_STATIC];
         }
         setStates(statesList);
@@ -38,11 +37,11 @@ function AddAddressModal({ isOpen, onClose, onAdd }) {
     if (form.state) {
       const selectedState = states.find(s => s.name === form.state);
       if (selectedState) {
-        // Handle both API cities and static cities
+
         let cityNames = [];
         if (selectedState.cities) {
           cityNames = selectedState.cities
-            .filter(c => c.isActive !== false) // if isActive is undefined, treat as active
+            .filter(c => c.isActive !== false)
             .map(c => c.name);
         }
         setCities(cityNames);

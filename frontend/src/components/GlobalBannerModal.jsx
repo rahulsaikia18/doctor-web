@@ -1,9 +1,8 @@
-import React, { useEffect } from "react";
+﻿import React, { useEffect } from "react";
 import banner from "../assets/banner.png";
 
 const GlobalBannerModal = () => {
 
-  // Optional: disable scroll completely
   useEffect(() => {
     document.body.style.overflow = "hidden";
   }, []);
@@ -27,9 +26,9 @@ const overlayStyle = {
   left: 0,
   width: "100vw",
   height: "100vh",
-  backgroundColor: "rgba(0,0,0,0.6)", // thoda transparent rakho
-  backdropFilter: "blur(15px)",      // 🔥 Yaha blur add karo
-  WebkitBackdropFilter: "blur(15px)", // Safari support
+  backgroundColor: "rgba(0,0,0,0.6)",
+  backdropFilter: "blur(15px)",
+  WebkitBackdropFilter: "blur(15px)",
   display: "flex",
   justifyContent: "center",
   alignItems: "center",
