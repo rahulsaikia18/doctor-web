@@ -73,7 +73,7 @@ exports.createOrder = async (req, res) => {
       schedule,
       member,
       customerInfo: {
-        name: customerName || req.user.name || '',
+        name: customerName || req.user.fullName || '',
         phone: customerPhone || req.user.phoneNumber || '',
         email: req.user.email || ''
       },
@@ -101,7 +101,7 @@ exports.createOrder = async (req, res) => {
         currency: 'INR',
         receipt: order.orderId,
         notes: {
-          customer_name: customerName || req.user.name || 'Customer',
+          customer_name: customerName || req.user.fullName || 'Customer',
           customer_email: req.user.email || 'customer@example.com',
           customer_phone: customerPhone || req.user.phoneNumber || '9999999999',
           db_order_id: order.orderId
@@ -226,7 +226,7 @@ exports.getPaymentStatus = async (req, res) => {
     const order = await Order.findOne({
       orderId,
       user: req.user.id
-    }).select('orderId status payment.finalAmount payment.status payment.razorpayOrderId payment.razorpayPaymentId');
+    }).select('orderId status finalAmount payment.status payment.razorpayOrderId payment.razorpayPaymentId');
 
     if (!order) {
       return res.status(404).json({
@@ -241,7 +241,7 @@ exports.getPaymentStatus = async (req, res) => {
         orderId: order.orderId,
         status: order.status,
         paymentStatus: order.payment.status,
-        amount: order.payment.finalAmount,
+        amount: order.finalAmount,
         razorpayOrderId: order.payment.razorpayOrderId,
         razorpayPaymentId: order.payment.razorpayPaymentId
       }

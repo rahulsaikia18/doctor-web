@@ -12,6 +12,7 @@ exports.initiateBooking = async (req, res) => {
     if (!pkg) return res.status(404).json({ success: false, message: 'Package not found' });
 
     const user = await User.findById(userId);
+    if (!user) return res.status(404).json({ success: false, message: 'User not found' });
     const member = user.members.id(memberId);
     const address = user.addresses.id(addressId);
     if (!member || !address) return res.status(400).json({ success: false, message: 'Invalid member or address' });
@@ -68,24 +69,27 @@ exports.confirmBooking = async (req, res) => {
   try {
     const { orderId, razorpayOrderId, razorpayPaymentId, razorpaySignature } = req.body;
 
-    if (razorpayOrderId && razorpayPaymentId && razorpaySignature) {
-      const isValid = razorpayService.verifySignature(razorpayOrderId, razorpayPaymentId, razorpaySignature);
-      if (!isValid) {
-        return res.status(400).json({ success: false, message: 'Invalid payment signature' });
-      }
+    if (!razorpayOrderId || !razorpayPaymentId || !razorpaySignature) {
+      return res.status(400).json({ success: false, message: 'Missing payment verification parameters' });
+    }
+
+    const isValid = razorpayService.verifySignature(razorpayOrderId, razorpayPaymentId, razorpaySignature);
+    if (!isValid) {
+      return res.status(400).json({ success: false, message: 'Invalid payment signature' });
     }
 
     const booking = await Booking.findOne({
+      user: req.user.id,
       $or: [
-        { internalOrderId: orderId },
-        { razorpayOrderId: razorpayOrderId }
+        ...(orderId ? [{ internalOrderId: orderId }] : []),
+        { razorpayOrderId }
       ]
     });
     if (!booking) return res.status(404).json({ success: false, message: 'Booking not found' });
 
     booking.paymentStatus = 'completed';
     booking.status = 'confirmed';
-    if (razorpayPaymentId) booking.razorpayPaymentId = razorpayPaymentId;
+    booking.razorpayPaymentId = razorpayPaymentId;
     await booking.save();
 
     res.json({ success: true, message: 'Booking confirmed' });
