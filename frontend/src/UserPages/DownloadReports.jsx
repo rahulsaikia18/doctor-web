@@ -115,10 +115,15 @@ function DownloadReports() {
     try {
       if (report.orderId && report._id) {
         const response = await userApi.downloadReport(report.orderId, report._id);
+        if (response && response.success === false) {
+          throw new Error(response.message || 'Download failed');
+        }
         const url = window.URL.createObjectURL(new Blob([response]));
         const link = document.createElement('a');
         link.href = url;
-        link.setAttribute('download', report.title || 'report.pdf');
+        const ext = report.fileType || 'pdf';
+        const baseName = (report.title || 'report').replace(/\.[^/.]+$/, '');
+        link.setAttribute('download', `${baseName}.${ext}`);
         document.body.appendChild(link);
         link.click();
         link.remove();

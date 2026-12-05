@@ -10,6 +10,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../../redux/slices/cartSlice";
 import { openAuthModal } from "../../redux/slices/authSlice";
 import toast from "react-hot-toast";
+import { getImageUrl } from "../../utils/imageUrl";
 
 export default function PackageDetails() {
   const { id } = useParams();
@@ -91,9 +92,9 @@ export default function PackageDetails() {
             <div className="lg:col-span-2 space-y-6">
 
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                {pkg.image && (
+                {getImageUrl(pkg.image) && (
                   <div className="h-56 overflow-hidden bg-gradient-to-br from-blue-50 to-indigo-100">
-                    <img src={pkg.image} alt={pkg.name} className="w-full h-full object-cover" onError={e => { e.target.style.display = "none"; }} />
+                    <img src={getImageUrl(pkg.image)} alt={pkg.name} className="w-full h-full object-cover" onError={e => { e.target.style.display = "none"; }} />
                   </div>
                 )}
                 {!pkg.image && (

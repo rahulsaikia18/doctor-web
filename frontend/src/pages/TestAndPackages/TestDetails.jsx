@@ -10,6 +10,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../../redux/slices/cartSlice";
 import { openAuthModal } from "../../redux/slices/authSlice";
 import toast from "react-hot-toast";
+import { getImageUrl } from "../../utils/imageUrl";
 
 export default function TestDetails() {
   const { id } = useParams();
@@ -90,8 +91,8 @@ export default function TestDetails() {
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
                 <div className="flex items-start gap-6">
                   <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-100 flex items-center justify-center flex-shrink-0">
-                    {test.image
-                      ? <img src={test.image} alt={test.title} className="h-16 w-16 object-contain" onError={e => { e.target.style.display = "none"; e.target.nextSibling.style.display = "flex"; }} />
+                    {getImageUrl(test.image)
+                      ? <img src={getImageUrl(test.image)} alt={test.title} className="h-16 w-16 object-contain" onError={e => { e.target.style.display = "none"; e.target.nextSibling.style.display = "flex"; }} />
                       : null}
                     <FlaskConical className={`h-12 w-12 text-blue-500 ${test.image ? "hidden" : "block"}`} />
                   </div>

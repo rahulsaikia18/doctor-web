@@ -1,6 +1,7 @@
 ﻿import React, { useEffect, useRef, useState } from "react";
 import { Star, Quote, ChevronLeft, ChevronRight, Loader2, X, Send } from "lucide-react";
 import api from "../../services/api";
+import { getImageUrl } from "../../utils/imageUrl";
 
 function Testimonial() {
   const scrollContainerRef = useRef(null);
@@ -74,11 +75,11 @@ function Testimonial() {
         const formattedTestimonials = testimonialsData.map((testimonial) => {
           let avatarComponent;
 
-          if (testimonial.image && testimonial.image.trim() !== "") {
+          if (getImageUrl(testimonial.image)) {
             avatarComponent = (
               <div className="w-12 h-12 rounded-full overflow-hidden mr-4">
                 <img
-                  src={testimonial.image}
+                  src={getImageUrl(testimonial.image)}
                   alt={testimonial.name}
                   className="w-full h-full object-cover"
                   onError={(e) => {

@@ -27,6 +27,7 @@ import {
 import api from "../../services/api";
 import ConfirmModal from "../common/ConfirmModal";
 import PackageFormModal from "../common/PackageFormModal";
+import { getImageUrl } from "../../utils/imageUrl";
 import StatCard from "../common/StatCard";
 
 const PackageManagement = () => {
@@ -308,9 +309,9 @@ const PackageManagement = () => {
               <div
                 className={`p-3 ${pkg.isActive ? "bg-blue-100" : "bg-gray-100"} rounded-lg`}
               >
-                {pkg.image ? (
+                {getImageUrl(pkg.image) ? (
                   <img
-                    src={pkg.image}
+                    src={getImageUrl(pkg.image)}
                     alt={pkg.name}
                     className="h-10 w-10 object-cover rounded"
                   />

@@ -12,6 +12,7 @@ import axios from 'axios';
 import { AppUrl } from '../../lib/AppUrl';
 import toast from 'react-hot-toast';
 import { loadRazorpayScript } from '../../utils/razorpayLoader';
+import { getImageUrl } from '../../utils/imageUrl';
 import { useEffect } from 'react';
 
 const typeIcon = { test: FlaskConical, package: Package, doctor: Stethoscope };
@@ -239,8 +240,8 @@ export default function CartPage() {
                 const col = typeColor[item.type] || typeColor.test;
                 return (
                   <div key={`${item.type}-${item.id}`} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex gap-4 hover:shadow-md transition-shadow">
-                    {item.image ? (
-                      <img src={item.image} alt={item.name} className="w-20 h-20 object-cover rounded-xl flex-shrink-0"
+                    {getImageUrl(item.image) ? (
+                      <img src={getImageUrl(item.image)} alt={item.name} className="w-20 h-20 object-cover rounded-xl flex-shrink-0"
                         onError={e => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex'; }} />
                     ) : null}
                     <div className={`w-20 h-20 rounded-xl bg-gradient-to-br ${col.grad} flex items-center justify-center flex-shrink-0 ${item.image ? 'hidden' : 'flex'}`}>
