@@ -139,7 +139,8 @@ exports.updateProfile = async (req, res) => {
         email: user.email,
         fullName: user.fullName,
         dateOfBirth: user.dateOfBirth,
-        gender: user.gender
+        gender: user.gender,
+        role: user.role
       }
     });
   } catch (error) {
@@ -630,7 +631,7 @@ exports.getOrders = async (req, res) => {
     if (status) filter.status = status;
 
     const orders = await Order.find(filter)
-      .select('orderId status finalAmount items member schedule address payment.status createdAt')
+      .select('orderId status totalAmount discount finalAmount items member schedule address payment.status createdAt')
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(parseInt(limit));
@@ -736,6 +737,8 @@ exports.getReports = async (req, res) => {
 exports.downloadReport = async (req, res) => {
   try {
     const { orderId, reportId } = req.params;
+    const path = require('path');
+    const fs = require('fs');
 
     const order = await Order.findOne({
       orderId,
@@ -758,14 +761,21 @@ exports.downloadReport = async (req, res) => {
       });
     }
 
-    res.status(200).json({
-      success: true,
-      report: {
-        title: report.title,
-        fileUrl: report.fileUrl,
-        description: report.description,
-        uploadedAt: report.uploadedAt
+    if (report.fileUrl && report.fileUrl.startsWith('/uploads/')) {
+      const uploadsRoot = path.resolve(__dirname, '../../uploads');
+      const relativePath = report.fileUrl.replace(/^\/uploads\//, '');
+      const resolvedPath = path.resolve(uploadsRoot, relativePath);
+
+      if (resolvedPath.startsWith(uploadsRoot + path.sep) && fs.existsSync(resolvedPath)) {
+        const ext = path.extname(resolvedPath) || '.pdf';
+        const safeTitle = (report.title || 'report').replace(/[^a-zA-Z0-9_-]/g, '_');
+        return res.download(resolvedPath, `${safeTitle}${ext}`);
       }
+    }
+
+    return res.status(404).json({
+      success: false,
+      message: 'Report file not found on server'
     });
   } catch (error) {
     res.status(500).json({
@@ -792,7 +802,7 @@ exports.getDashboardStats = async (req, res) => {
       Order.countDocuments({ user: userId, status: 'pending' }),
       Order.countDocuments({ user: userId, status: 'completed' }),
       Order.aggregate([
-        { $match: { user: mongoose.Types.ObjectId(userId) } },
+        { $match: { user: new mongoose.Types.ObjectId(userId) } },
         { $project: { reportCount: { $size: "$reports" } } },
         { $group: { _id: null, total: { $sum: "$reportCount" } } }
       ]),
@@ -800,7 +810,7 @@ exports.getDashboardStats = async (req, res) => {
         user && user.members ? user.members.filter(m => m.isActive !== false).length : 0
       ),
       User.findById(userId).select('addresses').then(user =>
-        user && user.addresses ? user.addresses.length : 0
+        user && user.addresses ? user.addresses.filter(a => a.isActive !== false).length : 0
       )
     ]);
 
