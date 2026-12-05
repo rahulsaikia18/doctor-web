@@ -2617,38 +2617,20 @@ exports.uploadReport = async (req, res) => {
 
     let twilioStatus = 'skipped';
     if (phoneNumber) {
-      try {
-        const twilio = require('twilio');
-        const accountSid = process.env.TWILIO_ACCOUNT_SID;
-        const authToken = process.env.TWILIO_AUTH_TOKEN;
-        const fromNumber = process.env.TWILIO_WHATSAPP_NUMBER || 'whatsapp:+14155238886';
+      const whatsappService = require('../services/whatsapp.service');
+      const protocol =
+        req.protocol === 'http' && req.headers['x-forwarded-proto']
+          ? req.headers['x-forwarded-proto']
+          : req.protocol;
+      const host = req.get('host');
+      const fullMediaUrl = `${protocol}://${host}${fileUrl}`;
 
-        if (accountSid && authToken) {
-          const client = twilio(accountSid, authToken);
-
-          let formattedPhone = phoneNumber.replace(/[^0-9+]/g, '');
-          if (formattedPhone.length === 10) formattedPhone = '+91' + formattedPhone;
-          if (!formattedPhone.startsWith('+')) formattedPhone = '+' + formattedPhone;
-
-          const protocol = req.protocol === 'http' && req.headers['x-forwarded-proto'] ? req.headers['x-forwarded-proto'] : req.protocol;
-          const host = req.get('host');
-          const fullMediaUrl = `${protocol}://${host}${fileUrl}`;
-
-          await client.messages.create({
-            from: fromNumber.startsWith('whatsapp:') ? fromNumber : `whatsapp:${fromNumber}`,
-            to: `whatsapp:${formattedPhone}`,
-            body: `Hello, here is your uploaded report: ${report.title}`,
-            mediaUrl: [fullMediaUrl]
-          });
-          twilioStatus = 'sent';
-        } else {
-          twilioStatus = 'missing_credentials';
-          console.warn('Twilio credentials missing in .env');
-        }
-      } catch (twError) {
-        console.error('Twilio Error:', twError);
-        twilioStatus = 'failed';
-      }
+      const waResult = await whatsappService.sendWhatsAppMessage({
+        to: phoneNumber,
+        body: `Hello, here is your uploaded report: ${report.title}`,
+        mediaUrl: [fullMediaUrl],
+      });
+      twilioStatus = waResult.status;
     }
 
     res.status(201).json({

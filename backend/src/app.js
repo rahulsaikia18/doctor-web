@@ -11,6 +11,7 @@ const userRoutes = require("./routes/user.routes");
 const publicRoutes = require("./routes/public.routes");
 const paymentRoutes = require("./routes/payment.routes");
 const bookingRoutes = require('./routes/booking.routes');
+const whatsappRoutes = require('./routes/whatsapp.routes');
 
 const errorHandler = require("./middleware/errorHandler");
 const authMiddleware = require("./middleware/auth");
@@ -56,6 +57,7 @@ app.use("/api/user", authMiddleware.protect, userRoutes);
 app.use("/api/public", publicRoutes);
 app.use("/api/payment", authMiddleware.protect, paymentRoutes);
 app.use('/api/booking', bookingRoutes);
+app.use('/api/whatsapp', whatsappRoutes);
 
 app.use(errorHandler);
 
