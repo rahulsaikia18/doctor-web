@@ -39,6 +39,14 @@ router.get('/tests',
   adminController.getTests
 );
 
+router.put('/tests/bulk/update',
+  adminController.bulkUpdateTests
+);
+
+router.get('/tests/export',
+  adminController.exportTests
+);
+
 router.get('/tests/:id',
   adminController.getTestById
 );
@@ -50,14 +58,6 @@ router.put('/tests/:id',
 
 router.delete('/tests/:id',
   adminController.deleteTest
-);
-
-router.put('/tests/bulk/update',
-  adminController.bulkUpdateTests
-);
-
-router.get('/tests/export',
-  adminController.exportTests
 );
 
 router.get('/about', adminController.adminGetAboutContent);
