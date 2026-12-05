@@ -677,14 +677,15 @@ exports.getCities = async (req, res) => {
 exports.search = async (req, res) => {
   try {
     const { query, state, type } = req.query;
+    const escapedQuery = query ? String(query).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '';
     let results = {};
 
     if (!type || type === 'doctor') {
       const doctorFilter = {};
-      if (query) {
+      if (escapedQuery) {
         doctorFilter.$or = [
-          { name: { $regex: query, $options: 'i' } },
-          { specialization: { $regex: query, $options: 'i' } }
+          { name: { $regex: escapedQuery, $options: 'i' } },
+          { specialization: { $regex: escapedQuery, $options: 'i' } }
         ];
       }
       if (state) {
@@ -698,11 +699,11 @@ exports.search = async (req, res) => {
     }
 
     if (!type || type === 'test') {
-      const testFilter = {};
-      if (query) {
+      const testFilter = { isActive: true };
+      if (escapedQuery) {
         testFilter.$or = [
-          { title: { $regex: query, $options: 'i' } },
-          { category: { $regex: query, $options: 'i' } }
+          { title: { $regex: escapedQuery, $options: 'i' } },
+          { category: { $regex: escapedQuery, $options: 'i' } }
         ];
       }
 
@@ -710,11 +711,11 @@ exports.search = async (req, res) => {
     }
 
     if (!type || type === 'package') {
-      const packageFilter = {};
-      if (query) {
+      const packageFilter = { isActive: true };
+      if (escapedQuery) {
         packageFilter.$or = [
-          { name: { $regex: query, $options: 'i' } },
-          { category: { $regex: query, $options: 'i' } }
+          { name: { $regex: escapedQuery, $options: 'i' } },
+          { category: { $regex: escapedQuery, $options: 'i' } }
         ];
       }
 
@@ -836,40 +837,6 @@ exports.getTests = async (req, res) => {
   }
 };
 
-exports.getPackages = async (req, res) => {
-  try {
-    const { category, page = 1, limit = 10 } = req.query;
-    const filter = {};
-
-    if (category) filter.category = category;
-
-    const skip = (page - 1) * limit;
-
-    const packages = await Package.find(filter)
-      .populate('tests.test')
-      .skip(skip)
-      .limit(parseInt(limit))
-      .sort({ isPopular: -1, name: 1 });
-
-    const total = await Package.countDocuments(filter);
-
-    res.status(200).json({
-      success: true,
-      count: packages.length,
-      total,
-      totalPages: Math.ceil(total / limit),
-      currentPage: parseInt(page),
-      packages
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: 'Error fetching packages',
-      error: error.message
-    });
-  }
-};
-
 exports.getPackageById = async (req, res) => {
   try {
     const package = await Package.findById(req.params.id)
@@ -923,30 +890,6 @@ exports.getAllTestimonials = async (req, res) => {
     res.status(500).json({
       success: false,
       message: 'Error fetching testimonials',
-      error: error.message
-    });
-  }
-};
-
-exports.getAboutContent = async (req, res) => {
-  try {
-    const aboutContent = {
-      title: 'About Us',
-      description: 'We are a leading healthcare provider...',
-      mission: 'Our mission is...',
-      journey: [
-        { year: '2010', title: 'Founded', description: 'Started our journey' }
-      ]
-    };
-
-    res.status(200).json({
-      success: true,
-      about: aboutContent
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: 'Error fetching about content',
       error: error.message
     });
   }
