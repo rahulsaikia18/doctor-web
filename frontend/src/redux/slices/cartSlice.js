@@ -6,8 +6,12 @@ const loadCartState = () => {
     if (serializedState === null) {
       return { items: [], total: 0 };
     }
-    return JSON.parse(serializedState);
-  } catch (err) {
+    const parsed = JSON.parse(serializedState);
+    if (!parsed || !Array.isArray(parsed.items)) {
+      return { items: [], total: 0 };
+    }
+    return { items: parsed.items, total: Number(parsed.total) || 0 };
+  } catch {
     return { items: [], total: 0 };
   }
 };
@@ -16,8 +20,8 @@ const saveCartState = (state) => {
   try {
     const serializedState = JSON.stringify(state);
     localStorage.setItem('cart', serializedState);
-  } catch (err) {
-
+  } catch {
+    // Ignore storage quota or serialization errors
   }
 };
 

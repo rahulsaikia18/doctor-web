@@ -89,7 +89,7 @@ const LoginForm = ({ onSuccess }) => {
              onSuccess(result.payload.user);
           }
         } else if (result.error) {
-          toast.error(result.error);
+          toast.error(typeof result.payload === 'string' ? result.payload : result.error.message || 'Login failed');
         }
       } else {
         toast.error(`OTP verification failed: ${verificationResult.error}`);

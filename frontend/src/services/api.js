@@ -38,7 +38,7 @@ api.interceptors.response.use(
 
 export const testimonialService = {
 
-  getTestimonials: (params) => api.get('/testimonials', { params }),
+  getTestimonials: (params) => api.get('/public/testimonials', { params }),
 
   getAllTestimonials: (params) => api.get('/admin/testimonials', { params }),
 

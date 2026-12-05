@@ -11,12 +11,14 @@ import {
   Shield,
   CheckCircle
 } from 'lucide-react';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
+import { setUser } from '../redux/slices/authSlice';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 import { API_BASE } from '../lib/AppUrl';
 
 function Profile() {
+  const dispatch = useDispatch();
   const { token } = useSelector((state) => state.auth);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -101,9 +103,12 @@ function Profile() {
     };
 
     try {
-      await axios.put(`${API_BASE}/user/profile`, payload, {
+      const response = await axios.put(`${API_BASE}/user/profile`, payload, {
         headers: { Authorization: `Bearer ${token}` }
       });
+      if (response.data?.user) {
+        dispatch(setUser(response.data.user));
+      }
       toast.success('Profile updated successfully!');
 
       await fetchProfile();
