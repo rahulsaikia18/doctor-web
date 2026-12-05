@@ -42,7 +42,13 @@ exports.verifySignature = (razorpayOrderId, razorpayPaymentId, razorpaySignature
     .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
     .update(body.toString())
     .digest('hex');
-  return expectedSignature === razorpaySignature;
+
+  const expectedBuf = Buffer.from(expectedSignature, 'utf8');
+  const providedBuf = Buffer.from(String(razorpaySignature), 'utf8');
+  if (expectedBuf.length !== providedBuf.length) {
+    return false;
+  }
+  return crypto.timingSafeEqual(expectedBuf, providedBuf);
 };
 
 exports.getOrder = async (razorpayOrderId) => {

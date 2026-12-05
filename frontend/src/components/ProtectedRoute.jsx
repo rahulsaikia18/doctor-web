@@ -3,10 +3,10 @@ import { useSelector, useDispatch } from 'react-redux';
 import { Navigate, useLocation } from 'react-router-dom';
 import { openAuthModal } from '../redux/slices/authSlice';
 
-const ProtectedRoute = ({ children }) => {
+const ProtectedRoute = ({ children, requiredRole }) => {
   const dispatch = useDispatch();
   const location = useLocation();
-  const { isAuthenticated } = useSelector((state) => state.auth);
+  const { isAuthenticated, user } = useSelector((state) => state.auth);
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -15,8 +15,11 @@ const ProtectedRoute = ({ children }) => {
   }, [isAuthenticated, dispatch]);
 
   if (!isAuthenticated) {
-
     return <Navigate to="/" state={{ from: location }} replace />;
+  }
+
+  if (requiredRole && user?.role !== requiredRole) {
+    return <Navigate to="/" replace />;
   }
 
   return children;

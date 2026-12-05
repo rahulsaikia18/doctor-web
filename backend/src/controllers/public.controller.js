@@ -7,6 +7,10 @@ const Testimonial = require('../models/testimonial.model');
 const Prescription = require('../models/prescription.model');
 const About = require('../models/about.model');
 const Branch = require('../models/branch.model');
+const Order = require('../models/order.model');
+const path = require('path');
+const fs = require('fs');
+const { escapeRegex, parsePagination, verifyMediaToken, safeErrorMessage } = require('../utils/queryHelpers');
 
 exports.getAboutContent = async (req, res) => {
   try {
@@ -59,14 +63,14 @@ exports.getAboutContent = async (req, res) => {
 
 exports.getPopularTests = async (req, res) => {
   try {
-    const { limit = 12 } = req.query;
+    const { limit } = parsePagination(req.query, 12, 50);
 
     const tests = await Test.find({
       isActive: true,
       isPopular: true
     })
     .sort({ createdAt: -1 })
-    .limit(parseInt(limit))
+    .limit(limit)
     .lean();
 
     const formattedTests = tests.map(test => {
@@ -147,15 +151,19 @@ exports.getAllTests = async (req, res) => {
     }
 
     if (category && category !== 'all') {
-      filter.category = { $regex: new RegExp(category, 'i') };
+      const safeCat = escapeRegex(category);
+      if (safeCat) {
+        filter.category = { $regex: new RegExp(safeCat, 'i') };
+      }
     }
 
-    if (search && search.trim() !== '') {
+    if (search && typeof search === 'string' && search.trim() !== '') {
+      const safeSearch = escapeRegex(search);
       filter.$or = [
-        { title: { $regex: search, $options: 'i' } },
-        { description: { $regex: search, $options: 'i' } },
-        { category: { $regex: search, $options: 'i' } },
-        { sampleType: { $regex: search, $options: 'i' } }
+        { title: { $regex: safeSearch, $options: 'i' } },
+        { description: { $regex: safeSearch, $options: 'i' } },
+        { category: { $regex: safeSearch, $options: 'i' } },
+        { sampleType: { $regex: safeSearch, $options: 'i' } }
       ];
     }
 
@@ -190,13 +198,13 @@ exports.getAllTests = async (req, res) => {
         break;
     }
 
-    const skip = (parseInt(page) - 1) * parseInt(limit);
+    const { page: safePage, limit: safeLimit, skip } = parsePagination(req.query, 12, 100);
 
     const [tests, total] = await Promise.all([
       Test.find(filter)
         .sort(sortQuery)
         .skip(skip)
-        .limit(parseInt(limit))
+        .limit(safeLimit)
         .lean(),
       Test.countDocuments(filter)
     ]);
@@ -278,8 +286,8 @@ exports.getAllTests = async (req, res) => {
       success: true,
       count: formattedTests.length,
       total,
-      totalPages: Math.ceil(total / limit),
-      currentPage: parseInt(page),
+      totalPages: Math.ceil(total / safeLimit),
+      currentPage: safePage,
       categories,
       tests: formattedTests,
       filters: {
@@ -603,11 +611,19 @@ exports.createTestimonial = async (req, res) => {
       });
     }
 
+    const numericRating = Number(rating);
+    if (!Number.isFinite(numericRating) || numericRating < 1 || numericRating > 5) {
+      return res.status(400).json({
+        success: false,
+        message: 'Rating must be between 1 and 5'
+      });
+    }
+
     const newTestimonial = await Testimonial.create({
-      name,
-      rating: Number(rating),
-      comment,
-      designation: designation || 'Customer',
+      name: String(name).trim().slice(0, 100),
+      rating: Math.round(numericRating),
+      comment: String(comment).trim().slice(0, 1000),
+      designation: designation ? String(designation).trim().slice(0, 100) : 'Customer',
       isActive: true,
       verified: false,
       featured: false
@@ -744,20 +760,21 @@ exports.getDoctors = async (req, res) => {
     if (city) filter.cities = city;
     if (specialization) filter.specialization = specialization;
 
-    if (search && search.trim() !== '') {
+    if (search && typeof search === 'string' && search.trim() !== '') {
+      const safeSearch = escapeRegex(search);
       filter.$or = [
-        { name: { $regex: search, $options: 'i' } },
-        { specialization: { $regex: search, $options: 'i' } },
-        { 'languages': { $regex: search, $options: 'i' } }
+        { name: { $regex: safeSearch, $options: 'i' } },
+        { specialization: { $regex: safeSearch, $options: 'i' } },
+        { 'languages': { $regex: safeSearch, $options: 'i' } }
       ];
     }
 
-    const skip = (page - 1) * limit;
+    const { page: safePage, limit: safeLimit, skip } = parsePagination(req.query, 10, 50);
 
     const doctors = await Doctor.find(filter)
       .populate('state', 'name')
       .skip(skip)
-      .limit(parseInt(limit))
+      .limit(safeLimit)
       .sort({ isPopular: -1, name: 1 });
 
     const total = await Doctor.countDocuments(filter);
@@ -766,8 +783,8 @@ exports.getDoctors = async (req, res) => {
       success: true,
       count: doctors.length,
       total,
-      totalPages: Math.ceil(total / limit),
-      currentPage: parseInt(page),
+      totalPages: Math.ceil(total / safeLimit),
+      currentPage: safePage,
       doctors
     });
   } catch (error) {
@@ -1043,8 +1060,10 @@ const Coupon = require('../models/coupon.model');
 exports.validateCoupon = async (req, res) => {
   try {
     const { code, orderAmount } = req.body;
-    if (!code) return res.status(400).json({ success: false, message: 'Coupon code is required' });
-    const coupon = await Coupon.findOne({ code: code.toUpperCase(), isActive: true });
+    if (!code || typeof code !== 'string') {
+      return res.status(400).json({ success: false, message: 'Coupon code is required' });
+    }
+    const coupon = await Coupon.findOne({ code: code.trim().toUpperCase(), isActive: true });
     if (!coupon) return res.status(404).json({ success: false, message: 'Invalid or expired coupon code' });
     if (coupon.validUntil && new Date() > new Date(coupon.validUntil))
       return res.status(400).json({ success: false, message: 'Coupon has expired' });
@@ -1057,5 +1076,38 @@ exports.validateCoupon = async (req, res) => {
       message: `Coupon applied! You get ${coupon.discountPercentage}% off`,
       coupon: { code: coupon.code, discountPercentage: coupon.discountPercentage, description: coupon.description }
     });
-  } catch (e) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e) { res.status(500).json({ success: false, message: safeErrorMessage(e) }); }
+};
+
+exports.downloadSignedReportMedia = async (req, res) => {
+  try {
+    const { orderId, reportId } = req.params;
+    const { token, exp } = req.query;
+
+    if (!verifyMediaToken(orderId, reportId, token, exp)) {
+      return res.status(403).json({ success: false, message: 'Invalid or expired media token' });
+    }
+
+    const order = await Order.findOne({ orderId });
+    if (!order) {
+      return res.status(404).json({ success: false, message: 'Order not found' });
+    }
+
+    const report = order.reports.id(reportId);
+    if (!report || !report.fileUrl || !report.fileUrl.startsWith('/uploads/')) {
+      return res.status(404).json({ success: false, message: 'Report not found' });
+    }
+
+    const uploadsRoot = path.resolve(__dirname, '../../uploads');
+    const relativePath = report.fileUrl.replace(/^\/uploads\//, '');
+    const resolvedPath = path.resolve(uploadsRoot, relativePath);
+
+    if (!resolvedPath.startsWith(uploadsRoot + path.sep) || !fs.existsSync(resolvedPath)) {
+      return res.status(404).json({ success: false, message: 'Report file not found' });
+    }
+
+    return res.sendFile(resolvedPath);
+  } catch (error) {
+    return res.status(500).json({ success: false, message: safeErrorMessage(error) });
+  }
 };

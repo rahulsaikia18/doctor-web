@@ -1,4 +1,5 @@
 ﻿
+const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const User = require('../models/user.model');
 const rateLimit = require('express-rate-limit');
@@ -154,16 +155,21 @@ exports.createRateLimiter = (windowMs = 15 * 60 * 1000, max = 100) => {
 
 exports.corsOptions = {
   origin: function (origin, callback) {
-
     if (!origin) return callback(null, true);
 
-    const allowedOrigins = [
-      process.env.CORS_ORIGIN || 'http://localhost:5173',
-      'http://localhost:5173',
-      'https://www.yourdomain.com'
-    ];
+    const envOrigins = (process.env.CORS_ORIGIN || '')
+      .split(',')
+      .map((o) => o.trim())
+      .filter(Boolean);
 
-    if (allowedOrigins.indexOf(origin) !== -1 || process.env.NODE_ENV === 'development') {
+    const devOrigins =
+      process.env.NODE_ENV !== 'production'
+        ? ['http://localhost:5173', 'http://127.0.0.1:5173']
+        : [];
+
+    const allowedOrigins = [...new Set([...envOrigins, ...devOrigins])];
+
+    if (allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
       callback(new Error('Not allowed by CORS'));
@@ -171,7 +177,7 @@ exports.corsOptions = {
   },
   credentials: true,
   optionsSuccessStatus: 200,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
 };
 
@@ -216,7 +222,7 @@ exports.securityHeaders = helmet({
     }
   },
   crossOriginEmbedderPolicy: false,
-  crossOriginResourcePolicy: { policy: "same-site" }
+  crossOriginResourcePolicy: { policy: "cross-origin" }
 });
 
 exports.noCache = (req, res, next) => {
@@ -228,16 +234,25 @@ exports.noCache = (req, res, next) => {
 };
 
 exports.apiKeyAuth = (req, res, next) => {
-  const apiKey = req.headers['x-api-key'] || req.query.apiKey;
+  const configuredKey = process.env.API_KEY;
+  if (!configuredKey) {
+    return res.status(503).json({
+      success: false,
+      message: 'API key authentication is not configured'
+    });
+  }
 
-  if (!apiKey) {
+  const apiKey = req.headers['x-api-key'];
+  if (!apiKey || typeof apiKey !== 'string') {
     return res.status(401).json({
       success: false,
       message: 'API key required'
     });
   }
 
-  if (apiKey !== process.env.API_KEY) {
+  const expectedBuf = Buffer.from(configuredKey, 'utf8');
+  const providedBuf = Buffer.from(apiKey, 'utf8');
+  if (expectedBuf.length !== providedBuf.length || !crypto.timingSafeEqual(expectedBuf, providedBuf)) {
     return res.status(403).json({
       success: false,
       message: 'Invalid API key'
@@ -284,14 +299,17 @@ exports.validateFileUpload = (allowedTypes, maxSizeMB = 5) => {
   };
 };
 
-exports.bruteForceProtection = (req, res, next) => {
-  const maxAttempts = 5;
-  const windowMs = 15 * 60 * 1000;
-
-  const key = `bf:${req.ip}:${req.path}`;
-
-  next();
-};
+exports.bruteForceProtection = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: {
+    success: false,
+    message: 'Too many authentication attempts. Please try again after 15 minutes.'
+  },
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) => `bf:${req.ip || req.connection.remoteAddress}:${req.path}`
+});
 
 exports.sessionManagement = (req, res, next) => {
 
@@ -313,6 +331,16 @@ exports.auditLog = (action) => {
 
     res.json = function(data) {
 
+      const sanitizedBody =
+        req.body && typeof req.body === 'object' ? { ...req.body } : undefined;
+      if (sanitizedBody) {
+        delete sanitizedBody.password;
+        delete sanitizedBody.token;
+        delete sanitizedBody.idToken;
+        delete sanitizedBody.creditCard;
+        delete sanitizedBody.razorpaySignature;
+      }
+
       const auditData = {
         timestamp: new Date(),
         userId: req.user ? req.user.id : null,
@@ -321,14 +349,9 @@ exports.auditLog = (action) => {
         endpoint: req.originalUrl,
         ip: req.ip,
         userAgent: req.get('user-agent'),
-        requestBody: req.body,
-        responseStatus: res.statusCode,
-        responseBody: data
+        requestBody: sanitizedBody,
+        responseStatus: res.statusCode
       };
-
-      delete auditData.requestBody.password;
-      delete auditData.requestBody.token;
-      delete auditData.requestBody.creditCard;
 
       console.log('[AUDIT LOG]', JSON.stringify(auditData));
 

@@ -1,6 +1,5 @@
 ﻿const express = require("express");
 const cors = require("cors");
-const helmet = require("helmet");
 const path = require("path");
 const security = require("./middleware/security");
 const compression = require("compression");
@@ -22,12 +21,6 @@ app.set("trust proxy", 1);
 
 app.use(security.securityHeaders);
 
-app.use(
-  helmet({
-    crossOriginResourcePolicy: { policy: "cross-origin" },
-  })
-);
-
 app.use(cors(security.corsOptions));
 
 app.use(express.json({ limit: "1mb" }));
@@ -43,6 +36,16 @@ app.use(security.sessionManagement);
 
 app.use("/api/auth", security.createRateLimiter(15 * 60 * 1000, 20));
 app.use("/api", security.createRateLimiter(15 * 60 * 1000, 150));
+
+app.use(
+  ["/uploads/prescriptions", "/uploads/reports", "/uploads/cvs"],
+  (req, res) => {
+    res.status(403).json({
+      success: false,
+      message: "Direct access to private uploads is forbidden",
+    });
+  }
+);
 
 app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 
@@ -64,7 +67,7 @@ app.use(errorHandler);
 app.use("*", (req, res) => {
   res.status(404).json({
     success: false,
-    message: `Route ${req.originalUrl} not found`,
+    message: "Route not found",
   });
 });
 

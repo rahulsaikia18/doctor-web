@@ -10,7 +10,7 @@ exports.protect = async (req, res, next) => {
       token = req.headers.authorization.split(' ')[1];
     }
 
-    if (!token) {
+    if (!token || !process.env.JWT_SECRET) {
       return res.status(401).json({
         success: false,
         message: 'Not authorized to access this route'
@@ -34,6 +34,16 @@ exports.protect = async (req, res, next) => {
       });
     }
 
+    if (req.user.passwordChangedAt && decoded.iat) {
+      const changedTimestamp = parseInt(req.user.passwordChangedAt.getTime() / 1000, 10);
+      if (decoded.iat < changedTimestamp) {
+        return res.status(401).json({
+          success: false,
+          message: 'Session invalidated. Please login again.'
+        });
+      }
+    }
+
     next();
   } catch (error) {
     return res.status(401).json({
@@ -45,10 +55,10 @@ exports.protect = async (req, res, next) => {
 
 exports.authorize = (...roles) => {
   return (req, res, next) => {
-    if (!roles.includes(req.user.role)) {
+    if (!req.user || !roles.includes(req.user.role)) {
       return res.status(403).json({
         success: false,
-        message: `User role ${req.user.role} is not authorized to access this route`
+        message: 'Not authorized to access this route'
       });
     }
     next();

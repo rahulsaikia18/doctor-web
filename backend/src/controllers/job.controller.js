@@ -1,9 +1,16 @@
 ﻿const Job = require('../models/job.model');
 const JobApplication = require('../models/jobApplication.model');
+const { pickFields } = require('../utils/queryHelpers');
+
+const ALLOWED_JOB_FIELDS = [
+  'title', 'department', 'location', 'type', 'experience',
+  'salary', 'description', 'requirements', 'responsibilities', 'isActive', 'postedOn'
+];
+const ALLOWED_APPLICATION_FIELDS = ['jobId', 'fullName', 'email', 'phone', 'experience', 'coverLetter', 'currentLocation'];
 
 exports.createJob = async (req, res) => {
   try {
-    const job = new Job(req.body);
+    const job = new Job(pickFields(req.body, ALLOWED_JOB_FIELDS));
     await job.save();
     res.status(201).json({ success: true, data: job });
   } catch (error) {
@@ -22,10 +29,14 @@ exports.getAllJobsAdmin = async (req, res) => {
 
 exports.updateJob = async (req, res) => {
   try {
-    const job = await Job.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,
-      runValidators: true
-    });
+    const job = await Job.findByIdAndUpdate(
+      req.params.id,
+      pickFields(req.body, ALLOWED_JOB_FIELDS),
+      {
+        new: true,
+        runValidators: true
+      }
+    );
     if (!job) {
       return res.status(404).json({ success: false, message: 'Job not found' });
     }
@@ -67,9 +78,7 @@ exports.getAllJobs = async (req, res) => {
 
 exports.applyForJob = async (req, res) => {
   try {
-    const applicationData = {
-      ...req.body,
-    };
+    const applicationData = pickFields(req.body, ALLOWED_APPLICATION_FIELDS);
 
     if (req.file) {
       applicationData.cvUrl = `/uploads/cvs/${req.file.filename}`;

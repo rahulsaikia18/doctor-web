@@ -78,14 +78,20 @@ exports.confirmBooking = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Invalid payment signature' });
     }
 
-    const booking = await Booking.findOne({
+    const query = {
       user: req.user.id,
-      $or: [
-        ...(orderId ? [{ internalOrderId: orderId }] : []),
-        { razorpayOrderId }
-      ]
-    });
+      razorpayOrderId,
+    };
+    if (orderId) {
+      query.internalOrderId = orderId;
+    }
+
+    const booking = await Booking.findOne(query);
     if (!booking) return res.status(404).json({ success: false, message: 'Booking not found' });
+
+    if (booking.paymentStatus === 'completed') {
+      return res.status(400).json({ success: false, message: 'Booking payment already confirmed' });
+    }
 
     booking.paymentStatus = 'completed';
     booking.status = 'confirmed';

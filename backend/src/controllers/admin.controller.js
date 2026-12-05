@@ -12,6 +12,14 @@ const About = require("../models/about.model");
 const path = require("path");
 const fs = require("fs");
 const homeCollectionModel = require("../models/homeCollection.model");
+const {
+  escapeRegex,
+  parsePagination,
+  pickFields,
+  sanitizeCsvCell,
+  signMediaToken,
+  safeErrorMessage,
+} = require("../utils/queryHelpers");
 
 exports.getHomeCollections = async (req, res) => {
   try {
@@ -339,7 +347,13 @@ exports.adminDeleteImage = async (req, res) => {
       });
     }
 
-    const filename = imageUrl.split("/").pop();
+    const filename = path.basename(String(imageUrl));
+    if (!filename || filename === '.' || filename === '..') {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid image URL",
+      });
+    }
     const imagePath = `/uploads/about/${filename}`;
 
     const about = await About.findOne();
@@ -354,12 +368,15 @@ exports.adminDeleteImage = async (req, res) => {
     about.images = about.images.filter((img) => img !== imagePath);
     await about.save();
 
-    const fullPath = path.join(__dirname, "../..", imagePath);
-    fs.unlink(fullPath, (err) => {
-      if (err && err.code !== "ENOENT") {
-        console.error("Error deleting image file:", err);
-      }
-    });
+    const aboutRoot = path.resolve(__dirname, "../../uploads/about");
+    const fullPath = path.resolve(aboutRoot, filename);
+    if (fullPath.startsWith(aboutRoot + path.sep)) {
+      fs.unlink(fullPath, (err) => {
+        if (err && err.code !== "ENOENT") {
+          console.error("Error deleting image file:", err);
+        }
+      });
+    }
 
     res.status(200).json({
       success: true,
@@ -1451,10 +1468,7 @@ exports.exportTests = async (req, res) => {
       const headers = Object.keys(exportData[0] || {}).join(",");
       const rows = exportData.map((obj) =>
         Object.values(obj)
-          .map(
-            (val) =>
-              `"${val !== null && val !== undefined ? String(val).replace(/"/g, '""') : ""}"`,
-          )
+          .map((val) => sanitizeCsvCell(val))
           .join(","),
       );
       const csv = [headers, ...rows].join("\n");
@@ -1485,8 +1499,8 @@ exports.exportTests = async (req, res) => {
 
 exports.getUsers = async (req, res) => {
   try {
-    const { page = 1, limit = 20, role, search, status } = req.query;
-    const skip = (page - 1) * limit;
+    const { role, search, status } = req.query;
+    const { page, limit, skip } = parsePagination(req.query, 20, 100);
 
     const filter = {};
 
@@ -1498,11 +1512,12 @@ exports.getUsers = async (req, res) => {
       filter.isActive = status === "true";
     }
 
-    if (search) {
+    if (search && typeof search === "string" && search.trim()) {
+      const safeSearch = escapeRegex(search);
       filter.$or = [
-        { phoneNumber: { $regex: search, $options: "i" } },
-        { email: { $regex: search, $options: "i" } },
-        { fullName: { $regex: search, $options: "i" } },
+        { phoneNumber: { $regex: safeSearch, $options: "i" } },
+        { email: { $regex: safeSearch, $options: "i" } },
+        { fullName: { $regex: safeSearch, $options: "i" } },
       ];
     }
 
@@ -1512,7 +1527,7 @@ exports.getUsers = async (req, res) => {
       .populate("members")
       .sort({ createdAt: -1 })
       .skip(skip)
-      .limit(parseInt(limit));
+      .limit(limit);
 
     const totalUsers = await User.countDocuments(filter);
     const totalAdmins = await User.countDocuments({ ...filter, role: "admin" });
@@ -1611,7 +1626,15 @@ exports.getUserById = async (req, res) => {
 exports.updateUser = async (req, res) => {
   try {
     const { id } = req.params;
-    const updateData = req.body;
+    const updateData = pickFields(req.body, [
+      "fullName",
+      "email",
+      "phoneNumber",
+      "dateOfBirth",
+      "gender",
+      "role",
+      "isActive",
+    ]);
 
     if (updateData.role && req.user.role !== "admin") {
       return res.status(403).json({
@@ -2623,12 +2646,26 @@ exports.uploadReport = async (req, res) => {
           ? req.headers['x-forwarded-proto']
           : req.protocol;
       const host = req.get('host');
-      const fullMediaUrl = `${protocol}://${host}${fileUrl}`;
+
+      let mediaTargetUrl = `${protocol}://${host}${fileUrl}`;
+      if (savedToOrder) {
+        const OrderModel = require('../models/order.model');
+        const targetOrder = orderId
+          ? await OrderModel.findOne({ orderId }).select('orderId reports')
+          : await OrderModel.findOne({ 'reports.fileUrl': fileUrl }).sort({ createdAt: -1 }).select('orderId reports');
+        const matchedReport = targetOrder?.reports?.find((r) => r.fileUrl === fileUrl);
+        if (targetOrder && matchedReport) {
+          const signed = signMediaToken(targetOrder.orderId, matchedReport._id.toString(), 3600);
+          if (signed) {
+            mediaTargetUrl = `${protocol}://${host}/api/public/reports/media/${targetOrder.orderId}/${matchedReport._id}?token=${signed.token}&exp=${signed.exp}`;
+          }
+        }
+      }
 
       const waResult = await whatsappService.sendWhatsAppMessage({
         to: phoneNumber,
         body: `Hello, here is your uploaded report: ${report.title}`,
-        mediaUrl: [fullMediaUrl],
+        mediaUrl: [mediaTargetUrl],
       });
       twilioStatus = waResult.status;
     }
@@ -2708,22 +2745,35 @@ exports.getTimeSlots = async (req, res) => {
 const Coupon = require('../models/coupon.model');
 const Branch = require('../models/branch.model');
 
+const ALLOWED_COUPON_FIELDS = [
+  'code', 'description', 'discountPercentage', 'minOrderAmount',
+  'maxUses', 'validUntil', 'isActive'
+];
+const ALLOWED_BRANCH_FIELDS = [
+  'name', 'address', 'city', 'state', 'pincode',
+  'phone', 'contactNumber', 'email', 'timings', 'mapUrl', 'isActive'
+];
+
 exports.getCoupons = async (req, res) => {
   try {
     const coupons = await Coupon.find().sort({ createdAt: -1 });
     res.json({ success: true, coupons });
-  } catch (e) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e) { res.status(500).json({ success: false, message: safeErrorMessage(e) }); }
 };
 exports.createCoupon = async (req, res) => {
   try {
-    const coupon = new Coupon(req.body);
+    const coupon = new Coupon(pickFields(req.body, ALLOWED_COUPON_FIELDS));
     await coupon.save();
     res.status(201).json({ success: true, coupon, message: 'Coupon created successfully' });
   } catch (e) { res.status(400).json({ success: false, message: e.message }); }
 };
 exports.updateCoupon = async (req, res) => {
   try {
-    const coupon = await Coupon.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    const coupon = await Coupon.findByIdAndUpdate(
+      req.params.id,
+      pickFields(req.body, ALLOWED_COUPON_FIELDS),
+      { new: true, runValidators: true }
+    );
     if (!coupon) return res.status(404).json({ success: false, message: 'Coupon not found' });
     res.json({ success: true, coupon, message: 'Coupon updated' });
   } catch (e) { res.status(400).json({ success: false, message: e.message }); }
@@ -2732,25 +2782,29 @@ exports.deleteCoupon = async (req, res) => {
   try {
     await Coupon.findByIdAndDelete(req.params.id);
     res.json({ success: true, message: 'Coupon deleted' });
-  } catch (e) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e) { res.status(500).json({ success: false, message: safeErrorMessage(e) }); }
 };
 
 exports.getBranches = async (req, res) => {
   try {
     const branches = await Branch.find().sort({ createdAt: -1 });
     res.json({ success: true, branches });
-  } catch (e) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e) { res.status(500).json({ success: false, message: safeErrorMessage(e) }); }
 };
 exports.createBranch = async (req, res) => {
   try {
-    const branch = new Branch(req.body);
+    const branch = new Branch(pickFields(req.body, ALLOWED_BRANCH_FIELDS));
     await branch.save();
     res.status(201).json({ success: true, branch, message: 'Branch created successfully' });
   } catch (e) { res.status(400).json({ success: false, message: e.message }); }
 };
 exports.updateBranch = async (req, res) => {
   try {
-    const branch = await Branch.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    const branch = await Branch.findByIdAndUpdate(
+      req.params.id,
+      pickFields(req.body, ALLOWED_BRANCH_FIELDS),
+      { new: true, runValidators: true }
+    );
     if (!branch) return res.status(404).json({ success: false, message: 'Branch not found' });
     res.json({ success: true, branch, message: 'Branch updated' });
   } catch (e) { res.status(400).json({ success: false, message: e.message }); }

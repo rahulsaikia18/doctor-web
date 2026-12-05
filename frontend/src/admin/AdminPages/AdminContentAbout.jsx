@@ -373,14 +373,13 @@ const AdminContentAbout = () => {
                     onError={(e) => {
                       e.target.onerror = null;
                       e.target.style.display = "none";
-
-                      e.target.parentElement.innerHTML = `
-                        <div class="h-32 w-32 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center mx-auto mb-4">
-                          <span class="text-2xl text-white font-bold">
-                            ${member.name?.charAt(0) || "?"}
-                          </span>
-                        </div>
-                      `;
+                      const fallback = document.createElement("div");
+                      fallback.className = "h-32 w-32 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center mx-auto mb-4";
+                      const span = document.createElement("span");
+                      span.className = "text-2xl text-white font-bold";
+                      span.textContent = member.name?.charAt(0) || "?";
+                      fallback.appendChild(span);
+                      e.target.parentElement.replaceChildren(fallback);
                     }}
                   />
                 ) : (

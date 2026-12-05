@@ -2,8 +2,13 @@
 const Order = require('../models/order.model');
 const User = require('../models/user.model');
 const Coupon = require('../models/coupon.model');
+const Test = require('../models/test.model');
+const Package = require('../models/package.model');
+const Doctor = require('../models/doctor.model');
+const mongoose = require('mongoose');
 const crypto = require('crypto');
 const razorpayService = require('../services/razorpay.service');
+const { parsePagination, safeErrorMessage } = require('../utils/queryHelpers');
 
 exports.createOrder = async (req, res) => {
   try {
@@ -26,24 +31,79 @@ exports.createOrder = async (req, res) => {
     }
 
     let totalAmount = 0;
-    for (const item of items) {
+    const verifiedItems = [];
 
-      const priceNum = Number(String(item.price || 0).replace(/[^0-9.-]+/g, '')) || 0;
-      item.price = priceNum;
-      if (!priceNum || priceNum <= 0) {
+    for (const item of items) {
+      if (!item || !item.itemId || !mongoose.Types.ObjectId.isValid(item.itemId)) {
         return res.status(400).json({
           success: false,
-          message: `Invalid price for item: ${item.name || item.itemId}`
+          message: 'Invalid item identifier'
         });
       }
-      totalAmount += priceNum * (item.quantity || 1);
+
+      const quantity = Number.isInteger(Number(item.quantity)) && Number(item.quantity) >= 1
+        ? Math.min(Number(item.quantity), 50)
+        : 1;
+
+      const itemType = String(item.itemType || '').toLowerCase();
+      let authoritativePrice = 0;
+      let authoritativeName = '';
+
+      if (itemType === 'test') {
+        const testDoc = await Test.findOne({ _id: item.itemId, isActive: true }).lean();
+        if (!testDoc) {
+          return res.status(404).json({ success: false, message: 'Test not found or inactive' });
+        }
+        authoritativePrice =
+          testDoc.discountedPrice && testDoc.discountedPrice > 0 && testDoc.discountedPrice < testDoc.price
+            ? testDoc.discountedPrice
+            : testDoc.price;
+        authoritativeName = testDoc.title;
+      } else if (itemType === 'package') {
+        const pkgDoc = await Package.findOne({ _id: item.itemId, isActive: true }).lean();
+        if (!pkgDoc) {
+          return res.status(404).json({ success: false, message: 'Package not found or inactive' });
+        }
+        authoritativePrice = pkgDoc.price;
+        authoritativeName = pkgDoc.name;
+      } else if (itemType === 'doctor' || itemType === 'consultation') {
+        const doc = await Doctor.findOne({ _id: item.itemId, isAvailable: true }).lean();
+        if (!doc) {
+          return res.status(404).json({ success: false, message: 'Doctor not found or unavailable' });
+        }
+        authoritativePrice = doc.consultationFee || 0;
+        authoritativeName = doc.name;
+      } else {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid item type'
+        });
+      }
+
+      if (!authoritativePrice || authoritativePrice <= 0) {
+        return res.status(400).json({
+          success: false,
+          message: `Invalid price configured for item: ${authoritativeName}`
+        });
+      }
+
+      verifiedItems.push({
+        itemType,
+        itemId: item.itemId,
+        name: authoritativeName,
+        price: authoritativePrice,
+        quantity
+      });
+
+      totalAmount += authoritativePrice * quantity;
     }
 
     let discount = 0;
     let appliedCoupon = null;
 
-    if (couponCode) {
-      const coupon = await Coupon.findOne({ code: couponCode.toUpperCase(), isActive: true });
+    if (couponCode && typeof couponCode === 'string') {
+      const normalizedCode = couponCode.trim().toUpperCase();
+      const coupon = await Coupon.findOne({ code: normalizedCode, isActive: true });
       if (coupon) {
         let isValid = true;
         if (coupon.validUntil && new Date() > new Date(coupon.validUntil)) isValid = false;
@@ -51,20 +111,35 @@ exports.createOrder = async (req, res) => {
         if (coupon.minOrderAmount && totalAmount < coupon.minOrderAmount) isValid = false;
 
         if (isValid) {
-          discount = Math.round((totalAmount * coupon.discountPercentage) / 100);
-          appliedCoupon = coupon;
+          const updatedCoupon = await Coupon.findOneAndUpdate(
+            {
+              _id: coupon._id,
+              isActive: true,
+              $or: [
+                { maxUses: { $exists: false } },
+                { maxUses: null },
+                { $expr: { $lt: ['$usedCount', '$maxUses'] } }
+              ]
+            },
+            { $inc: { usedCount: 1 } },
+            { new: true }
+          );
+          if (updatedCoupon) {
+            discount = Math.round((totalAmount * updatedCoupon.discountPercentage) / 100);
+            appliedCoupon = updatedCoupon;
+          }
         }
       }
     }
 
     let finalAmount = Math.max(0, totalAmount - discount);
 
-    const orderId = `ORD_${Date.now()}_${req.user.id.substring(req.user.id.length - 4)}`;
+    const orderId = `ORD_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`;
 
     const order = new Order({
       orderId,
       user: req.user.id,
-      items,
+      items: verifiedItems,
       totalAmount,
       discount,
       tax: 0,
@@ -85,11 +160,6 @@ exports.createOrder = async (req, res) => {
     });
 
     await order.save();
-
-    if (appliedCoupon) {
-      appliedCoupon.usedCount += 1;
-      await appliedCoupon.save();
-    }
 
     let razorpayOrder = null;
     let razorpayError = null;
@@ -171,13 +241,21 @@ exports.verifyPayment = async (req, res) => {
 
     const order = await Order.findOne({
       orderId,
-      user: req.user.id
+      user: req.user.id,
+      'payment.razorpayOrderId': razorpayOrderId
     });
 
     if (!order) {
       return res.status(404).json({
         success: false,
         message: 'Order not found or unauthorized'
+      });
+    }
+
+    if (order.payment.status === 'completed') {
+      return res.status(400).json({
+        success: false,
+        message: 'Payment already verified for this order'
       });
     }
 
@@ -257,17 +335,17 @@ exports.getPaymentStatus = async (req, res) => {
 
 exports.getOrderHistory = async (req, res) => {
   try {
-    const { page = 1, limit = 10, status } = req.query;
-    const skip = (page - 1) * limit;
+    const { status } = req.query;
+    const { page, limit, skip } = parsePagination(req.query, 10, 50);
 
     const filter = { user: req.user.id };
-    if (status) filter.status = status;
+    if (status && typeof status === 'string') filter.status = status;
 
     const orders = await Order.find(filter)
       .select('orderId status finalAmount items payment.status createdAt')
       .sort({ createdAt: -1 })
       .skip(skip)
-      .limit(parseInt(limit));
+      .limit(limit);
 
     const total = await Order.countDocuments(filter);
 
@@ -276,14 +354,14 @@ exports.getOrderHistory = async (req, res) => {
       count: orders.length,
       total,
       totalPages: Math.ceil(total / limit),
-      currentPage: parseInt(page),
+      currentPage: page,
       orders
     });
   } catch (error) {
     res.status(500).json({
       success: false,
       message: 'Error fetching order history',
-      error: error.message
+      error: safeErrorMessage(error)
     });
   }
 };

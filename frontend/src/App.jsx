@@ -105,7 +105,7 @@ function AppContent() {
           <Route path="/reports" element={<DownloadReports />} />
         </Route>
 
-        <Route element={<Layout />}>
+        <Route element={<ProtectedRoute requiredRole="admin"><Layout /></ProtectedRoute>}>
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/users" element={<UserManagement />} />
           <Route path="/admin/doctors" element={<DoctorManagement />} />

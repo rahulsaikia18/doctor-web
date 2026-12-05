@@ -1,12 +1,13 @@
 ﻿
 const User = require('../models/user.model');
 const FirebaseService = require('../services/firebase.service');
+const { safeErrorMessage } = require('../utils/queryHelpers');
 
 exports.verifyOTP = async (req, res) => {
   try {
     const { idToken } = req.body;
 
-    if (!idToken) {
+    if (!idToken || typeof idToken !== 'string') {
       return res.status(400).json({
         success: false,
         message: 'ID token is required'
@@ -16,10 +17,9 @@ exports.verifyOTP = async (req, res) => {
     const verification = await FirebaseService.verifyOTP(idToken);
 
     if (!verification.success) {
-      return res.status(400).json({
+      return res.status(401).json({
         success: false,
-        message: 'Invalid OTP',
-        error: verification.error
+        message: 'Invalid or expired OTP'
       });
     }
 
@@ -55,7 +55,7 @@ exports.verifyOTP = async (req, res) => {
     res.status(500).json({
       success: false,
       message: 'Server error',
-      error: error.message
+      error: safeErrorMessage(error)
     });
   }
 };
@@ -63,7 +63,7 @@ exports.verifyOTP = async (req, res) => {
 exports.getProfile = async (req, res) => {
   try {
     const user = await User.findById(req.user.id)
-      .select('-__v')
+      .select('-__v -firebaseUID')
       .populate('addresses')
       .populate('members');
 
@@ -75,7 +75,7 @@ exports.getProfile = async (req, res) => {
     res.status(500).json({
       success: false,
       message: 'Server error',
-      error: error.message
+      error: safeErrorMessage(error)
     });
   }
 };
@@ -84,12 +84,33 @@ exports.updateProfile = async (req, res) => {
   try {
     const { email, fullName, dateOfBirth, gender } = req.body;
 
-    const user = await User.findById(req.user.id);
+    const user = await User.findById(req.user.id).select('-__v -firebaseUID');
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
 
-    if (email) user.email = email;
-    if (fullName) user.fullName = fullName;
-    if (dateOfBirth) user.dateOfBirth = dateOfBirth;
-    if (gender) user.gender = gender;
+    if (email !== undefined) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(String(email))) {
+        return res.status(400).json({ success: false, message: 'Invalid email format' });
+      }
+      user.email = String(email).toLowerCase().trim();
+    }
+    if (fullName !== undefined) user.fullName = String(fullName).trim().slice(0, 100);
+    if (dateOfBirth !== undefined) {
+      const dob = new Date(dateOfBirth);
+      if (Number.isNaN(dob.getTime()) || dob > new Date()) {
+        return res.status(400).json({ success: false, message: 'Invalid date of birth' });
+      }
+      user.dateOfBirth = dob;
+    }
+    if (gender !== undefined) {
+      const normalizedGender = String(gender).toLowerCase();
+      if (!['male', 'female', 'other'].includes(normalizedGender)) {
+        return res.status(400).json({ success: false, message: 'Invalid gender value' });
+      }
+      user.gender = normalizedGender;
+    }
 
     await user.save();
 
@@ -102,7 +123,7 @@ exports.updateProfile = async (req, res) => {
     res.status(500).json({
       success: false,
       message: 'Server error',
-      error: error.message
+      error: safeErrorMessage(error)
     });
   }
 };

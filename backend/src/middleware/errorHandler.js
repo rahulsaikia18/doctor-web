@@ -29,9 +29,15 @@ const errorHandler = (err, req, res, next) => {
     error = { message: 'Not authorized, invalid or expired token', statusCode: 401 };
   }
 
-  res.status(error.statusCode || 500).json({
+  const statusCode = error.statusCode || 500;
+  const message =
+    statusCode === 500 && process.env.NODE_ENV === 'production'
+      ? 'Internal Server Error'
+      : error.message || 'Server Error';
+
+  res.status(statusCode).json({
     success: false,
-    error: error.message || 'Server Error'
+    error: message
   });
 };
 

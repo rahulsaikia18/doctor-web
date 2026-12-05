@@ -3,6 +3,7 @@ const User = require('../models/user.model');
 const Order = require('../models/order.model');
 const mongoose = require('mongoose');
 const homeCollectionModel = require('../models/homeCollection.model');
+const { parsePagination, pickFields, safeErrorMessage } = require('../utils/queryHelpers');
 
 exports.submitHomeCollection = async (req, res) => {
   try {
@@ -292,10 +293,28 @@ exports.updateAddress = async (req, res) => {
       });
     }
 
-    Object.keys(updateData).forEach(key => {
-      if (key !== 'isDefault' && user.addresses[addressIndex][key] !== undefined) {
-        user.addresses[addressIndex][key] = updateData[key];
-      }
+    const allowedAddressFields = pickFields(updateData, [
+      'addressLine1',
+      'addressLine2',
+      'city',
+      'state',
+      'locality',
+      'pincode',
+      'addressType'
+    ]);
+
+    if (
+      allowedAddressFields.addressType &&
+      !['home', 'work', 'other'].includes(allowedAddressFields.addressType)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid address type'
+      });
+    }
+
+    Object.entries(allowedAddressFields).forEach(([key, value]) => {
+      user.addresses[addressIndex][key] = typeof value === 'string' ? value.trim() : value;
     });
 
     if (updateData.isDefault === true) {
@@ -540,10 +559,41 @@ exports.updateMember = async (req, res) => {
       });
     }
 
-    Object.keys(updateData).forEach(key => {
-      if (user.members[memberIndex][key] !== undefined) {
-        user.members[memberIndex][key] = updateData[key];
+    const allowedMemberFields = pickFields(updateData, [
+      'fullName',
+      'relation',
+      'mobileNumber',
+      'email',
+      'gender',
+      'age'
+    ]);
+
+    if (
+      allowedMemberFields.relation &&
+      !['self', 'spouse', 'child', 'parent', 'other'].includes(
+        String(allowedMemberFields.relation).toLowerCase()
+      )
+    ) {
+      return res.status(400).json({ success: false, message: 'Invalid relation' });
+    }
+
+    if (
+      allowedMemberFields.gender &&
+      !['male', 'female', 'other'].includes(String(allowedMemberFields.gender).toLowerCase())
+    ) {
+      return res.status(400).json({ success: false, message: 'Invalid gender value' });
+    }
+
+    if (allowedMemberFields.age !== undefined) {
+      const ageNum = parseInt(allowedMemberFields.age, 10);
+      if (Number.isNaN(ageNum) || ageNum < 0 || ageNum > 120) {
+        return res.status(400).json({ success: false, message: 'Invalid age' });
       }
+      allowedMemberFields.age = ageNum;
+    }
+
+    Object.entries(allowedMemberFields).forEach(([key, value]) => {
+      user.members[memberIndex][key] = typeof value === 'string' ? value.trim() : value;
     });
 
     if (updateData.email) {
@@ -624,17 +674,17 @@ exports.deleteMember = async (req, res) => {
 
 exports.getOrders = async (req, res) => {
   try {
-    const { page = 1, limit = 10, status } = req.query;
-    const skip = (page - 1) * limit;
+    const { status } = req.query;
+    const { page, limit, skip } = parsePagination(req.query, 10, 50);
 
     const filter = { user: req.user.id };
-    if (status) filter.status = status;
+    if (status && typeof status === 'string') filter.status = status;
 
     const orders = await Order.find(filter)
       .select('orderId status totalAmount discount finalAmount items member schedule address payment.status createdAt')
       .sort({ createdAt: -1 })
       .skip(skip)
-      .limit(parseInt(limit));
+      .limit(limit);
 
     const total = await Order.countDocuments(filter);
 
@@ -643,14 +693,14 @@ exports.getOrders = async (req, res) => {
       count: orders.length,
       total,
       totalPages: Math.ceil(total / limit),
-      currentPage: parseInt(page),
+      currentPage: page,
       orders
     });
   } catch (error) {
     res.status(500).json({
       success: false,
       message: 'Error fetching orders',
-      error: error.message
+      error: safeErrorMessage(error)
     });
   }
 };
@@ -688,8 +738,7 @@ exports.getOrderById = async (req, res) => {
 
 exports.getReports = async (req, res) => {
   try {
-    const { page = 1, limit = 10 } = req.query;
-    const skip = (page - 1) * limit;
+    const { page, limit, skip } = parsePagination(req.query, 10, 50);
 
     const ordersWithReports = await Order.find({
       user: req.user.id,
@@ -697,7 +746,7 @@ exports.getReports = async (req, res) => {
     })
     .select('orderId reports')
     .skip(skip)
-    .limit(parseInt(limit));
+    .limit(limit);
 
     const reports = [];
     ordersWithReports.forEach(order => {
@@ -841,18 +890,8 @@ exports.getDashboardStats = async (req, res) => {
 };
 
 exports.changePassword = async (req, res) => {
-  try {
-    const { currentPassword, newPassword } = req.body;
-
-    res.status(200).json({
-      success: true,
-      message: 'Password changed successfully'
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: 'Error changing password',
-      error: error.message
-    });
-  }
+  return res.status(400).json({
+    success: false,
+    message: 'Password-based authentication is not enabled; this account uses OTP sign-in.'
+  });
 };
