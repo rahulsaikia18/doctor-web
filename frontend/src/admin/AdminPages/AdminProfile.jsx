@@ -12,11 +12,13 @@ import {
   Loader2
 } from 'lucide-react';
 import { useSelector, useDispatch } from 'react-redux';
+import { setUser } from '../../redux/slices/authSlice';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 import { AppUrl } from '../../lib/AppUrl';
 
 const AdminProfile = () => {
+  const dispatch = useDispatch();
   const { token } = useSelector((state) => state.auth);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -41,7 +43,7 @@ const AdminProfile = () => {
   const fetchProfile = async () => {
     setLoading(true);
     try {
-      const response = await axios.get(`${AppUrl}/api/public/user/profile`, {
+      const response = await axios.get(`${AppUrl}/api/user/profile`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const { user } = response.data;
@@ -93,9 +95,12 @@ const AdminProfile = () => {
     };
 
     try {
-      await axios.put(`${AppUrl}/api/public/user/profile`, payload, {
+      const response = await axios.put(`${AppUrl}/api/user/profile`, payload, {
         headers: { Authorization: `Bearer ${token}` }
       });
+      if (response.data?.user) {
+        dispatch(setUser(response.data.user));
+      }
       toast.success('Admin profile updated successfully!');
       await fetchProfile();
       setIsEditing(false);
