@@ -27,6 +27,13 @@ exports.protect = async (req, res, next) => {
       });
     }
 
+    if (req.user.isActive === false) {
+      return res.status(401).json({
+        success: false,
+        message: 'User account is deactivated'
+      });
+    }
+
     next();
   } catch (error) {
     return res.status(401).json({

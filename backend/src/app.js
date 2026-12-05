@@ -1,9 +1,6 @@
 ﻿const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
-const rateLimit = require("express-rate-limit");
-const mongoSanitize = require("express-mongo-sanitize");
-const xss = require("xss-clean");
 const path = require("path");
 const security = require("./middleware/security");
 const compression = require("compression");
@@ -24,49 +21,27 @@ app.set("trust proxy", 1);
 
 app.use(security.securityHeaders);
 
-app.use(cors(security.corsOptions));
-
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: "cross-origin" },
   })
 );
 
-app.use(mongoSanitize());
-app.use(xss());
+app.use(cors(security.corsOptions));
+
+app.use(express.json({ limit: "1mb" }));
+app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 
 app.use(security.mongoSanitize);
-
 app.use(security.xssProtection);
-
 app.use(security.hppProtection);
 
 app.use(security.requestLogger);
-
 app.use(compression());
-
 app.use(security.sessionManagement);
 
-app.use("/api", security.createRateLimiter());
-
-app.use("/api/auth", security.createRateLimiter(15 * 60 * 1000, 10));
-
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 100,
-  message: "Too many requests from this IP, please try again later.",
-});
-app.use("/api", limiter);
-
-app.use(express.json({ limit: "10kb" }));
-app.use(express.urlencoded({ extended: true, limit: "10kb" }));
-
-app.use(
-  cors({
-    origin: process.env.CORS_ORIGIN,
-    credentials: true,
-  }),
-);
+app.use("/api/auth", security.createRateLimiter(15 * 60 * 1000, 20));
+app.use("/api", security.createRateLimiter(15 * 60 * 1000, 150));
 
 app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 

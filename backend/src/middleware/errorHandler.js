@@ -20,9 +20,13 @@ const errorHandler = (err, req, res, next) => {
     error = { message: message.join(', '), statusCode: 400 };
   }
 
-  if (err.name === 'MulterError') {
-    const message = 'File upload error: ' + err.message;
+  if (err.name === 'MulterError' || (err.message && err.message.startsWith('Invalid file type'))) {
+    const message = err.name === 'MulterError' ? 'File upload error: ' + err.message : err.message;
     error = { message, statusCode: 400 };
+  }
+
+  if (err.name === 'JsonWebTokenError' || err.name === 'TokenExpiredError') {
+    error = { message: 'Not authorized, invalid or expired token', statusCode: 401 };
   }
 
   res.status(error.statusCode || 500).json({
