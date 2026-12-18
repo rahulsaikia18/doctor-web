@@ -65,6 +65,7 @@ function AppContent() {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith('/admin');
 
+  
   return (
     <>
       <ScrollToTop />
