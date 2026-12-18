@@ -48,7 +48,7 @@ exports.addOrgan = async (req, res) => {
 
     const organ = await Organ.create({
       name,
-      isActive: isActive !== undefined ? isActive : true,
+      isActive: isActive !== undefined ? (isActive === 'true' || isActive === true) : true,
       image
     });
 
@@ -73,7 +73,9 @@ exports.updateOrgan = async (req, res) => {
     }
 
     const updateData = { name };
-    if (isActive !== undefined) updateData.isActive = isActive;
+    if (isActive !== undefined) {
+      updateData.isActive = isActive === 'true' || isActive === true;
+    }
 
     if (req.file) {
 

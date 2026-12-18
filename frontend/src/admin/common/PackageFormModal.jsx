@@ -74,7 +74,14 @@ const PackageFormModal = ({
         organs: pkg.organs?.map(o => o._id || o) || [],
       });
       setSelectedTests(pkg.tests || []);
-      setImagePreview(pkg.image || "");
+      setImageFile(null);
+      setImagePreview(
+        pkg.image
+          ? pkg.image.startsWith("http")
+            ? pkg.image
+            : `${AppUrl}${pkg.image}`
+          : ""
+      );
     } else {
       resetForm();
     }
@@ -205,6 +212,8 @@ const PackageFormModal = ({
 
     if (imageFile) {
       submitData.append("image", imageFile);
+    } else if (formData.image === "" && mode === "edit") {
+      submitData.append("image", "");
     }
 
     await onSubmit(submitData);
@@ -212,7 +221,6 @@ const PackageFormModal = ({
 
   } catch (error) {
     console.error("Form submission error:", error);
-    alert("Failed to submit package");
   } finally {
     setLoading(false);
   }

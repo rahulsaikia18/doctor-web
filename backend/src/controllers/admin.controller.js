@@ -93,7 +93,23 @@ exports.updateHomeCollectionStatus = async (req, res) => {
 
 const safeParseArray = (value) => {
   if (!value) return [];
-  if (Array.isArray(value)) return value;
+  if (Array.isArray(value)) {
+    return value.flatMap((item) => {
+      if (typeof item === "string") {
+        const trimmed = item.trim();
+        if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
+          try {
+            const parsed = JSON.parse(trimmed);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch {
+            return [];
+          }
+        }
+        return trimmed ? [trimmed] : [];
+      }
+      return item !== null && item !== undefined ? [item] : [];
+    });
+  }
 
   if (typeof value === "string") {
     try {
@@ -703,12 +719,18 @@ exports.adminUpdateTestimonial = async (req, res) => {
       delete updateData.image;
     }
 
-    if (updateData.rating !== undefined) {
-      updateData.rating = parseInt(updateData.rating);
+    if (updateData.rating !== undefined && updateData.rating !== "") {
+      const parsedRating = parseInt(updateData.rating, 10);
+      if (!Number.isNaN(parsedRating)) updateData.rating = parsedRating;
+    } else {
+      delete updateData.rating;
     }
 
-    if (updateData.order !== undefined) {
-      updateData.order = parseInt(updateData.order);
+    if (updateData.order !== undefined && updateData.order !== "") {
+      const parsedOrder = parseInt(updateData.order, 10);
+      if (!Number.isNaN(parsedOrder)) updateData.order = parsedOrder;
+    } else {
+      delete updateData.order;
     }
 
     if (updateData.isActive !== undefined) {
@@ -927,16 +949,24 @@ exports.addTest = async (req, res) => {
       testData.image = `/uploads/tests/${req.file.filename}`;
     }
 
-    if (testData.price) testData.price = parseFloat(testData.price);
+    if (testData.price !== undefined && testData.price !== "") {
+      testData.price = parseFloat(testData.price);
+    }
     if (testData.discountedPrice && testData.discountedPrice !== "") {
       testData.discountedPrice = parseFloat(testData.discountedPrice);
     } else {
       testData.discountedPrice = null;
     }
-    if (testData.preparationTime)
-      testData.preparationTime = parseInt(testData.preparationTime);
-    if (testData.numberOfParameters)
-      testData.numberOfParameters = parseInt(testData.numberOfParameters);
+    if (testData.preparationTime !== undefined && testData.preparationTime !== "") {
+      testData.preparationTime = parseInt(testData.preparationTime, 10);
+    } else {
+      delete testData.preparationTime;
+    }
+    if (testData.numberOfParameters !== undefined && testData.numberOfParameters !== "") {
+      testData.numberOfParameters = parseInt(testData.numberOfParameters, 10);
+    } else {
+      delete testData.numberOfParameters;
+    }
 
     testData.isActive =
       testData.isActive === "true" ||
@@ -1195,8 +1225,10 @@ exports.updateTest = async (req, res) => {
       delete updateData.image;
     }
 
-    if (updateData.price !== undefined) {
+    if (updateData.price !== undefined && updateData.price !== "") {
       updateData.price = parseFloat(updateData.price);
+    } else {
+      delete updateData.price;
     }
     if (updateData.discountedPrice !== undefined) {
       if (updateData.discountedPrice && updateData.discountedPrice !== "") {
@@ -1205,11 +1237,15 @@ exports.updateTest = async (req, res) => {
         updateData.discountedPrice = null;
       }
     }
-    if (updateData.preparationTime !== undefined) {
-      updateData.preparationTime = parseInt(updateData.preparationTime);
+    if (updateData.preparationTime !== undefined && updateData.preparationTime !== "") {
+      updateData.preparationTime = parseInt(updateData.preparationTime, 10);
+    } else {
+      delete updateData.preparationTime;
     }
-    if (updateData.numberOfParameters !== undefined) {
-      updateData.numberOfParameters = parseInt(updateData.numberOfParameters);
+    if (updateData.numberOfParameters !== undefined && updateData.numberOfParameters !== "") {
+      updateData.numberOfParameters = parseInt(updateData.numberOfParameters, 10);
+    } else {
+      delete updateData.numberOfParameters;
     }
 
     if (updateData.isActive !== undefined) {
@@ -1933,15 +1969,24 @@ exports.addDoctor = async (req, res) => {
       doctorData.image = `/uploads/doctors/${req.file.filename}`;
     }
 
-    if (!doctorData.state || doctorData.state === '') {
+    if (!doctorData.state || doctorData.state === '' || doctorData.state === 'null' || doctorData.state === 'undefined') {
       delete doctorData.state;
     }
-
-    if (doctorData.languages && typeof doctorData.languages === 'string') {
-      try { doctorData.languages = JSON.parse(doctorData.languages); } catch { doctorData.languages = []; }
+    if (doctorData.isAvailable !== undefined) {
+      doctorData.isAvailable = doctorData.isAvailable === 'true' || doctorData.isAvailable === true;
     }
-    if (doctorData.cities && typeof doctorData.cities === 'string') {
-      try { doctorData.cities = JSON.parse(doctorData.cities); } catch { doctorData.cities = []; }
+    if (doctorData.isPopular !== undefined) {
+      doctorData.isPopular = doctorData.isPopular === 'true' || doctorData.isPopular === true;
+    }
+    if (doctorData.rating === '') {
+      delete doctorData.rating;
+    }
+
+    if (doctorData.languages !== undefined) {
+      doctorData.languages = safeParseArray(doctorData.languages);
+    }
+    if (doctorData.cities !== undefined) {
+      doctorData.cities = safeParseArray(doctorData.cities);
     }
 
     const doctor = new Doctor(doctorData);
@@ -1988,15 +2033,24 @@ exports.updateDoctor = async (req, res) => {
       updateData.image = `/uploads/doctors/${req.file.filename}`;
     }
 
-    if (!updateData.state || updateData.state === '') {
+    if (!updateData.state || updateData.state === '' || updateData.state === 'null' || updateData.state === 'undefined') {
       delete updateData.state;
     }
-
-    if (updateData.languages && typeof updateData.languages === 'string') {
-      try { updateData.languages = JSON.parse(updateData.languages); } catch { updateData.languages = []; }
+    if (updateData.isAvailable !== undefined) {
+      updateData.isAvailable = updateData.isAvailable === 'true' || updateData.isAvailable === true;
     }
-    if (updateData.cities && typeof updateData.cities === 'string') {
-      try { updateData.cities = JSON.parse(updateData.cities); } catch { updateData.cities = []; }
+    if (updateData.isPopular !== undefined) {
+      updateData.isPopular = updateData.isPopular === 'true' || updateData.isPopular === true;
+    }
+    if (updateData.rating === '') {
+      delete updateData.rating;
+    }
+
+    if (updateData.languages !== undefined) {
+      updateData.languages = safeParseArray(updateData.languages);
+    }
+    if (updateData.cities !== undefined) {
+      updateData.cities = safeParseArray(updateData.cities);
     }
 
     const doctor = await Doctor.findByIdAndUpdate(id, updateData, {
@@ -2029,16 +2083,24 @@ exports.addPackage = async (req, res) => {
   try {
     const packageData = { ...req.body };
 
-    if (packageData.tests) {
-      packageData.tests = JSON.parse(packageData.tests);
+    if (packageData.tests !== undefined) {
+      packageData.tests = safeParseArray(packageData.tests);
     }
 
-    if (packageData.benefits) {
-      packageData.benefits = JSON.parse(packageData.benefits);
+    if (packageData.benefits !== undefined) {
+      packageData.benefits = safeParseArray(packageData.benefits);
     }
 
-    if (packageData.suitableFor) {
-      packageData.suitableFor = JSON.parse(packageData.suitableFor);
+    if (packageData.suitableFor !== undefined) {
+      packageData.suitableFor = safeParseArray(packageData.suitableFor);
+    }
+
+    if (packageData.organs !== undefined) {
+      packageData.organs = safeParseArray(packageData.organs);
+    }
+
+    if (packageData.parameters !== undefined) {
+      packageData.parameters = safeParseArray(packageData.parameters);
     }
 
     packageData.price = Number(packageData.price);
@@ -2101,36 +2163,60 @@ exports.updatePackage = async (req, res) => {
 
     const updateData = { ...req.body };
 
-    if (!req.file) {
+    if (req.file) {
+      updateData.image = `/uploads/packages/${req.file.filename}`;
+    } else if (updateData.image === "") {
+      updateData.image = "";
+    } else {
       delete updateData.image;
     }
 
-    if (updateData.tests) {
-      updateData.tests = JSON.parse(updateData.tests);
+    if (updateData.tests !== undefined) {
+      updateData.tests = safeParseArray(updateData.tests);
     }
 
-    if (updateData.benefits) {
-      updateData.benefits = JSON.parse(updateData.benefits);
+    if (updateData.benefits !== undefined) {
+      updateData.benefits = safeParseArray(updateData.benefits);
     }
 
-    if (updateData.suitableFor) {
-      updateData.suitableFor = JSON.parse(updateData.suitableFor);
+    if (updateData.suitableFor !== undefined) {
+      updateData.suitableFor = safeParseArray(updateData.suitableFor);
     }
 
-    updateData.price = Number(updateData.price);
-    updateData.originalPrice = Number(updateData.originalPrice || 0);
-    updateData.profiles = Number(updateData.profiles || 0);
-    updateData.testCount = Number(updateData.testCount || 0);
-    updateData.parameterCount = Number(updateData.parameterCount || 0);
+    if (updateData.organs !== undefined) {
+      updateData.organs = safeParseArray(updateData.organs);
+    }
 
-    updateData.isActive =
-      updateData.isActive === "true" || updateData.isActive === true;
+    if (updateData.parameters !== undefined) {
+      updateData.parameters = safeParseArray(updateData.parameters);
+    }
 
-    updateData.isPopular =
-      updateData.isPopular === "true" || updateData.isPopular === true;
+    if (updateData.price !== undefined && updateData.price !== "") {
+      updateData.price = Number(updateData.price);
+    } else {
+      delete updateData.price;
+    }
+    if (updateData.originalPrice !== undefined) {
+      updateData.originalPrice = Number(updateData.originalPrice || 0);
+    }
+    if (updateData.profiles !== undefined) {
+      updateData.profiles = Number(updateData.profiles || 0);
+    }
+    if (updateData.testCount !== undefined) {
+      updateData.testCount = Number(updateData.testCount || 0);
+    }
+    if (updateData.parameterCount !== undefined) {
+      updateData.parameterCount = Number(updateData.parameterCount || 0);
+    }
 
-    if (req.file) {
-      updateData.image = `/uploads/packages/${req.file.filename}`;
+    if (updateData.isActive !== undefined) {
+      updateData.isActive =
+        updateData.isActive === "true" || updateData.isActive === true;
+    }
+
+    if (updateData.isPopular !== undefined) {
+      updateData.isPopular =
+        updateData.isPopular === "true" || updateData.isPopular === true;
     }
 
     const updatedPackage = await Package.findByIdAndUpdate(id, updateData, {

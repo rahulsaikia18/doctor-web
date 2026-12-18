@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { pickFields } = require('../utils/queryHelpers');
 
-const ALLOWED_BLOG_FIELDS = ['title', 'slug', 'content', 'summary', 'author', 'category', 'tags', 'isActive'];
+const ALLOWED_BLOG_FIELDS = ['title', 'description', 'slug', 'content', 'summary', 'author', 'category', 'tags', 'isActive'];
 
 exports.createBlog = async (req, res) => {
   try {
@@ -15,6 +15,10 @@ exports.createBlog = async (req, res) => {
       ...pickFields(req.body, ALLOWED_BLOG_FIELDS),
       imageUrl: `/uploads/blogs/${req.file.filename}`
     };
+
+    if (blogData.isActive !== undefined) {
+      blogData.isActive = blogData.isActive === 'true' || blogData.isActive === true;
+    }
 
     const blog = new Blog(blogData);
     await blog.save();
@@ -37,6 +41,10 @@ exports.getAllBlogsAdmin = async (req, res) => {
 exports.updateBlog = async (req, res) => {
   try {
     let updateData = pickFields(req.body, ALLOWED_BLOG_FIELDS);
+
+    if (updateData.isActive !== undefined) {
+      updateData.isActive = updateData.isActive === 'true' || updateData.isActive === true;
+    }
 
     if (req.file) {
       updateData.imageUrl = `/uploads/blogs/${req.file.filename}`;
